@@ -1,4 +1,4 @@
-library fractal_stories.anatomy.body_part;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -37,30 +37,31 @@ abstract class BodyPart extends Object
     int swingSurfaceRight = 1,
     int thrustSurface = 1,
     int? firstOwnerId,
-  }) =>
-      _$BodyPart((b) => b
-        ..id = id
-        ..name = name
-        ..randomDesignation =
-            randomDesignation ?? (designation?.toHumanString() ?? name)
-        ..children = ListBuilder<BodyPart>(children ?? const <BodyPart>[])
-        ..designation = designation ?? BodyPartDesignation.none
-        ..function = function ?? BodyPartFunction.none
-        ..hitpoints = hitpoints ?? 1
-        ..maxHitpoints = hitpoints ?? 1
-        ..isVital = isVital ?? false
-        ..isSeverable = isSeverable ?? false
-        ..isSevered = isSevered ?? false
-        ..bluntHitsCount = bluntHitsCount ?? 0
-        ..majorCutsCount = majorCutsCount ?? 0
-        ..minorCutsCount = minorCutsCount ?? 0
-        ..damageCapability =
-            damageCapability ?? DamageCapability.invalid.toBuilder()
-        ..swingSurfaceLeft = swingSurfaceLeft
-        ..swingSurfaceRight = swingSurfaceRight
-        ..thrustSurface = thrustSurface
-        ..firstOwnerId = firstOwnerId
-        ..isActive = true);
+  }) => _$BodyPart(
+    (b) => b
+      ..id = id
+      ..name = name
+      ..randomDesignation =
+          randomDesignation ?? (designation?.toHumanString() ?? name)
+      ..children = ListBuilder<BodyPart>(children ?? const <BodyPart>[])
+      ..designation = designation ?? BodyPartDesignation.none
+      ..function = function ?? BodyPartFunction.none
+      ..hitpoints = hitpoints ?? 1
+      ..maxHitpoints = hitpoints ?? 1
+      ..isVital = isVital ?? false
+      ..isSeverable = isSeverable ?? false
+      ..isSevered = isSevered ?? false
+      ..bluntHitsCount = bluntHitsCount ?? 0
+      ..majorCutsCount = majorCutsCount ?? 0
+      ..minorCutsCount = minorCutsCount ?? 0
+      ..damageCapability =
+          damageCapability ?? DamageCapability.invalid.toBuilder()
+      ..swingSurfaceLeft = swingSurfaceLeft
+      ..swingSurfaceRight = swingSurfaceRight
+      ..thrustSurface = thrustSurface
+      ..firstOwnerId = firstOwnerId
+      ..isActive = true,
+  );
 
   BodyPart._();
 
@@ -246,7 +247,8 @@ abstract class BodyPart extends Object
   }
 
   @override
-  String toString() => 'BodyPart<$name, hp=$hitpoints, '
+  String toString() =>
+      'BodyPart<$name, hp=$hitpoints, '
       '${isSevered ? 'severed, ' : ''}'
       '${isVital ? 'vital, ' : ''}'
       '${hasVitalDescendants ? 'vitalDescendants, ' : ''}'

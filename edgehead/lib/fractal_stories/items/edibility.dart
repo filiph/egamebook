@@ -1,4 +1,4 @@
-library fractal_stories.items.edibility;
+library;
 
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -12,26 +12,31 @@ part 'edibility.g.dart';
 /// when eaten? Can the item be eaten at all?
 abstract class Edibility implements Built<Edibility, EdibilityBuilder> {
   /// Something inedible by most humanoids. The default for items.
-  static final Edibility inedible = Edibility((b) => b
-    ..isEdibleByHumanoids = false
-    ..staminaBonus = 0);
+  static final Edibility inedible = Edibility(
+    (b) => b
+      ..isEdibleByHumanoids = false
+      ..staminaBonus = 0,
+  );
 
   /// The item is technically edible by a humanoid, but it's so disgusting
   /// there will be no benefits and only pain and embarrassment.
-  static final Edibility disgusting = Edibility((b) => b
-    ..isEdibleByHumanoids = true
-    ..staminaBonus = -1);
+  static final Edibility disgusting = Edibility(
+    (b) => b
+      ..isEdibleByHumanoids = true
+      ..staminaBonus = -1,
+  );
 
   static Serializer<Edibility> get serializer => _$edibilitySerializer;
 
   factory Edibility([void Function(EdibilityBuilder) updates]) = _$Edibility;
 
   /// Something that increases stamina when consumed (e.g. an apple).
-  factory Edibility.food(int staminaBonus, String eatingReport) =>
-      Edibility((b) => b
-        ..isEdibleByHumanoids = true
-        ..staminaBonus = staminaBonus
-        ..eatingReport = eatingReport);
+  factory Edibility.food(int staminaBonus, String eatingReport) => Edibility(
+    (b) => b
+      ..isEdibleByHumanoids = true
+      ..staminaBonus = staminaBonus
+      ..eatingReport = eatingReport,
+  );
 
   Edibility._();
 
@@ -45,8 +50,10 @@ abstract class Edibility implements Built<Edibility, EdibilityBuilder> {
   int get staminaBonus;
 
   bool canBeEatenBy(Actor actor) {
-    assert(actor.anatomy.isHumanoid,
-        "Haven't thought about other types of actors yet.");
+    assert(
+      actor.anatomy.isHumanoid,
+      "Haven't thought about other types of actors yet.",
+    );
     return isEdibleByHumanoids;
   }
 }

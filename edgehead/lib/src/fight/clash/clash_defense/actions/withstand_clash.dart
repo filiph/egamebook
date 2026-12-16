@@ -14,7 +14,8 @@ class WithstandClash extends OtherActorAction {
   static const String className = "WithstandClash";
 
   @override
-  final String helpMessage = "The attack is targetted at my weapon, "
+  final String helpMessage =
+      "The attack is targetted at my weapon, "
       "not my body. The strong slash is intended to force me off balance. "
       "By playing along with the bluff, it's easier to keep my stance.";
 
@@ -57,11 +58,12 @@ class WithstandClash extends OtherActorAction {
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, clashSituationName);
     a.report(
-        s,
-        "<subject> {retain<s>|keep<s>} "
-        "<subject's> {{combat |}stance|footing}",
-        positive: true,
-        actionThread: thread);
+      s,
+      "<subject> {retain<s>|keep<s>} "
+      "<subject's> {{combat |}stance|footing}",
+      positive: true,
+      actionThread: thread,
+    );
 
     w.popSituationsUntil("FightSituation", context);
     return "${a.name} withstands a clash from ${enemy.name}";
@@ -69,14 +71,22 @@ class WithstandClash extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeStartClash(enemy, sim, w, a).inverted());
+    return situation.predeterminedChance ??
+        computeStartClash(enemy, sim, w, a).inverted();
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      true;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => true;
 }

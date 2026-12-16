@@ -59,11 +59,12 @@ class PassWhileBlind extends OtherActorAction {
     Storyline s = context.outputStoryline;
 
     enemy.report(
-        s,
-        'despite attacking a completely blind target, '
-        "<subject> miss<es> <subject's> mark.",
-        negative: true,
-        wholeSentence: true);
+      s,
+      'despite attacking a completely blind target, '
+      "<subject> miss<es> <subject's> mark.",
+      negative: true,
+      wholeSentence: true,
+    );
 
     w.popSituationsUntil("FightSituation", context);
     return "${a.name} avoid a move by pure chance";
@@ -76,16 +77,24 @@ class PassWhileBlind extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, _) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    _,
+  ) {
     if (w.currentSituation is! DefenseSituation) {
       return ReasonedSuccessChance.sureFailure;
     }
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance.or(ReasonedSuccessChance.sureFailure);
+    return situation.predeterminedChance ?? ReasonedSuccessChance.sureFailure;
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, _) =>
-      a.anatomy.isBlind;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    _,
+  ) => a.anatomy.isBlind;
 }

@@ -60,12 +60,20 @@ class AutoSlayMonstersAction extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, void _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
   bool isApplicable(
-      ApplicabilityContext c, Actor a, Simulation sim, WorldState w, void _) {
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) {
     final situation = w.currentSituation! as RoomRoamingSituation;
     Room room = sim.getRoomParent(sim.getRoomByName(situation.currentRoomName));
     return !room.fightIsOptional && situation.monstersAlive;
@@ -84,29 +92,35 @@ class AutoSlayMonstersAction extends Action<Nothing?> {
     WorldState originalWorld = context.world;
     WorldStateBuilder w = context.outputWorld;
     final situation = w.getSituationByName<RoomRoamingSituation>(
-        RoomRoamingSituation.className);
+      RoomRoamingSituation.className,
+    );
     Room room = sim.getRoomParent(sim.getRoomByName(situation.currentRoomName));
     assert(room.fightGenerator != null);
     assert(situation.monstersAlive);
 
     WorldState built = w.build();
     var friends = built.actors
-        .where((other) =>
-            other.isAnimatedAndActive &&
-            other.team.isFriendWith(a.team) &&
-            other.currentRoomName == room.name)
+        .where(
+          (other) =>
+              other.isAnimatedAndActive &&
+              other.team.isFriendWith(a.team) &&
+              other.currentRoomName == room.name,
+        )
         .toList(growable: false);
 
     var fightSituation = room.fightGenerator!(context, situation, friends);
-    assert(() {
-      WorldState rebuilt = w.build();
-      return fightSituation.enemyTeamIds
-          .every((id) => rebuilt.actors.any((a) => a.id == id));
-    }(),
-        "FightGenerator in $room didn't add its monsters to the world's "
-        "actors. Add a line like `w.actors.addAll(monsters)` to the "
-        "generator. At least one of these actors is missing: "
-        "${fightSituation.enemyTeamIds}");
+    assert(
+      () {
+        WorldState rebuilt = w.build();
+        return fightSituation.enemyTeamIds.every(
+          (id) => rebuilt.actors.any((a) => a.id == id),
+        );
+      }(),
+      "FightGenerator in $room didn't add its monsters to the world's "
+      "actors. Add a line like `w.actors.addAll(monsters)` to the "
+      "generator. At least one of these actors is missing: "
+      "${fightSituation.enemyTeamIds}",
+    );
 
     // Move enemy combatants to the room (fightGenerator cannot know which
     // room it will be, so their currentRoomName is `null`).
@@ -115,14 +129,20 @@ class AutoSlayMonstersAction extends Action<Nothing?> {
     }
 
     _assignRecoveringUntil(
-        originalWorld.time, w, fightSituation.getActors(sim, w.build()));
+      originalWorld.time,
+      w,
+      fightSituation.getActors(sim, w.build()),
+    );
 
     w.insertSituationAbove(fightSituation, situation);
   }
 
   /// Assign recoveringUntil according to initiative.
   static void _assignRecoveringUntil(
-      DateTime now, WorldStateBuilder w, Iterable<Actor> combatants) {
+    DateTime now,
+    WorldStateBuilder w,
+    Iterable<Actor> combatants,
+  ) {
     final list = combatants.toList();
     // Sort from best initiative to worst.
     list.sort((a, b) => -a.initiative.compareTo(b.initiative));
@@ -131,7 +151,9 @@ class AutoSlayMonstersAction extends Action<Nothing?> {
     for (int i = 0; i < list.length; i++) {
       final actor = list[i];
       w.updateActorById(
-          actor.id, (b) => b.recoveringUntil = now.add(delay * i));
+        actor.id,
+        (b) => b.recoveringUntil = now.add(delay * i),
+      );
     }
   }
 }

@@ -19,10 +19,11 @@ class FinishClash extends OtherActorAction {
   static const String className = "FinishClash";
 
   static final Entity _balance = Entity(
-      name: "balance",
-      team: neutralTeam,
-      nameIsProperNoun: true,
-      isCommon: true);
+    name: "balance",
+    team: neutralTeam,
+    nameIsProperNoun: true,
+    isCommon: true,
+  );
 
   @override
   final String? helpMessage = null;
@@ -70,28 +71,46 @@ class FinishClash extends OtherActorAction {
     w.recordCustom(lostStanceCustomEvent, actor: enemy);
 
     if (newStance == Pose.extended) {
-      enemy.report(s, "<subject> manage<s> to keep <subject's> balance",
-          object: _balance, actionThread: thread);
-      enemy.report(s, "<subject> {overextend<s>|expose<s>} <subject's> hand",
-          but: true, negative: true, actionThread: thread);
+      enemy.report(
+        s,
+        "<subject> manage<s> to keep <subject's> balance",
+        object: _balance,
+        actionThread: thread,
+      );
+      enemy.report(
+        s,
+        "<subject> {overextend<s>|expose<s>} <subject's> hand",
+        but: true,
+        negative: true,
+        actionThread: thread,
+      );
 
       w.updateActorById(enemy.id, (b) => b..pose = newStance);
 
       var situation = OffBalanceOpportunitySituation.initialized(
-          w.randomInt(), enemy,
-          culprit: a);
+        w.randomInt(),
+        enemy,
+        culprit: a,
+      );
       w.pushSituation(situation);
       return "${a.name} pounds ${enemy.name} to extended";
     }
 
     if (newStance == Pose.offBalance) {
-      enemy.report(s, "<subject> lose<s> <object>",
-          object: _balance, negative: true, actionThread: thread);
+      enemy.report(
+        s,
+        "<subject> lose<s> <object>",
+        object: _balance,
+        negative: true,
+        actionThread: thread,
+      );
       w.updateActorById(enemy.id, (b) => b..pose = newStance);
 
       var situation = OffBalanceOpportunitySituation.initialized(
-          w.randomInt(), enemy,
-          culprit: a);
+        w.randomInt(),
+        enemy,
+        culprit: a,
+      );
       w.pushSituation(situation);
       return "${a.name} pounds ${enemy.name} off balance";
     }
@@ -101,11 +120,12 @@ class FinishClash extends OtherActorAction {
     enemy.report(s, "<subject> <is> already off balance", actionThread: thread);
     var groundMaterial = getGroundMaterial(w);
     s.add(
-        "<subject> make<s> <object> fall "
-        "to the $groundMaterial",
-        subject: MoveEntity.getFromAttackerSituation(context.world),
-        object: enemy,
-        actionThread: thread);
+      "<subject> make<s> <object> fall "
+      "to the $groundMaterial",
+      subject: MoveEntity.getFromAttackerSituation(context.world),
+      object: enemy,
+      actionThread: thread,
+    );
     makeActorFall(context.world, w, s, enemy);
 
     return "${a.name} pounds ${enemy.name} to the ground";
@@ -113,11 +133,18 @@ class FinishClash extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      true;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => true;
 }

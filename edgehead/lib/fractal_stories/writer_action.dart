@@ -1,6 +1,6 @@
 /// Use these classes in sources generated from writer's input.
 
-library stranded.writer_action;
+library;
 
 import 'package:edgehead/fractal_stories/action.dart';
 import 'package:edgehead/fractal_stories/actor.dart';
@@ -12,11 +12,12 @@ import 'package:edgehead/src/room_roaming/room_roaming_situation.dart';
 /// This is analogous to [SimpleActionApplyFunction], but for the
 /// [Action.isApplicable] closure.
 typedef SimpleActionApplicableFunction = bool Function(
-    ApplicabilityContext context,
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    SimpleAction self);
+  ApplicabilityContext context,
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  SimpleAction self,
+);
 
 /// This closure signature is here in order to allow [SimpleAction] to be
 /// defined without needing to implement the class.
@@ -25,7 +26,9 @@ typedef SimpleActionApplicableFunction = bool Function(
 /// [SimpleAction.movePlayer] method, but a closure won't be able to access it
 /// without the [self] parameter.
 typedef SimpleActionApplyFunction = String Function(
-    ActionContext c, SimpleAction self);
+  ActionContext c,
+  SimpleAction self,
+);
 
 /// An action that takes place in the context of a [RoomRoamingSituation]
 /// (either directly or as an indirect descendant of such situation).
@@ -76,8 +79,12 @@ class SimpleAction extends RoamingAction {
   final String name;
 
   SimpleAction(
-      this.name, this.simpleActionCommand, this.success, this.helpMessage,
-      {this.isApplicableClosure});
+    this.name,
+    this.simpleActionCommand,
+    this.success,
+    this.helpMessage, {
+    this.isApplicableClosure,
+  });
 
   @override
   List<String> get commandPathTemplate => [simpleActionCommand];
@@ -113,9 +120,10 @@ class SimpleAction extends RoamingAction {
   String getCommandSentence(ApplicabilityContext context, Nothing? object) {
     // Unlike most other actions, simple actions should generally be spelled out
     // in full.
-    return getCommandPath(context, object)
-        .join(' ')
-        .replaceAll(_multipleWhiteSpace, ' ');
+    return getCommandPath(
+      context,
+      object,
+    ).join(' ').replaceAll(_multipleWhiteSpace, ' ');
   }
 
   @override
@@ -125,13 +133,22 @@ class SimpleAction extends RoamingAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, void object) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void object,
+  ) {
     return ReasonedSuccessChance.sureSuccess;
   }
 
   @override
-  bool isApplicable(ApplicabilityContext context, Actor a, Simulation sim,
-      WorldState w, void object) {
+  bool isApplicable(
+    ApplicabilityContext context,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void object,
+  ) {
     if (isApplicableClosure == null) return true;
     return isApplicableClosure!(context, a, sim, w, this);
   }

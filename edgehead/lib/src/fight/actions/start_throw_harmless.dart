@@ -16,7 +16,11 @@ const String startThrowHarmlessHelpMessage =
     "It might throw them of balance, or even confuse them.";
 
 ReasonedSuccessChance computeThrowHarmlessPlayer(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.2, w.statefulRandomState, [
     const Modifier(30, CombatReason.dexterity),
     const Penalty(30, CombatReason.targetHasShield),
@@ -26,34 +30,38 @@ ReasonedSuccessChance computeThrowHarmlessPlayer(
 }
 
 EnemyTargetAction startThrowHarmless() => StartDefensibleAction(
-      name: "StartThrowHarmless",
-      combatCommandType: CombatCommandType.body,
-      commandPathTailGenerator: (w, a, target) =>
-          "throw ${weaponAsObject2InCommandPath(a)} at <objectPronoun>",
-      helpMessage: startThrowHarmlessHelpMessage,
-      applyStart: _startThrowHarmlessReportStart,
-      isApplicable: (a, sim, w, enemy) =>
-          a.isPlayer &&
-          (a.currentWeapon?.damageCapability.isHarmless ?? false) &&
-          !a.anatomy.isBlind &&
-          !recentlyForcedToGround(a, w),
-      mainSituationBuilder: (a, sim, w, enemy) =>
-          createThrowSituation(w.randomInt(), a, enemy),
-      defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
-          createThrowDefenseSituation(
-              w.randomInt(), a, enemy, predetermination),
-      successChanceGetter: computeThrowHarmlessPlayer,
-      rerollable: true,
-      rerollResource: Resource.stamina,
-      rollReasonTemplate: "will <subject> hit <object>?",
-    );
+  name: "StartThrowHarmless",
+  combatCommandType: CombatCommandType.body,
+  commandPathTailGenerator: (w, a, target) =>
+      "throw ${weaponAsObject2InCommandPath(a)} at <objectPronoun>",
+  helpMessage: startThrowHarmlessHelpMessage,
+  applyStart: _startThrowHarmlessReportStart,
+  isApplicable: (a, sim, w, enemy) =>
+      a.isPlayer &&
+      (a.currentWeapon?.damageCapability.isHarmless ?? false) &&
+      !a.anatomy.isBlind &&
+      !recentlyForcedToGround(a, w),
+  mainSituationBuilder: (a, sim, w, enemy) =>
+      createThrowSituation(w.randomInt(), a, enemy),
+  defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
+      createThrowDefenseSituation(w.randomInt(), a, enemy, predetermination),
+  successChanceGetter: computeThrowHarmlessPlayer,
+  rerollable: true,
+  rerollResource: Resource.stamina,
+  rollReasonTemplate: "will <subject> hit <object>?",
+);
 
-void _startThrowHarmlessReportStart(Actor a, Simulation sim,
-        WorldStateBuilder w, Storyline s, Actor enemy, Situation situation) =>
-    a.report(
-      s,
-      "<subject> {throw<s>|hurl<s>|cast<s>} "
-      "<object2> at <object>",
-      object: enemy,
-      object2: a.currentWeapon,
-    );
+void _startThrowHarmlessReportStart(
+  Actor a,
+  Simulation sim,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor enemy,
+  Situation situation,
+) => a.report(
+  s,
+  "<subject> {throw<s>|hurl<s>|cast<s>} "
+  "<object2> at <object>",
+  object: enemy,
+  object2: a.currentWeapon,
+);

@@ -10,20 +10,24 @@ import 'package:edgehead/src/predetermined_result.dart';
 
 const String slashDefenseSituationName = "SlashDefenseSituation";
 
-DefenseSituation createSlashDefenseSituation(int id, Actor attacker,
-        Actor target, Predetermination predetermination) =>
-    DefenseSituation.initialized(
-        id,
-        slashDefenseSituationName,
-        [
-          DefensiveParrySlash.singleton,
-          DodgeSlash.singleton,
-          JumpBackFromSlash.singleton,
-          ParrySlash.singleton,
-          RollBackFromSlash.singleton,
-          ShieldBlockSlash.singleton,
-        ],
-        [],
-        attacker,
-        target,
-        predetermination);
+DefenseSituation createSlashDefenseSituation(
+  int id,
+  Actor attacker,
+  Actor target,
+  Predetermination predetermination,
+) => DefenseSituation.initialized(
+  id,
+  slashDefenseSituationName,
+  [
+    DefensiveParrySlash.singleton,
+    DodgeSlash.singleton,
+    JumpBackFromSlash.singleton,
+    ParrySlash.singleton,
+    RollBackFromSlash.singleton,
+    ShieldBlockSlash.singleton,
+  ],
+  [],
+  attacker,
+  target,
+  predetermination,
+);

@@ -1,4 +1,4 @@
-library storyline;
+library;
 
 import 'dart:collection';
 import 'dart:math';
@@ -85,55 +85,67 @@ class Report {
 
   final int? time;
 
-  Report(this.string,
-      {this.subject,
-      this.object,
-      this.object2,
-      this.owner,
-      this.objectOwner,
-      this.object2Owner,
-      this.but = false,
-      this.positive = false,
-      this.negative = false,
-      this.subjectAndObjectAreEnemies = false,
-      this.endSentence = false,
-      this.startSentence = false,
-      this.wholeSentence = false,
-      this.isRaw = false,
-      this.actionThread,
-      this.startsThread = false,
-      this.replacesThread = false,
-      this.time})
-      : assert(
-            _checkDifferentiated(
-                [subject, object, object2, owner, objectOwner, object2Owner]),
-            "Entities not differentiated enough in $string: "
-            "$subject, $object, $object2, $owner, $objectOwner, $object2Owner"),
-        assert(actionThread != null || startsThread == false,
-            "actionThread is null"),
-        assert(actionThread != null || replacesThread == false,
-            "actionThread is null");
+  Report(
+    this.string, {
+    this.subject,
+    this.object,
+    this.object2,
+    this.owner,
+    this.objectOwner,
+    this.object2Owner,
+    this.but = false,
+    this.positive = false,
+    this.negative = false,
+    this.subjectAndObjectAreEnemies = false,
+    this.endSentence = false,
+    this.startSentence = false,
+    this.wholeSentence = false,
+    this.isRaw = false,
+    this.actionThread,
+    this.startsThread = false,
+    this.replacesThread = false,
+    this.time,
+  }) : assert(
+         _checkDifferentiated([
+           subject,
+           object,
+           object2,
+           owner,
+           objectOwner,
+           object2Owner,
+         ]),
+         "Entities not differentiated enough in $string: "
+         "$subject, $object, $object2, $owner, $objectOwner, $object2Owner",
+       ),
+       assert(
+         actionThread != null || startsThread == false,
+         "actionThread is null",
+       ),
+       assert(
+         actionThread != null || replacesThread == false,
+         "actionThread is null",
+       );
 
   const Report.empty()
-      : string = "",
-        subject = null,
-        object = null,
-        object2 = null,
-        owner = null,
-        objectOwner = null,
-        object2Owner = null,
-        but = false,
-        positive = false,
-        negative = false,
-        subjectAndObjectAreEnemies = false,
-        endSentence = false,
-        startSentence = false,
-        wholeSentence = false,
-        actionThread = null,
-        startsThread = false,
-        replacesThread = false,
-        time = null,
-        isRaw = false;
+    : string = "",
+      subject = null,
+      object = null,
+      object2 = null,
+      owner = null,
+      objectOwner = null,
+      object2Owner = null,
+      but = false,
+      positive = false,
+      negative = false,
+      subjectAndObjectAreEnemies = false,
+      endSentence = false,
+      startSentence = false,
+      wholeSentence = false,
+      actionThread = null,
+      startsThread = false,
+      replacesThread = false,
+      time = null,
+      isRaw = false;
 
   /// Returns all non-null entities (like [subject], [object] etc.)
   /// mentioned in the report.
@@ -172,7 +184,8 @@ class Report {
   }
 
   @override
-  String toString() => "Report"
+  String toString() =>
+      "Report"
       "<${string.substring(0, min(string.length, 90))}...,"
       "thread=$actionThread${replacesThread ? '(sum)' : ''}>";
 
@@ -180,8 +193,9 @@ class Report {
   /// in different ways. In other words, "An apple lies next to an apple." is
   /// forbidden.
   static bool _checkDifferentiated(List<Entity?> entities) {
-    final nonNulls =
-        entities.where((entity) => entity != null).toList(growable: false);
+    final nonNulls = entities
+        .where((entity) => entity != null)
+        .toList(growable: false);
     for (int i = 0; i < nonNulls.length; i++) {
       for (int j = 0; j < nonNulls.length; j++) {
         if (i == j) continue;
@@ -195,8 +209,9 @@ class Report {
           // refuses to stop at the assertion.
           // print("$a and $b aren't differentiated enough");
           log.severe(
-              "Entities ${a.id} and ${b.id} aren't differentiated enough: "
-              "$a versus $b");
+            "Entities ${a.id} and ${b.id} aren't differentiated enough: "
+            "$a versus $b",
+          );
           return false;
         }
       }
@@ -221,8 +236,9 @@ class Storyline {
   static const String VERB_BE = "<is>";
   static const String VERB_BE_NOT = "<isn't>";
   static const String VERB_HAVE = "<has>";
-  static final RegExp QUOTE_INTERPUNCTUATION_DUPLICATION =
-      RegExp(r'''(\w)([\.\?\!])(["'])\.(?=$|\s)''');
+  static final RegExp QUOTE_INTERPUNCTUATION_DUPLICATION = RegExp(
+    r'''(\w)([\.\?\!])(["'])\.(?=$|\s)''',
+  );
   static const String PARAGRAPH_NEWLINES = "\n\n";
 
   /// Matches occurrences of `<object` that aren't `<object2`.
@@ -280,9 +296,7 @@ class Storyline {
   /// Provide [referredEntities] to give [Storyline] more information
   /// about the entities that might play a role in this story.
   Storyline({Iterable<Entity> referredEntities = const []})
-      : _allEntities = {
-          for (final entity in referredEntities) entity.id: entity,
-        };
+    : _allEntities = {for (final entity in referredEntities) entity.id: entity};
 
   /// A database of entities. The map associates an [Entity.id] (an integer)
   /// with the actual [Entity]. This way, we are guaranteed that each
@@ -314,62 +328,70 @@ class Storyline {
   ///
   /// When [str] ends with [:.:] or [:!:] or [:?:] and starts with a capital
   /// letter, [wholeSentence] will automatically be [:true:] for convenience.
-  void add(String str,
-      {Entity? subject,
-      Entity? object,
-      Entity? object2,
-      Entity? owner,
-      Entity? objectOwner,
-      Entity? object2Owner,
-      bool but = false,
-      bool positive = false,
-      bool negative = false,
-      bool subjectAndObjectAreEnemies = false,
-      bool endSentence = false,
-      bool startSentence = false,
-      bool wholeSentence = false,
-      bool isRaw = false,
-      int? actionThread,
-      bool startsThread = false,
-      bool replacesThread = false,
-      int? time}) {
+  void add(
+    String str, {
+    Entity? subject,
+    Entity? object,
+    Entity? object2,
+    Entity? owner,
+    Entity? objectOwner,
+    Entity? object2Owner,
+    bool but = false,
+    bool positive = false,
+    bool negative = false,
+    bool subjectAndObjectAreEnemies = false,
+    bool endSentence = false,
+    bool startSentence = false,
+    bool wholeSentence = false,
+    bool isRaw = false,
+    int? actionThread,
+    bool startsThread = false,
+    bool replacesThread = false,
+    int? time,
+  }) {
     if (str == "") {
       // Ignore empty records.
       return;
     }
 
     assert(
-        !str.contains("<subject") || subject != null, "'$str' lacks subject");
+      !str.contains("<subject") || subject != null,
+      "'$str' lacks subject",
+    );
     assert(
-        _entityAndSubstringExistTogether(
-            str, object, OBJECT_NOT_OBJECT2_REGEXP),
-        "'$str' lacks object ($object)");
-    assert(_entityAndSubstringExistTogether(str, object2, "<object2"),
-        "'$str' lacks object2 ($object2)");
+      _entityAndSubstringExistTogether(str, object, OBJECT_NOT_OBJECT2_REGEXP),
+      "'$str' lacks object ($object)",
+    );
+    assert(
+      _entityAndSubstringExistTogether(str, object2, "<object2"),
+      "'$str' lacks object2 ($object2)",
+    );
 
     bool wholeSentenceAutoDetected =
         (str.endsWith(".") || str.endsWith("!") || str.endsWith("?")) &&
-            str.startsWith(RegExp("[A-Z]"));
+        str.startsWith(RegExp("[A-Z]"));
 
-    final report = Report(str,
-        subject: subject,
-        object: object,
-        object2: object2,
-        owner: owner,
-        objectOwner: objectOwner,
-        object2Owner: object2Owner,
-        but: but,
-        positive: positive,
-        negative: negative,
-        subjectAndObjectAreEnemies: subjectAndObjectAreEnemies,
-        endSentence: endSentence,
-        startSentence: startSentence,
-        wholeSentence: wholeSentenceAutoDetected || wholeSentence,
-        isRaw: isRaw,
-        actionThread: actionThread,
-        startsThread: startsThread,
-        replacesThread: replacesThread,
-        time: time ?? this.time);
+    final report = Report(
+      str,
+      subject: subject,
+      object: object,
+      object2: object2,
+      owner: owner,
+      objectOwner: objectOwner,
+      object2Owner: object2Owner,
+      but: but,
+      positive: positive,
+      negative: negative,
+      subjectAndObjectAreEnemies: subjectAndObjectAreEnemies,
+      endSentence: endSentence,
+      startSentence: startSentence,
+      wholeSentence: wholeSentenceAutoDetected || wholeSentence,
+      isRaw: isRaw,
+      actionThread: actionThread,
+      startsThread: startsThread,
+      replacesThread: replacesThread,
+      time: time ?? this.time,
+    );
 
     _records.add(_StorylineRecord(report: report));
   }
@@ -381,17 +403,22 @@ class Storyline {
 
   /// Add a sentence (or more) enumerating several things ([articles]) at once.
   /// Example: "You can see a handkerchief, a brush and a mirror here."
-  /// You can provide "<also>" for a more human-like enumeration.
-  void addEnumeration(String start, Iterable<Entity> articles, String? end,
-      {Entity? subject,
-      Entity? object,
-      Entity? object2,
-      int maxPerSentence = 3,
-      String conjunction = "and"}) {
+  /// You can provide `"<also>"` for a more human-like enumeration.
+  void addEnumeration(
+    String start,
+    Iterable<Entity> articles,
+    String? end, {
+    Entity? subject,
+    Entity? object,
+    Entity? object2,
+    int maxPerSentence = 3,
+    String conjunction = "and",
+  }) {
     assert(
-        end == null || end.isNotEmpty,
-        "If you don't want an end to the enumeration sentence, provide null "
-        "(and not an empty string).");
+      end == null || end.isNotEmpty,
+      "If you don't want an end to the enumeration sentence, provide null "
+      "(and not an empty string).",
+    );
     if (articles.isEmpty) {
       throw ArgumentError.value(articles);
     }
@@ -459,11 +486,13 @@ class Storyline {
               : Pronoun.THEY,
           isCommon: true,
         );
-        add(buf.toString(),
-            subject: subject ?? articlesEntity,
-            object: object,
-            object2: object2,
-            wholeSentence: true);
+        add(
+          buf.toString(),
+          subject: subject ?? articlesEntity,
+          object: object,
+          object2: object2,
+          wholeSentence: true,
+        );
         sentenceCount++;
         i = 0;
         buf.clear();
@@ -620,14 +649,17 @@ class Storyline {
         .map((rec) => rec.report!)
         .toList();
 
-    final cleanedReports =
-        _collapseThreads(_immutableReports).toList(growable: false);
+    final cleanedReports = _collapseThreads(_immutableReports)
+        .toList(growable: false);
     _immutableReports.retainWhere(cleanedReports.contains);
 
     final int length = onlyFirstParagraph && hasManyParagraphs
-        ? _immutableReports.indexOf(_immutableReports
-                .firstWhere((r) => r.string == PARAGRAPH_NEWLINES)) +
-            1
+        ? _immutableReports.indexOf(
+                _immutableReports.firstWhere(
+                  (r) => r.string == PARAGRAPH_NEWLINES,
+                ),
+              ) +
+              1
         : _immutableReports.length;
     // Same as above, but the index is in [_records].
     int lengthInRecords = 0;
@@ -683,21 +715,26 @@ class Storyline {
       // Resolve randomness first.
       String report = Randomly.parseAndPick(randomReport);
       if (report.contains('{') || report.contains('}')) {
-        log.severe('Storyline result includes { and/or } even after being '
-            'parsed by Randomly. Is there a dangling bracket here? '
-            'Input = """$randomReport""" Output = """$report"""');
+        log.severe(
+          'Storyline result includes { and/or } even after being '
+          'parsed by Randomly. Is there a dangling bracket here? '
+          'Input = """$randomReport""" Output = """$report"""',
+        );
       }
 
       // Clear verb "to have" if pronoun is omitted.
       // ("He has his sword and his shield.")
       if (_reports[i].subject != null &&
           qualifications.subject == IdentifierLevel.omitted &&
-          (string(i - 1)?.startsWith(
-                  "${ComplementType.SUBJECT.generic} $VERB_HAVE ") ??
+          (string(
+                i - 1,
+              )?.startsWith("${ComplementType.SUBJECT.generic} $VERB_HAVE ") ??
               false) &&
           report.startsWith("${ComplementType.SUBJECT.generic} $VERB_HAVE ")) {
         report = report.replaceFirst(
-            "${ComplementType.SUBJECT.generic} $VERB_HAVE ", "");
+          "${ComplementType.SUBJECT.generic} $VERB_HAVE ",
+          "",
+        );
       }
 
       Entity getEntity(int id) => shadowGraph.getEntityById(id);
@@ -708,8 +745,11 @@ class Storyline {
       report = _preventPossessivesBeforePronouns(report, _reports[i]);
       report = _preventPossessivesBeforeProperNouns(report, _reports[i]);
       report = _addParticles(report, _reports[i]);
-      report =
-          _realizeStopwords(report, _reports[i], getEntityFromId: getEntity);
+      report = _realizeStopwords(
+        report,
+        _reports[i],
+        getEntityFromId: getEntity,
+      );
 
       if (needsCapitalization && !_reports[i].isRaw) {
         report = capitalize(report);
@@ -739,10 +779,14 @@ class Storyline {
 
     // Replace dumb quotes with smart quotes.
     s = smartifyQuotes(s);
-    assert(!s.contains('"'),
-        'Contains a straight " quote after smartifyQuotes: $s');
-    assert(!s.contains("'"),
-        "Contains a straight ' quote after smartifyQuotes: $s");
+    assert(
+      !s.contains('"'),
+      'Contains a straight " quote after smartifyQuotes: $s',
+    );
+    assert(
+      !s.contains("'"),
+      "Contains a straight ' quote after smartifyQuotes: $s",
+    );
 
     // Fix repeated spaces, such as 'Hello  there' -> 'Hello there'.
     s = collapseSpaces(s);
@@ -866,29 +910,40 @@ class Storyline {
     String result = string;
 
     void maybeAddOwnerPossessiveBefore(
-        ComplementType complement, ComplementType ownerComplement) {
+      ComplementType complement,
+      ComplementType ownerComplement,
+    ) {
       final entity = report.getEntityByType(complement);
       if (entity == null) return;
 
       final level = report.qualifications.getByType(complement);
       if (level != IdentifierLevel.ownerNoun &&
-          level != IdentifierLevel.ownerAdjectiveNoun) return;
+          level != IdentifierLevel.ownerAdjectiveNoun) {
+        return;
+      }
 
-      result = result.replaceAll(complement.generic,
-          "${ownerComplement.genericPossessive} ${complement.generic}");
+      result = result.replaceAll(
+        complement.generic,
+        "${ownerComplement.genericPossessive} ${complement.generic}",
+      );
 
       // Clear duplicates.
       result = result.replaceAll(
-          "${ownerComplement.genericPossessive} "
-          "${ownerComplement.genericPossessive}",
-          ownerComplement.genericPossessive);
+        "${ownerComplement.genericPossessive} "
+        "${ownerComplement.genericPossessive}",
+        ownerComplement.genericPossessive,
+      );
     }
 
     maybeAddOwnerPossessiveBefore(ComplementType.SUBJECT, ComplementType.OWNER);
     maybeAddOwnerPossessiveBefore(
-        ComplementType.OBJECT, ComplementType.OBJECT_OWNER);
+      ComplementType.OBJECT,
+      ComplementType.OBJECT_OWNER,
+    );
     maybeAddOwnerPossessiveBefore(
-        ComplementType.OBJECT2, ComplementType.OBJECT2_OWNER);
+      ComplementType.OBJECT2,
+      ComplementType.OBJECT2_OWNER,
+    );
 
     return result;
   }
@@ -1016,7 +1071,10 @@ class Storyline {
   /// replace all `"<subject>"` with `"<subjectPronoun>"`, and all
   /// `"<subject's>"` to `"<subjectPronoun's>"`.
   String _concretizeStopwords(
-      String string, Report report, ReportIdentifiers qualifications) {
+    String string,
+    Report report,
+    ReportIdentifiers qualifications,
+  ) {
     var result = string;
 
     void modifyForComplement(ComplementType complement) {
@@ -1024,13 +1082,15 @@ class Storyline {
 
       if (entity == null) {
         assert(
-            !result.contains(complement.generic),
-            "Stopword ${complement.generic} present when entity is null: "
-            "$result");
+          !result.contains(complement.generic),
+          "Stopword ${complement.generic} present when entity is null: "
+          "$result",
+        );
         assert(
-            !result.contains(complement.genericPossessive),
-            "Stopword ${complement.genericPossessive} present when "
-            "entity is null: $result");
+          !result.contains(complement.genericPossessive),
+          "Stopword ${complement.genericPossessive} present when "
+          "entity is null: $result",
+        );
         return;
       }
 
@@ -1038,17 +1098,15 @@ class Storyline {
         case IdentifierLevel.omitted:
           if (complement.isSubject) {
             assert(
-                !result.contains(complement.generic) ||
-                    result.startsWith(complement.generic),
-                'Should either start with ${complement.generic} '
-                'or not have it, but instead: $result');
+              !result.contains(complement.generic) ||
+                  result.startsWith(complement.generic),
+              'Should either start with ${complement.generic} '
+              'or not have it, but instead: $result',
+            );
 
             result = _replaceFirstThenAll(
               result,
-              first: {
-                '${complement.generic} ': '',
-                complement.generic: '',
-              },
+              first: {'${complement.generic} ': '', complement.generic: ''},
               following: {
                 complement.generic: complement.pronoun,
                 complement.genericPossessive: complement.pronounPossessive,
@@ -1056,8 +1114,10 @@ class Storyline {
             );
           } else {
             // Not subject.
-            throw UnimplementedError('Only subjects can be omitted in $result, '
-                'but $qualifications show it for $complement');
+            throw UnimplementedError(
+              'Only subjects can be omitted in $result, '
+              'but $qualifications show it for $complement',
+            );
           }
 
         case IdentifierLevel.pronoun:
@@ -1130,11 +1190,15 @@ class Storyline {
           );
       }
 
-      assert(!result.contains(complement.generic),
-          "Still contains ${complement.generic}: $result");
+      assert(
+        !result.contains(complement.generic),
+        "Still contains ${complement.generic}: $result",
+      );
 
-      assert(!result.contains(complement.genericPossessive),
-          "Still contains ${complement.genericPossessive}: $result");
+      assert(
+        !result.contains(complement.genericPossessive),
+        "Still contains ${complement.genericPossessive}: $result",
+      );
     }
 
     modifyForComplement(ComplementType.SUBJECT);
@@ -1150,48 +1214,102 @@ class Storyline {
   /// Detects if two or more of the [report]'s entities are the same thing,
   /// and replaces the stopwords.
   ///
-  /// For example, a report like "<subject> draws <objectOwner's> <object>"
-  /// will be rewritten to "<subject> draws <subject's> <object>" if
+  /// For example, a report like `"<subject> draws <objectOwner's> <object>"`
+  /// will be rewritten to `"<subject> draws <subject's> <object>"` if
   /// the object's owner _is_ the subject.
   String _consolidateStopwords(String string, ShadowReport report) {
     var result = string;
-    void maybeReplace(ComplementType candidate, Entity? candidateEntity,
-        ComplementType replacement, Entity? replacementEntity) {
+    void maybeReplace(
+      ComplementType candidate,
+      Entity? candidateEntity,
+      ComplementType replacement,
+      Entity? replacementEntity,
+    ) {
       if (candidateEntity == null) return;
       if (replacementEntity == null) return;
       if (candidateEntity.id != replacementEntity.id) return;
 
       result = result.replaceAll(candidate.generic, replacement.generic);
       result = result.replaceAll(
-          candidate.genericPossessive, replacement.genericPossessive);
+        candidate.genericPossessive,
+        replacement.genericPossessive,
+      );
     }
 
-    maybeReplace(ComplementType.OWNER, report.owner, ComplementType.OBJECT,
-        report.object);
-    maybeReplace(ComplementType.OWNER, report.owner, ComplementType.OBJECT2,
-        report.object2);
-    maybeReplace(ComplementType.OWNER, report.owner,
-        ComplementType.OBJECT_OWNER, report.objectOwner);
-    maybeReplace(ComplementType.OWNER, report.owner,
-        ComplementType.OBJECT2_OWNER, report.object2Owner);
+    maybeReplace(
+      ComplementType.OWNER,
+      report.owner,
+      ComplementType.OBJECT,
+      report.object,
+    );
+    maybeReplace(
+      ComplementType.OWNER,
+      report.owner,
+      ComplementType.OBJECT2,
+      report.object2,
+    );
+    maybeReplace(
+      ComplementType.OWNER,
+      report.owner,
+      ComplementType.OBJECT_OWNER,
+      report.objectOwner,
+    );
+    maybeReplace(
+      ComplementType.OWNER,
+      report.owner,
+      ComplementType.OBJECT2_OWNER,
+      report.object2Owner,
+    );
 
-    maybeReplace(ComplementType.OBJECT_OWNER, report.objectOwner,
-        ComplementType.SUBJECT, report.subject);
-    maybeReplace(ComplementType.OBJECT_OWNER, report.objectOwner,
-        ComplementType.OBJECT2, report.object2);
-    maybeReplace(ComplementType.OBJECT_OWNER, report.objectOwner,
-        ComplementType.OWNER, report.owner);
-    maybeReplace(ComplementType.OBJECT_OWNER, report.objectOwner,
-        ComplementType.OBJECT2_OWNER, report.object2Owner);
+    maybeReplace(
+      ComplementType.OBJECT_OWNER,
+      report.objectOwner,
+      ComplementType.SUBJECT,
+      report.subject,
+    );
+    maybeReplace(
+      ComplementType.OBJECT_OWNER,
+      report.objectOwner,
+      ComplementType.OBJECT2,
+      report.object2,
+    );
+    maybeReplace(
+      ComplementType.OBJECT_OWNER,
+      report.objectOwner,
+      ComplementType.OWNER,
+      report.owner,
+    );
+    maybeReplace(
+      ComplementType.OBJECT_OWNER,
+      report.objectOwner,
+      ComplementType.OBJECT2_OWNER,
+      report.object2Owner,
+    );
 
-    maybeReplace(ComplementType.OBJECT2_OWNER, report.object2Owner,
-        ComplementType.SUBJECT, report.subject);
-    maybeReplace(ComplementType.OBJECT2_OWNER, report.object2Owner,
-        ComplementType.OBJECT, report.object);
-    maybeReplace(ComplementType.OBJECT2_OWNER, report.object2Owner,
-        ComplementType.OWNER, report.owner);
-    maybeReplace(ComplementType.OBJECT2_OWNER, report.object2Owner,
-        ComplementType.OBJECT_OWNER, report.objectOwner);
+    maybeReplace(
+      ComplementType.OBJECT2_OWNER,
+      report.object2Owner,
+      ComplementType.SUBJECT,
+      report.subject,
+    );
+    maybeReplace(
+      ComplementType.OBJECT2_OWNER,
+      report.object2Owner,
+      ComplementType.OBJECT,
+      report.object,
+    );
+    maybeReplace(
+      ComplementType.OBJECT2_OWNER,
+      report.object2Owner,
+      ComplementType.OWNER,
+      report.owner,
+    );
+    maybeReplace(
+      ComplementType.OBJECT2_OWNER,
+      report.object2Owner,
+      ComplementType.OBJECT_OWNER,
+      report.objectOwner,
+    );
 
     // We're not replacing OWNER with SUBJECT or OBJECT_OWNER with OBJECT,
     // because that would lead to "<subject's> <subject>".
@@ -1214,7 +1332,10 @@ class Storyline {
   ///
   /// Parses [str] with [Randomly.parse] to get all variants.
   bool _entityAndSubstringExistTogether(
-      String str, Entity? entity, Pattern pattern) {
+    String str,
+    Entity? entity,
+    Pattern pattern,
+  ) {
     final entityExists = entity != null;
 
     for (final variant in Randomly.parse(str)) {
@@ -1306,9 +1427,13 @@ class Storyline {
       if (subject.isPlayer) {
         // don't talk like a robot: "player attack wolf" -> "you attack wolf"
         result = result.replaceAll(
-            ComplementType.SUBJECT.generic, ComplementType.SUBJECT.pronoun);
-        result = result.replaceAll(ComplementType.SUBJECT.genericPossessive,
-            ComplementType.SUBJECT.pronounPossessive);
+          ComplementType.SUBJECT.generic,
+          ComplementType.SUBJECT.pronoun,
+        );
+        result = result.replaceAll(
+          ComplementType.SUBJECT.genericPossessive,
+          ComplementType.SUBJECT.pronounPossessive,
+        );
       }
 
       if (subject.pronoun == Pronoun.I ||
@@ -1321,9 +1446,13 @@ class Storyline {
         result = result.replaceAll(VERB_IES, "y");
         result = result.replaceAll(VERB_DO, "do");
         result = result.replaceAll(
-            VERB_BE, subject.pronoun == Pronoun.I ? "am" : "are");
+          VERB_BE,
+          subject.pronoun == Pronoun.I ? "am" : "are",
+        );
         result = result.replaceAll(
-            VERB_BE_NOT, subject.pronoun == Pronoun.I ? "am not" : "aren't");
+          VERB_BE_NOT,
+          subject.pronoun == Pronoun.I ? "am not" : "aren't",
+        );
         result = result.replaceAll(VERB_HAVE, "have");
       } else {
         // "he flies there", "it picks up the bananas" ...
@@ -1338,19 +1467,23 @@ class Storyline {
       }
 
       result = result.replaceAll(
-          ComplementType.SUBJECT.pronoun, subject.pronoun.nominative);
+        ComplementType.SUBJECT.pronoun,
+        subject.pronoun.nominative,
+      );
     }
 
     // Replaces stopwords for objects (but not possessive stopwords yet).
     void substituteForType(ComplementType x) {
       assert(
-          !result.contains(x.generic),
-          "By this time, ${x.generic} should have been substituted "
-          "by alternatives in $result.");
+        !result.contains(x.generic),
+        "By this time, ${x.generic} should have been substituted "
+        "by alternatives in $result.",
+      );
       assert(
-          !result.contains(x.genericPossessive),
-          "By this time, ${x.genericPossessive} should have been substituted "
-          "by alternatives in $result.");
+        !result.contains(x.genericPossessive),
+        "By this time, ${x.genericPossessive} should have been substituted "
+        "by alternatives in $result.",
+      );
 
       final object = report.getEntityByType(x);
 
@@ -1360,31 +1493,43 @@ class Storyline {
         // Disallow "you unleash your Buster".
         // We must do this before we auto-change <OBJECT> to object.name below.
         result = result.replaceAll(
-            "${ComplementType.SUBJECT.genericPossessive} ${x.noun}", x.noun);
+          "${ComplementType.SUBJECT.genericPossessive} ${x.noun}",
+          x.noun,
+        );
         result = result.replaceAll(
-            "${ComplementType.SUBJECT.pronounPossessive} ${x.noun}", x.noun);
+          "${ComplementType.SUBJECT.pronounPossessive} ${x.noun}",
+          x.noun,
+        );
       }
 
       result = result.replaceFirst(x.noun, object.name);
 
       // Solve particles for object that needs an adjective.
       result = result.replaceFirst(
-          x.nounWithAdjective, '${object.adjective} ${object.name}');
+        x.nounWithAdjective,
+        '${object.adjective} ${object.name}',
+      );
 
       // Replace the rest.
       result = result.replaceAll(x.noun, object.pronoun.accusative);
       result = result.replaceAll(x.pronoun, object.pronoun.accusative);
-      result =
-          result.replaceAll(x.pronounAccusative, object.pronoun.accusative);
+      result = result.replaceAll(
+        x.pronounAccusative,
+        object.pronoun.accusative,
+      );
       result = result.replaceAll(x.pronounSelf, object.pronoun.self);
       result = result.replaceAll(x.adjectiveOne, "the ${object.adjective} one");
 
       result = result.replaceAll(x.nounPossessive, "${object.name}'s");
-      result = result.replaceAll(x.nounWithAdjectivePossessive,
-          "${object.adjective} ${object.name}'s");
+      result = result.replaceAll(
+        x.nounWithAdjectivePossessive,
+        "${object.adjective} ${object.name}'s",
+      );
       result = result.replaceAll(x.pronounPossessive, object.pronoun.genitive);
       result = result.replaceAll(
-          x.adjectiveOnePossessive, "the ${object.adjective} one's");
+        x.adjectiveOnePossessive,
+        "the ${object.adjective} one's",
+      );
     }
 
     substituteForType(ComplementType.SUBJECT);
@@ -1407,10 +1552,14 @@ class Storyline {
       result = result.replaceFirst(x.genericPossessive, "${object.name}'s");
       result = result.replaceAll(x.genericPossessive, object.pronoun.genitive);
       result = result.replaceAll(x.pronounPossessive, object.pronoun.genitive);
-      result =
-          result.replaceAll(x.pronounAccusative, object.pronoun.accusative);
-      result =
-          result.replaceAll(x.pronounNominative, object.pronoun.nominative);
+      result = result.replaceAll(
+        x.pronounAccusative,
+        object.pronoun.accusative,
+      );
+      result = result.replaceAll(
+        x.pronounNominative,
+        object.pronoun.nominative,
+      );
     }
 
     substituteObjectPossessive(ComplementType.OBJECT);
@@ -1421,7 +1570,9 @@ class Storyline {
 
     if (subject != null) {
       result = result.replaceAll(
-          ComplementType.SUBJECT.pronounPossessive, subject.pronoun.genitive);
+        ComplementType.SUBJECT.pronounPossessive,
+        subject.pronoun.genitive,
+      );
     }
 
     return result;
@@ -1464,8 +1615,10 @@ class Storyline {
   static String smartifyQuotes(String input) {
     return input
         .replaceAllMapped(_contractionSmartify, (match) => '${match.group(1)}’')
-        .replaceAllMapped(_doubleQuotesSmartify,
-            (match) => '${match.group(1)}“${match.group(2)}”');
+        .replaceAllMapped(
+          _doubleQuotesSmartify,
+          (match) => '${match.group(1)}“${match.group(2)}”',
+        );
   }
 
   /// Takes the string, and first searches for keys in [first]. Once that is
@@ -1476,13 +1629,13 @@ class Storyline {
   ///
   /// Example:
   ///
-  ///   string: <subject> fall<s> into <object's> <object2>
+  ///   string: `<subject> fall<s> into <object's> <object2>`
   ///   first:
-  ///     - "<subject>": "<subjectNoun>"
-  ///     - "<subject's>": "<subjectNoun's>"
+  ///     - `"<subject>": "<subjectNoun>"`
+  ///     - `"<subject's>": "<subjectNoun's>"`
   ///   following:
-  ///     - "<subject>": "<subjectPronoun>"
-  ///     - "<subject's>": "<subjectPronoun's>"
+  ///     - `"<subject>": "<subjectPronoun>"`
+  ///     - `"<subject's>": "<subjectPronoun's>"`
   static String _replaceFirstThenAll(
     String string, {
     required Map<Pattern, String> first,
@@ -1525,10 +1678,11 @@ class _StorylineRecord {
   final ElementBase? customElement;
 
   const _StorylineRecord({this.report, this.customElement})
-      : assert(
-            report == null || customElement == null,
-            "_StorylineRecord should be either text or custom element, "
-            "never both.");
+    : assert(
+        report == null || customElement == null,
+        "_StorylineRecord should be either text or custom element, "
+        "never both.",
+      );
 
   /// Whether this record contains a (textual) [Report].
   bool get isReport => report != null;

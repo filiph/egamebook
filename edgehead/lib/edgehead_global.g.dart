@@ -7,26 +7,30 @@ part of 'edgehead_global.dart';
 // **************************************************************************
 
 Serializer<EdgeheadGlobalState> _$edgeheadGlobalStateSerializer =
-    new _$EdgeheadGlobalStateSerializer();
+    _$EdgeheadGlobalStateSerializer();
 
 class _$EdgeheadGlobalStateSerializer
     implements StructuredSerializer<EdgeheadGlobalState> {
   @override
   final Iterable<Type> types = const [
     EdgeheadGlobalState,
-    _$EdgeheadGlobalState
+    _$EdgeheadGlobalState,
   ];
   @override
   final String wireName = 'EdgeheadGlobalState';
 
   @override
   Iterable<Object?> serialize(
-      Serializers serializers, EdgeheadGlobalState object,
-      {FullType specifiedType = FullType.unspecified}) {
+    Serializers serializers,
+    EdgeheadGlobalState object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'isInTesterMode',
-      serializers.serialize(object.isInTesterMode,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isInTesterMode,
+        specifiedType: const FullType(bool),
+      ),
     ];
 
     return result;
@@ -34,9 +38,11 @@ class _$EdgeheadGlobalStateSerializer
 
   @override
   EdgeheadGlobalState deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new EdgeheadGlobalStateBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = EdgeheadGlobalStateBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -45,8 +51,12 @@ class _$EdgeheadGlobalStateSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'isInTesterMode':
-          result.isInTesterMode = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isInTesterMode =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
       }
     }
@@ -59,23 +69,19 @@ class _$EdgeheadGlobalState extends EdgeheadGlobalState {
   @override
   final bool isInTesterMode;
 
-  factory _$EdgeheadGlobalState(
-          [void Function(EdgeheadGlobalStateBuilder)? updates]) =>
-      (new EdgeheadGlobalStateBuilder()..update(updates))._build();
+  factory _$EdgeheadGlobalState([
+    void Function(EdgeheadGlobalStateBuilder)? updates,
+  ]) => (EdgeheadGlobalStateBuilder()..update(updates))._build();
 
-  _$EdgeheadGlobalState._({required this.isInTesterMode}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        isInTesterMode, r'EdgeheadGlobalState', 'isInTesterMode');
-  }
-
+  _$EdgeheadGlobalState._({required this.isInTesterMode}) : super._();
   @override
   EdgeheadGlobalState rebuild(
-          void Function(EdgeheadGlobalStateBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(EdgeheadGlobalStateBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   EdgeheadGlobalStateBuilder toBuilder() =>
-      new EdgeheadGlobalStateBuilder()..replace(this);
+      EdgeheadGlobalStateBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -94,9 +100,9 @@ class _$EdgeheadGlobalState extends EdgeheadGlobalState {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'EdgeheadGlobalState')
-          ..add('isInTesterMode', isInTesterMode))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'EdgeheadGlobalState',
+    )..add('isInTesterMode', isInTesterMode)).toString();
   }
 }
 
@@ -122,7 +128,6 @@ class EdgeheadGlobalStateBuilder
 
   @override
   void replace(EdgeheadGlobalState other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$EdgeheadGlobalState;
   }
 
@@ -135,10 +140,15 @@ class EdgeheadGlobalStateBuilder
   EdgeheadGlobalState build() => _build();
 
   _$EdgeheadGlobalState _build() {
-    final _$result = _$v ??
-        new _$EdgeheadGlobalState._(
-            isInTesterMode: BuiltValueNullFieldError.checkNotNull(
-                isInTesterMode, r'EdgeheadGlobalState', 'isInTesterMode'));
+    final _$result =
+        _$v ??
+        _$EdgeheadGlobalState._(
+          isInTesterMode: BuiltValueNullFieldError.checkNotNull(
+            isInTesterMode,
+            r'EdgeheadGlobalState',
+            'isInTesterMode',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

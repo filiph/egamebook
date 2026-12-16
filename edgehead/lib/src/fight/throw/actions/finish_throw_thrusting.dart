@@ -59,62 +59,91 @@ class FinishThrowThrusting extends OtherActorAction {
     final projectile = a.currentWeapon!;
     assert(projectile.damageCapability.isThrusting);
 
-    final targetPart = enemy.anatomy
-        .pickRandomBodyPartFromFront(w.randomInt, enemy.isSurvivor);
+    final targetPart = enemy.anatomy.pickRandomBodyPartFromFront(
+      w.randomInt,
+      enemy.isSurvivor,
+    );
 
-    final result =
-        executeThrustingHit(enemy, projectile, targetPart.designation);
+    final result = executeThrustingHit(
+      enemy,
+      projectile,
+      targetPart.designation,
+    );
 
     w.updateActorById(enemy.id, (b) => b.replace(result.victim));
     final thread = getThreadId(sim, w, throwSituationName);
     bool killed = !result.victim.isAnimated && !result.victim.isInvincible;
     if (!killed) {
       projectile.report(
-          s,
-          "<subject> {pierce<s>|ram<s> into|drill<s> into} "
-          "<objectOwner's> <object>",
-          owner: a,
-          objectOwner: result.victim,
-          object: result.touchedPart,
-          actionThread: thread,
-          positive: true);
+        s,
+        "<subject> {pierce<s>|ram<s> into|drill<s> into} "
+        "<objectOwner's> <object>",
+        owner: a,
+        objectOwner: result.victim,
+        object: result.touchedPart,
+        actionThread: thread,
+        positive: true,
+      );
       if (result.disabled &&
           // Eyes don't go "limp".
           result.touchedPart.function != BodyPartFunction.vision) {
-        result.touchedPart.report(s, "<subject> go<es> limp",
-            negative: true, actionThread: thread);
+        result.touchedPart.report(
+          s,
+          "<subject> go<es> limp",
+          negative: true,
+          actionThread: thread,
+        );
       }
       if (result.willDropCurrentWeapon) {
         final weapon = dropCurrentWeapon(w, result.victim.id, forced: true);
-        result.victim.report(s, "<subject> drop<s> <object>",
-            object: weapon, negative: true, actionThread: thread);
+        result.victim.report(
+          s,
+          "<subject> drop<s> <object>",
+          object: weapon,
+          negative: true,
+          actionThread: thread,
+        );
       }
       if (result.willFall) {
-        result.victim.report(s, "<subject> fall<s>{| down| to the ground}",
-            negative: true, actionThread: thread);
+        result.victim.report(
+          s,
+          "<subject> fall<s>{| down| to the ground}",
+          negative: true,
+          actionThread: thread,
+        );
         makeActorFall(context.world, w, s, result.victim);
       }
-      inflictPain(context, enemy.id,
-          projectile.damageCapability.thrustingDamage, result.touchedPart,
-          extremePain: result.disabled);
+      inflictPain(
+        context,
+        enemy.id,
+        projectile.damageCapability.thrustingDamage,
+        result.touchedPart,
+        extremePain: result.disabled,
+      );
 
-      result.victim
-          .report(s, "<subject> pull<s> <object> out", object: projectile);
+      result.victim.report(
+        s,
+        "<subject> pull<s> <object> out",
+        object: projectile,
+      );
       projectile.report(
-          s, "<subject> fall<s> onto the ${getGroundMaterial(w)}");
+        s,
+        "<subject> fall<s> onto the ${getGroundMaterial(w)}",
+      );
 
       if (result.wasBlinding) {
         result.victim.report(s, "<subject> <is> now blind", negative: true);
       }
     } else {
       projectile.report(
-          s,
-          "<subject> {pierce<s>|ram<s> into|drill<s> through} "
-          "<objectOwner's> <object>",
-          objectOwner: result.victim,
-          object: result.touchedPart,
-          positive: true,
-          actionThread: thread);
+        s,
+        "<subject> {pierce<s>|ram<s> into|drill<s> through} "
+        "<objectOwner's> <object>",
+        objectOwner: result.victim,
+        object: result.touchedPart,
+        positive: true,
+        actionThread: thread,
+      );
       killHumanoid(context, enemy.id);
     }
 
@@ -125,11 +154,18 @@ class FinishThrowThrusting extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      a.currentWeapon!.damageCapability.isThrusting;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => a.currentWeapon!.damageCapability.isThrusting;
 }

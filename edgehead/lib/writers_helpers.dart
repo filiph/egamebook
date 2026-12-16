@@ -125,17 +125,22 @@ void describeCompass(ActionContext c) {
   s.add('The compass currently points ${getDirection(dx, dy)}.', isRaw: true);
 
   if (room.name == 'keep_bedroom' && !c.knows(kbKeepServantsLocation)) {
-    s.add('After a short while, I realize the compass is pointing to a hidden '
-        'door in the wall. I open it, and the compass leads me through '
-        'twisty little passages to the servants room.');
+    s.add(
+      'After a short while, I realize the compass is pointing to a hidden '
+      'door in the wall. I open it, and the compass leads me through '
+      'twisty little passages to the servants room.',
+    );
     c.learn(kbKeepServantsLocation);
     c.movePlayer('keep_servants');
   }
 }
 
 /// Battlefield fight.
-FightSituation generateBattlefieldFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateBattlefieldFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
 
   final weak = _orcsLackCockroaches(c);
@@ -156,17 +161,17 @@ FightSituation generateBattlefieldFight(ActionContext c,
     [sixtyFiverOrc, sixtyFiverGoblin],
     "{battlefield|concrete} floor",
     roomRoamingSituation,
-    {
-      4: battlefield_floor_have_that_scalp,
-      6: battlefield_floor_spit,
-    },
+    {4: battlefield_floor_have_that_scalp, 6: battlefield_floor_spit},
     items: const [],
   );
 }
 
 /// Fight with Big O (Osiris) at the end.
-FightSituation generateBigOFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateBigOFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
 
   return FightSituation.initialized(
@@ -175,17 +180,17 @@ FightSituation generateBigOFight(ActionContext c,
     [bigO],
     "marble floor",
     roomRoamingSituation,
-    {
-      3: big_o_shame,
-      6: big_o_realize,
-    },
+    {3: big_o_shame, 6: big_o_realize},
     items: const [],
   );
 }
 
 /// The fight west of The Bleeds.
-FightSituation generateBleedsGoblinSkirmishPatrol(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateBleedsGoblinSkirmishPatrol(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
   return FightSituation.initialized(
     w.randomInt(),
@@ -193,22 +198,25 @@ FightSituation generateBleedsGoblinSkirmishPatrol(ActionContext c,
     [albinoGoblin],
     "{muddy |wet |}ground",
     roomRoamingSituation,
-    {
-      3: amak_will_teach_you,
-    },
+    {3: amak_will_teach_you},
   );
 }
 
 /// Fight in Conet.
-FightSituation generateConetFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateConetFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
 
   final weak = _orcsLackCockroaches(c);
   if (weak) {
     c.outputStoryline.add('He seem famished.', isRaw: true);
     w.updateActorById(
-        conetKoboldId, (b) => b.dexterity = (b.dexterity! * 0.7).floor());
+      conetKoboldId,
+      (b) => b.dexterity = (b.dexterity! * 0.7).floor(),
+    );
   }
 
   return FightSituation.initialized(
@@ -217,16 +225,17 @@ FightSituation generateConetFight(ActionContext c,
     [conetKobold],
     "{cracked |}floor",
     roomRoamingSituation,
-    {
-      4: kobold_fight_not_fun,
-    },
+    {4: kobold_fight_not_fun},
     items: const [],
   );
 }
 
 /// Fight with Darg and the shaman in the temple.
-FightSituation generateCrowdsourceFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateCrowdsourceFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
 
   final weak = _orcsLackCockroaches(c);
@@ -247,24 +256,26 @@ FightSituation generateCrowdsourceFight(ActionContext c,
     [shaman, edgeheadDarg],
     "{temple |}floor",
     roomRoamingSituation,
-    {
-      5: darg_fight_impressed,
-      9: darg_fight_berserk,
-    },
+    {5: darg_fight_impressed, 9: darg_fight_berserk},
     items: const [],
   );
 }
 
 /// Fight with Darg near his tent.
-FightSituation generateDargTentFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateDargTentFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
 
   final weak = _orcsLackCockroaches(c);
   if (weak) {
     c.outputStoryline.add('He seems famished.', isRaw: true);
     w.updateActorById(
-        dargId, (b) => b.dexterity = (b.dexterity! * 0.7).floor());
+      dargId,
+      (b) => b.dexterity = (b.dexterity! * 0.7).floor(),
+    );
   }
   final stripped = _orcsLackWeapons(c);
   if (stripped) {
@@ -278,17 +289,17 @@ FightSituation generateDargTentFight(ActionContext c,
     [edgeheadDarg],
     "flat roof",
     roomRoamingSituation,
-    {
-      3: darg_fight_impressed,
-      7: darg_fight_berserk,
-    },
+    {3: darg_fight_impressed, 7: darg_fight_berserk},
     items: const [],
   );
 }
 
 /// The goblin camp fight near the Bleeds.
-FightSituation generateGoblinCampFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateGoblinCampFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
 
   return FightSituation.initialized(
@@ -297,25 +308,30 @@ FightSituation generateGoblinCampFight(ActionContext c,
     [campNakedGoblin, campLeaderGoblin],
     "ash-covered ground",
     roomRoamingSituation,
-    {
-      4: goblin_camp_thats_new,
-    },
+    {4: goblin_camp_thats_new},
     items: const [],
   );
 }
 
 /// God's lair fight.
-FightSituation generateGodsLairFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateGodsLairFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
 
   final weak = _orcsLackCockroaches(c);
   if (weak) {
     c.outputStoryline.add('They seem famished.', isRaw: true);
     w.updateActorById(
-        orcBerserkerId, (b) => b.dexterity = (b.dexterity! * 0.7).floor());
+      orcBerserkerId,
+      (b) => b.dexterity = (b.dexterity! * 0.7).floor(),
+    );
     w.updateActorById(
-        orcCaptainId, (b) => b.dexterity = (b.dexterity! * 0.7).floor());
+      orcCaptainId,
+      (b) => b.dexterity = (b.dexterity! * 0.7).floor(),
+    );
   }
   final stripped = _orcsLackWeapons(c);
   if (stripped) {
@@ -329,16 +345,17 @@ FightSituation generateGodsLairFight(ActionContext c,
     [orcBerserker, orcCaptain],
     "{concrete |}floor",
     roomRoamingSituation,
-    {
-      3: gods_lair_stand_still,
-    },
+    {3: gods_lair_stand_still},
     items: const [],
   );
 }
 
 /// Fight with Big O (Osiris) at the end.
-FightSituation generateHawkmanFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateHawkmanFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
 
   return FightSituation.initialized(
@@ -353,8 +370,11 @@ FightSituation generateHawkmanFight(ActionContext c,
 }
 
 /// The fight in the smithy with the orc jailer.
-FightSituation generateJailerFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateJailerFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
   final weak = _orcsLackCockroaches(c);
   if (weak) {
@@ -368,10 +388,7 @@ FightSituation generateJailerFight(ActionContext c,
     [jailer],
     "{|concrete} floor",
     roomRoamingSituation,
-    {
-      3: jailer_fight_sarn_looking,
-      5: jailer_fight_spit,
-    },
+    {3: jailer_fight_sarn_looking, 5: jailer_fight_spit},
     items: const [
       // TODO: some kind of a weapon?
     ],
@@ -379,8 +396,11 @@ FightSituation generateJailerFight(ActionContext c,
 }
 
 /// The fight in the Keep with Lady Hope.
-FightSituation generateLadyHopeFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateLadyHopeFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
 
   return FightSituation.initialized(
@@ -389,17 +409,17 @@ FightSituation generateLadyHopeFight(ActionContext c,
     [edgeheadLadyHope],
     "wooden floor",
     roomRoamingSituation,
-    {
-      2: lady_hope_interested,
-      5: lady_hope_worm,
-    },
+    {2: lady_hope_interested, 5: lady_hope_worm},
     items: const [],
   );
 }
 
 /// The fight with the lizardman in the pond.
-FightSituation generateLizardmanFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateLizardmanFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
 
   return FightSituation.initialized(
@@ -408,9 +428,7 @@ FightSituation generateLizardmanFight(ActionContext c,
     [lizardman],
     "grass",
     roomRoamingSituation,
-    {
-      3: lizardman_good_fight,
-    },
+    {3: lizardman_good_fight},
     items: [
       Item.weapon(
         w.randomInt(),
@@ -423,18 +441,22 @@ FightSituation generateLizardmanFight(ActionContext c,
 }
 
 /// "Random encounter"
-FightSituation generateRandomEncounter(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, Iterable<Actor> party) {
+FightSituation generateRandomEncounter(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  Iterable<Actor> party,
+) {
   final w = c.outputWorld;
   final s = c.outputStoryline;
   final initialPlayer = c.actor;
 
   // De-buff player so the encounters are more interesting.
   w.updateActorById(
-      initialPlayer.id,
-      (b) => b
-        ..hitpoints = 1
-        ..dexterity = 90);
+    initialPlayer.id,
+    (b) => b
+      ..hitpoints = 1
+      ..dexterity = 90,
+  );
 
   final isInside = w.randomBool();
   final groundMaterial = isInside ? "{cold|gray} floor" : "{wet|muddy} ground";
@@ -446,32 +468,49 @@ FightSituation generateRandomEncounter(ActionContext c,
       final hasSpear = w.randomBool();
       enemies.add(_makeGoblin(w, spear: hasSpear, spearAdjective: 'black'));
       s.add(
-          "A goblin stands in front of me, "
-          "wielding a ${hasSpear ? 'black spear' : 'rusty sword'}.",
-          isRaw: true);
+        "A goblin stands in front of me, "
+        "wielding a ${hasSpear ? 'black spear' : 'rusty sword'}.",
+        isRaw: true,
+      );
     case 1:
       enemies.add(_makeOrc(w));
       s.add("An orc stands in front of me, wielding a sword.", isRaw: true);
     case 2:
-      final orc = Actor.initialized(6000, w.randomInt, "orc",
-          adjective:
-              w.randomChoose(['large', 'bloodthirsty', 'murderous', 'cruel']),
-          pronoun: Pronoun.HE,
-          constitution: 2,
-          team: defaultEnemyTeam,
-          initiative: 100,
-          foldFunctionHandle: carelessMonsterFoldFunctionHandle);
-      final equippedOrc = orc.rebuild((b) => b.inventory.equip(
-          Item.weapon(w.randomInt(), WeaponType.sword,
-              adjective: 'crude', firstOwnerId: orc.id),
-          orc.anatomy));
+      final orc = Actor.initialized(
+        6000,
+        w.randomInt,
+        "orc",
+        adjective: w.randomChoose([
+          'large',
+          'bloodthirsty',
+          'murderous',
+          'cruel',
+        ]),
+        pronoun: Pronoun.HE,
+        constitution: 2,
+        team: defaultEnemyTeam,
+        initiative: 100,
+        foldFunctionHandle: carelessMonsterFoldFunctionHandle,
+      );
+      final equippedOrc = orc.rebuild(
+        (b) => b.inventory.equip(
+          Item.weapon(
+            w.randomInt(),
+            WeaponType.sword,
+            adjective: 'crude',
+            firstOwnerId: orc.id,
+          ),
+          orc.anatomy,
+        ),
+      );
       enemies.add(equippedOrc);
       final goblin = _makeGoblin(w, spear: true);
       enemies.add(goblin);
       s.add(
-          "An orc and a goblin stand in front of me. "
-          "The orc is wielding a crude sword, the goblin is holding a spear.",
-          isRaw: true);
+        "An orc and a goblin stand in front of me. "
+        "The orc is wielding a crude sword, the goblin is holding a spear.",
+        isRaw: true,
+      );
     default:
       throw UnimplementedError();
   }
@@ -482,19 +521,32 @@ FightSituation generateRandomEncounter(ActionContext c,
     String name;
     if (w.randomBool()) {
       name = w.randomBool() ? "dagger" : "knife";
-      items.add(Item.weapon(w.randomInt(), WeaponType.dagger,
-          name: name, adjective: 'plain'));
+      items.add(
+        Item.weapon(
+          w.randomInt(),
+          WeaponType.dagger,
+          name: name,
+          adjective: 'plain',
+        ),
+      );
     } else {
       name = w.randomBool() ? "axe" : "hatchet";
-      items.add(Item.weapon(w.randomInt(), WeaponType.axe,
-          name: name, adjective: 'plain'));
+      items.add(
+        Item.weapon(
+          w.randomInt(),
+          WeaponType.axe,
+          name: name,
+          adjective: 'plain',
+        ),
+      );
     }
 
     final numberOfUs = enemies.length == 1 ? "the two of " : "";
     s.add(
-        "Between ${numberOfUs}us, "
-        "{a plain|an ordinary} $name lies on the $groundMaterial.",
-        isRaw: true);
+      "Between ${numberOfUs}us, "
+      "{a plain|an ordinary} $name lies on the $groundMaterial.",
+      isRaw: true,
+    );
   }
 
   if (w.randomBool()) {
@@ -502,24 +554,39 @@ FightSituation generateRandomEncounter(ActionContext c,
 
     if (w.randomBool()) {
       name = w.randomBool() ? "rock" : "brick";
-      items.add(Item.weapon(w.randomInt(), WeaponType.rock,
-          name: name, adjective: 'hefty'));
+      items.add(
+        Item.weapon(
+          w.randomInt(),
+          WeaponType.rock,
+          name: name,
+          adjective: 'hefty',
+        ),
+      );
     } else {
       name = "branch";
-      items.add(Item.weapon(w.randomInt(), WeaponType.club,
-          name: 'branch', adjective: 'hefty'));
+      items.add(
+        Item.weapon(
+          w.randomInt(),
+          WeaponType.club,
+          name: 'branch',
+          adjective: 'hefty',
+        ),
+      );
     }
 
     s.add(
-        "I ${items.isNotEmpty ? 'also' : ''} notice "
-        "a nice, hefty $name in the ${isInside ? 'rubble' : 'puddle'} "
-        "on the ground.",
-        isRaw: true);
+      "I ${items.isNotEmpty ? 'also' : ''} notice "
+      "a nice, hefty $name in the ${isInside ? 'rubble' : 'puddle'} "
+      "on the ground.",
+      isRaw: true,
+    );
   }
 
   if (items.isEmpty) {
-    s.add("A quick glance reveals there's nothing useful on the ground.",
-        isRaw: true);
+    s.add(
+      "A quick glance reveals there's nothing useful on the ground.",
+      isRaw: true,
+    );
   }
 
   s.addParagraph();
@@ -531,17 +598,31 @@ FightSituation generateRandomEncounter(ActionContext c,
     case 2:
       final name = w.randomBool() ? "sword" : "scimitar";
       final adjective = w.randomBool() ? "shiny" : "family";
-      final sword = Item.weapon(w.randomInt(), WeaponType.sword,
-          name: name, adjective: adjective, firstOwnerId: playerId);
+      final sword = Item.weapon(
+        w.randomInt(),
+        WeaponType.sword,
+        name: name,
+        adjective: adjective,
+        firstOwnerId: playerId,
+      );
       w.updateActorById(
-          playerId, (b) => b.inventory.equip(sword, initialPlayer.anatomy));
+        playerId,
+        (b) => b.inventory.equip(sword, initialPlayer.anatomy),
+      );
       initialPlayer.report(s, "<subject> <is> {holding|wielding} a $name");
     case 3:
       final name = w.randomBool() ? "spear" : "pike";
-      final spear = Item.weapon(w.randomInt(), WeaponType.spear,
-          name: name, adjective: 'moldy', firstOwnerId: playerId);
+      final spear = Item.weapon(
+        w.randomInt(),
+        WeaponType.spear,
+        name: name,
+        adjective: 'moldy',
+        firstOwnerId: playerId,
+      );
       w.updateActorById(
-          playerId, (b) => b.inventory.equip(spear, initialPlayer.anatomy));
+        playerId,
+        (b) => b.inventory.equip(spear, initialPlayer.anatomy),
+      );
       initialPlayer.report(s, "<subject> <is> {holding|wielding} a $name");
     default:
       throw UnimplementedError();
@@ -561,8 +642,11 @@ FightSituation generateRandomEncounter(ActionContext c,
 }
 
 /// The fight at the start of Knights of San Francisco, with Tamara.
-FightSituation generateStartFight(ActionContext c,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party) {
+FightSituation generateStartFight(
+  ActionContext c,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+) {
   final w = c.outputWorld;
   return FightSituation.initialized(
     w.randomInt(),
@@ -570,18 +654,19 @@ FightSituation generateStartFight(ActionContext c,
     [firstGoblin],
     "{muddy |wet |}ground",
     roomRoamingSituation,
-    {
-      2: start_tamara_bellows,
-      3: start_make_goblin_not_invincible,
-    },
+    {2: start_tamara_bellows, 3: start_make_goblin_not_invincible},
   );
 }
 
 /// Either returns `we` or `I`, depending on the current state of the party.
 ///
 /// Calls [getPartyOf] in the background.
-String getWeOrI(Actor a, Simulation sim, WorldState originalWorld,
-    {required bool capitalized}) {
+String getWeOrI(
+  Actor a,
+  Simulation sim,
+  WorldState originalWorld, {
+  required bool capitalized,
+}) {
   final party = getPartyOf(a, sim, originalWorld);
   if (party.length > 1) {
     return capitalized ? 'We' : 'we';
@@ -617,8 +702,9 @@ void takeInventory(ActionContext c) {
 
   if (player.inventory.items.isEmpty) {
     s.add(
-        "I have reached the Pyramid with absolutely nothing in my possession.",
-        isRaw: true);
+      "I have reached the Pyramid with absolutely nothing in my possession.",
+      isRaw: true,
+    );
     return;
   }
 
@@ -633,10 +719,11 @@ void takeInventory(ActionContext c) {
 
   if (otherItems.isEmpty) {
     assert(
-        hasFathersLetter,
-        "We did check that items are non-empty, "
-        "and so if otherItems are empty, that means that the only item "
-        "in the player's possession is the father's letter.");
+      hasFathersLetter,
+      "We did check that items are non-empty, "
+      "and so if otherItems are empty, that means that the only item "
+      "in the player's possession is the father's letter.",
+    );
     s.add("And that is all.", isRaw: true);
     return;
   }
@@ -645,42 +732,67 @@ void takeInventory(ActionContext c) {
   s.add("I must hope it is enough.", isRaw: true);
 }
 
-Actor _makeGoblin(WorldStateBuilder w,
-    {int? id,
-    bool spear = false,
-    String spearAdjective = 'crude',
-    String swordAdjective = 'rusty',
-    String? currentRoomName}) {
+Actor _makeGoblin(
+  WorldStateBuilder w, {
+  int? id,
+  bool spear = false,
+  String spearAdjective = 'crude',
+  String swordAdjective = 'rusty',
+  String? currentRoomName,
+}) {
   final goblinId = id ?? w.randomInt();
-  return Actor.initialized(goblinId, w.randomInt, "goblin",
-      adjective: w.randomChoose(['vicious', 'fierce', 'angry', 'evil']),
-      nameIsProperNoun: false,
-      pronoun: Pronoun.HE,
-      currentWeapon: spear
-          ? Item.weapon(w.randomInt(), WeaponType.spear,
-              adjective: spearAdjective, firstOwnerId: goblinId)
-          : Item.weapon(w.randomInt(), WeaponType.sword,
-              adjective: swordAdjective, firstOwnerId: goblinId),
-      dexterity: 150,
-      team: defaultEnemyTeam,
-      currentRoomName: currentRoomName,
-      foldFunctionHandle: carelessMonsterFoldFunctionHandle);
+  return Actor.initialized(
+    goblinId,
+    w.randomInt,
+    "goblin",
+    adjective: w.randomChoose(['vicious', 'fierce', 'angry', 'evil']),
+    nameIsProperNoun: false,
+    pronoun: Pronoun.HE,
+    currentWeapon: spear
+        ? Item.weapon(
+            w.randomInt(),
+            WeaponType.spear,
+            adjective: spearAdjective,
+            firstOwnerId: goblinId,
+          )
+        : Item.weapon(
+            w.randomInt(),
+            WeaponType.sword,
+            adjective: swordAdjective,
+            firstOwnerId: goblinId,
+          ),
+    dexterity: 150,
+    team: defaultEnemyTeam,
+    currentRoomName: currentRoomName,
+    foldFunctionHandle: carelessMonsterFoldFunctionHandle,
+  );
 }
 
-Actor _makeOrc(WorldStateBuilder w,
-    {int? id, int constitution = 2, String swordAdjective = 'orcish'}) {
+Actor _makeOrc(
+  WorldStateBuilder w, {
+  int? id,
+  int constitution = 2,
+  String swordAdjective = 'orcish',
+}) {
   final orcId = id ?? w.randomInt();
-  return Actor.initialized(orcId, w.randomInt, "orc",
-      adjective:
-          w.randomChoose(['large', 'bloodthirsty', 'murderous', 'cruel']),
-      nameIsProperNoun: false,
-      pronoun: Pronoun.HE,
-      currentWeapon: Item.weapon(w.randomInt(), WeaponType.sword,
-          adjective: swordAdjective, firstOwnerId: orcId),
-      constitution: constitution,
-      dexterity: 170,
-      team: defaultEnemyTeam,
-      foldFunctionHandle: carelessMonsterFoldFunctionHandle);
+  return Actor.initialized(
+    orcId,
+    w.randomInt,
+    "orc",
+    adjective: w.randomChoose(['large', 'bloodthirsty', 'murderous', 'cruel']),
+    nameIsProperNoun: false,
+    pronoun: Pronoun.HE,
+    currentWeapon: Item.weapon(
+      w.randomInt(),
+      WeaponType.sword,
+      adjective: swordAdjective,
+      firstOwnerId: orcId,
+    ),
+    constitution: constitution,
+    dexterity: 170,
+    team: defaultEnemyTeam,
+    foldFunctionHandle: carelessMonsterFoldFunctionHandle,
+  );
 }
 
 /// Returns `true` if the cockroach farm has been destroyed and so the orcs

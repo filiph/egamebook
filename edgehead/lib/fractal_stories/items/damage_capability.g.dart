@@ -7,7 +7,7 @@ part of 'damage_capability.dart';
 // **************************************************************************
 
 Serializer<DamageCapability> _$damageCapabilitySerializer =
-    new _$DamageCapabilitySerializer();
+    _$DamageCapabilitySerializer();
 
 class _$DamageCapabilitySerializer
     implements StructuredSerializer<DamageCapability> {
@@ -17,29 +17,44 @@ class _$DamageCapabilitySerializer
   final String wireName = 'DamageCapability';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, DamageCapability object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    DamageCapability object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'bluntDamage',
-      serializers.serialize(object.bluntDamage,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.bluntDamage,
+        specifiedType: const FullType(int),
+      ),
       'isCleaving',
-      serializers.serialize(object.isCleaving,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isCleaving,
+        specifiedType: const FullType(bool),
+      ),
       'length',
       serializers.serialize(object.length, specifiedType: const FullType(int)),
       'slashingDamage',
-      serializers.serialize(object.slashingDamage,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.slashingDamage,
+        specifiedType: const FullType(int),
+      ),
       'tearingDamage',
-      serializers.serialize(object.tearingDamage,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.tearingDamage,
+        specifiedType: const FullType(int),
+      ),
       'thrustingDamage',
-      serializers.serialize(object.thrustingDamage,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.thrustingDamage,
+        specifiedType: const FullType(int),
+      ),
       'type',
-      serializers.serialize(object.type,
-          specifiedType: const FullType(WeaponType)),
+      serializers.serialize(
+        object.type,
+        specifiedType: const FullType(WeaponType),
+      ),
     ];
 
     return result;
@@ -47,9 +62,11 @@ class _$DamageCapabilitySerializer
 
   @override
   DamageCapability deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new DamageCapabilityBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = DamageCapabilityBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -58,32 +75,60 @@ class _$DamageCapabilitySerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'bluntDamage':
-          result.bluntDamage = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.bluntDamage =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'isCleaving':
-          result.isCleaving = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isCleaving =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'length':
-          result.length = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.length =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'slashingDamage':
-          result.slashingDamage = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.slashingDamage =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'tearingDamage':
-          result.tearingDamage = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.tearingDamage =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'thrustingDamage':
-          result.thrustingDamage = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.thrustingDamage =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'type':
-          result.type = serializers.deserialize(value,
-              specifiedType: const FullType(WeaponType))! as WeaponType;
+          result.type =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(WeaponType),
+                  )!
+                  as WeaponType;
           break;
       }
     }
@@ -108,41 +153,26 @@ class _$DamageCapability extends DamageCapability {
   @override
   final WeaponType type;
 
-  factory _$DamageCapability(
-          [void Function(DamageCapabilityBuilder)? updates]) =>
-      (new DamageCapabilityBuilder()..update(updates))._build();
+  factory _$DamageCapability([
+    void Function(DamageCapabilityBuilder)? updates,
+  ]) => (DamageCapabilityBuilder()..update(updates))._build();
 
-  _$DamageCapability._(
-      {required this.bluntDamage,
-      required this.isCleaving,
-      required this.length,
-      required this.slashingDamage,
-      required this.tearingDamage,
-      required this.thrustingDamage,
-      required this.type})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        bluntDamage, r'DamageCapability', 'bluntDamage');
-    BuiltValueNullFieldError.checkNotNull(
-        isCleaving, r'DamageCapability', 'isCleaving');
-    BuiltValueNullFieldError.checkNotNull(
-        length, r'DamageCapability', 'length');
-    BuiltValueNullFieldError.checkNotNull(
-        slashingDamage, r'DamageCapability', 'slashingDamage');
-    BuiltValueNullFieldError.checkNotNull(
-        tearingDamage, r'DamageCapability', 'tearingDamage');
-    BuiltValueNullFieldError.checkNotNull(
-        thrustingDamage, r'DamageCapability', 'thrustingDamage');
-    BuiltValueNullFieldError.checkNotNull(type, r'DamageCapability', 'type');
-  }
-
+  _$DamageCapability._({
+    required this.bluntDamage,
+    required this.isCleaving,
+    required this.length,
+    required this.slashingDamage,
+    required this.tearingDamage,
+    required this.thrustingDamage,
+    required this.type,
+  }) : super._();
   @override
   DamageCapability rebuild(void Function(DamageCapabilityBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
   DamageCapabilityBuilder toBuilder() =>
-      new DamageCapabilityBuilder()..replace(this);
+      DamageCapabilityBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -226,7 +256,6 @@ class DamageCapabilityBuilder
 
   @override
   void replace(DamageCapability other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$DamageCapability;
   }
 
@@ -239,22 +268,45 @@ class DamageCapabilityBuilder
   DamageCapability build() => _build();
 
   _$DamageCapability _build() {
-    final _$result = _$v ??
-        new _$DamageCapability._(
-            bluntDamage: BuiltValueNullFieldError.checkNotNull(
-                bluntDamage, r'DamageCapability', 'bluntDamage'),
-            isCleaving: BuiltValueNullFieldError.checkNotNull(
-                isCleaving, r'DamageCapability', 'isCleaving'),
-            length: BuiltValueNullFieldError.checkNotNull(
-                length, r'DamageCapability', 'length'),
-            slashingDamage: BuiltValueNullFieldError.checkNotNull(
-                slashingDamage, r'DamageCapability', 'slashingDamage'),
-            tearingDamage: BuiltValueNullFieldError.checkNotNull(
-                tearingDamage, r'DamageCapability', 'tearingDamage'),
-            thrustingDamage: BuiltValueNullFieldError.checkNotNull(
-                thrustingDamage, r'DamageCapability', 'thrustingDamage'),
-            type: BuiltValueNullFieldError.checkNotNull(
-                type, r'DamageCapability', 'type'));
+    final _$result =
+        _$v ??
+        _$DamageCapability._(
+          bluntDamage: BuiltValueNullFieldError.checkNotNull(
+            bluntDamage,
+            r'DamageCapability',
+            'bluntDamage',
+          ),
+          isCleaving: BuiltValueNullFieldError.checkNotNull(
+            isCleaving,
+            r'DamageCapability',
+            'isCleaving',
+          ),
+          length: BuiltValueNullFieldError.checkNotNull(
+            length,
+            r'DamageCapability',
+            'length',
+          ),
+          slashingDamage: BuiltValueNullFieldError.checkNotNull(
+            slashingDamage,
+            r'DamageCapability',
+            'slashingDamage',
+          ),
+          tearingDamage: BuiltValueNullFieldError.checkNotNull(
+            tearingDamage,
+            r'DamageCapability',
+            'tearingDamage',
+          ),
+          thrustingDamage: BuiltValueNullFieldError.checkNotNull(
+            thrustingDamage,
+            r'DamageCapability',
+            'thrustingDamage',
+          ),
+          type: BuiltValueNullFieldError.checkNotNull(
+            type,
+            r'DamageCapability',
+            'type',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

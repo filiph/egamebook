@@ -1,4 +1,4 @@
-library storyline.shadow_graph;
+library;
 
 import 'dart:collection';
 import 'dart:math';
@@ -136,8 +136,10 @@ class ShadowGraph {
 
   /// The private constructor. Use the [ShadowGraph.from] factory.
   ShadowGraph._(
-      Storyline storyline, List<Report> reports, this._mentionedEntities)
-      : _storylineEntities = storyline.allEntities {
+    Storyline storyline,
+    List<Report> reports,
+    this._mentionedEntities,
+  ) : _storylineEntities = storyline.allEntities {
     this.reports = List.generate(
       reports.length,
       (index) => ShadowReport(reports[index], getEntityById),
@@ -187,7 +189,8 @@ class ShadowGraph {
 
   UnmodifiableListView<SentenceConjunction> get conjunctions =>
       UnmodifiableListView(
-          reports.map((report) => report._conjunctions.single));
+        reports.map((report) => report._conjunctions.single),
+      );
 
   UnmodifiableListView<SentenceJoinType> get joiners =>
       UnmodifiableListView(reports.map((report) => report._joiners.single));
@@ -229,30 +232,36 @@ class ShadowGraph {
 
     final result = _storylineEntities[id];
     assert(
-        result != null,
-        'The entity with id=$id is missing from both '
-        'currentEntities=$_mentionedEntities and from '
-        '_storylineEntities=$_storylineEntities');
+      result != null,
+      'The entity with id=$id is missing from both '
+      'currentEntities=$_mentionedEntities and from '
+      '_storylineEntities=$_storylineEntities',
+    );
     return result!;
   }
 
   void __assertAtLeastOneIdentifier() {
     for (int i = 0; i < reports.length; i++) {
       final report = reports[i];
-      reports[i]._reportIdentifiers.forEachEntityIn(report,
-          (complement, entity, set) {
+      reports[i]._reportIdentifiers.forEachEntityIn(report, (
+        complement,
+        entity,
+        set,
+      ) {
         assert(
-            set.isNotEmpty,
-            "We have an empty range ($set) for $entity ($complement) "
-            "in $report (#$i).\n"
-            "Reports: $reports\n\n"
-            "Identifiers: ${report._identifiers}\n\n"
-            "ReportIdentifiers: ${report._reportIdentifiers}");
+          set.isNotEmpty,
+          "We have an empty range ($set) for $entity ($complement) "
+          "in $report (#$i).\n"
+          "Reports: $reports\n\n"
+          "Identifiers: ${report._identifiers}\n\n"
+          "ReportIdentifiers: ${report._reportIdentifiers}",
+        );
         assert(
-            complement == ComplementType.SUBJECT ||
-                set.difference(const {IdentifierLevel.omitted}).isNotEmpty,
-            "The identifier range only has 'omitted' despite the fact that "
-            "complement is $complement for $entity in $report (#$i).");
+          complement == ComplementType.SUBJECT ||
+              set.difference(const {IdentifierLevel.omitted}).isNotEmpty,
+          "The identifier range only has 'omitted' despite the fact that "
+          "complement is $complement for $entity in $report (#$i).",
+        );
       });
     }
   }
@@ -260,19 +269,21 @@ class ShadowGraph {
   void __assertAtLeastOneJoiner() {
     for (int i = 0; i < reports.length; i++) {
       assert(
-          reports[i]._joiners.isNotEmpty,
-          "There should be at least one joiner "
-          "for ${reports[i]} at this point "
-          "but instead there is: ${reports[i]._joiners}.");
+        reports[i]._joiners.isNotEmpty,
+        "There should be at least one joiner "
+        "for ${reports[i]} at this point "
+        "but instead there is: ${reports[i]._joiners}.",
+      );
     }
   }
 
   void __assertExactlyOnePossibleJoiner() {
     for (int i = 0; i < reports.length; i++) {
       assert(
-          reports[i]._joiners.length == 1,
-          "There should be a single joiner "
-          "for ${reports[i]} but instead there is: ${reports[i]._joiners}.");
+        reports[i]._joiners.length == 1,
+        "There should be a single joiner "
+        "for ${reports[i]} but instead there is: ${reports[i]._joiners}.",
+      );
     }
   }
 
@@ -298,8 +309,11 @@ class ShadowGraph {
     final Map<int, int> lastMentionedTimes = {};
     for (int i = 0; i < reports.length; i++) {
       final report = reports[i];
-      reports[i]._reportIdentifiers.forEachEntityIn(report,
-          (complement, entity, set) {
+      reports[i]._reportIdentifiers.forEachEntityIn(report, (
+        complement,
+        entity,
+        set,
+      ) {
         if (!entity.isPlayer && !everMentionedIds.contains(entity.id)) {
           // If this is the first time we mention this entity, call it by
           // at least the noun.
@@ -313,31 +327,36 @@ class ShadowGraph {
         }
 
         assert(
-            set.isNotEmpty,
-            'The range of identifiers for $entity ($complement) '
-            'is already empty. Entities: $_mentionedEntities.');
+          set.isNotEmpty,
+          'The range of identifiers for $entity ($complement) '
+          'is already empty. Entities: $_mentionedEntities.',
+        );
 
         // Unless we just talked about the entity...
         if ((lastMentionedTimes[entity.id] ?? -1000) < i - 1) {
           // ... disallow any identifiers that might confuse this with
           // any other entity.
           set.removeAll(
-              _getConflictingQualificationLevels(entity, _mentionedEntities));
+            _getConflictingQualificationLevels(entity, _mentionedEntities),
+          );
         }
 
         if (set.isEmpty && entity.isCommon) {
           // This is something like "stance" or similar. It's possible there
           // are two stances mentioned in the same storyline.
-          log.severe("The entity reached an empty set of IdentifierLevel, "
-              "but was also common, so we're adding one level back: $entity. "
-              "Report: $report");
+          log.severe(
+            "The entity reached an empty set of IdentifierLevel, "
+            "but was also common, so we're adding one level back: $entity. "
+            "Report: $report",
+          );
           set.add(IdentifierLevel.noun);
         }
 
         assert(
-            set.isNotEmpty,
-            'The range of identifiers for $entity ($complement) '
-            'is already empty. Entities: $_mentionedEntities.');
+          set.isNotEmpty,
+          'The range of identifiers for $entity ($complement) '
+          'is already empty. Entities: $_mentionedEntities.',
+        );
 
         lastMentionedTimes[entity.id] = i;
       });
@@ -366,11 +385,16 @@ class ShadowGraph {
   void _detectMissingAdjectives() {
     for (int i = 0; i < reports.length; i++) {
       final report = reports[i];
-      reports[i]._reportIdentifiers.forEachEntityIn(report,
-          (complement, entity, set) {
+      reports[i]._reportIdentifiers.forEachEntityIn(report, (
+        complement,
+        entity,
+        set,
+      ) {
         if (entity.adjective == null) {
-          set.removeAll(
-              [IdentifierLevel.adjectiveOne, IdentifierLevel.adjectiveNoun]);
+          set.removeAll([
+            IdentifierLevel.adjectiveOne,
+            IdentifierLevel.adjectiveNoun,
+          ]);
         }
       });
     }
@@ -384,8 +408,11 @@ class ShadowGraph {
   void _detectMissingOwners() {
     for (int i = 0; i < reports.length; i++) {
       final report = reports[i];
-      reports[i]._reportIdentifiers.forEachEntityIn(report,
-          (complement, entity, set) {
+      reports[i]._reportIdentifiers.forEachEntityIn(report, (
+        complement,
+        entity,
+        set,
+      ) {
         if (entity.firstOwnerId == null) {
           set.removeAll([
             IdentifierLevel.ownerNoun,
@@ -401,8 +428,11 @@ class ShadowGraph {
   void _detectMissingProperNouns() {
     for (int i = 0; i < reports.length; i++) {
       final report = reports[i];
-      reports[i]._reportIdentifiers.forEachEntityIn(report,
-          (complement, entity, set) {
+      reports[i]._reportIdentifiers.forEachEntityIn(report, (
+        complement,
+        entity,
+        set,
+      ) {
         if (!entity.nameIsProperNoun) {
           set.remove(IdentifierLevel.properNoun);
         }
@@ -410,19 +440,19 @@ class ShadowGraph {
     }
   }
 
-  /// Detect sentences which don't start with "<subject>", and therefore
+  /// Detect sentences which don't start with `<subject>`, and therefore
   /// cannot omit subject.
   ///
-  /// For example, a sentence like "in the meantime, <subject> take<s> <object>"
-  /// does not start with "<subject>", and so subject cannot be omitted.
+  /// For example, a sentence like
+  /// `"in the meantime, <subject> take<s> <object>"` does not start with
+  /// `<subject>`, and so subject cannot be omitted.
   void _detectReportsNotStartingWithSubject() {
     for (int i = 0; i < reports.length; i++) {
       final report = reports[i];
       if (!report.string.startsWith(ComplementType.SUBJECT.generic)) {
-        reports[i]
-            ._reportIdentifiers
-            ._subjectRange
-            .remove(IdentifierLevel.omitted);
+        reports[i]._reportIdentifiers._subjectRange.remove(
+          IdentifierLevel.omitted,
+        );
       }
     }
   }
@@ -588,8 +618,9 @@ class ShadowGraph {
         ]);
       }
 
-      if (report.string
-              .contains(ComplementType.OBJECT_OWNER.genericPossessive) &&
+      if (report.string.contains(
+            ComplementType.OBJECT_OWNER.genericPossessive,
+          ) &&
           report.object!.firstOwnerId != null) {
         reports[i]._reportIdentifiers._objectRange.retainAll([
           IdentifierLevel.ownerNoun,
@@ -597,8 +628,9 @@ class ShadowGraph {
         ]);
       }
 
-      if (report.string
-              .contains(ComplementType.OBJECT2_OWNER.genericPossessive) &&
+      if (report.string.contains(
+            ComplementType.OBJECT2_OWNER.genericPossessive,
+          ) &&
           report.object2!.firstOwnerId != null) {
         reports[i]._reportIdentifiers._object2Range.retainAll([
           IdentifierLevel.ownerNoun,
@@ -625,9 +657,12 @@ class ShadowGraph {
   /// both the burly man and the burly boy are "he") and
   /// [IdentifierLevel.adjectiveOne] (because both are "the burly one").
   Iterable<IdentifierLevel> _getConflictingQualificationLevels(
-      Entity entity, Set<Entity> allEntities) sync* {
-    final others =
-        Set<Entity>.from(allEntities.where((e) => e.id != entity.id));
+    Entity entity,
+    Set<Entity> allEntities,
+  ) sync* {
+    final others = Set<Entity>.from(
+      allEntities.where((e) => e.id != entity.id),
+    );
 
     if (others.any((e) => e.pronoun == entity.pronoun)) {
       yield IdentifierLevel.pronoun;
@@ -643,22 +678,26 @@ class ShadowGraph {
     }
 
     if (entity.firstOwnerId != null &&
-        others.any((e) =>
-            e.name == entity.name && e.firstOwnerId == entity.firstOwnerId)) {
+        others.any(
+          (e) => e.name == entity.name && e.firstOwnerId == entity.firstOwnerId,
+        )) {
       yield IdentifierLevel.ownerNoun;
     }
 
     if (entity.adjective != null &&
         others.any(
-            (e) => e.name == entity.name && e.adjective == entity.adjective)) {
+          (e) => e.name == entity.name && e.adjective == entity.adjective,
+        )) {
       yield IdentifierLevel.adjectiveNoun;
     }
 
     if (entity.firstOwnerId != null &&
-        others.any((e) =>
-            e.name == entity.name &&
-            e.adjective == entity.adjective &&
-            e.firstOwnerId == entity.firstOwnerId)) {
+        others.any(
+          (e) =>
+              e.name == entity.name &&
+              e.adjective == entity.adjective &&
+              e.firstOwnerId == entity.firstOwnerId,
+        )) {
       yield IdentifierLevel.ownerAdjectiveNoun;
     }
 
@@ -673,8 +712,11 @@ class ShadowGraph {
   /// For example, [Pronoun.HE] will not identify anything at first, until
   /// a report mentions an entity that uses the pronoun as [Entity.pronoun].
   List<Map<Identifier, Entity>> _getIdentifiersThroughoutStory() {
-    final result = List<Map<Identifier, Entity>?>.filled(reports.length, null,
-        growable: false);
+    final result = List<Map<Identifier, Entity>?>.filled(
+      reports.length,
+      null,
+      growable: false,
+    );
     var previous = <Identifier, Entity>{};
 
     /// Used to ensure that no two unrelated entities have the same id.
@@ -683,10 +725,9 @@ class ShadowGraph {
     /// Gets an entity, either from [entities] (mentioned in this
     /// Storyline), or — if unavailable - in [_storylineEntities].
     Entity getEntity(int id) => _mentionedEntities.singleWhere(
-          (e) => e.id == id,
-          orElse: () =>
-              _storylineEntities.values.singleWhere((e) => e.id == id),
-        );
+      (e) => e.id == id,
+      orElse: () => _storylineEntities.values.singleWhere((e) => e.id == id),
+    );
 
     // We start with a "minus first" report in order to populate [previous]
     // with all entities. This ensures that the first report of the storyline
@@ -731,16 +772,21 @@ class ShadowGraph {
         reportEntities = UnmodifiableListView(_storylineEntities.values);
       } else {
         final allReportEntities = <Entity>[];
-        reports[i]._reportIdentifiers.forEachEntityIn(reports[i],
-            (complement, entity, set) {
+        reports[i]._reportIdentifiers.forEachEntityIn(reports[i], (
+          complement,
+          entity,
+          set,
+        ) {
           allReportEntities.add(entity);
         });
         reportEntities = UnmodifiableListView(allReportEntities);
       }
 
       for (final entityInReport in reportEntities) {
-        assert(!assertionIdMap.containsKey(entityInReport.id) ||
-            assertionIdMap[entityInReport.id] == entityInReport.runtimeType);
+        assert(
+          !assertionIdMap.containsKey(entityInReport.id) ||
+              assertionIdMap[entityInReport.id] == entityInReport.runtimeType,
+        );
         assert(() {
           assertionIdMap[entityInReport.id] = entityInReport.runtimeType;
           return true;
@@ -786,25 +832,25 @@ class ShadowGraph {
           // That said, there will be a false positive conflict when,
           // for example, Leroy has two daggers. To solve that, we would
           // have to have `Identifier.ownerAdjectiveNoun` or something similar.
-          final ownerNounId =
-              Identifier.ownerNoun('${owner.name}\'s ${entity.name}');
+          final ownerNounId = Identifier.ownerNoun(
+            '${owner.name}\'s ${entity.name}',
+          );
           assign(ownerNounId, entity);
 
           // Same as above, but for a combination of owner, adjective and name.
           // For example, "Tamara's red shield".
           if (entity.adjective != null) {
             final ownerAdjectiveNounId = Identifier.ownerAdjectiveNoun(
-                '${owner.name}\'s ${entity.adjective} ${entity.name}');
+              '${owner.name}\'s ${entity.adjective} ${entity.name}',
+            );
             assign(ownerAdjectiveNounId, entity);
           }
         }
 
-        // TODO: theOtherNoun - by definition, this one will have 2 entities
-        //       we would have to know if this is an object or a subject
-
         if (entity.adjective != null) {
-          final adjectiveNounId =
-              Identifier.adjectiveNoun('${entity.adjective} ${entity.name}');
+          final adjectiveNounId = Identifier.adjectiveNoun(
+            '${entity.adjective} ${entity.name}',
+          );
           assign(adjectiveNounId, entity);
         }
 
@@ -814,11 +860,12 @@ class ShadowGraph {
         }
 
         assert(
-            current.values.any((e) => e.id == entity.id),
-            "The entity $entity didn't get any values in $current. "
-            "This can mean that you have two entities with the exact "
-            "same adjective and name (${entity.adjective} ${entity.name}). "
-            "A possible copy-paste error.");
+          current.values.any((e) => e.id == entity.id),
+          "The entity $entity didn't get any values in $current. "
+          "This can mean that you have two entities with the exact "
+          "same adjective and name (${entity.adjective} ${entity.name}). "
+          "A possible copy-paste error.",
+        );
       }
 
       if (i >= 0) {
@@ -827,32 +874,28 @@ class ShadowGraph {
       previous = current;
     }
 
-    assert(!result.any((e) => e == null),
-        "We haven't filled the whole result list with values.");
+    assert(
+      !result.any((e) => e == null),
+      "We haven't filled the whole result list with values.",
+    );
     return result.cast<Map<Identifier, Entity>>();
   }
 
   void _limitJoinerToComma(int i) {
     if (i < 0 || i >= reports.length) return;
-    reports[i]._joiners.retainAll(const {
-      SentenceJoinType.comma,
-    });
+    reports[i]._joiners.retainAll(const {SentenceJoinType.comma});
   }
 
   void _limitJoinerToNone(int i) {
     if (i < 0 || i >= reports.length) return;
-    reports[i]._joiners.retainAll(const {
-      SentenceJoinType.none,
-    });
+    reports[i]._joiners.retainAll(const {SentenceJoinType.none});
   }
 
   void _limitJoinerToPeriod(int i) {
     if (i < 0 || i >= reports.length) return;
     reports[i]._joiners
       ..clear()
-      ..addAll(const {
-        SentenceJoinType.period,
-      });
+      ..addAll(const {SentenceJoinType.period});
   }
 
   void _limitJoinerToPeriodOrNone(int i) {
@@ -870,9 +913,9 @@ class ShadowGraph {
           reports[i + 1]._conjunctions.contains(SentenceConjunction.but)) {
         // Favor the forced "but".
         if (reports[i].but) {
-          reports[i + 1]
-              ._conjunctions
-              .removeAll(const {SentenceConjunction.but});
+          reports[i + 1]._conjunctions.removeAll(const {
+            SentenceConjunction.but,
+          });
           continue;
         }
         if (reports[i + 1].but) {
@@ -896,8 +939,11 @@ class ShadowGraph {
       // At this point, the final joiner must have been selected.
       final joiner = joiners[i];
       if (startNewSentenceJoiners.contains(joiner)) {
-        reports[i]._reportIdentifiers.forEachEntityIn(reports[i],
-            (complement, entity, set) {
+        reports[i]._reportIdentifiers.forEachEntityIn(reports[i], (
+          complement,
+          entity,
+          set,
+        ) {
           set.remove(IdentifierLevel.omitted);
         });
       }
@@ -912,16 +958,21 @@ class ShadowGraph {
   /// entity in each report. Now we just need to update
   /// the [ReportIdentifiers] accordingly.
   void _removeQualificationsWhereUnavailable(
-      List<Map<Identifier, Entity>> identifiers) {
+    List<Map<Identifier, Entity>> identifiers,
+  ) {
     for (int i = 0; i < reports.length; i++) {
       final report = reports[i];
       final current = identifiers[i];
-      reports[i]._reportIdentifiers.forEachEntityIn(report,
-          (complement, entity, set) {
+      reports[i]._reportIdentifiers.forEachEntityIn(report, (
+        complement,
+        entity,
+        set,
+      ) {
         assert(
-            set.isNotEmpty,
-            "set of identifiers is already empty for $complement ($entity)"
-            " in $report");
+          set.isNotEmpty,
+          "set of identifiers is already empty for $complement ($entity)"
+          " in $report",
+        );
 
         // Take the identifiers that refer to the entity.
         // For example, in a particular sentence, "he" and "Aren" can
@@ -947,8 +998,10 @@ class ShadowGraph {
         // the next iteration will have the goblin from the start.
         // Here, all we can do is to give the goblin all the identifiers.
         if (relevantIdentifiers.isEmpty) {
-          log.info("relevantIdentifiers for $entity are empty in $report: "
-              "$current");
+          log.info(
+            "relevantIdentifiers for $entity are empty in $report: "
+            "$current",
+          );
           relevantIdentifiers.addAll([
             // All identifiers, except for omitted. Omitted doesn't make sense
             // for anything other than subject, and an added entity
@@ -966,14 +1019,18 @@ class ShadowGraph {
         // Retain only the part of the entity's current range
         // (`Set<QualificationLevel>`) that is supported by one of
         // these identifiers.
-        set.retainWhere((level) => relevantIdentifiers
-            .any((identifier) => identifier.satisfiedBy(level)));
+        set.retainWhere(
+          (level) => relevantIdentifiers.any(
+            (identifier) => identifier.satisfiedBy(level),
+          ),
+        );
 
         assert(
-            set.isNotEmpty,
-            "range of identifiers for $entity (${entity.id}, $complement) "
-            "is empty in $report. "
-            "Report relevantIdentifiers: $relevantIdentifiers");
+          set.isNotEmpty,
+          "range of identifiers for $entity (${entity.id}, $complement) "
+          "is empty in $report. "
+          "Report relevantIdentifiers: $relevantIdentifiers",
+        );
       });
     }
   }
@@ -998,10 +1055,15 @@ class ShadowGraph {
   void _retainTheLowestPossibleIdentifiers() {
     for (int i = 0; i < reports.length; i++) {
       final report = reports[i];
-      reports[i]._reportIdentifiers.forEachEntityIn(report,
-          (complement, entity, set) {
-        assert(set.isNotEmpty,
-            "We have an empty range ($set) for $entity in $report.");
+      reports[i]._reportIdentifiers.forEachEntityIn(report, (
+        complement,
+        entity,
+        set,
+      ) {
+        assert(
+          set.isNotEmpty,
+          "We have an empty range ($set) for $entity in $report.",
+        );
         int j = 0;
         while (set.length > 1) {
           set.remove(orderedQualificationLevels[j]);
@@ -1014,8 +1076,10 @@ class ShadowGraph {
 
   /// Checks whether [a] and [b] reports have the same entities.
   static bool _checkEquivalent(List<ShadowReport> a, List<Report> b) {
-    assert(a.length == b.length,
-        "We don't expect to have different sizes of lists here.");
+    assert(
+      a.length == b.length,
+      "We don't expect to have different sizes of lists here.",
+    );
     for (var i = 0; i < min(a.length, b.length); i++) {
       if (!a[i].isEntityEquivalentTo(b[i])) {
         return false;
@@ -1030,7 +1094,8 @@ class ShadowGraph {
   /// if an entity changes pronoun during [storylineReports], this will
   /// not be reflected: only the original pronoun will be listed.
   static Set<Entity> _getAllMentionedEntities(
-      Iterable<Report> storylineReports) {
+    Iterable<Report> storylineReports,
+  ) {
     final result = <Entity>{};
     final resultIds = <int>{};
     for (final report in storylineReports) {
@@ -1089,7 +1154,7 @@ class ShadowReport implements Report {
   Map<Identifier, Entity>? _identifiers;
 
   ShadowReport(this.wrapped, this.getEntityById)
-      : _reportIdentifiers = ReportIdentifiers(getEntityById);
+    : _reportIdentifiers = ReportIdentifiers(getEntityById);
 
   @override
   int? get actionThread => wrapped.actionThread;
@@ -1180,9 +1245,10 @@ class ShadowReport implements Report {
   /// to the report in the process of NLG.)
   bool isEntityEquivalentTo(Report other) {
     assert(
-        string == other.string,
-        "We don't expect to be checking entity-equivalency of "
-        "two completely different reports.");
+      string == other.string,
+      "We don't expect to be checking entity-equivalency of "
+      "two completely different reports.",
+    );
     return subject == other.subject &&
         object == other.object &&
         object2 == other.object2 &&
@@ -1192,7 +1258,8 @@ class ShadowReport implements Report {
   }
 
   @override
-  String toString() => "ShadowReport"
+  String toString() =>
+      "ShadowReport"
       "<${string.substring(0, min(string.length, 90))}...,"
       "thread=$actionThread${replacesThread ? '(sum)' : ''}>";
 }

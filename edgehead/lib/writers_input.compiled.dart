@@ -1,4 +1,5 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
 
 // **************************************************************************
 // WritersInputGenerator
@@ -72,10 +73,7 @@ final Approach endOfRoamFromRandomEncounter = Approach(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
 );
 final Approach randomEncounterFromPreRandomEncounter = Approach(
@@ -105,10 +103,7 @@ final Room preRandomEncounter = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -121,10 +116,7 @@ final Room randomEncounter = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   (ActionContext c) {
     final WorldState originalWorld = c.world;
@@ -149,10 +141,9 @@ final Approach bigOObservatoryFromBigOAntechamber = Approach(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "final_fight_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "final_fight_ink_ink"),
+    );
   },
   isApplicable: (ApplicabilityContext c) {
     final WorldState w = c.world;
@@ -168,8 +159,12 @@ final finalFightInkInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     final ifBlock_51c64d7fc = !c.hasHappened(evSavedSarn)
         ? '''I hear a distant scream from way below and for a second I think I recognize my brother's voice. But there's no time for that now.'''
         : '''''';
@@ -200,10 +195,7 @@ final finalFightInkInk = InkAst([
     final ifBlock_1d986f16d = c.hasHappened(evConetDestroyed)
         ? '''A device similar to the one in Conet is installed in one corner of the room.'''
         : '''''';
-    s.add(
-      '${ifBlock_1d986f16d}\n',
-      isRaw: true,
-    );
+    s.add('${ifBlock_1d986f16d}\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -212,10 +204,7 @@ final finalFightInkInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '"You are a fool."\n',
-      isRaw: true,
-    );
+    s.add('"You are a fool."\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -248,10 +237,7 @@ final finalFightInkInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'It\'s a dog\'s head.\n',
-      isRaw: true,
-    );
+    s.add('It\'s a dog\'s head.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -520,8 +506,10 @@ final finalFightInkInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          assert(false,
-              "The player doesn't have any feature: no asthma, no burnt face, no wooden foot.");
+          assert(
+            false,
+            "The player doesn't have any feature: no asthma, no burnt face, no wooden foot.",
+          );
         },
       ),
     ).apply(ActionContext.updatedFrom(c));
@@ -575,9 +563,8 @@ final finalFightInkInk = InkAst([
             ],
           ),
           InkChoiceNode(
-            command:
-                r""" "They are literally killing and enslaving innocent people." """
-                    .trim(),
+            command: r""" "They are literally killing and enslaving innocent people." """
+                .trim(),
             consequence: [
               InkParagraphNode((ActionContext c) {
                 final WorldState originalWorld = c.world;
@@ -604,10 +591,7 @@ final finalFightInkInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Preservation.\n',
-            isRaw: true,
-          );
+          s.add('"Preservation.\n', isRaw: true);
         }),
       ],
     ),
@@ -692,10 +676,7 @@ final finalFightInkInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'The fight begins.\n',
-            isRaw: true,
-          );
+          s.add('The fight begins.\n', isRaw: true);
         }),
       ],
     ),
@@ -723,10 +704,7 @@ final finalFightInkInk = InkAst([
                 final Actor a = c.actor;
                 final WorldStateBuilder w = c.outputWorld;
                 final Storyline s = c.outputStoryline;
-                s.add(
-                  'The fight begins.\n',
-                  isRaw: true,
-                );
+                s.add('The fight begins.\n', isRaw: true);
               }),
             ],
           ),
@@ -754,16 +732,13 @@ final finalFightInkInk = InkAst([
                       final Actor a = c.actor;
                       final WorldStateBuilder w = c.outputWorld;
                       final Storyline s = c.outputStoryline;
-                      s.add(
-                        'The fight begins.\n',
-                        isRaw: true,
-                      );
+                      s.add('The fight begins.\n', isRaw: true);
                     }),
                   ],
                 ),
                 InkChoiceNode(
-                  command:
-                      r""" "You are wise >> ... and you will die." """.trim(),
+                  command: r""" "You are wise >> ... and you will die." """
+                      .trim(),
                   consequence: [
                     InkParagraphNode((ActionContext c) {
                       final WorldState originalWorld = c.world;
@@ -771,10 +746,7 @@ final finalFightInkInk = InkAst([
                       final Actor a = c.actor;
                       final WorldStateBuilder w = c.outputWorld;
                       final Storyline s = c.outputStoryline;
-                      s.add(
-                        'The fight begins.\n',
-                        isRaw: true,
-                      );
+                      s.add('The fight begins.\n', isRaw: true);
                     }),
                   ],
                 ),
@@ -837,10 +809,7 @@ final finalFightInkInk = InkAst([
                       final Actor a = c.actor;
                       final WorldStateBuilder w = c.outputWorld;
                       final Storyline s = c.outputStoryline;
-                      s.add(
-                        'But, alas, the fight is over.\n',
-                        isRaw: true,
-                      );
+                      s.add('But, alas, the fight is over.\n', isRaw: true);
                     }),
                     InkParagraphNode((c) => c.outputStoryline.addParagraph()),
                     InkParagraphNode((ActionContext c) {
@@ -887,27 +856,20 @@ class FinalFightInk extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "final_fight_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "final_fight_ink_ink"),
+    );
     return '${a.name} successfully performs FinalFightInk';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -933,12 +895,7 @@ class FinalFightInk extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -967,10 +924,7 @@ final Room bigOObservatory = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateBigOFight,
   null,
@@ -986,10 +940,9 @@ final Room bigOObservatory = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "big_o_end_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "big_o_end_ink_ink"),
+    );
   },
 );
 final bigOEndInkInk = InkAst([
@@ -1160,10 +1113,7 @@ final bigOEndInkInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The fight is over.\n',
-      isRaw: true,
-    );
+    s.add('The fight is over.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -1200,27 +1150,20 @@ class BigOEndInk extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "big_o_end_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "big_o_end_ink_ink"),
+    );
     return '${a.name} successfully performs BigOEndInk';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -1246,12 +1189,7 @@ class BigOEndInk extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -1297,10 +1235,7 @@ class ExamineAntechamberLock extends RoamingAction {
   static final ExamineAntechamberLock singleton = ExamineAntechamberLock();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Lock mechanism',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Lock mechanism', 'Examine'];
 
   @override
   bool isApplicable(
@@ -1317,10 +1252,7 @@ class ExamineAntechamberLock extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -1337,10 +1269,7 @@ class ExamineAntechamberLock extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -1366,12 +1295,7 @@ class ExamineAntechamberLock extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -1393,9 +1317,9 @@ class OpenAntechamberLock extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Lock mechanism',
-        'Open with the badge',
-      ];
+    'Lock mechanism',
+    'Open with the badge',
+  ];
 
   @override
   bool isApplicable(
@@ -1416,10 +1340,7 @@ class OpenAntechamberLock extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -1433,10 +1354,7 @@ class OpenAntechamberLock extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -1462,12 +1380,7 @@ class OpenAntechamberLock extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -1500,10 +1413,7 @@ final Room bigOAntechamber = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -1511,23 +1421,18 @@ final Room bigOAntechamber = Room(
   positionY: 22,
   mapName: 'Antechamber',
   firstMapName: 'A Clean Chamber',
-  hint:
-      'The room with the trap door in the ceiling and that curious lock mechanism.',
-  firstHint:
-      'Far apart from most of the commotion, this part of the Pyramid clearly sees much less regular use. The corridors are empty and clean, and they all converge on this one silent room.',
+  hint: 'The room with the trap door in the ceiling and that curious lock mechanism.',
+  firstHint: 'Far apart from most of the commotion, this part of the Pyramid clearly sees much less regular use. The corridors are empty and clean, and they all converge on this one silent room.',
 );
-final Approach dargTentFromBarracks = Approach(
-  'barracks',
-  'darg_tent',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
+final Approach dargTentFromBarracks = Approach('barracks', 'darg_tent', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
 
 class DargTentAttack extends RoamingAction {
   @override
@@ -1536,10 +1441,7 @@ class DargTentAttack extends RoamingAction {
   static final DargTentAttack singleton = DargTentAttack();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Darg',
-        'Attack',
-      ];
+  List<String> get commandPathTemplate => ['Darg', 'Attack'];
 
   @override
   bool isApplicable(
@@ -1560,17 +1462,18 @@ class DargTentAttack extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     final ifBlock_20579df5 = c.playerIsMale ? '''boy''' : '''girl''';
     s.add(
       '${weSubstitutionCapitalized} approach Darg\'s tent. Darg spots me and looks surprised at first, then amused.\n\n"A human child, here?" Darg says, readying his poleaxe. "Must have found a crawl space to get here." He grins. "Never mind, ${ifBlock_20579df5}. I\'ll dance on your bones."\n\n',
@@ -1582,10 +1485,7 @@ class DargTentAttack extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -1611,12 +1511,7 @@ class DargTentAttack extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -1649,10 +1544,7 @@ final Room dargTent = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateDargTentFight,
   null,
@@ -1662,8 +1554,7 @@ final Room dargTent = Room(
   mapName: 'Orc Leader\'s Tent',
   firstMapName: 'On Top of the Eastern Shaft',
   hint: 'A tent placed on top of the eastern shaft, overlooking the Bay.',
-  firstHint:
-      'There is access to the outside of the Pyramid here. The walls next to the ancient door are painted red and decorated with human teeth and other signs of orc power.',
+  firstHint: 'There is access to the outside of the Pyramid here. The walls next to the ancient door are painted red and decorated with human teeth and other signs of orc power.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -1676,10 +1567,9 @@ final Room dargTent = Room(
     );
     c.markHappened(evKilledDarg);
 
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "darg_head_talk_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "darg_head_talk_ink_ink"),
+    );
   },
 );
 final Room dargTentAfterDargArrived = Room(
@@ -1690,8 +1580,12 @@ final Room dargTentAfterDargArrived = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       'This is a concrete platform sitting over six hundred feet above the redwood forest. I can clearly see the Bay from here, and the ancient bridge over it. The air is fresh, and I can hear the twitter of local birds again.\n\nA richly decorated tent sits at the center of the platform. I can see dagger and sabre motifs, painted in red on the off-white tent. Some important orc must be stationed here.\n\nAs I consider that, I see a large figure through the flaps of the tent. It is Darg, the orc leader I first saw in the Orcs’ Temple.\n\n\n![Illustration of Darg, a huge orc with a weapon that resembles a battle axe.](darg.png)\n\n${weSubstitutionCapitalized} stay hidden.\n',
       isRaw: true,
@@ -1703,33 +1597,29 @@ final Room dargTentAfterDargArrived = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateDargTentFight,
   null,
   parent: 'darg_tent',
-  prerequisite: Prerequisite(
-    910482930,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evDargLeftCrowdsource);
-    },
-  ),
+  prerequisite: Prerequisite(910482930, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evDargLeftCrowdsource);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       'Darg, the orc leader I first saw in the Orcs’ Temple, is here.\n\n![Illustration of Darg, a huge orc with a weapon that resembles a battle axe.](darg.png)\n\n${weSubstitutionCapitalized} stay hidden.\n',
       isRaw: true,
@@ -1741,8 +1631,7 @@ final Room dargTentAfterDargArrived = Room(
   mapName: 'Orc Leader\'s Tent',
   firstMapName: 'On Top of the Eastern Shaft',
   hint: 'A tent placed on top of the eastern shaft, overlooking the Bay.',
-  firstHint:
-      'There is access to the outside of the Pyramid here. The walls next to the ancient door are painted red and decorated with human teeth and other signs of orc power.',
+  firstHint: 'There is access to the outside of the Pyramid here. The walls next to the ancient door are painted red and decorated with human teeth and other signs of orc power.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -1755,10 +1644,9 @@ final Room dargTentAfterDargArrived = Room(
     );
     c.markHappened(evKilledDarg);
 
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "darg_head_talk_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "darg_head_talk_ink_ink"),
+    );
   },
 );
 final Room dargTentAfterDargKilled = Room(
@@ -1780,36 +1668,24 @@ final Room dargTentAfterDargKilled = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateDargTentFight,
   null,
   parent: 'darg_tent',
-  prerequisite: Prerequisite(
-    831974385,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evKilledDarg) &&
-          !c.hasHappened(evDargLeftCrowdsource);
-    },
-  ),
+  prerequisite: Prerequisite(831974385, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evKilledDarg) && !c.hasHappened(evDargLeftCrowdsource);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'Darg won\'t be needing this tent anymore.\n',
-      isRaw: true,
-    );
+    s.add('Darg won\'t be needing this tent anymore.\n', isRaw: true);
   },
   fightIsOptional: true,
   positionX: 33,
@@ -1817,8 +1693,7 @@ final Room dargTentAfterDargKilled = Room(
   mapName: 'Orc Leader\'s Tent',
   firstMapName: 'On Top of the Eastern Shaft',
   hint: 'A tent placed on top of the eastern shaft, overlooking the Bay.',
-  firstHint:
-      'There is access to the outside of the Pyramid here. The walls next to the ancient door are painted red and decorated with human teeth and other signs of orc power.',
+  firstHint: 'There is access to the outside of the Pyramid here. The walls next to the ancient door are painted red and decorated with human teeth and other signs of orc power.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -1831,10 +1706,9 @@ final Room dargTentAfterDargKilled = Room(
     );
     c.markHappened(evKilledDarg);
 
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "darg_head_talk_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "darg_head_talk_ink_ink"),
+    );
   },
 );
 final dargHeadTalkInkInk = InkAst([
@@ -1936,10 +1810,7 @@ final dargHeadTalkInkInk = InkAst([
         }),
       ],
     ),
-    InkChoiceNode(
-      command: r""" "Shut up." """.trim(),
-      consequence: [],
-    ),
+    InkChoiceNode(command: r""" "Shut up." """.trim(), consequence: []),
   ]),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -2040,27 +1911,20 @@ class DargHeadTalkInk extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "darg_head_talk_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "darg_head_talk_ink_ink"),
+    );
     return '${a.name} successfully performs DargHeadTalkInk';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -2086,12 +1950,7 @@ class DargHeadTalkInk extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -2105,18 +1964,15 @@ class DargHeadTalkInk extends RoamingAction {
   bool get isImmediate => false;
 }
 
-final Approach outlookFromTopOfClimb = Approach(
-  'top_of_climb',
-  'outlook',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
+final Approach outlookFromTopOfClimb = Approach('top_of_climb', 'outlook', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
 final hawkmanExamineInk = InkAst([
   InkParagraphNode((ActionContext c) {
     final WorldState originalWorld = c.world;
@@ -2161,10 +2017,7 @@ final outlookAttackInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The hawkman gives me a condescending look.\n',
-      isRaw: true,
-    );
+    s.add('The hawkman gives me a condescending look.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -2224,10 +2077,7 @@ final outlookAttackInk = InkAst([
     );
   }),
   InkForkNode([
-    InkChoiceNode(
-      command: r""" Attack """.trim(),
-      consequence: [],
-    ),
+    InkChoiceNode(command: r""" Attack """.trim(), consequence: []),
     InkChoiceNode(
       command: r""" “Who is your master?” """.trim(),
       consequence: [
@@ -2297,10 +2147,7 @@ class HawkmanExamine extends RoamingAction {
   static final HawkmanExamine singleton = HawkmanExamine();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Hawkman',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Hawkman', 'Examine'];
 
   @override
   bool isApplicable(
@@ -2317,27 +2164,20 @@ class HawkmanExamine extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "hawkman_examine_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "hawkman_examine_ink"),
+    );
     return '${a.name} successfully performs HawkmanExamine';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -2363,12 +2203,7 @@ class HawkmanExamine extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -2389,10 +2224,7 @@ class OutlookAttack extends RoamingAction {
   static final OutlookAttack singleton = OutlookAttack();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Hawkman',
-        'Approach',
-      ];
+  List<String> get commandPathTemplate => ['Hawkman', 'Approach'];
 
   @override
   bool isApplicable(
@@ -2409,27 +2241,20 @@ class OutlookAttack extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "outlook_attack_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "outlook_attack_ink"),
+    );
     return '${a.name} successfully performs OutlookAttack';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -2455,12 +2280,7 @@ class OutlookAttack extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -2481,10 +2301,7 @@ class StripDeadHawkman extends RoamingAction {
   static final StripDeadHawkman singleton = StripDeadHawkman();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Hawkman\'s suit',
-        'Take',
-      ];
+  List<String> get commandPathTemplate => ['Hawkman\'s suit', 'Take'];
 
   @override
   bool isApplicable(
@@ -2504,10 +2321,7 @@ class StripDeadHawkman extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -2523,10 +2337,7 @@ class StripDeadHawkman extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -2552,12 +2363,7 @@ class StripDeadHawkman extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -2590,10 +2396,7 @@ final Room outlook = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateHawkmanFight,
   null,
@@ -2603,18 +2406,14 @@ final Room outlook = Room(
   mapName: 'Outlook',
   firstMapName: 'On Top of the Western Shaft',
   hint: 'A place for a sentry with excellent eyes.',
-  firstHint:
-      'Something is on top of the shaft. The access to outside is well used, though it\'s unguarded.',
+  firstHint: 'Something is on top of the shaft. The access to outside is well used, though it\'s unguarded.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The fight is over.\n\n',
-      isRaw: true,
-    );
+    s.add('The fight is over.\n\n', isRaw: true);
     c.markHappened(evKilledHawkman);
   },
 );
@@ -2642,18 +2441,15 @@ final Approach topOfClimbFromBigOAntechamber = Approach(
     final Storyline s = c.outputStoryline;
   },
 );
-final Approach topOfClimbFromConet = Approach(
-  'conet',
-  'top_of_climb',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
+final Approach topOfClimbFromConet = Approach('conet', 'top_of_climb', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
 final Approach topOfClimbFromKeepServants = Approach(
   'keep_servants',
   'top_of_climb',
@@ -2666,18 +2462,15 @@ final Approach topOfClimbFromKeepServants = Approach(
     final Storyline s = c.outputStoryline;
   },
 );
-final Approach topOfClimbFromOutlook = Approach(
-  'outlook',
-  'top_of_climb',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
+final Approach topOfClimbFromOutlook = Approach('outlook', 'top_of_climb', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
 final Room topOfClimb = Room(
   'top_of_climb',
   (ActionContext c) {
@@ -2688,8 +2481,8 @@ final Room topOfClimb = Room(
     final Storyline s = c.outputStoryline;
     final ifBlock_22fbea428 =
         c.world.visitHistory.getLatestOnly(a)!.parentRoomName == "keep_servants"
-            ? '''Orc language can be heard from behind the walls.'''
-            : '''''';
+        ? '''Orc language can be heard from behind the walls.'''
+        : '''''';
     s.add(
       'A huge, dark pit. The bottom is unseen, in complete darkness.\n\n${ifBlock_22fbea428}\n\n',
       isRaw: true,
@@ -2702,10 +2495,7 @@ final Room topOfClimb = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -2738,18 +2528,15 @@ final Approach crowdsourceFromBigOAntechamber = Approach(
     final Storyline s = c.outputStoryline;
   },
 );
-final Approach crowdsourceFromConet = Approach(
-  'conet',
-  'crowdsource',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
+final Approach crowdsourceFromConet = Approach('conet', 'crowdsource', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
 final crowdsourceListenInk = InkAst([
   InkParagraphNode((ActionContext c) {
     final WorldState originalWorld = c.world;
@@ -2931,7 +2718,8 @@ final crowdsourceListenInk = InkAst([
                             );
                           }),
                           InkParagraphNode(
-                              (c) => c.outputStoryline.addParagraph()),
+                            (c) => c.outputStoryline.addParagraph(),
+                          ),
                           InkParagraphNode((ActionContext c) {
                             final WorldState originalWorld = c.world;
                             final Simulation sim = c.simulation;
@@ -2944,7 +2732,8 @@ final crowdsourceListenInk = InkAst([
                             );
                           }),
                           InkParagraphNode(
-                              (c) => c.outputStoryline.addParagraph()),
+                            (c) => c.outputStoryline.addParagraph(),
+                          ),
                           InkParagraphNode((ActionContext c) {
                             final WorldState originalWorld = c.world;
                             final Simulation sim = c.simulation;
@@ -2957,7 +2746,8 @@ final crowdsourceListenInk = InkAst([
                             );
                           }),
                           InkParagraphNode(
-                              (c) => c.outputStoryline.addParagraph()),
+                            (c) => c.outputStoryline.addParagraph(),
+                          ),
                           InkParagraphNode((ActionContext c) {
                             final WorldState originalWorld = c.world;
                             final Simulation sim = c.simulation;
@@ -2970,7 +2760,8 @@ final crowdsourceListenInk = InkAst([
                             );
                           }),
                           InkParagraphNode(
-                              (c) => c.outputStoryline.addParagraph()),
+                            (c) => c.outputStoryline.addParagraph(),
+                          ),
                           InkParagraphNode((ActionContext c) {
                             final WorldState originalWorld = c.world;
                             final Simulation sim = c.simulation;
@@ -2991,24 +2782,15 @@ final crowdsourceListenInk = InkAst([
                     ]),
                   ],
                 ),
-                InkChoiceNode(
-                  command: r""" Stop """.trim(),
-                  consequence: [],
-                ),
+                InkChoiceNode(command: r""" Stop """.trim(), consequence: []),
               ]),
             ],
           ),
-          InkChoiceNode(
-            command: r""" Stop """.trim(),
-            consequence: [],
-          ),
+          InkChoiceNode(command: r""" Stop """.trim(), consequence: []),
         ]),
       ],
     ),
-    InkChoiceNode(
-      command: r""" Stop """.trim(),
-      consequence: [],
-    ),
+    InkChoiceNode(command: r""" Stop """.trim(), consequence: []),
   ]),
 ]);
 
@@ -3019,10 +2801,7 @@ class CrowdsourceAttack extends RoamingAction {
   static final CrowdsourceAttack singleton = CrowdsourceAttack();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Orcs',
-        'Attack',
-      ];
+  List<String> get commandPathTemplate => ['Orcs', 'Attack'];
 
   @override
   bool isApplicable(
@@ -3044,17 +2823,18 @@ class CrowdsourceAttack extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       '${weSubstitutionCapitalized} step from behind the pillars and approach the two orcs.\n\n"Humans?" the shaman says. "Here?"\n\n"Looks like a child," Darg says, readying his poleaxe. "Must have found a crawl space to get in here."\n\nThe shaman readies the ceremonial dagger from her side and takes position next to Darg. "Let\'s kill together, Darg. Like in Oak Land so many moons ago."\n\nDarg grins.\n\n',
       isRaw: true,
@@ -3065,10 +2845,7 @@ class CrowdsourceAttack extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -3094,12 +2871,7 @@ class CrowdsourceAttack extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -3120,10 +2892,7 @@ class CrowdsourceListen extends RoamingAction {
   static final CrowdsourceListen singleton = CrowdsourceListen();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Orcs',
-        'Listen',
-      ];
+  List<String> get commandPathTemplate => ['Orcs', 'Listen'];
 
   @override
   bool isApplicable(
@@ -3144,27 +2913,20 @@ class CrowdsourceListen extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "crowdsource_listen_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "crowdsource_listen_ink"),
+    );
     return '${a.name} successfully performs CrowdsourceListen';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -3190,12 +2952,7 @@ class CrowdsourceListen extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -3217,8 +2974,12 @@ final Room crowdsource = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       'This room serves as a temple for the orcs. It has no windows and is lit by torches. The darkness and the rows of pillars provide good opportunities to hide.\n\nI can only see two orcs here. One of them is a shaman: an old but muscular female orc, with a long chain of human teeth around her neck, a ceremonial dagger at her side. The shaman is talking with another orc, addressing him as Darg.\n\nDarg is larger and considerably more muscular than the shaman. He is the leader of this orc outpost. A large poleaxe made from ancient parts serves as both his weapon and his symbol of power.\n\n![Illustration of Darg, a huge orc with a weapon that resembles a battle axe.](darg.png)\n\n${weSubstitutionCapitalized} stay hidden.\n',
       isRaw: true,
@@ -3230,10 +2991,7 @@ final Room crowdsource = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateCrowdsourceFight,
   null,
@@ -3242,8 +3000,7 @@ final Room crowdsource = Room(
   positionY: 29,
   mapName: 'Orcs’ Temple',
   firstMapName: 'Religious Place',
-  hint:
-      'A temple with no windows, lit by torches. The darkness and the rows of pillars provide good opportunities to hide.',
+  hint: 'A temple with no windows, lit by torches. The darkness and the rows of pillars provide good opportunities to hide.',
   firstHint: 'Orc symbols indicate a temple, a sacrificial place, or both.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
@@ -3257,10 +3014,9 @@ final Room crowdsource = Room(
     );
     c.markHappened(evKilledDarg);
 
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "darg_head_talk_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "darg_head_talk_ink_ink"),
+    );
   },
 );
 final Room crowdsourceAfterOrcsLeft = Room(
@@ -3271,8 +3027,12 @@ final Room crowdsourceAfterOrcsLeft = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       'This room serves as a temple for the orcs. It has no windows and is lit by torches. The darkness and the rows of pillars provide good opportunities to hide.\n\nI can only see two orcs here. One of them is a shaman: an old but muscular female orc, with a long chain of human teeth around her neck, a ceremonial dagger at her side. The shaman is talking with another orc, addressing him as Darg.\n\nDarg is larger and considerably more muscular than the shaman. He is the leader of this orc outpost. A large poleaxe made from ancient parts serves as both his weapon and his symbol of power.\n\n![Illustration of Darg, a huge orc with a weapon that resembles a battle axe.](darg.png)\n\n${weSubstitutionCapitalized} stay hidden.\n',
       isRaw: true,
@@ -3284,44 +3044,31 @@ final Room crowdsourceAfterOrcsLeft = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateCrowdsourceFight,
   null,
   parent: 'crowdsource',
-  prerequisite: Prerequisite(
-    586291809,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evDargLeftCrowdsource) &&
-          !c.hasHappened(evKilledDarg);
-    },
-  ),
+  prerequisite: Prerequisite(586291809, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evDargLeftCrowdsource) && !c.hasHappened(evKilledDarg);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The orcs are gone.\n',
-      isRaw: true,
-    );
+    s.add('The orcs are gone.\n', isRaw: true);
   },
   fightIsOptional: true,
   positionX: 27,
   positionY: 29,
   mapName: 'Orcs’ Temple',
   firstMapName: 'Religious Place',
-  hint:
-      'A temple with no windows, lit by torches. The darkness and the rows of pillars provide good opportunities to hide.',
+  hint: 'A temple with no windows, lit by torches. The darkness and the rows of pillars provide good opportunities to hide.',
   firstHint: 'Orc symbols indicate a temple, a sacrificial place, or both.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
@@ -3335,10 +3082,9 @@ final Room crowdsourceAfterOrcsLeft = Room(
     );
     c.markHappened(evKilledDarg);
 
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "darg_head_talk_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "darg_head_talk_ink_ink"),
+    );
   },
 );
 final Room crowdsourceVestry = Room(
@@ -3356,10 +3102,7 @@ final Room crowdsourceVestry = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -3379,30 +3122,24 @@ final Approach barracksFromCrowdsource = Approach(
     final Storyline s = c.outputStoryline;
   },
 );
-final Approach barracksFromDargTent = Approach(
-  'darg_tent',
-  'barracks',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
-final Approach barracksFromJunction = Approach(
-  'junction',
-  'barracks',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
+final Approach barracksFromDargTent = Approach('darg_tent', 'barracks', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
+final Approach barracksFromJunction = Approach('junction', 'barracks', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
 final Approach barracksFromTopOfClimb = Approach(
   'top_of_climb',
   'barracks',
@@ -3445,10 +3182,7 @@ class BarracksTakeBarbecuedBat extends RoamingAction {
   static final BarracksTakeBarbecuedBat singleton = BarracksTakeBarbecuedBat();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Barbecued bat',
-        'Take',
-      ];
+  List<String> get commandPathTemplate => ['Barbecued bat', 'Take'];
 
   @override
   bool isApplicable(
@@ -3465,27 +3199,23 @@ class BarracksTakeBarbecuedBat extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "barracks_take_barbecued_bat_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "barracks_take_barbecued_bat_ink",
+      ),
+    );
     return '${a.name} successfully performs BarracksTakeBarbecuedBat';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -3511,12 +3241,7 @@ class BarracksTakeBarbecuedBat extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -3538,8 +3263,12 @@ final Room barracks = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       'A large room taking up two floors. Bunk beds, and a dining area. ${weSubstitutionCapitalized} stay hidden.\n\n',
       isRaw: true,
@@ -3598,10 +3327,7 @@ final Room barracks = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -3612,18 +3338,15 @@ final Room barracks = Room(
   hint: 'A large room taking up two floors with bunk beds and a dining area.',
   firstHint: 'Sounds of orcs snoring.',
 );
-final Approach conetFromCrowdsource = Approach(
-  'crowdsource',
-  'conet',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
+final Approach conetFromCrowdsource = Approach('crowdsource', 'conet', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
 final Approach conetFromSmithy = Approach(
   'smithy',
   'conet',
@@ -3746,10 +3469,7 @@ final conetKoboldExamineInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'Another swing of a hand, and a grin.\n',
-      isRaw: true,
-    );
+    s.add('Another swing of a hand, and a grin.\n', isRaw: true);
   }),
 ]);
 
@@ -3760,10 +3480,7 @@ class ConetAttack extends RoamingAction {
   static final ConetAttack singleton = ConetAttack();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Kobold',
-        'Attack',
-      ];
+  List<String> get commandPathTemplate => ['Kobold', 'Attack'];
 
   @override
   bool isApplicable(
@@ -3780,17 +3497,18 @@ class ConetAttack extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       '${weSubstitutionCapitalized} step out of hiding. The kobold stops turning the wheel, briefly surprised. But then he jumps to the side and picks a big black wrench from a brown bag on the floor.\n\n"Oh, this is going to be good," he says. "A human child."\n\n',
       isRaw: true,
@@ -3801,10 +3519,7 @@ class ConetAttack extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -3830,12 +3545,7 @@ class ConetAttack extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -3856,10 +3566,7 @@ class ConetExamine extends RoamingAction {
   static final ConetExamine singleton = ConetExamine();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Device',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Device', 'Examine'];
 
   @override
   bool isApplicable(
@@ -3876,27 +3583,20 @@ class ConetExamine extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "conet_examine_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "conet_examine_ink"),
+    );
     return '${a.name} successfully performs ConetExamine';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -3922,12 +3622,7 @@ class ConetExamine extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -3948,10 +3643,7 @@ class ConetKoboldExamine extends RoamingAction {
   static final ConetKoboldExamine singleton = ConetKoboldExamine();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Kobold',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Kobold', 'Examine'];
 
   @override
   bool isApplicable(
@@ -3971,27 +3663,20 @@ class ConetKoboldExamine extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "conet_kobold_examine_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "conet_kobold_examine_ink"),
+    );
     return '${a.name} successfully performs ConetKoboldExamine';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -4017,12 +3702,7 @@ class ConetKoboldExamine extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -4044,8 +3724,12 @@ final Room conet = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       'A kobold is operating a large device. He is turning a huge wheel, drawing some kind of a spring.\n\nThere is writing on the entrance:\n\n![Illustration of a primitive writing on the wall, saying "Conet"](conet.png)\n\nA word I do not understand. ${weSubstitutionCapitalized} stay hidden.\n',
       isRaw: true,
@@ -4057,10 +3741,7 @@ final Room conet = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateConetFight,
   null,
@@ -4078,10 +3759,7 @@ final Room conet = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The fight is over.\n\n',
-      isRaw: true,
-    );
+    s.add('The fight is over.\n\n', isRaw: true);
     c.markHappened(evConetDestroyed);
   },
 );
@@ -4093,10 +3771,7 @@ final Room conetAfterClearing = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The room is silent.\n',
-      isRaw: true,
-    );
+    s.add('The room is silent.\n', isRaw: true);
   },
   (ActionContext c) {
     final WorldState originalWorld = c.world;
@@ -4104,35 +3779,24 @@ final Room conetAfterClearing = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateConetFight,
   null,
   parent: 'conet',
-  prerequisite: Prerequisite(
-    357396258,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evConetDestroyed);
-    },
-  ),
+  prerequisite: Prerequisite(357396258, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evConetDestroyed);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'Now, the room is silent.\n',
-      isRaw: true,
-    );
+    s.add('Now, the room is silent.\n', isRaw: true);
   },
   fightIsOptional: true,
   positionX: 19,
@@ -4148,10 +3812,7 @@ final Room conetAfterClearing = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The fight is over.\n\n',
-      isRaw: true,
-    );
+    s.add('The fight is over.\n\n', isRaw: true);
     c.markHappened(evConetDestroyed);
   },
 );
@@ -4175,10 +3836,7 @@ class KarlListenToGuards extends RoamingAction {
   static final KarlListenToGuards singleton = KarlListenToGuards();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Guards',
-        'Listen',
-      ];
+  List<String> get commandPathTemplate => ['Guards', 'Listen'];
 
   @override
   bool isApplicable(
@@ -4198,10 +3856,7 @@ class KarlListenToGuards extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -4215,10 +3870,7 @@ class KarlListenToGuards extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -4244,12 +3896,7 @@ class KarlListenToGuards extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -4288,10 +3935,7 @@ final Room maintenanceShaft = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -4308,10 +3952,7 @@ class KarlUseNecromancy extends RoamingAction {
   static final KarlUseNecromancy singleton = KarlUseNecromancy();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Skills',
-        'Necromancy',
-      ];
+  List<String> get commandPathTemplate => ['Skills', 'Necromancy'];
 
   @override
   bool isApplicable(
@@ -4333,10 +3974,7 @@ class KarlUseNecromancy extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -4355,8 +3993,10 @@ class KarlUseNecromancy extends RoamingAction {
     );
     c.markHappened(evKarlGuardsKilled);
     w.updateActorById(orcBerserkerId, (b) => b.hitpoints = 0);
-    w.recordCustom(CustomEvent.actorDeath,
-        actor: w.getActorById(orcBerserkerId));
+    w.recordCustom(
+      CustomEvent.actorDeath,
+      actor: w.getActorById(orcBerserkerId),
+    );
     w.updateActorById(orcCaptainId, (b) => b.hitpoints = 0);
     w.recordCustom(CustomEvent.actorDeath, actor: w.getActorById(orcCaptainId));
 
@@ -4367,19 +4007,17 @@ class KarlUseNecromancy extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final ifBlock_6c782c6c =
-        a.sanity < 1 ? '''My sanity is already gone.''' : '''''';
-    final ifBlock_4fd98517e = isFollowedByUndeadActor(c, a) ||
-            isFollowedByUndeadInsect(c)
+    final ifBlock_6c782c6c = a.sanity < 1
+        ? '''My sanity is already gone.'''
+        : '''''';
+    final ifBlock_4fd98517e =
+        isFollowedByUndeadActor(c, a) || isFollowedByUndeadInsect(c)
         ? '''My powers are not strong enough to hold two unliving minds, and I already have an undead follower.'''
         : '''''';
     s.add(
@@ -4412,12 +4050,7 @@ class KarlUseNecromancy extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -4432,30 +4065,24 @@ class KarlUseNecromancy extends RoamingAction {
   bool get isImmediate => false;
 }
 
-final Approach smithyFromConet = Approach(
-  'conet',
-  'smithy',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
-final Approach smithyFromJunction = Approach(
-  'junction',
-  'smithy',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
+final Approach smithyFromConet = Approach('conet', 'smithy', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
+final Approach smithyFromJunction = Approach('junction', 'smithy', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
 
 class SaveSarn extends RoamingAction {
   @override
@@ -4464,10 +4091,7 @@ class SaveSarn extends RoamingAction {
   static final SaveSarn singleton = SaveSarn();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Jailer',
-        'Attack',
-      ];
+  List<String> get commandPathTemplate => ['Jailer', 'Attack'];
 
   @override
   bool isApplicable(
@@ -4484,10 +4108,7 @@ class SaveSarn extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -4503,10 +4124,7 @@ class SaveSarn extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -4532,12 +4150,7 @@ class SaveSarn extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -4577,10 +4190,7 @@ final Room smithy = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateJailerFight,
   null,
@@ -4598,10 +4208,9 @@ final Room smithy = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.markHappened(evSavedSarn);
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "sarn_rescue_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "sarn_rescue_ink_ink"),
+    );
   },
 );
 final Room smithyAfterSarnSaved = Room(
@@ -4612,10 +4221,7 @@ final Room smithyAfterSarnSaved = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The smithy is empty and silent.\n',
-      isRaw: true,
-    );
+    s.add('The smithy is empty and silent.\n', isRaw: true);
   },
   (ActionContext c) {
     final WorldState originalWorld = c.world;
@@ -4623,35 +4229,24 @@ final Room smithyAfterSarnSaved = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateJailerFight,
   null,
   parent: 'smithy',
-  prerequisite: Prerequisite(
-    476050921,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evSavedSarn);
-    },
-  ),
+  prerequisite: Prerequisite(476050921, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evSavedSarn);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The smithy is empty and silent now.\n',
-      isRaw: true,
-    );
+    s.add('The smithy is empty and silent now.\n', isRaw: true);
   },
   fightIsOptional: true,
   positionX: 24,
@@ -4667,10 +4262,9 @@ final Room smithyAfterSarnSaved = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.markHappened(evSavedSarn);
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "sarn_rescue_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "sarn_rescue_ink_ink"),
+    );
   },
 );
 final sarnRescueInkInk = InkAst([
@@ -4695,10 +4289,7 @@ final sarnRescueInkInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '“For me,” Sarn says.\n',
-            isRaw: true,
-          );
+          s.add('“For me,” Sarn says.\n', isRaw: true);
         }),
       ],
     ),
@@ -4711,10 +4302,7 @@ final sarnRescueInkInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '“Aren,” he says.\n',
-            isRaw: true,
-          );
+          s.add('“Aren,” he says.\n', isRaw: true);
         }),
       ],
     ),
@@ -4838,10 +4426,7 @@ final sarnRescueInkInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'But how can I do that now?\n',
-      isRaw: true,
-    );
+    s.add('But how can I do that now?\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -4878,10 +4463,7 @@ final sarnRescueInkInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Well, what do you expect?\n',
-            isRaw: true,
-          );
+          s.add('"Well, what do you expect?\n', isRaw: true);
         }),
       ],
     ),
@@ -4924,16 +4506,13 @@ final sarnRescueInkInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'He purses his lips and doesn\'t reply.\n',
-            isRaw: true,
-          );
+          s.add('He purses his lips and doesn\'t reply.\n', isRaw: true);
         }),
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" "Don't you remember the last time we saw each other?" """.trim(),
+      command: r""" "Don't you remember the last time we saw each other?" """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -4941,10 +4520,7 @@ final sarnRescueInkInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'He sighs and bows his head. "Of course I do."\n',
-            isRaw: true,
-          );
+          s.add('He sighs and bows his head. "Of course I do."\n', isRaw: true);
         }),
         InkParagraphNode((c) => c.outputStoryline.addParagraph()),
         InkParagraphNode((ActionContext c) {
@@ -4981,8 +4557,9 @@ final sarnRescueInkInk = InkAst([
     final Storyline s = c.outputStoryline;
     final ifBlock_24ee97316 = c.playerHasAsthma ? '''asthmatic''' : '''''';
     final ifBlock_4377667ba = c.playerHasWoodenFoot ? '''crippled''' : '''''';
-    final ifBlock_487866e34 =
-        c.playerHasBurntFace ? ''', still recovering from the burn''' : '''''';
+    final ifBlock_487866e34 = c.playerHasBurntFace
+        ? ''', still recovering from the burn'''
+        : '''''';
     s.add(
       'Because: how could anyone leave their family, I thought, at such a time? How could anyone abandon their father when he was so obviously broken? How could they desert their ${ifBlock_24ee97316}${ifBlock_4377667ba} sibling${ifBlock_487866e34}, too young and frail to make ends meet?\n',
       isRaw: true,
@@ -5034,10 +4611,7 @@ final sarnRescueInkInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"I knew you wouldn\'t understand," he says.\n',
-            isRaw: true,
-          );
+          s.add('"I knew you wouldn\'t understand," he says.\n', isRaw: true);
         }),
       ],
     ),
@@ -5050,8 +4624,9 @@ final sarnRescueInkInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          final ifBlock_56c7cddbe =
-              c.playerIsMale ? '''brother''' : '''sister''';
+          final ifBlock_56c7cddbe = c.playerIsMale
+              ? '''brother'''
+              : '''sister''';
           s.add(
             '"Nothing\'s wrong with my hands, ${ifBlock_56c7cddbe}," he says.\n',
             isRaw: true,
@@ -5201,10 +4776,7 @@ final takeSarnToBleedsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'A silent hour later, we arrive at the Bleeds.\n',
-      isRaw: true,
-    );
+    s.add('A silent hour later, we arrive at the Bleeds.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -5312,10 +4884,7 @@ final takeSarnToBleedsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'No response, of course.\n',
-            isRaw: true,
-          );
+          s.add('No response, of course.\n', isRaw: true);
         }),
       ],
     ),
@@ -5338,10 +4907,7 @@ final takeSarnToBleedsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '“The fight is not over,” Jisad says.\n',
-      isRaw: true,
-    );
+    s.add('“The fight is not over,” Jisad says.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -5350,10 +4916,7 @@ final takeSarnToBleedsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'I turn around in surprise.\n',
-      isRaw: true,
-    );
+    s.add('I turn around in surprise.\n', isRaw: true);
   }),
   InkForkNode([
     InkChoiceNode(
@@ -5377,10 +4940,7 @@ final takeSarnToBleedsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'Jisad touches just below his missing eyes.\n',
-            isRaw: true,
-          );
+          s.add('Jisad touches just below his missing eyes.\n', isRaw: true);
         }),
         InkParagraphNode((c) => c.outputStoryline.addParagraph()),
         InkParagraphNode((ActionContext c) {
@@ -5429,10 +4989,7 @@ final takeSarnToBleedsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '“Congratulations.”\n',
-            isRaw: true,
-          );
+          s.add('“Congratulations.”\n', isRaw: true);
         }),
         InkForkNode([
           InkChoiceNode(
@@ -5451,10 +5008,7 @@ final takeSarnToBleedsInk = InkAst([
               }),
             ],
           ),
-          InkChoiceNode(
-            command: r""" “Thank you.” """.trim(),
-            consequence: [],
-          ),
+          InkChoiceNode(command: r""" “Thank you.” """.trim(), consequence: []),
         ]),
       ],
     ),
@@ -5506,27 +5060,20 @@ class SarnRescueInk extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "sarn_rescue_ink_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "sarn_rescue_ink_ink"),
+    );
     return '${a.name} successfully performs SarnRescueInk';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -5552,12 +5099,7 @@ class SarnRescueInk extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -5598,27 +5140,20 @@ class TakeSarnToBleeds extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "take_sarn_to_bleeds_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "take_sarn_to_bleeds_ink"),
+    );
     return '${a.name} successfully performs TakeSarnToBleeds';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -5644,12 +5179,7 @@ class TakeSarnToBleeds extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -5673,8 +5203,12 @@ final Approach elevator28FromElevator12 = Approach(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       '${weSubstitutionCapitalized} climb up using an ancient rusty ladder.\n',
       isRaw: true,
@@ -5740,18 +5274,14 @@ final Room elevator28 = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   positionX: 32,
   positionY: 42,
   mapName: 'Elevator Shaft Entrance on 28th Floor',
-  hint:
-      'The metal doors on the side of the dark vertical shaft are half-open here, letting some light in.',
+  hint: 'The metal doors on the side of the dark vertical shaft are half-open here, letting some light in.',
 );
 final Approach godsLairFromElevator28 = Approach(
   'elevator_28',
@@ -5773,10 +5303,7 @@ class KarlExamineStar extends RoamingAction {
   static final KarlExamineStar singleton = KarlExamineStar();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Star decoration',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Star decoration', 'Examine'];
 
   @override
   bool isApplicable(
@@ -5796,10 +5323,7 @@ class KarlExamineStar extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -5819,10 +5343,7 @@ class KarlExamineStar extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -5848,12 +5369,7 @@ class KarlExamineStar extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -5874,10 +5390,7 @@ class KarlTakeStar extends RoamingAction {
   static final KarlTakeStar singleton = KarlTakeStar();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Artifact Star',
-        'Take',
-      ];
+  List<String> get commandPathTemplate => ['Artifact Star', 'Take'];
 
   @override
   bool isApplicable(
@@ -5897,29 +5410,20 @@ class KarlTakeStar extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'I take the star.\n\n',
-      isRaw: true,
-    );
+    s.add('I take the star.\n\n', isRaw: true);
     c.giveNewItemToPlayer(lairOfGodStar);
 
     return '${a.name} successfully performs KarlTakeStar';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -5945,12 +5449,7 @@ class KarlTakeStar extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -5983,10 +5482,7 @@ final Room godsLair = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateGodsLairFight,
   null,
@@ -5995,10 +5491,8 @@ final Room godsLair = Room(
   positionY: 42,
   mapName: 'God\'s Lair',
   firstMapName: 'Guard Room',
-  hint:
-      'A temple to the ancients, overtaken by the orcs some time ago. For the orcs, the space serves as a pen for a huge creature, Karl.',
-  firstHint:
-      'An antechamber to a much bigger room, with a guard post and a huge, reinforced gate. At least two orcs are on guard.',
+  hint: 'A temple to the ancients, overtaken by the orcs some time ago. For the orcs, the space serves as a pen for a huge creature, Karl.',
+  firstHint: 'An antechamber to a much bigger room, with a guard post and a huge, reinforced gate. At least two orcs are on guard.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -6031,25 +5525,17 @@ final Room godsLairAfterNecromancy = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'gods_lair',
-  prerequisite: Prerequisite(
-    727361369,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evKarlKilledViaNecromancy);
-    },
-  ),
+  prerequisite: Prerequisite(727361369, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evKarlKilledViaNecromancy);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -6060,18 +5546,18 @@ final Room godsLairAfterNecromancy = Room(
       'The room is dominated by the giant\'s carcass and its open belly. The hawkman\'s head is lying nearby, still within the puddle of the giant\'s blood, and the bodies of the two orcs sprawl on opposing sides of the room.\n\nThe gate is open. On it, there is a small star decoration.\n\n',
       isRaw: true,
     );
-    assert(false,
-        "This should not happen: necromancy on the taheen cannot be performed after already visiting gods_lair.");
+    assert(
+      false,
+      "This should not happen: necromancy on the taheen cannot be performed after already visiting gods_lair.",
+    );
   },
   isIdle: true,
   positionX: 35,
   positionY: 42,
   mapName: 'God\'s Lair',
   firstMapName: 'Guard Room',
-  hint:
-      'A temple to the ancients, overtaken by the orcs some time ago. For the orcs, the space serves as a pen for a huge creature, Karl.',
-  firstHint:
-      'An antechamber to a much bigger room, with a guard post and a huge, reinforced gate. At least two orcs are on guard.',
+  hint: 'A temple to the ancients, overtaken by the orcs some time ago. For the orcs, the space serves as a pen for a huge creature, Karl.',
+  firstHint: 'An antechamber to a much bigger room, with a guard post and a huge, reinforced gate. At least two orcs are on guard.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -6085,18 +5571,15 @@ final Room godsLairAfterNecromancy = Room(
     c.markHappened(evKarlGuardsKilled);
   },
 );
-final Approach junctionFromBarracks = Approach(
-  'barracks',
-  'junction',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
+final Approach junctionFromBarracks = Approach('barracks', 'junction', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
 final Approach junctionFromCockroachFarm = Approach(
   'cockroach_farm',
   'junction',
@@ -6121,18 +5604,15 @@ final Approach junctionFromElevator28 = Approach(
     final Storyline s = c.outputStoryline;
   },
 );
-final Approach junctionFromReservoir = Approach(
-  'reservoir',
-  'junction',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
+final Approach junctionFromReservoir = Approach('reservoir', 'junction', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
 final Approach junctionFromSmithy = Approach(
   'smithy',
   'junction',
@@ -6160,8 +5640,12 @@ final Room junction = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     final weSubstitution = getWeOrI(a, sim, originalWorld, capitalized: false);
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       'This place is a traffic hub. Squads of orcs travel in every conceivable direction. Some are climbing rickety ladders upwards or downwards, others walk loudly across unkempt rooms. There are many paths through here, and many hiding spots.\n\n',
       isRaw: true,
@@ -6220,10 +5704,7 @@ final Room junction = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -6232,21 +5713,17 @@ final Room junction = Room(
   mapName: 'Traffic Hub on 26th Floor',
   firstMapName: 'Increased Foot Traffic',
   hint: 'An area of increased foot traffic in the heart of the orcs’ outpost.',
-  firstHint:
-      'In this direction, footsteps and orc voices are more frequent. But the area is also dark and full of debris. It won’t be hard to hide.',
+  firstHint: 'In this direction, footsteps and orc voices are more frequent. But the area is also dark and full of debris. It won’t be hard to hide.',
 );
-final Approach reservoirFromJunction = Approach(
-  'junction',
-  'reservoir',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-  },
-);
+final Approach reservoirFromJunction = Approach('junction', 'reservoir', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+});
 final Approach reservoirFromTrainingGrounds = Approach(
   'training_grounds',
   'reservoir',
@@ -6266,8 +5743,12 @@ final reservoirFollowFootprintsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       '${weSubstitutionCapitalized} use the same ledge as the creature and follow the muddy footprints. After leaving the reservoir area, the footprints beeline to a tight crawl space out of sight. The creature must be as unwelcome among the orcs as any human.\n',
       isRaw: true,
@@ -6442,10 +5923,7 @@ class ReservoirDamExamine extends RoamingAction {
   static final ReservoirDamExamine singleton = ReservoirDamExamine();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Dam',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Dam', 'Examine'];
 
   @override
   bool isApplicable(
@@ -6462,10 +5940,7 @@ class ReservoirDamExamine extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -6479,10 +5954,7 @@ class ReservoirDamExamine extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -6508,12 +5980,7 @@ class ReservoirDamExamine extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -6535,10 +6002,10 @@ class ReservoirDamWheelLeft extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Wheel',
-        'Turn',
-        'Counter-clockwise',
-      ];
+    'Wheel',
+    'Turn',
+    'Counter-clockwise',
+  ];
 
   @override
   bool isApplicable(
@@ -6559,10 +6026,7 @@ class ReservoirDamWheelLeft extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -6577,23 +6041,25 @@ class ReservoirDamWheelLeft extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       '${weSubstitutionCapitalized} lean on the wheel and push as hard as possible to the left, but it does not budge.\n',
       isRaw: true,
     );
     w.pushSituation(
-        ReservoirDamWheelLeftRescueSituation.initialized(w.randomInt()));
+      ReservoirDamWheelLeftRescueSituation.initialized(w.randomInt()),
+    );
     return '${a.name} fails to perform ReservoirDamWheelLeft';
   }
 
@@ -6614,12 +6080,7 @@ class ReservoirDamWheelLeft extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -6634,14 +6095,15 @@ class ReservoirDamWheelLeft extends RoamingAction {
 }
 
 abstract class ReservoirDamWheelLeftRescueSituation extends Object
-    with
-        SituationBaseBehavior
+    with SituationBaseBehavior
     implements
-        Built<ReservoirDamWheelLeftRescueSituation,
-            ReservoirDamWheelLeftRescueSituationBuilder> {
-  factory ReservoirDamWheelLeftRescueSituation(
-      [void Function(ReservoirDamWheelLeftRescueSituationBuilder)
-          updates]) = _$ReservoirDamWheelLeftRescueSituation;
+        Built<
+          ReservoirDamWheelLeftRescueSituation,
+          ReservoirDamWheelLeftRescueSituationBuilder
+        > {
+  factory ReservoirDamWheelLeftRescueSituation([
+    void Function(ReservoirDamWheelLeftRescueSituationBuilder) updates,
+  ]) = _$ReservoirDamWheelLeftRescueSituation;
 
   factory ReservoirDamWheelLeftRescueSituation.initialized(int id) {
     return ReservoirDamWheelLeftRescueSituation((b) {
@@ -6661,10 +6123,7 @@ abstract class ReservoirDamWheelLeftRescueSituation extends Object
       SimpleAction(
         'reservoir_dam_wheel_left_rescue',
         'Try harder',
-        (
-          ActionContext c,
-          self,
-        ) {
+        (ActionContext c, self) {
           final WorldState originalWorld = c.world;
           final Simulation sim = c.simulation;
           final Actor a = c.actor;
@@ -6680,32 +6139,27 @@ abstract class ReservoirDamWheelLeftRescueSituation extends Object
           return 'ReservoirDamWheelLeftRescueSituation resolved with rescue/continuation (Try harder)';
         },
         'I still have some stamina left in me.',
-        isApplicableClosure: (
-          ApplicabilityContext c,
-          Actor a,
-          Simulation sim,
-          WorldState w,
-          self,
-        ) {
-          return a.stamina > 0;
-        },
+        isApplicableClosure:
+            (
+              ApplicabilityContext c,
+              Actor a,
+              Simulation sim,
+              WorldState w,
+              self,
+            ) {
+              return a.stamina > 0;
+            },
       ),
       SimpleAction(
         'reservoir_dam_wheel_left_continuation_of_failure',
         'Give up',
-        (
-          ActionContext c,
-          self,
-        ) {
+        (ActionContext c, self) {
           final WorldState originalWorld = c.world;
           final Simulation sim = c.simulation;
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'I shrug and let off the wheel.',
-            isRaw: true,
-          );
+          s.add('I shrug and let off the wheel.', isRaw: true);
           w.popSituation(c);
           return 'ReservoirDamWheelLeftRescueSituation resolved with rescue/continuation (Give up)';
         },
@@ -6725,31 +6179,22 @@ abstract class ReservoirDamWheelLeftRescueSituation extends Object
 
   @override
   Situation elapseTurn() => rebuild((b) {
-        return b..turn = b.turn! + 1;
-      });
+    return b..turn = b.turn! + 1;
+  });
 
   @override
-  ActorTurn getNextTurn(
-    Simulation sim,
-    WorldState w,
-  ) {
+  ActorTurn getNextTurn(Simulation sim, WorldState w) {
     if (turn != 0) return ActorTurn.never;
     var player = w.actors.singleWhere((a) => a.isPlayer);
-    return ActorTurn(
-      player,
-      w.time,
-    );
+    return ActorTurn(player, w.time);
   }
 
   @override
-  Iterable<Actor> getActors(
-    Simulation sim,
-    WorldState w,
-  ) {
+  Iterable<Actor> getActors(Simulation sim, WorldState w) {
     return [
       w.actors.singleWhere((Actor a) {
         return a.isPlayer;
-      })
+      }),
     ];
   }
 }
@@ -6761,11 +6206,7 @@ class ReservoirDamWheelRight extends RoamingAction {
   static final ReservoirDamWheelRight singleton = ReservoirDamWheelRight();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Wheel',
-        'Turn',
-        'Clockwise',
-      ];
+  List<String> get commandPathTemplate => ['Wheel', 'Turn', 'Clockwise'];
 
   @override
   bool isApplicable(
@@ -6787,10 +6228,7 @@ class ReservoirDamWheelRight extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -6804,23 +6242,25 @@ class ReservoirDamWheelRight extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       '${weSubstitutionCapitalized} lean on the wheel and push as hard as possible to the right, but it does not budge.\n',
       isRaw: true,
     );
     w.pushSituation(
-        ReservoirDamWheelRightRescueSituation.initialized(w.randomInt()));
+      ReservoirDamWheelRightRescueSituation.initialized(w.randomInt()),
+    );
     return '${a.name} fails to perform ReservoirDamWheelRight';
   }
 
@@ -6841,12 +6281,7 @@ class ReservoirDamWheelRight extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -6861,14 +6296,15 @@ class ReservoirDamWheelRight extends RoamingAction {
 }
 
 abstract class ReservoirDamWheelRightRescueSituation extends Object
-    with
-        SituationBaseBehavior
+    with SituationBaseBehavior
     implements
-        Built<ReservoirDamWheelRightRescueSituation,
-            ReservoirDamWheelRightRescueSituationBuilder> {
-  factory ReservoirDamWheelRightRescueSituation(
-      [void Function(ReservoirDamWheelRightRescueSituationBuilder)
-          updates]) = _$ReservoirDamWheelRightRescueSituation;
+        Built<
+          ReservoirDamWheelRightRescueSituation,
+          ReservoirDamWheelRightRescueSituationBuilder
+        > {
+  factory ReservoirDamWheelRightRescueSituation([
+    void Function(ReservoirDamWheelRightRescueSituationBuilder) updates,
+  ]) = _$ReservoirDamWheelRightRescueSituation;
 
   factory ReservoirDamWheelRightRescueSituation.initialized(int id) {
     return ReservoirDamWheelRightRescueSituation((b) {
@@ -6888,10 +6324,7 @@ abstract class ReservoirDamWheelRightRescueSituation extends Object
       SimpleAction(
         'reservoir_dam_wheel_right_rescue',
         'Try harder',
-        (
-          ActionContext c,
-          self,
-        ) {
+        (ActionContext c, self) {
           final WorldState originalWorld = c.world;
           final Simulation sim = c.simulation;
           final Actor a = c.actor;
@@ -6907,32 +6340,27 @@ abstract class ReservoirDamWheelRightRescueSituation extends Object
           return 'ReservoirDamWheelRightRescueSituation resolved with rescue/continuation (Try harder)';
         },
         'I still have some stamina left in me.',
-        isApplicableClosure: (
-          ApplicabilityContext c,
-          Actor a,
-          Simulation sim,
-          WorldState w,
-          self,
-        ) {
-          return a.stamina > 0;
-        },
+        isApplicableClosure:
+            (
+              ApplicabilityContext c,
+              Actor a,
+              Simulation sim,
+              WorldState w,
+              self,
+            ) {
+              return a.stamina > 0;
+            },
       ),
       SimpleAction(
         'reservoir_dam_wheel_right_continuation_of_failure',
         'Give up',
-        (
-          ActionContext c,
-          self,
-        ) {
+        (ActionContext c, self) {
           final WorldState originalWorld = c.world;
           final Simulation sim = c.simulation;
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'I shrug and let off the wheel.',
-            isRaw: true,
-          );
+          s.add('I shrug and let off the wheel.', isRaw: true);
           w.popSituation(c);
           return 'ReservoirDamWheelRightRescueSituation resolved with rescue/continuation (Give up)';
         },
@@ -6952,31 +6380,22 @@ abstract class ReservoirDamWheelRightRescueSituation extends Object
 
   @override
   Situation elapseTurn() => rebuild((b) {
-        return b..turn = b.turn! + 1;
-      });
+    return b..turn = b.turn! + 1;
+  });
 
   @override
-  ActorTurn getNextTurn(
-    Simulation sim,
-    WorldState w,
-  ) {
+  ActorTurn getNextTurn(Simulation sim, WorldState w) {
     if (turn != 0) return ActorTurn.never;
     var player = w.actors.singleWhere((a) => a.isPlayer);
-    return ActorTurn(
-      player,
-      w.time,
-    );
+    return ActorTurn(player, w.time);
   }
 
   @override
-  Iterable<Actor> getActors(
-    Simulation sim,
-    WorldState w,
-  ) {
+  Iterable<Actor> getActors(Simulation sim, WorldState w) {
     return [
       w.actors.singleWhere((Actor a) {
         return a.isPlayer;
-      })
+      }),
     ];
   }
 }
@@ -6989,10 +6408,7 @@ class ReservoirFollowFootprints extends RoamingAction {
       ReservoirFollowFootprints();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Footprints',
-        'Follow',
-      ];
+  List<String> get commandPathTemplate => ['Footprints', 'Follow'];
 
   @override
   bool isApplicable(
@@ -7012,27 +6428,23 @@ class ReservoirFollowFootprints extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "reservoir_follow_footprints_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "reservoir_follow_footprints_ink",
+      ),
+    );
     return '${a.name} successfully performs ReservoirFollowFootprints';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -7058,12 +6470,7 @@ class ReservoirFollowFootprints extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -7084,10 +6491,7 @@ class ReservoirWaterExamine extends RoamingAction {
   static final ReservoirWaterExamine singleton = ReservoirWaterExamine();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Water',
-        'Observe',
-      ];
+  List<String> get commandPathTemplate => ['Water', 'Observe'];
 
   @override
   bool isApplicable(
@@ -7107,27 +6511,20 @@ class ReservoirWaterExamine extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "reservoir_water_examine_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "reservoir_water_examine_ink"),
+    );
     return '${a.name} successfully performs ReservoirWaterExamine';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -7153,12 +6550,7 @@ class ReservoirWaterExamine extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -7191,10 +6583,7 @@ final Room reservoir = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -7204,8 +6593,7 @@ final Room reservoir = Room(
   mapName: 'Reservoir',
   firstMapName: 'Damp Place',
   hint: 'A large, filthy pool in the middle of the building.',
-  firstHint:
-      'Corridors around this place smell of stale water. A faint splashing can be heard.',
+  firstHint: 'Corridors around this place smell of stale water. A faint splashing can be heard.',
 );
 final Room reservoirAfterOpenDam = Room(
   'reservoir_after_open_dam',
@@ -7226,25 +6614,17 @@ final Room reservoirAfterOpenDam = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'reservoir',
-  prerequisite: Prerequisite(
-    364228247,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evOpenedDam);
-    },
-  ),
+  prerequisite: Prerequisite(364228247, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evOpenedDam);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -7262,8 +6642,7 @@ final Room reservoirAfterOpenDam = Room(
   mapName: 'Reservoir',
   firstMapName: 'Damp Place',
   hint: 'A large, filthy pool in the middle of the building.',
-  firstHint:
-      'Corridors around this place smell of stale water. A faint splashing can be heard.',
+  firstHint: 'Corridors around this place smell of stale water. A faint splashing can be heard.',
 );
 final Approach cockroachFarmFromJunction = Approach(
   'junction',
@@ -7308,10 +6687,7 @@ final cockroachCakeTakeInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'I put the cake in my tunic.\n',
-      isRaw: true,
-    );
+    s.add('I put the cake in my tunic.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -7331,10 +6707,7 @@ class CockroachCakeTake extends RoamingAction {
   static final CockroachCakeTake singleton = CockroachCakeTake();
 
   @override
-  List<String> get commandPathTemplate => [
-        'A disk on the ground',
-        'Pick up',
-      ];
+  List<String> get commandPathTemplate => ['A disk on the ground', 'Pick up'];
 
   @override
   bool isApplicable(
@@ -7354,27 +6727,20 @@ class CockroachCakeTake extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "cockroach_cake_take_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "cockroach_cake_take_ink"),
+    );
     return '${a.name} successfully performs CockroachCakeTake';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -7400,12 +6766,7 @@ class CockroachCakeTake extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -7439,10 +6800,7 @@ final Room cockroachFarm = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -7451,8 +6809,7 @@ final Room cockroachFarm = Room(
   mapName: 'Cockroach Farm',
   firstMapName: 'Smell of Rot',
   hint: 'The main source of food for the orcs.',
-  firstHint:
-      'The closer I am to this area, the more I can smell rotten food and flesh. No voices, though, and no footsteps.',
+  firstHint: 'The closer I am to this area, the more I can smell rotten food and flesh. No voices, though, and no footsteps.',
 );
 final Room cockroachFarmAfterOpenDam = Room(
   'cockroach_farm_after_open_dam',
@@ -7473,25 +6830,17 @@ final Room cockroachFarmAfterOpenDam = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'cockroach_farm',
-  prerequisite: Prerequisite(
-    743707558,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evOpenedDam);
-    },
-  ),
+  prerequisite: Prerequisite(743707558, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evOpenedDam);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -7508,8 +6857,7 @@ final Room cockroachFarmAfterOpenDam = Room(
   mapName: 'Cockroach Farm',
   firstMapName: 'Smell of Rot',
   hint: 'The main source of food for the orcs.',
-  firstHint:
-      'The closer I am to this area, the more I can smell rotten food and flesh. No voices, though, and no footsteps.',
+  firstHint: 'The closer I am to this area, the more I can smell rotten food and flesh. No voices, though, and no footsteps.',
 );
 final Approach trainingGroundsFromBattlefield = Approach(
   'battlefield',
@@ -7561,10 +6909,7 @@ final Room trainingGrounds = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -7595,35 +6940,24 @@ final Room trainingGroundsAfterDamOpened = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'training_grounds',
-  prerequisite: Prerequisite(
-    254551937,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evOpenedDam);
-    },
-  ),
+  prerequisite: Prerequisite(254551937, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evOpenedDam);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The training grounds are dripping wet.\n',
-      isRaw: true,
-    );
+    s.add('The training grounds are dripping wet.\n', isRaw: true);
   },
   positionX: 23,
   positionY: 51,
@@ -7632,24 +6966,26 @@ final Room trainingGroundsAfterDamOpened = Room(
   hint: 'A small army of orcs, goblins and kobolds, all training for war.',
   firstHint: 'Loud grunts and clashes of steel. Orc laughter.',
 );
-final Approach battlefieldFromKnightsHqMain = Approach(
-  'knights_hq_main',
-  'battlefield',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
-    s.add(
-      '${weSubstitutionCapitalized} climb up the stairs from the Knights’ Headquarters to the sixteenth floor.\n',
-      isRaw: true,
-    );
-  },
-);
+final Approach
+battlefieldFromKnightsHqMain = Approach('knights_hq_main', 'battlefield', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+  final weSubstitutionCapitalized = getWeOrI(
+    a,
+    sim,
+    originalWorld,
+    capitalized: true,
+  );
+  s.add(
+    '${weSubstitutionCapitalized} climb up the stairs from the Knights’ Headquarters to the sixteenth floor.\n',
+    isRaw: true,
+  );
+});
 final Approach battlefieldFromTrainingGrounds = Approach(
   'training_grounds',
   'battlefield',
@@ -7685,10 +7021,7 @@ final Room battlefield = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateBattlefieldFight,
   null,
@@ -7697,16 +7030,19 @@ final Room battlefield = Room(
   mapName: 'Battlefield Floor',
   firstMapName: 'Sixteenth Floor',
   hint: 'The sixteenth floor, devoid of walls.',
-  firstHint:
-      'The frontier between the humans at the bottom and the orcs at the top. Currently held and guarded by the orcs.',
+  firstHint: 'The frontier between the humans at the bottom and the orcs at the top. Currently held and guarded by the orcs.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       'The fight is over. ${weSubstitutionCapitalized} stand in the middle of this large room and I finally understand what that strange smell is. It is old, dried blood.\n\nThere are no old corpses here, but there must have been many. This was a battlefield. The orcs must have moved the bodies elsewhere, or maybe they just tossed them through the windows. The blood, though, they did not clear. And so death is here, filling the room, like steam fills a room after a hot bath.\n\nA glorious battle this was, I\'m sure. It became an enormous scab.\n\nWhatever the reason for this cleared space had been in the ancient times, I can imagine how the Knights preferred it for battle when they still had the numbers. There is no way to go past it, and the plan is so open you can conceivably use archers, and formations.\n\nSearching through the orc\'s possessions, I find a loaf of stale bread.\n\n',
       isRaw: true,
@@ -7741,18 +7077,19 @@ final Room oracleMain = Room(
     );
     if (w.actionHasBeenPerformed("talk_to_oracle_greetings")) {
       c.describeWorthiness(
-          who: oracle,
-          what: [
-            akxeId,
-            compassId,
-            dragonEggId,
-            lairOfGodStarId,
-            northSkullId,
-            sixtyFiverShieldId,
-            hawkmanJacketId
-          ],
-          especially: [compassId, northSkullId],
-          how: "{approvingly|with respect}");
+        who: oracle,
+        what: [
+          akxeId,
+          compassId,
+          dragonEggId,
+          lairOfGodStarId,
+          northSkullId,
+          sixtyFiverShieldId,
+          hawkmanJacketId,
+        ],
+        especially: [compassId, northSkullId],
+        how: "{approvingly|with respect}",
+      );
     }
   },
   (ActionContext c) {
@@ -7763,18 +7100,19 @@ final Room oracleMain = Room(
     final Storyline s = c.outputStoryline;
     if (w.actionHasBeenPerformed("talk_to_oracle_greetings")) {
       c.describeWorthiness(
-          who: oracle,
-          what: [
-            akxeId,
-            compassId,
-            dragonEggId,
-            lairOfGodStarId,
-            northSkullId,
-            sixtyFiverShieldId,
-            hawkmanJacketId
-          ],
-          especially: [compassId, northSkullId],
-          how: "{approvingly|with respect}");
+        who: oracle,
+        what: [
+          akxeId,
+          compassId,
+          dragonEggId,
+          lairOfGodStarId,
+          northSkullId,
+          sixtyFiverShieldId,
+          hawkmanJacketId,
+        ],
+        especially: [compassId, northSkullId],
+        how: "{approvingly|with respect}",
+      );
     }
   },
   null,
@@ -7897,10 +7235,7 @@ final askOracleAboutKeepInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '“Death,” says Corax.\n',
-            isRaw: true,
-          );
+          s.add('“Death,” says Corax.\n', isRaw: true);
         }),
         InkParagraphNode((c) => c.outputStoryline.addParagraph()),
         InkParagraphNode((ActionContext c) {
@@ -7912,10 +7247,7 @@ final askOracleAboutKeepInk = InkAst([
           final ifBlock_6bd25f800 = c.hasHappened(evKilledHope)
               ? '''”News travels fast in the Pyramid,” Oracle smiles. “We know you were able to kill '''
               : '''”The nobility that ruled from the Keep are all dead, that’s true,” Oracle says. “But that doesn’t make the Keep safe. One of the dead is still walking: ''';
-          s.add(
-            '${ifBlock_6bd25f800}\n',
-            isRaw: true,
-          );
+          s.add('${ifBlock_6bd25f800}\n', isRaw: true);
         }),
       ],
     ),
@@ -7926,10 +7258,7 @@ final askOracleAboutKeepInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'Lady Hope.”\n',
-      isRaw: true,
-    );
+    s.add('Lady Hope.”\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -8347,10 +7676,7 @@ final talkToOracleEarthquakesInk = InkAst([
         ]),
       ],
     ),
-    InkChoiceNode(
-      command: r""" "Tell me." """.trim(),
-      consequence: [],
-    ),
+    InkChoiceNode(command: r""" "Tell me." """.trim(), consequence: []),
   ]),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -8480,10 +7806,7 @@ final talkToOracleGreetingsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '“No I don’t,” Corax says.\n',
-            isRaw: true,
-          );
+          s.add('“No I don’t,” Corax says.\n', isRaw: true);
         }),
         InkParagraphNode((c) => c.outputStoryline.addParagraph()),
         InkParagraphNode((ActionContext c) {
@@ -8492,10 +7815,7 @@ final talkToOracleGreetingsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'Oracle smiles nervously.\n',
-            isRaw: true,
-          );
+          s.add('Oracle smiles nervously.\n', isRaw: true);
         }),
       ],
     ),
@@ -8596,10 +7916,7 @@ final talkToOracleOrcsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Murdered," Corax says helpfully.\n',
-            isRaw: true,
-          );
+          s.add('"Murdered," Corax says helpfully.\n', isRaw: true);
         }),
         InkParagraphNode((c) => c.outputStoryline.addParagraph()),
         InkParagraphNode((ActionContext c) {
@@ -8624,10 +7941,7 @@ final talkToOracleOrcsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Oh, I was finished," she says. "Well.\n',
-            isRaw: true,
-          );
+          s.add('"Oh, I was finished," she says. "Well.\n', isRaw: true);
         }),
       ],
     ),
@@ -8673,10 +7987,7 @@ final talkToOracleQuake1Ink = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '"Ah yes, these happen quite often."\n',
-      isRaw: true,
-    );
+    s.add('"Ah yes, these happen quite often."\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -8734,10 +8045,7 @@ final talkToOracleSixtyFiverInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Of _course,"_ Corax says.\n',
-            isRaw: true,
-          );
+          s.add('"Of _course,"_ Corax says.\n', isRaw: true);
         }),
       ],
     ),
@@ -8777,10 +8085,10 @@ class AskOracleAboutKeep extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Oracle',
-        'Talk',
-        '"What can you tell me about the Keep?"',
-      ];
+    'Oracle',
+    'Talk',
+    '"What can you tell me about the Keep?"',
+  ];
 
   @override
   bool isApplicable(
@@ -8801,27 +8109,20 @@ class AskOracleAboutKeep extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "ask_oracle_about_keep_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "ask_oracle_about_keep_ink"),
+    );
     return '${a.name} successfully performs AskOracleAboutKeep';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -8847,12 +8148,7 @@ class AskOracleAboutKeep extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -8874,10 +8170,10 @@ class AskOracleAboutKeepGate extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Oracle',
-        'Talk',
-        '"Can you help me open the Keep?"',
-      ];
+    'Oracle',
+    'Talk',
+    '"Can you help me open the Keep?"',
+  ];
 
   @override
   bool isApplicable(
@@ -8899,10 +8195,7 @@ class AskOracleAboutKeepGate extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -8919,10 +8212,7 @@ class AskOracleAboutKeepGate extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -8948,12 +8238,7 @@ class AskOracleAboutKeepGate extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -8975,10 +8260,10 @@ class OracleGiveNorthSkull extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Inventory',
-        'North Skull',
-        'Give to Oracle',
-      ];
+    'Inventory',
+    'North Skull',
+    'Give to Oracle',
+  ];
 
   @override
   bool isApplicable(
@@ -9000,27 +8285,20 @@ class OracleGiveNorthSkull extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "oracle_give_north_skull_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "oracle_give_north_skull_ink"),
+    );
     return '${a.name} successfully performs OracleGiveNorthSkull';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -9046,12 +8324,7 @@ class OracleGiveNorthSkull extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -9073,10 +8346,10 @@ class TalkToOracleDeathless extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Oracle',
-        'Talk',
-        '"Who are the Deathless?"',
-      ];
+    'Oracle',
+    'Talk',
+    '"Who are the Deathless?"',
+  ];
 
   @override
   bool isApplicable(
@@ -9098,27 +8371,20 @@ class TalkToOracleDeathless extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_oracle_deathless_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_oracle_deathless_ink"),
+    );
     return '${a.name} successfully performs TalkToOracleDeathless';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -9144,12 +8410,7 @@ class TalkToOracleDeathless extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -9171,10 +8432,10 @@ class TalkToOracleDoghead extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Oracle',
-        'Talk',
-        '"Tell me about Doghead."',
-      ];
+    'Oracle',
+    'Talk',
+    '"Tell me about Doghead."',
+  ];
 
   @override
   bool isApplicable(
@@ -9196,27 +8457,20 @@ class TalkToOracleDoghead extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_oracle_doghead_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_oracle_doghead_ink"),
+    );
     return '${a.name} successfully performs TalkToOracleDoghead';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -9242,12 +8496,7 @@ class TalkToOracleDoghead extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -9269,10 +8518,10 @@ class TalkToOracleDragonEgg extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Oracle',
-        'Talk',
-        '"What can you tell me about the Dragon Egg?"',
-      ];
+    'Oracle',
+    'Talk',
+    '"What can you tell me about the Dragon Egg?"',
+  ];
 
   @override
   bool isApplicable(
@@ -9295,27 +8544,20 @@ class TalkToOracleDragonEgg extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_oracle_dragon_egg_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_oracle_dragon_egg_ink"),
+    );
     return '${a.name} successfully performs TalkToOracleDragonEgg';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -9341,12 +8583,7 @@ class TalkToOracleDragonEgg extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -9368,10 +8605,10 @@ class TalkToOracleEarthquakes extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Oracle',
-        'Talk',
-        '"What can you tell me about the earthquakes here?"',
-      ];
+    'Oracle',
+    'Talk',
+    '"What can you tell me about the earthquakes here?"',
+  ];
 
   @override
   bool isApplicable(
@@ -9393,27 +8630,20 @@ class TalkToOracleEarthquakes extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_oracle_earthquakes_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_oracle_earthquakes_ink"),
+    );
     return '${a.name} successfully performs TalkToOracleEarthquakes';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -9439,12 +8669,7 @@ class TalkToOracleEarthquakes extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -9465,11 +8690,7 @@ class TalkToOracleGreetings extends RoamingAction {
   static final TalkToOracleGreetings singleton = TalkToOracleGreetings();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Woman',
-        'Talk',
-        '"Greetings."',
-      ];
+  List<String> get commandPathTemplate => ['Woman', 'Talk', '"Greetings."'];
 
   @override
   bool isApplicable(
@@ -9489,27 +8710,20 @@ class TalkToOracleGreetings extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_oracle_greetings_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_oracle_greetings_ink"),
+    );
     return '${a.name} successfully performs TalkToOracleGreetings';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -9535,12 +8749,7 @@ class TalkToOracleGreetings extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -9562,10 +8771,10 @@ class TalkToOracleOrcs extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Oracle',
-        'Talk',
-        '"Tell me about the orcs."',
-      ];
+    'Oracle',
+    'Talk',
+    '"Tell me about the orcs."',
+  ];
 
   @override
   bool isApplicable(
@@ -9588,27 +8797,20 @@ class TalkToOracleOrcs extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_oracle_orcs_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_oracle_orcs_ink"),
+    );
     return '${a.name} successfully performs TalkToOracleOrcs';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -9634,12 +8836,7 @@ class TalkToOracleOrcs extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -9661,10 +8858,10 @@ class TalkToOracleQuake1 extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Oracle',
-        'Talk',
-        '"Was that an earthquake?"',
-      ];
+    'Oracle',
+    'Talk',
+    '"Was that an earthquake?"',
+  ];
 
   @override
   bool isApplicable(
@@ -9687,27 +8884,20 @@ class TalkToOracleQuake1 extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_oracle_quake_1_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_oracle_quake_1_ink"),
+    );
     return '${a.name} successfully performs TalkToOracleQuake1';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -9733,12 +8923,7 @@ class TalkToOracleQuake1 extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -9760,10 +8945,10 @@ class TalkToOracleSixtyFiver extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Oracle',
-        'Talk',
-        '"What\'s the significance of ‘65’?"',
-      ];
+    'Oracle',
+    'Talk',
+    '"What\'s the significance of ‘65’?"',
+  ];
 
   @override
   bool isApplicable(
@@ -9786,27 +8971,20 @@ class TalkToOracleSixtyFiver extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_oracle_sixty_fiver_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_oracle_sixty_fiver_ink"),
+    );
     return '${a.name} successfully performs TalkToOracleSixtyFiver';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -9832,12 +9010,7 @@ class TalkToOracleSixtyFiver extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -9872,16 +9045,17 @@ final oracleAppleExamineInk = InkAst([
     final Storyline s = c.outputStoryline;
     final ifBlock_1fb640d51 =
         w.actionHasBeenPerformed("talk_to_oracle_greetings")
-            ? '''Oracle'''
-            : '''the woman''';
+        ? '''Oracle'''
+        : '''the woman''';
     final ifBlock_77cb64ee3 = c.playerHasWoodenFoot
         ? ''', glancing at the wooden stump I have for a foot'''
         : '''''';
     final ifBlock_4264b4dfa = c.playerHasBurntFace
         ? ''', glancing at the burnt side of my face'''
         : '''''';
-    final ifBlock_29b04974c =
-        c.playerHasAsthma ? ''' while I have a little coughing fit''' : '''''';
+    final ifBlock_29b04974c = c.playerHasAsthma
+        ? ''' while I have a little coughing fit'''
+        : '''''';
     s.add(
       '"You can have it if you want," ${ifBlock_1fb640d51} says${ifBlock_77cb64ee3}${ifBlock_4264b4dfa}${ifBlock_29b04974c}. "You need it more than I do."\n',
       isRaw: true,
@@ -9930,10 +9104,7 @@ class OracleAppleExamine extends RoamingAction {
   static final OracleAppleExamine singleton = OracleAppleExamine();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Red apple',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Red apple', 'Examine'];
 
   @override
   bool isApplicable(
@@ -9953,27 +9124,20 @@ class OracleAppleExamine extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "oracle_apple_examine_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "oracle_apple_examine_ink"),
+    );
     return '${a.name} successfully performs OracleAppleExamine';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -9999,12 +9163,7 @@ class OracleAppleExamine extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -10025,10 +9184,7 @@ class OracleAppleTake extends RoamingAction {
   static final OracleAppleTake singleton = OracleAppleTake();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Red apple',
-        'Take',
-      ];
+  List<String> get commandPathTemplate => ['Red apple', 'Take'];
 
   @override
   bool isApplicable(
@@ -10049,29 +9205,20 @@ class OracleAppleTake extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'It feels strangely heavy in my palm.\n\n',
-      isRaw: true,
-    );
+    s.add('It feels strangely heavy in my palm.\n\n', isRaw: true);
     c.giveNewItemToPlayer(oracleApple);
 
     return '${a.name} successfully performs OracleAppleTake';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -10097,12 +9244,7 @@ class OracleAppleTake extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -10135,25 +9277,17 @@ final Room oracleAfterOrcOffensive = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'oracle_main',
-  prerequisite: Prerequisite(
-    584629209,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evOrcOffensive);
-    },
-  ),
+  prerequisite: Prerequisite(584629209, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evOrcOffensive);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -10228,18 +9362,14 @@ final Room jungleEntrance = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   positionX: 20,
   positionY: 68,
   mapName: 'Jungle',
-  hint:
-      'This is where the interior of the Pyramid opens into a large crater, covered in vegetation.',
+  hint: 'This is where the interior of the Pyramid opens into a large crater, covered in vegetation.',
 );
 final Room jungleEntranceMuddyFootprints = Room(
   'jungle_entrance_muddy_footprints',
@@ -10260,25 +9390,17 @@ final Room jungleEntranceMuddyFootprints = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'jungle_entrance',
-  prerequisite: Prerequisite(
-    330398558,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evOpenedDam);
-    },
-  ),
+  prerequisite: Prerequisite(330398558, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evOpenedDam);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -10293,8 +9415,7 @@ final Room jungleEntranceMuddyFootprints = Room(
   positionX: 20,
   positionY: 68,
   mapName: 'Jungle',
-  hint:
-      'This is where the interior of the Pyramid opens into a large crater, covered in vegetation.',
+  hint: 'This is where the interior of the Pyramid opens into a large crater, covered in vegetation.',
 );
 final Approach deathlessVillageFromDragonEggRoom = Approach(
   'dragon_egg_room',
@@ -10330,10 +9451,10 @@ class GiveLairOfGodStarToDeathless extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Inventory',
-        'Artifact Star',
-        'Give to the Deathless',
-      ];
+    'Inventory',
+    'Artifact Star',
+    'Give to the Deathless',
+  ];
 
   @override
   bool isApplicable(
@@ -10353,10 +9474,7 @@ class GiveLairOfGodStarToDeathless extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -10383,10 +9501,7 @@ class GiveLairOfGodStarToDeathless extends RoamingAction {
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            ' Argo stands before me.\n',
-            isRaw: true,
-          );
+          s.add(' Argo stands before me.\n', isRaw: true);
         },
       ),
       Rule(
@@ -10424,10 +9539,7 @@ class GiveLairOfGodStarToDeathless extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -10453,12 +9565,7 @@ class GiveLairOfGodStarToDeathless extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -10487,15 +9594,17 @@ final Room deathlessVillage = Room(
     c.learn(DeathlessFacts.sawDeathless);
 
     c.describeWorthiness(
-        who: cultists,
-        what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
-        especially: [lairOfGodStarId, hawkmanJacketId],
-        how: "{approvingly|with respect}");
+      who: cultists,
+      what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
+      especially: [lairOfGodStarId, hawkmanJacketId],
+      how: "{approvingly|with respect}",
+    );
 
     if (c.hasItem(lairOfGodStarId)) {
       s.add(
-          """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
-          isRaw: true);
+        """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
+        isRaw: true,
+      );
     }
   },
   (ActionContext c) {
@@ -10505,15 +9614,17 @@ final Room deathlessVillage = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: cultists,
-        what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
-        especially: [lairOfGodStarId, hawkmanJacketId],
-        how: "{approvingly|with respect}");
+      who: cultists,
+      what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
+      especially: [lairOfGodStarId, hawkmanJacketId],
+      how: "{approvingly|with respect}",
+    );
 
     if (c.hasItem(lairOfGodStarId)) {
       s.add(
-          """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
-          isRaw: true);
+        """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
+        isRaw: true,
+      );
     }
 
     c.increaseSanityFromPeople();
@@ -10524,10 +9635,8 @@ final Room deathlessVillage = Room(
   positionY: 64,
   mapName: 'Village of the Deathless',
   firstMapName: 'Village in the Jungle',
-  hint:
-      'A village of cultists positioned on a ledge of the Pyramid overlooking the jungle.',
-  firstHint:
-      'I can see some buildings through the canopy of leaves. The buildings are placed on a ledge of the Pyramid overlooking the crater.',
+  hint: 'A village of cultists positioned on a ledge of the Pyramid overlooking the jungle.',
+  firstHint: 'I can see some buildings through the canopy of leaves. The buildings are placed on a ledge of the Pyramid overlooking the crater.',
 );
 final Approach dragonEggRoomFromDeathlessVillage = Approach(
   'deathless_village',
@@ -10643,10 +9752,7 @@ final dragonEggExamineInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"From what we understand,\n',
-            isRaw: true,
-          );
+          s.add('"From what we understand,\n', isRaw: true);
         }),
       ],
     ),
@@ -10777,10 +9883,7 @@ class DragonEggExamine extends RoamingAction {
   static final DragonEggExamine singleton = DragonEggExamine();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Dragon Egg',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Dragon Egg', 'Examine'];
 
   @override
   bool isApplicable(
@@ -10797,27 +9900,20 @@ class DragonEggExamine extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "dragon_egg_examine_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "dragon_egg_examine_ink"),
+    );
     return '${a.name} successfully performs DragonEggExamine';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -10843,12 +9939,7 @@ class DragonEggExamine extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -10869,11 +9960,7 @@ class DragonEggUse extends RoamingAction {
   static final DragonEggUse singleton = DragonEggUse();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Inventory',
-        'Dragon Egg',
-        'use',
-      ];
+  List<String> get commandPathTemplate => ['Inventory', 'Dragon Egg', 'use'];
 
   @override
   bool isApplicable(
@@ -10893,10 +9980,7 @@ class DragonEggUse extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -10913,10 +9997,7 @@ class DragonEggUse extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -10942,12 +10023,7 @@ class DragonEggUse extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -10983,10 +10059,7 @@ final Room dragonEggRoom = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -11075,10 +10148,7 @@ final pondHelicopterExamineInk = InkAst([
         }),
       ],
     ),
-    InkChoiceNode(
-      command: r""" Leave it be """.trim(),
-      consequence: [],
-    ),
+    InkChoiceNode(command: r""" Leave it be """.trim(), consequence: []),
   ]),
 ]);
 
@@ -11089,10 +10159,7 @@ class AttackLizardNearPond extends RoamingAction {
   static final AttackLizardNearPond singleton = AttackLizardNearPond();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Lizardman',
-        'Attack',
-      ];
+  List<String> get commandPathTemplate => ['Lizardman', 'Attack'];
 
   @override
   bool isApplicable(
@@ -11112,10 +10179,7 @@ class AttackLizardNearPond extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -11127,10 +10191,7 @@ class AttackLizardNearPond extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -11156,12 +10217,7 @@ class AttackLizardNearPond extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -11182,10 +10238,7 @@ class PondHelicopterExamine extends RoamingAction {
   static final PondHelicopterExamine singleton = PondHelicopterExamine();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Object',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Object', 'Examine'];
 
   @override
   bool isApplicable(
@@ -11202,27 +10255,20 @@ class PondHelicopterExamine extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "pond_helicopter_examine_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "pond_helicopter_examine_ink"),
+    );
     return '${a.name} successfully performs PondHelicopterExamine';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -11248,12 +10294,7 @@ class PondHelicopterExamine extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -11275,8 +10316,12 @@ final Room pond = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       '${weSubstitutionCapitalized} follow a narrow path through the foliage, smelling the crispness of pine needles and the smell of fresh, cold air. The path leads toward a clearing with a pond. A strange, big, ancient object is suspended above the pond, held above the ground by twisted iron beams.\n',
       isRaw: true,
@@ -11288,10 +10333,7 @@ final Room pond = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -11308,8 +10350,12 @@ final Room pondWithLizardman = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       '${weSubstitutionCapitalized} follow a narrow path through the foliage, smelling the crispness of pine needles and the smell of fresh, cold air. The path leads toward a clearing with a pond. A strange, big, ancient object is suspended above the pond, held above the ground by twisted iron beams.\n\nOn one side of the pond, in plain sight but outside my immediate reach, a lizardman.\n\n![Illustration of a lizardman with a spear.](lizardman.png)\n\nHe watches me, motionless, holding a flat trident in front of him.\n',
       isRaw: true,
@@ -11321,25 +10367,17 @@ final Room pondWithLizardman = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'pond',
-  prerequisite: Prerequisite(
-    984337484,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evOpenedDam);
-    },
-  ),
+  prerequisite: Prerequisite(984337484, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evOpenedDam);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -11382,8 +10420,12 @@ final Room pondLizardRock = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       '${weSubstitutionCapitalized} circle the pond and climb on a concrete platform that appears to be the lizardman\'s new base. I notice a half-eaten human leg lying on the ground here.\n\nThe lizardman watches me approach and readies his shield. He motions with his trident at my weapon.\n\n"Fffood should not fight," he says. I remember my struggles with eating a local delicacy — the squirming sannakji octopus of Oak Land — and I must agree with the lizardman. Food should not fight. Then again, I don\'t consider myself food.\n',
       isRaw: true,
@@ -11395,18 +10437,14 @@ final Room pondLizardRock = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateLizardmanFight,
   null,
   positionX: 13,
   positionY: 72,
   mapName: 'Lizardman\'s Rock',
-  hint:
-      'A concrete platform near the pond that serves as the lizardman\'s new base.',
+  hint: 'A concrete platform near the pond that serves as the lizardman\'s new base.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -11524,10 +10562,7 @@ final argoAskDeathlessInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'Do you know what we worship?"\n',
-      isRaw: true,
-    );
+    s.add('Do you know what we worship?"\n', isRaw: true);
   }),
   InkForkNode([
     InkChoiceNode(
@@ -11798,16 +10833,13 @@ final argoAskDragonEggInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'Argo nods.\n',
-            isRaw: true,
-          );
+          s.add('Argo nods.\n', isRaw: true);
         }),
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" "It's a weapon, though. Don't you want to use it?" """.trim(),
+      command: r""" "It's a weapon, though. Don't you want to use it?" """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -11913,10 +10945,7 @@ final argoGreetInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'She nods. "And what is\n',
-            isRaw: true,
-          );
+          s.add('She nods. "And what is\n', isRaw: true);
         }),
       ],
     ),
@@ -11943,10 +10972,7 @@ final argoGreetInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'your name?"\n',
-      isRaw: true,
-    );
+    s.add('your name?"\n', isRaw: true);
   }),
   InkForkNode([
     InkChoiceNode(
@@ -11958,10 +10984,7 @@ final argoGreetInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Well met, Aren."\n',
-            isRaw: true,
-          );
+          s.add('"Well met, Aren."\n', isRaw: true);
         }),
       ],
     ),
@@ -11975,10 +10998,7 @@ final argoGreetInk = InkAst([
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
           final ifBlock_69ff6b352 = c.playerIsMale ? '''sir''' : '''lady''';
-          s.add(
-            'She smiles. "Well met, ${ifBlock_69ff6b352}."\n',
-            isRaw: true,
-          );
+          s.add('She smiles. "Well met, ${ifBlock_69ff6b352}."\n', isRaw: true);
         }),
       ],
     ),
@@ -11993,10 +11013,7 @@ final argoGreetInk = InkAst([
     final ifBlock_121bab35a = c.hasItem(lairOfGodStarId)
         ? '''She points at the Artifact Star. "Did you bring us the holy item?"'''
         : '''''';
-    s.add(
-      '${ifBlock_121bab35a}\n',
-      isRaw: true,
-    );
+    s.add('${ifBlock_121bab35a}\n', isRaw: true);
   }),
 ]);
 
@@ -12008,10 +11025,10 @@ class ArgoAskDeathless extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Argo',
-        'Talk',
-        '“Who are the Deathless?”',
-      ];
+    'Argo',
+    'Talk',
+    '“Who are the Deathless?”',
+  ];
 
   @override
   bool isApplicable(
@@ -12031,27 +11048,20 @@ class ArgoAskDeathless extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "argo_ask_deathless_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "argo_ask_deathless_ink"),
+    );
     return '${a.name} successfully performs ArgoAskDeathless';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -12077,12 +11087,7 @@ class ArgoAskDeathless extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -12104,10 +11109,10 @@ class ArgoAskDragonEgg extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Argo',
-        'Talk',
-        '“You have the Dragon Egg?”',
-      ];
+    'Argo',
+    'Talk',
+    '“You have the Dragon Egg?”',
+  ];
 
   @override
   bool isApplicable(
@@ -12129,27 +11134,20 @@ class ArgoAskDragonEgg extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "argo_ask_dragon_egg_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "argo_ask_dragon_egg_ink"),
+    );
     return '${a.name} successfully performs ArgoAskDragonEgg';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -12175,12 +11173,7 @@ class ArgoAskDragonEgg extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -12202,10 +11195,10 @@ class ArgoAskQuake1 extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Argo',
-        'Talk',
-        '“Was that an earthquake?”',
-      ];
+    'Argo',
+    'Talk',
+    '“Was that an earthquake?”',
+  ];
 
   @override
   bool isApplicable(
@@ -12227,27 +11220,20 @@ class ArgoAskQuake1 extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "argo_ask_quake_1_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "argo_ask_quake_1_ink"),
+    );
     return '${a.name} successfully performs ArgoAskQuake1';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -12273,12 +11259,7 @@ class ArgoAskQuake1 extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -12299,11 +11280,7 @@ class ArgoGreet extends RoamingAction {
   static final ArgoGreet singleton = ArgoGreet();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Child',
-        'Talk',
-        '“Greetings!”',
-      ];
+  List<String> get commandPathTemplate => ['Child', 'Talk', '“Greetings!”'];
 
   @override
   bool isApplicable(
@@ -12320,27 +11297,18 @@ class ArgoGreet extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "argo_greet_ink",
-    ));
+    w.pushSituation(InkSituation.initialized(w.randomInt(), "argo_greet_ink"));
     return '${a.name} successfully performs ArgoGreet';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -12366,12 +11334,7 @@ class ArgoGreet extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -12398,15 +11361,17 @@ final Room deathlessVillageOrcOffensive = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: cultists,
-        what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
-        especially: [lairOfGodStarId, hawkmanJacketId],
-        how: "{approvingly|with respect}");
+      who: cultists,
+      what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
+      especially: [lairOfGodStarId, hawkmanJacketId],
+      how: "{approvingly|with respect}",
+    );
 
     if (c.hasItem(lairOfGodStarId)) {
       s.add(
-          """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
-          isRaw: true);
+        """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
+        isRaw: true,
+      );
     }
 
     c.increaseSanityFromPeople();
@@ -12418,15 +11383,17 @@ final Room deathlessVillageOrcOffensive = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: cultists,
-        what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
-        especially: [lairOfGodStarId, hawkmanJacketId],
-        how: "{approvingly|with respect}");
+      who: cultists,
+      what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
+      especially: [lairOfGodStarId, hawkmanJacketId],
+      how: "{approvingly|with respect}",
+    );
 
     if (c.hasItem(lairOfGodStarId)) {
       s.add(
-          """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
-          isRaw: true);
+        """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
+        isRaw: true,
+      );
     }
 
     c.increaseSanityFromPeople();
@@ -12434,17 +11401,12 @@ final Room deathlessVillageOrcOffensive = Room(
   null,
   null,
   parent: 'deathless_village',
-  prerequisite: Prerequisite(
-    218483559,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evOrcOffensive) && !c.hasHappened(evQuake3);
-    },
-  ),
+  prerequisite: Prerequisite(218483559, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evOrcOffensive) && !c.hasHappened(evQuake3);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -12456,15 +11418,17 @@ final Room deathlessVillageOrcOffensive = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: cultists,
-        what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
-        especially: [lairOfGodStarId, hawkmanJacketId],
-        how: "{approvingly|with respect}");
+      who: cultists,
+      what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
+      especially: [lairOfGodStarId, hawkmanJacketId],
+      how: "{approvingly|with respect}",
+    );
 
     if (c.hasItem(lairOfGodStarId)) {
       s.add(
-          """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
-          isRaw: true);
+        """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
+        isRaw: true,
+      );
     }
 
     c.increaseSanityFromPeople();
@@ -12473,10 +11437,8 @@ final Room deathlessVillageOrcOffensive = Room(
   positionY: 64,
   mapName: 'Village of the Deathless',
   firstMapName: 'Village in the Jungle',
-  hint:
-      'A village of cultists positioned on a ledge of the Pyramid overlooking the jungle.',
-  firstHint:
-      'I can see some buildings through the canopy of leaves. The buildings are placed on a ledge of the Pyramid overlooking the crater.',
+  hint: 'A village of cultists positioned on a ledge of the Pyramid overlooking the jungle.',
+  firstHint: 'I can see some buildings through the canopy of leaves. The buildings are placed on a ledge of the Pyramid overlooking the crater.',
 );
 final Room deathlessVillageQuake2 = Room(
   'deathless_village_quake2',
@@ -12491,15 +11453,17 @@ final Room deathlessVillageQuake2 = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: cultists,
-        what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
-        especially: [lairOfGodStarId, hawkmanJacketId],
-        how: "{approvingly|with respect}");
+      who: cultists,
+      what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
+      especially: [lairOfGodStarId, hawkmanJacketId],
+      how: "{approvingly|with respect}",
+    );
 
     if (c.hasItem(lairOfGodStarId)) {
       s.add(
-          """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
-          isRaw: true);
+        """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
+        isRaw: true,
+      );
     }
 
     c.increaseSanityFromPeople();
@@ -12511,15 +11475,17 @@ final Room deathlessVillageQuake2 = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: cultists,
-        what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
-        especially: [lairOfGodStarId, hawkmanJacketId],
-        how: "{approvingly|with respect}");
+      who: cultists,
+      what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
+      especially: [lairOfGodStarId, hawkmanJacketId],
+      how: "{approvingly|with respect}",
+    );
 
     if (c.hasItem(lairOfGodStarId)) {
       s.add(
-          """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
-          isRaw: true);
+        """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
+        isRaw: true,
+      );
     }
 
     c.increaseSanityFromPeople();
@@ -12527,17 +11493,12 @@ final Room deathlessVillageQuake2 = Room(
   null,
   null,
   parent: 'deathless_village',
-  prerequisite: Prerequisite(
-    272717691,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake2) && !c.hasHappened(evCaravanDeparted);
-    },
-  ),
+  prerequisite: Prerequisite(272717691, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake2) && !c.hasHappened(evCaravanDeparted);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -12549,15 +11510,17 @@ final Room deathlessVillageQuake2 = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: cultists,
-        what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
-        especially: [lairOfGodStarId, hawkmanJacketId],
-        how: "{approvingly|with respect}");
+      who: cultists,
+      what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
+      especially: [lairOfGodStarId, hawkmanJacketId],
+      how: "{approvingly|with respect}",
+    );
 
     if (c.hasItem(lairOfGodStarId)) {
       s.add(
-          """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
-          isRaw: true);
+        """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
+        isRaw: true,
+      );
     }
 
     c.increaseSanityFromPeople();
@@ -12566,10 +11529,8 @@ final Room deathlessVillageQuake2 = Room(
   positionY: 64,
   mapName: 'Village of the Deathless',
   firstMapName: 'Village in the Jungle',
-  hint:
-      'A village of cultists positioned on a ledge of the Pyramid overlooking the jungle.',
-  firstHint:
-      'I can see some buildings through the canopy of leaves. The buildings are placed on a ledge of the Pyramid overlooking the crater.',
+  hint: 'A village of cultists positioned on a ledge of the Pyramid overlooking the jungle.',
+  firstHint: 'I can see some buildings through the canopy of leaves. The buildings are placed on a ledge of the Pyramid overlooking the crater.',
 );
 final Room deathlessVillageQuake3 = Room(
   'deathless_village_quake3',
@@ -12584,15 +11545,17 @@ final Room deathlessVillageQuake3 = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: cultists,
-        what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
-        especially: [lairOfGodStarId, hawkmanJacketId],
-        how: "{approvingly|with respect}");
+      who: cultists,
+      what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
+      especially: [lairOfGodStarId, hawkmanJacketId],
+      how: "{approvingly|with respect}",
+    );
 
     if (c.hasItem(lairOfGodStarId)) {
       s.add(
-          """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
-          isRaw: true);
+        """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
+        isRaw: true,
+      );
     }
 
     c.increaseSanityFromPeople();
@@ -12604,15 +11567,17 @@ final Room deathlessVillageQuake3 = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: cultists,
-        what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
-        especially: [lairOfGodStarId, hawkmanJacketId],
-        how: "{approvingly|with respect}");
+      who: cultists,
+      what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
+      especially: [lairOfGodStarId, hawkmanJacketId],
+      how: "{approvingly|with respect}",
+    );
 
     if (c.hasItem(lairOfGodStarId)) {
       s.add(
-          """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
-          isRaw: true);
+        """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
+        isRaw: true,
+      );
     }
 
     c.increaseSanityFromPeople();
@@ -12620,17 +11585,12 @@ final Room deathlessVillageQuake3 = Room(
   null,
   null,
   parent: 'deathless_village',
-  prerequisite: Prerequisite(
-    1025683774,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake3);
-    },
-  ),
+  prerequisite: Prerequisite(1025683774, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake3);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -12642,15 +11602,17 @@ final Room deathlessVillageQuake3 = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: cultists,
-        what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
-        especially: [lairOfGodStarId, hawkmanJacketId],
-        how: "{approvingly|with respect}");
+      who: cultists,
+      what: [lairOfGodStarId, akxeId, sixtyFiverShieldId, hawkmanJacketId],
+      especially: [lairOfGodStarId, hawkmanJacketId],
+      how: "{approvingly|with respect}",
+    );
 
     if (c.hasItem(lairOfGodStarId)) {
       s.add(
-          """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
-          isRaw: true);
+        """One of the villagers points to the Artifact Star. "Did you bring us that holy item, oh noble one?" """,
+        isRaw: true,
+      );
     }
 
     c.increaseSanityFromPeople();
@@ -12659,10 +11621,8 @@ final Room deathlessVillageQuake3 = Room(
   positionY: 64,
   mapName: 'Village of the Deathless',
   firstMapName: 'Village in the Jungle',
-  hint:
-      'A village of cultists positioned on a ledge of the Pyramid overlooking the jungle.',
-  firstHint:
-      'I can see some buildings through the canopy of leaves. The buildings are placed on a ledge of the Pyramid overlooking the crater.',
+  hint: 'A village of cultists positioned on a ledge of the Pyramid overlooking the jungle.',
+  firstHint: 'I can see some buildings through the canopy of leaves. The buildings are placed on a ledge of the Pyramid overlooking the crater.',
 );
 final Approach knightsHqMainFromBattlefield = Approach(
   'battlefield',
@@ -12731,10 +11691,7 @@ final Room knightsHqMain = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -12742,8 +11699,7 @@ final Room knightsHqMain = Room(
   positionX: 37,
   positionY: 65,
   mapName: 'Knights’ Headquarters',
-  hint:
-      'This is the original center of operations of the Knights of San Francisco.',
+  hint: 'This is the original center of operations of the Knights of San Francisco.',
 );
 final talkToMiguelAboutDesertingInk = InkAst([
   InkParagraphNode((ActionContext c) {
@@ -12793,10 +11749,10 @@ class TalkToMiguelAboutDeserting extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Miguel, the guardsman',
-        'Talk',
-        '"What are you doing here?"',
-      ];
+    'Miguel, the guardsman',
+    'Talk',
+    '"What are you doing here?"',
+  ];
 
   @override
   bool isApplicable(
@@ -12818,27 +11774,23 @@ class TalkToMiguelAboutDeserting extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_miguel_about_deserting_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_miguel_about_deserting_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToMiguelAboutDeserting';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -12864,12 +11816,7 @@ class TalkToMiguelAboutDeserting extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -12892,7 +11839,8 @@ final Room knightsHqCaravanDeparture = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     throw StateError(
-        "Player should have been here, as the rule above stipulates.");
+      "Player should have been here, as the rule above stipulates.",
+    );
   },
   (ActionContext c) {
     final WorldState originalWorld = c.world;
@@ -12900,44 +11848,32 @@ final Room knightsHqCaravanDeparture = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'knights_hq_main',
-  prerequisite: Prerequisite(
-    294899248,
-    3,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evCaravanDeparted) &&
-          !c.hasHappened(evOrcOffensive) &&
-          c.playerHasVisited("knights_hq_quake2");
-    },
-  ),
+  prerequisite: Prerequisite(294899248, 3, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evCaravanDeparted) &&
+        !c.hasHappened(evOrcOffensive) &&
+        c.playerHasVisited("knights_hq_quake2");
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The circle of women and men is no longer here.\n',
-      isRaw: true,
-    );
+    s.add('The circle of women and men is no longer here.\n', isRaw: true);
   },
   isIdle: true,
   positionX: 37,
   positionY: 65,
   mapName: 'Knights’ Headquarters',
-  hint:
-      'This is the original center of operations of the Knights of San Francisco.',
+  hint: 'This is the original center of operations of the Knights of San Francisco.',
 );
 final Room knightsHqOrcOffensive = Room(
   'knights_hq_orc_offensive',
@@ -12958,25 +11894,17 @@ final Room knightsHqOrcOffensive = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'knights_hq_main',
-  prerequisite: Prerequisite(
-    879699967,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evOrcOffensive) && !c.hasHappened(evQuake3);
-    },
-  ),
+  prerequisite: Prerequisite(879699967, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evOrcOffensive) && !c.hasHappened(evQuake3);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -12992,8 +11920,7 @@ final Room knightsHqOrcOffensive = Room(
   positionX: 37,
   positionY: 65,
   mapName: 'Knights’ Headquarters',
-  hint:
-      'This is the original center of operations of the Knights of San Francisco.',
+  hint: 'This is the original center of operations of the Knights of San Francisco.',
 );
 final Room knightsHqQuake2 = Room(
   'knights_hq_quake2',
@@ -13014,25 +11941,17 @@ final Room knightsHqQuake2 = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'knights_hq_main',
-  prerequisite: Prerequisite(
-    617622573,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake2) && !c.hasHappened(evCaravanDeparted);
-    },
-  ),
+  prerequisite: Prerequisite(617622573, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake2) && !c.hasHappened(evCaravanDeparted);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -13048,8 +11967,7 @@ final Room knightsHqQuake2 = Room(
   positionX: 37,
   positionY: 65,
   mapName: 'Knights’ Headquarters',
-  hint:
-      'This is the original center of operations of the Knights of San Francisco.',
+  hint: 'This is the original center of operations of the Knights of San Francisco.',
 );
 final Room knightsHqQuake3 = Room(
   'knights_hq_quake3',
@@ -13070,61 +11988,51 @@ final Room knightsHqQuake3 = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'knights_hq_main',
-  prerequisite: Prerequisite(
-    1010227962,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake3);
-    },
-  ),
+  prerequisite: Prerequisite(1010227962, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake3);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'Silence. The Knights have left.\n',
-      isRaw: true,
-    );
+    s.add('Silence. The Knights have left.\n', isRaw: true);
   },
   isIdle: true,
   positionX: 37,
   positionY: 65,
   mapName: 'Knights’ Headquarters',
-  hint:
-      'This is the original center of operations of the Knights of San Francisco.',
+  hint: 'This is the original center of operations of the Knights of San Francisco.',
 );
-final Approach elevator12FromElevator28 = Approach(
-  'elevator_28',
-  'elevator_12',
-  '',
-  (ActionContext c) {
-    final WorldState originalWorld = c.world;
-    final Simulation sim = c.simulation;
-    final Actor a = c.actor;
-    final WorldStateBuilder w = c.outputWorld;
-    final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
-    s.add(
-      '${weSubstitutionCapitalized} climb down using an ancient rusty ladder.\n',
-      isRaw: true,
-    );
-  },
-);
+final Approach
+elevator12FromElevator28 = Approach('elevator_28', 'elevator_12', '', (
+  ActionContext c,
+) {
+  final WorldState originalWorld = c.world;
+  final Simulation sim = c.simulation;
+  final Actor a = c.actor;
+  final WorldStateBuilder w = c.outputWorld;
+  final Storyline s = c.outputStoryline;
+  final weSubstitutionCapitalized = getWeOrI(
+    a,
+    sim,
+    originalWorld,
+    capitalized: true,
+  );
+  s.add(
+    '${weSubstitutionCapitalized} climb down using an ancient rusty ladder.\n',
+    isRaw: true,
+  );
+});
 final Approach elevator12FromKnightsHqMain = Approach(
   'knights_hq_main',
   'elevator_12',
@@ -13156,10 +12064,7 @@ final Room elevator12 = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -13201,10 +12106,7 @@ final Room slopes = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -13233,25 +12135,17 @@ final Room slopesQuake1 = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'slopes',
-  prerequisite: Prerequisite(
-    867577495,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake1) && !c.hasHappened(evCaravanArrived);
-    },
-  ),
+  prerequisite: Prerequisite(867577495, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake1) && !c.hasHappened(evCaravanArrived);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -13283,14 +12177,13 @@ final talkToGreenWomanAboutSlopesDeathInk = InkAst([
   }),
   InkForkNode([
     InkChoiceNode(
-      command:
-          r""" "Was this the scream I heard, when the quake struck?" """.trim(),
+      command: r""" "Was this the scream I heard, when the quake struck?" """
+          .trim(),
       consequence: [],
     ),
     InkChoiceNode(
-      command:
-          r""" "Hard to be careful on the face of a building when a quake hits." """
-              .trim(),
+      command: r""" "Hard to be careful on the face of a building when a quake hits." """
+          .trim(),
       consequence: [],
     ),
   ]),
@@ -13301,10 +12194,7 @@ final talkToGreenWomanAboutSlopesDeathInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '"Maybe."\n',
-      isRaw: true,
-    );
+    s.add('"Maybe."\n', isRaw: true);
   }),
 ]);
 
@@ -13317,10 +12207,10 @@ class TalkToGreenWomanAboutSlopesDeath extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Green woman',
-        'Talk',
-        '"What happened here?"',
-      ];
+    'Green woman',
+    'Talk',
+    '"What happened here?"',
+  ];
 
   @override
   bool isApplicable(
@@ -13340,27 +12230,23 @@ class TalkToGreenWomanAboutSlopesDeath extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_green_woman_about_slopes_death_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_green_woman_about_slopes_death_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToGreenWomanAboutSlopesDeath';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -13386,12 +12272,7 @@ class TalkToGreenWomanAboutSlopesDeath extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -13424,25 +12305,17 @@ final Room slopesQuake2 = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
   parent: 'slopes',
-  prerequisite: Prerequisite(
-    25414194,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake2) && !c.hasHappened(evCaravanDeparted);
-    },
-  ),
+  prerequisite: Prerequisite(25414194, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake2) && !c.hasHappened(evCaravanDeparted);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -13600,10 +12473,8 @@ final Room stagingArea = Room(
   positionY: 76,
   mapName: 'The Staging Area',
   firstMapName: 'Up the Stairs',
-  hint:
-      'This is a large room without windows that the Knights of San Francisco are using as the base for their retreat.',
-  firstHint:
-      'The entrance leads directly to what the locals call the Infinite Staircase. Sound travels from a few floors above — I can hear simple commands spoken in bored voices, and loud shuffling.',
+  hint: 'This is a large room without windows that the Knights of San Francisco are using as the base for their retreat.',
+  firstHint: 'The entrance leads directly to what the locals call the Infinite Staircase. Sound travels from a few floors above — I can hear simple commands spoken in bored voices, and loud shuffling.',
 );
 final talkToHorsemanWhiteAboutOracleInk = InkAst([
   InkParagraphNode((ActionContext c) {
@@ -13649,10 +12520,7 @@ final talkToHorsemanWhiteDogheadInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Not written by me, or any other Knight.\n',
-            isRaw: true,
-          );
+          s.add('"Not written by me, or any other Knight.\n', isRaw: true);
         }),
       ],
     ),
@@ -13702,10 +12570,12 @@ final talkToHorsemanWhiteGreetingsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final ifBlock_5f310b46e =
-        c.playerHasWoodenFoot ? ''', especially at my wooden foot''' : '''''';
-    final ifBlock_7c207f126 =
-        c.playerHasBurntFace ? ''', especially at my face''' : '''''';
+    final ifBlock_5f310b46e = c.playerHasWoodenFoot
+        ? ''', especially at my wooden foot'''
+        : '''''';
+    final ifBlock_7c207f126 = c.playerHasBurntFace
+        ? ''', especially at my face'''
+        : '''''';
     s.add(
       '"Greetings. What\'s your business here?" The officer takes a second good look at me${ifBlock_5f310b46e}${ifBlock_7c207f126}. "You look far from home."\n',
       isRaw: true,
@@ -13728,16 +12598,16 @@ final talkToHorsemanWhiteGreetingsInk = InkAst([
         }),
         InkForkNode([
           InkChoiceNode(
-            command:
-                r""" "I am searching for a Sarn of Falling Rock." """.trim(),
+            command: r""" "I am searching for a Sarn of Falling Rock." """
+                .trim(),
             consequence: [],
           ),
         ]),
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" "I am looking for my brother, Sarn of Falling Rock." """.trim(),
+      command: r""" "I am looking for my brother, Sarn of Falling Rock." """
+          .trim(),
       consequence: [],
     ),
   ]),
@@ -13915,10 +12785,7 @@ final talkToHorsemanWhiteGreetingsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"The orcs, of course."\n',
-            isRaw: true,
-          );
+          s.add('"The orcs, of course."\n', isRaw: true);
         }),
       ],
     ),
@@ -13986,10 +12853,7 @@ final talkToHorsemanWhiteGreetingsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Okay."\n',
-            isRaw: true,
-          );
+          s.add('"Okay."\n', isRaw: true);
         }),
       ],
     ),
@@ -14062,10 +12926,10 @@ class TalkToHorsemanWhiteAboutDevling extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Horseman White',
-        'Talk',
-        '“Any advice for someone delving in the Pyramid?”',
-      ];
+    'Horseman White',
+    'Talk',
+    '“Any advice for someone delving in the Pyramid?”',
+  ];
 
   @override
   bool isApplicable(
@@ -14085,27 +12949,18 @@ class TalkToHorsemanWhiteAboutDevling extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '"No."\n',
-      isRaw: true,
-    );
+    s.add('"No."\n', isRaw: true);
     return '${a.name} successfully performs TalkToHorsemanWhiteAboutDevling';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -14131,12 +12986,7 @@ class TalkToHorsemanWhiteAboutDevling extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -14159,10 +13009,10 @@ class TalkToHorsemanWhiteAboutOracle extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Horseman White',
-        'Talk',
-        '“Who is Oracle?”',
-      ];
+    'Horseman White',
+    'Talk',
+    '“Who is Oracle?”',
+  ];
 
   @override
   bool isApplicable(
@@ -14184,27 +13034,23 @@ class TalkToHorsemanWhiteAboutOracle extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_horseman_white_about_oracle_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_horseman_white_about_oracle_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToHorsemanWhiteAboutOracle';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -14230,12 +13076,7 @@ class TalkToHorsemanWhiteAboutOracle extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -14258,10 +13099,10 @@ class TalkToHorsemanWhiteDoghead extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Horseman White',
-        'Talk',
-        '"Who is Doghead?"',
-      ];
+    'Horseman White',
+    'Talk',
+    '"Who is Doghead?"',
+  ];
 
   @override
   bool isApplicable(
@@ -14282,27 +13123,23 @@ class TalkToHorsemanWhiteDoghead extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_horseman_white_doghead_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_horseman_white_doghead_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToHorsemanWhiteDoghead';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -14328,12 +13165,7 @@ class TalkToHorsemanWhiteDoghead extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -14355,11 +13187,7 @@ class TalkToHorsemanWhiteGreetings extends RoamingAction {
       TalkToHorsemanWhiteGreetings();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Officer',
-        'Talk',
-        '"Greetings."',
-      ];
+  List<String> get commandPathTemplate => ['Officer', 'Talk', '"Greetings."'];
 
   @override
   bool isApplicable(
@@ -14379,27 +13207,23 @@ class TalkToHorsemanWhiteGreetings extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_horseman_white_greetings_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_horseman_white_greetings_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToHorsemanWhiteGreetings';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -14425,12 +13249,7 @@ class TalkToHorsemanWhiteGreetings extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -14453,10 +13272,10 @@ class TalkToHorsemanWhiteQuake1 extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Horseman White',
-        'Talk',
-        '"Was that an earthquake?"',
-      ];
+    'Horseman White',
+    'Talk',
+    '"Was that an earthquake?"',
+  ];
 
   @override
   bool isApplicable(
@@ -14478,27 +13297,23 @@ class TalkToHorsemanWhiteQuake1 extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_horseman_white_quake_1_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_horseman_white_quake_1_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToHorsemanWhiteQuake1';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -14524,12 +13339,7 @@ class TalkToHorsemanWhiteQuake1 extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -14552,10 +13362,10 @@ class TalkToHorsemanWhiteRetreat extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Horseman White',
-        'Talk',
-        '"What are you retreating from?"',
-      ];
+    'Horseman White',
+    'Talk',
+    '"What are you retreating from?"',
+  ];
 
   @override
   bool isApplicable(
@@ -14576,27 +13386,23 @@ class TalkToHorsemanWhiteRetreat extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_horseman_white_retreat_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_horseman_white_retreat_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToHorsemanWhiteRetreat';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -14622,12 +13428,7 @@ class TalkToHorsemanWhiteRetreat extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -14665,17 +13466,12 @@ final Room stagingAreaQuake1 = Room(
   null,
   null,
   parent: 'staging_area',
-  prerequisite: Prerequisite(
-    291483367,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake1) && !c.hasHappened(evCaravanArrived);
-    },
-  ),
+  prerequisite: Prerequisite(291483367, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake1) && !c.hasHappened(evCaravanArrived);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -14692,10 +13488,8 @@ final Room stagingAreaQuake1 = Room(
   positionY: 76,
   mapName: 'The Staging Area',
   firstMapName: 'Up the Stairs',
-  hint:
-      'This is a large room without windows that the Knights of San Francisco are using as the base for their retreat.',
-  firstHint:
-      'The entrance leads directly to what the locals call the Infinite Staircase. Sound travels from a few floors above — I can hear simple commands spoken in bored voices, and loud shuffling.',
+  hint: 'This is a large room without windows that the Knights of San Francisco are using as the base for their retreat.',
+  firstHint: 'The entrance leads directly to what the locals call the Infinite Staircase. Sound travels from a few floors above — I can hear simple commands spoken in bored voices, and loud shuffling.',
 );
 final Room stagingAreaQuake2 = Room(
   'staging_area_quake2',
@@ -14721,17 +13515,12 @@ final Room stagingAreaQuake2 = Room(
   null,
   null,
   parent: 'staging_area',
-  prerequisite: Prerequisite(
-    600200113,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake2) && !c.hasHappened(evCaravanDeparted);
-    },
-  ),
+  prerequisite: Prerequisite(600200113, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake2) && !c.hasHappened(evCaravanDeparted);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -14748,10 +13537,8 @@ final Room stagingAreaQuake2 = Room(
   positionY: 76,
   mapName: 'The Staging Area',
   firstMapName: 'Up the Stairs',
-  hint:
-      'This is a large room without windows that the Knights of San Francisco are using as the base for their retreat.',
-  firstHint:
-      'The entrance leads directly to what the locals call the Infinite Staircase. Sound travels from a few floors above — I can hear simple commands spoken in bored voices, and loud shuffling.',
+  hint: 'This is a large room without windows that the Knights of San Francisco are using as the base for their retreat.',
+  firstHint: 'The entrance leads directly to what the locals call the Infinite Staircase. Sound travels from a few floors above — I can hear simple commands spoken in bored voices, and loud shuffling.',
 );
 final Approach farmersVillageFromSlopes = Approach(
   'slopes',
@@ -14790,18 +13577,19 @@ final Room farmersVillage = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: farmers,
-        what: [
-          akxeId,
-          dragonEggId,
-          katanaId,
-          lairOfGodStarId,
-          sixtyFiverShieldId,
-          sixtyFiverSwordId,
-          hawkmanJacketId
-        ],
-        especially: [katanaId],
-        how: "{approvingly|with respect}");
+      who: farmers,
+      what: [
+        akxeId,
+        dragonEggId,
+        katanaId,
+        lairOfGodStarId,
+        sixtyFiverShieldId,
+        sixtyFiverSwordId,
+        hawkmanJacketId,
+      ],
+      especially: [katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
@@ -14812,18 +13600,19 @@ final Room farmersVillage = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: farmers,
-        what: [
-          akxeId,
-          dragonEggId,
-          katanaId,
-          lairOfGodStarId,
-          sixtyFiverShieldId,
-          sixtyFiverSwordId,
-          hawkmanJacketId
-        ],
-        especially: [katanaId],
-        how: "{approvingly|with respect}");
+      who: farmers,
+      what: [
+        akxeId,
+        dragonEggId,
+        katanaId,
+        lairOfGodStarId,
+        sixtyFiverShieldId,
+        sixtyFiverSwordId,
+        hawkmanJacketId,
+      ],
+      especially: [katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
@@ -14834,10 +13623,8 @@ final Room farmersVillage = Room(
   positionY: 78,
   mapName: 'Farmers\' Village',
   firstMapName: 'Settled Area',
-  hint:
-      'A settlement of people who farm the vines that grow on the outside of the Pyramid.',
-  firstHint:
-      'From the outside, this part of the Pyramid is covered with vines, and there are clear signs of settlement in the windows.',
+  hint: 'A settlement of people who farm the vines that grow on the outside of the Pyramid.',
+  firstHint: 'From the outside, this part of the Pyramid is covered with vines, and there are clear signs of settlement in the windows.',
 );
 final talkToAdaAboutDelvingInk = InkAst([
   InkParagraphNode((ActionContext c) {
@@ -15177,10 +13964,7 @@ final talkToAdaDogheadFigureInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'Ada nods.\n',
-            isRaw: true,
-          );
+          s.add('Ada nods.\n', isRaw: true);
         }),
       ],
     ),
@@ -15200,10 +13984,7 @@ final talkToAdaGreetingsInk = InkAst([
     );
   }),
   InkForkNode([
-    InkChoiceNode(
-      command: r""" "Aren." """.trim(),
-      consequence: [],
-    ),
+    InkChoiceNode(command: r""" "Aren." """.trim(), consequence: []),
   ]),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -15212,10 +13993,7 @@ final talkToAdaGreetingsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '"Good to meet you, Aren. My name is Ada."\n',
-      isRaw: true,
-    );
+    s.add('"Good to meet you, Aren. My name is Ada."\n', isRaw: true);
   }),
 ]);
 final talkToAdaQuake1Ink = InkAst([
@@ -15296,10 +14074,10 @@ class TalkToAdaAboutDelving extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Ada',
-        'Talk',
-        '"Any advice for someone delving in the Pyramid?"',
-      ];
+    'Ada',
+    'Talk',
+    '"Any advice for someone delving in the Pyramid?"',
+  ];
 
   @override
   bool isApplicable(
@@ -15319,27 +14097,20 @@ class TalkToAdaAboutDelving extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_ada_about_delving_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_ada_about_delving_ink"),
+    );
     return '${a.name} successfully performs TalkToAdaAboutDelving';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -15365,12 +14136,7 @@ class TalkToAdaAboutDelving extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -15392,10 +14158,10 @@ class TalkToAdaAboutDragonEgg extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Ada',
-        'Talk',
-        '"What do you know about the Dragon Egg?"',
-      ];
+    'Ada',
+    'Talk',
+    '"What do you know about the Dragon Egg?"',
+  ];
 
   @override
   bool isApplicable(
@@ -15416,27 +14182,23 @@ class TalkToAdaAboutDragonEgg extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_ada_about_dragon_egg_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_ada_about_dragon_egg_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToAdaAboutDragonEgg';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -15462,12 +14224,7 @@ class TalkToAdaAboutDragonEgg extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -15488,11 +14245,7 @@ class TalkToAdaAboutOracle extends RoamingAction {
   static final TalkToAdaAboutOracle singleton = TalkToAdaAboutOracle();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Ada',
-        'Talk',
-        '"Who\'s Oracle?"',
-      ];
+  List<String> get commandPathTemplate => ['Ada', 'Talk', '"Who\'s Oracle?"'];
 
   @override
   bool isApplicable(
@@ -15515,27 +14268,20 @@ class TalkToAdaAboutOracle extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_ada_about_oracle_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_ada_about_oracle_ink"),
+    );
     return '${a.name} successfully performs TalkToAdaAboutOracle';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -15561,12 +14307,7 @@ class TalkToAdaAboutOracle extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -15588,10 +14329,10 @@ class TalkToAdaBigO extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Ada',
-        'Talk',
-        '"Do you know anything about Big O?"',
-      ];
+    'Ada',
+    'Talk',
+    '"Do you know anything about Big O?"',
+  ];
 
   @override
   bool isApplicable(
@@ -15612,27 +14353,20 @@ class TalkToAdaBigO extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_ada_big_o_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_ada_big_o_ink"),
+    );
     return '${a.name} successfully performs TalkToAdaBigO';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -15658,12 +14392,7 @@ class TalkToAdaBigO extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -15685,10 +14414,10 @@ class TalkToAdaDogheadFigure extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Ada',
-        'Talk',
-        '"What\'s that dog-headed figure?"',
-      ];
+    'Ada',
+    'Talk',
+    '"What\'s that dog-headed figure?"',
+  ];
 
   @override
   bool isApplicable(
@@ -15708,27 +14437,20 @@ class TalkToAdaDogheadFigure extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_ada_doghead_figure_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_ada_doghead_figure_ink"),
+    );
     return '${a.name} successfully performs TalkToAdaDogheadFigure';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -15754,12 +14476,7 @@ class TalkToAdaDogheadFigure extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -15780,11 +14497,7 @@ class TalkToAdaGreetings extends RoamingAction {
   static final TalkToAdaGreetings singleton = TalkToAdaGreetings();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Old woman',
-        'Talk',
-        '"Greetings."',
-      ];
+  List<String> get commandPathTemplate => ['Old woman', 'Talk', '"Greetings."'];
 
   @override
   bool isApplicable(
@@ -15801,27 +14514,20 @@ class TalkToAdaGreetings extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_ada_greetings_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_ada_greetings_ink"),
+    );
     return '${a.name} successfully performs TalkToAdaGreetings';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -15847,12 +14553,7 @@ class TalkToAdaGreetings extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -15874,10 +14575,10 @@ class TalkToAdaQuake1 extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Ada',
-        'Talk',
-        '"Was that an earthquake?"',
-      ];
+    'Ada',
+    'Talk',
+    '"Was that an earthquake?"',
+  ];
 
   @override
   bool isApplicable(
@@ -15899,27 +14600,20 @@ class TalkToAdaQuake1 extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_ada_quake_1_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_ada_quake_1_ink"),
+    );
     return '${a.name} successfully performs TalkToAdaQuake1';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -15945,12 +14639,7 @@ class TalkToAdaQuake1 extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -15977,18 +14666,19 @@ final Room farmersVillageQuake1 = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: farmers,
-        what: [
-          akxeId,
-          dragonEggId,
-          katanaId,
-          lairOfGodStarId,
-          sixtyFiverShieldId,
-          sixtyFiverSwordId,
-          hawkmanJacketId
-        ],
-        especially: [katanaId],
-        how: "{approvingly|with respect}");
+      who: farmers,
+      what: [
+        akxeId,
+        dragonEggId,
+        katanaId,
+        lairOfGodStarId,
+        sixtyFiverShieldId,
+        sixtyFiverSwordId,
+        hawkmanJacketId,
+      ],
+      especially: [katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
@@ -15999,35 +14689,31 @@ final Room farmersVillageQuake1 = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: farmers,
-        what: [
-          akxeId,
-          dragonEggId,
-          katanaId,
-          lairOfGodStarId,
-          sixtyFiverShieldId,
-          sixtyFiverSwordId,
-          hawkmanJacketId
-        ],
-        especially: [katanaId],
-        how: "{approvingly|with respect}");
+      who: farmers,
+      what: [
+        akxeId,
+        dragonEggId,
+        katanaId,
+        lairOfGodStarId,
+        sixtyFiverShieldId,
+        sixtyFiverSwordId,
+        hawkmanJacketId,
+      ],
+      especially: [katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
   null,
   null,
   parent: 'farmers_village',
-  prerequisite: Prerequisite(
-    829538554,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake1) && !c.hasHappened(evCaravanArrived);
-    },
-  ),
+  prerequisite: Prerequisite(829538554, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake1) && !c.hasHappened(evCaravanArrived);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -16039,18 +14725,19 @@ final Room farmersVillageQuake1 = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: farmers,
-        what: [
-          akxeId,
-          dragonEggId,
-          katanaId,
-          lairOfGodStarId,
-          sixtyFiverShieldId,
-          sixtyFiverSwordId,
-          hawkmanJacketId
-        ],
-        especially: [katanaId],
-        how: "{approvingly|with respect}");
+      who: farmers,
+      what: [
+        akxeId,
+        dragonEggId,
+        katanaId,
+        lairOfGodStarId,
+        sixtyFiverShieldId,
+        sixtyFiverSwordId,
+        hawkmanJacketId,
+      ],
+      especially: [katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
@@ -16059,10 +14746,8 @@ final Room farmersVillageQuake1 = Room(
   positionY: 78,
   mapName: 'Farmers\' Village',
   firstMapName: 'Settled Area',
-  hint:
-      'A settlement of people who farm the vines that grow on the outside of the Pyramid.',
-  firstHint:
-      'From the outside, this part of the Pyramid is covered with vines, and there are clear signs of settlement in the windows.',
+  hint: 'A settlement of people who farm the vines that grow on the outside of the Pyramid.',
+  firstHint: 'From the outside, this part of the Pyramid is covered with vines, and there are clear signs of settlement in the windows.',
 );
 final talkToAdaAfterQuake2Ink = InkAst([
   InkParagraphNode((ActionContext c) {
@@ -16100,10 +14785,10 @@ class TalkToAdaAfterQuake2 extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Ada',
-        'Talk',
-        '"How are people coping?"',
-      ];
+    'Ada',
+    'Talk',
+    '"How are people coping?"',
+  ];
 
   @override
   bool isApplicable(
@@ -16124,27 +14809,20 @@ class TalkToAdaAfterQuake2 extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_ada_after_quake_2_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_ada_after_quake_2_ink"),
+    );
     return '${a.name} successfully performs TalkToAdaAfterQuake2';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -16170,12 +14848,7 @@ class TalkToAdaAfterQuake2 extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -16202,18 +14875,19 @@ final Room farmersVillageQuake2 = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: farmers,
-        what: [
-          akxeId,
-          dragonEggId,
-          katanaId,
-          lairOfGodStarId,
-          sixtyFiverShieldId,
-          sixtyFiverSwordId,
-          hawkmanJacketId
-        ],
-        especially: [katanaId],
-        how: "{approvingly|with respect}");
+      who: farmers,
+      what: [
+        akxeId,
+        dragonEggId,
+        katanaId,
+        lairOfGodStarId,
+        sixtyFiverShieldId,
+        sixtyFiverSwordId,
+        hawkmanJacketId,
+      ],
+      especially: [katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
@@ -16224,35 +14898,31 @@ final Room farmersVillageQuake2 = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: farmers,
-        what: [
-          akxeId,
-          dragonEggId,
-          katanaId,
-          lairOfGodStarId,
-          sixtyFiverShieldId,
-          sixtyFiverSwordId,
-          hawkmanJacketId
-        ],
-        especially: [katanaId],
-        how: "{approvingly|with respect}");
+      who: farmers,
+      what: [
+        akxeId,
+        dragonEggId,
+        katanaId,
+        lairOfGodStarId,
+        sixtyFiverShieldId,
+        sixtyFiverSwordId,
+        hawkmanJacketId,
+      ],
+      especially: [katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
   null,
   null,
   parent: 'farmers_village',
-  prerequisite: Prerequisite(
-    876562067,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake2) && !c.hasHappened(evCaravanDeparted);
-    },
-  ),
+  prerequisite: Prerequisite(876562067, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake2) && !c.hasHappened(evCaravanDeparted);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -16264,18 +14934,19 @@ final Room farmersVillageQuake2 = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: farmers,
-        what: [
-          akxeId,
-          dragonEggId,
-          katanaId,
-          lairOfGodStarId,
-          sixtyFiverShieldId,
-          sixtyFiverSwordId,
-          hawkmanJacketId
-        ],
-        especially: [katanaId],
-        how: "{approvingly|with respect}");
+      who: farmers,
+      what: [
+        akxeId,
+        dragonEggId,
+        katanaId,
+        lairOfGodStarId,
+        sixtyFiverShieldId,
+        sixtyFiverSwordId,
+        hawkmanJacketId,
+      ],
+      especially: [katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
@@ -16284,10 +14955,8 @@ final Room farmersVillageQuake2 = Room(
   positionY: 78,
   mapName: 'Farmers\' Village',
   firstMapName: 'Settled Area',
-  hint:
-      'A settlement of people who farm the vines that grow on the outside of the Pyramid.',
-  firstHint:
-      'From the outside, this part of the Pyramid is covered with vines, and there are clear signs of settlement in the windows.',
+  hint: 'A settlement of people who farm the vines that grow on the outside of the Pyramid.',
+  firstHint: 'From the outside, this part of the Pyramid is covered with vines, and there are clear signs of settlement in the windows.',
 );
 final Approach keepGateFromKeepBedroom = Approach(
   'keep_bedroom',
@@ -16302,10 +14971,7 @@ final Approach keepGateFromKeepBedroom = Approach(
     final ifBlock_78dfcecc6 = !c.playerHasVisited('keep_gate')
         ? '''I open a massive door and walk through it into a corridor that looks a lot less ornamented than anything in the Keep. I turn around to behold the entrance to this aristocratic home.'''
         : '''''';
-    s.add(
-      '${ifBlock_78dfcecc6}\n',
-      isRaw: true,
-    );
+    s.add('${ifBlock_78dfcecc6}\n', isRaw: true);
   },
 );
 final Approach keepGateFromStagingArea = Approach(
@@ -16456,10 +15122,7 @@ class AttemptOpenGate extends RoamingAction {
   static final AttemptOpenGate singleton = AttemptOpenGate();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Gate',
-        'Open',
-      ];
+  List<String> get commandPathTemplate => ['Gate', 'Open'];
 
   @override
   bool isApplicable(
@@ -16481,10 +15144,7 @@ class AttemptOpenGate extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -16498,10 +15158,7 @@ class AttemptOpenGate extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -16527,12 +15184,7 @@ class AttemptOpenGate extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -16553,10 +15205,7 @@ class DestroyGateWithAxe extends RoamingAction {
   static final DestroyGateWithAxe singleton = DestroyGateWithAxe();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Gate',
-        'Destroy',
-      ];
+  List<String> get commandPathTemplate => ['Gate', 'Destroy'];
 
   @override
   bool isApplicable(
@@ -16578,10 +15227,7 @@ class DestroyGateWithAxe extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -16589,8 +15235,10 @@ class DestroyGateWithAxe extends RoamingAction {
     final Storyline s = c.outputStoryline;
     final axe = c.player.inventory.findBestWeapon(type: WeaponType.axe);
     a.report(
-        s, "<subject> chop<s> down the gate with <objectNounWithAdjective>",
-        object: axe);
+      s,
+      "<subject> chop<s> down the gate with <objectNounWithAdjective>",
+      object: axe,
+    );
 
     w.recordCustom(evKeepDestroyedGate);
 
@@ -16602,10 +15250,7 @@ class DestroyGateWithAxe extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -16631,12 +15276,7 @@ class DestroyGateWithAxe extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -16657,10 +15297,7 @@ class ExamineGate extends RoamingAction {
   static final ExamineGate singleton = ExamineGate();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Gate',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Gate', 'Examine'];
 
   @override
   bool isApplicable(
@@ -16677,10 +15314,7 @@ class ExamineGate extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -16741,10 +15375,7 @@ class ExamineGate extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -16770,12 +15401,7 @@ class ExamineGate extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -16796,10 +15422,7 @@ class OpenGateUnlock extends RoamingAction {
   static final OpenGateUnlock singleton = OpenGateUnlock();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Gate',
-        'Open',
-      ];
+  List<String> get commandPathTemplate => ['Gate', 'Open'];
 
   @override
   bool isApplicable(
@@ -16821,27 +15444,20 @@ class OpenGateUnlock extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "open_gate_unlock_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "open_gate_unlock_ink"),
+    );
     return '${a.name} successfully performs OpenGateUnlock';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -16867,12 +15483,7 @@ class OpenGateUnlock extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -16905,10 +15516,7 @@ final Room keepGate = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -16917,10 +15525,8 @@ final Room keepGate = Room(
   positionY: 81,
   mapName: 'The Keep\'s Gate',
   firstMapName: 'The Keep',
-  hint:
-      'The entrance to the abandoned aristocratic residence within the Pyramid.',
-  firstHint:
-      'This part of the Pyramid seems to have been rebuilt at some point into an aristocratic residence. This is the floor where I saw the lady with the katana.',
+  hint: 'The entrance to the abandoned aristocratic residence within the Pyramid.',
+  firstHint: 'This part of the Pyramid seems to have been rebuilt at some point into an aristocratic residence. This is the floor where I saw the lady with the katana.',
 );
 final Approach keepBedroomFromKeepDining = Approach(
   'keep_dining',
@@ -16974,10 +15580,7 @@ class ExamineFamilyPortrait extends RoamingAction {
   static final ExamineFamilyPortrait singleton = ExamineFamilyPortrait();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Family portrait',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Family portrait', 'Examine'];
 
   @override
   bool isApplicable(
@@ -16997,10 +15600,7 @@ class ExamineFamilyPortrait extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -17016,10 +15616,7 @@ class ExamineFamilyPortrait extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -17045,12 +15642,7 @@ class ExamineFamilyPortrait extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -17071,10 +15663,7 @@ class SearchBedroom extends RoamingAction {
   static final SearchBedroom singleton = SearchBedroom();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Furniture',
-        'Search',
-      ];
+  List<String> get commandPathTemplate => ['Furniture', 'Search'];
 
   @override
   bool isApplicable(
@@ -17091,10 +15680,7 @@ class SearchBedroom extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -17108,10 +15694,7 @@ class SearchBedroom extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -17137,12 +15720,7 @@ class SearchBedroom extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -17163,10 +15741,7 @@ class TakeFamilyPortrait extends RoamingAction {
   static final TakeFamilyPortrait singleton = TakeFamilyPortrait();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Family portrait',
-        'Take',
-      ];
+  List<String> get commandPathTemplate => ['Family portrait', 'Take'];
 
   @override
   bool isApplicable(
@@ -17186,10 +15761,7 @@ class TakeFamilyPortrait extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -17205,10 +15777,7 @@ class TakeFamilyPortrait extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -17234,12 +15803,7 @@ class TakeFamilyPortrait extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -17272,10 +15836,7 @@ final Room keepBedroom = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -17371,14 +15932,16 @@ final Room keepDining = Room(
     );
     if (c.hasItem(familyPortraitId)) {
       s.add(
-          'As she approaches, Lady Hope seems taken aback by the portrait I have with me. This gives me initiative. ',
-          isRaw: true);
+        'As she approaches, Lady Hope seems taken aback by the portrait I have with me. This gives me initiative. ',
+        isRaw: true,
+      );
 
       w.updateActorById(
-          ladyHopeId,
-          (b) => b
-            ..initiative = 0
-            ..dexterity = b.dexterity! ~/ 2);
+        ladyHopeId,
+        (b) => b
+          ..initiative = 0
+          ..dexterity = b.dexterity! ~/ 2,
+      );
     }
   },
   (ActionContext c) {
@@ -17387,10 +15950,7 @@ final Room keepDining = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateLadyHopeFight,
   null,
@@ -17399,10 +15959,8 @@ final Room keepDining = Room(
   positionY: 81,
   mapName: 'Dining Room',
   firstMapName: 'Dining Room',
-  hint:
-      'The place where the Lord of the Keep dined with his family. A place with a good view of the redwoods outside.',
-  firstHint:
-      'I can see a female figure silhouetted against a tall window. She is not moving, but I can feel she\'s alive, or at the very least undead. She waits.',
+  hint: 'The place where the Lord of the Keep dined with his family. A place with a good view of the redwoods outside.',
+  firstHint: 'I can see a female figure silhouetted against a tall window. She is not moving, but I can feel she\'s alive, or at the very least undead. She waits.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -17459,10 +16017,7 @@ class NorthSkullExamine extends RoamingAction {
   static final NorthSkullExamine singleton = NorthSkullExamine();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Device',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Device', 'Examine'];
 
   @override
   bool isApplicable(
@@ -17482,17 +16037,14 @@ class NorthSkullExamine extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final ifBlock_3d15c1ad0 = c.playerHasVisited("keep_servants",
-            from: "top_of_climb")
+    final ifBlock_3d15c1ad0 =
+        c.playerHasVisited("keep_servants", from: "top_of_climb")
         ? '''the narrow passage connecting this room to the elevator shaft'''
         : '''a corner of the room that, after closer inspection, hides a narrow crawl space''';
     final ifBlock_23496a9a8 = c.hasItem(compassId)
@@ -17506,10 +16058,7 @@ class NorthSkullExamine extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -17535,12 +16084,7 @@ class NorthSkullExamine extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -17561,10 +16105,7 @@ class NorthSkullTake extends RoamingAction {
   static final NorthSkullTake singleton = NorthSkullTake();
 
   @override
-  List<String> get commandPathTemplate => [
-        'North Skull',
-        'Take',
-      ];
+  List<String> get commandPathTemplate => ['North Skull', 'Take'];
 
   @override
   bool isApplicable(
@@ -17584,10 +16125,7 @@ class NorthSkullTake extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -17603,10 +16141,7 @@ class NorthSkullTake extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -17632,12 +16167,7 @@ class NorthSkullTake extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -17671,10 +16201,7 @@ final Room keepServants = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   null,
   null,
@@ -17682,8 +16209,7 @@ final Room keepServants = Room(
   positionX: 19,
   positionY: 84,
   mapName: 'Servants\' Quarters',
-  hint:
-      'The cramped rooms where the servants of the Keep\'s owner once lived and worked.',
+  hint: 'The cramped rooms where the servants of the Keep\'s owner once lived and worked.',
 );
 final Approach pyramidEntranceFromBleedsMain = Approach(
   'bleeds_main',
@@ -17728,10 +16254,7 @@ final observeKnightsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'A few paces to the right, an ancient bronze plaque.\n',
-      isRaw: true,
-    );
+    s.add('A few paces to the right, an ancient bronze plaque.\n', isRaw: true);
   }),
   InkForkNode([
     InkChoiceNode(
@@ -17755,10 +16278,7 @@ final observeKnightsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'I look back at the entrance and the Knights.\n',
-            isRaw: true,
-          );
+          s.add('I look back at the entrance and the Knights.\n', isRaw: true);
         }),
       ],
     ),
@@ -17771,10 +16291,7 @@ final observeKnightsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'I look at the Knights.\n',
-            isRaw: true,
-          );
+          s.add('I look at the Knights.\n', isRaw: true);
         }),
       ],
     ),
@@ -17814,8 +16331,8 @@ final observeKnightsInk = InkAst([
         : '''the woman''';
     final ifBlock_6d6326fdf =
         w.actionHasBeenPerformed("talk_to_miguel_greetings")
-            ? '''Miguel'''
-            : '''the man''';
+        ? '''Miguel'''
+        : '''the man''';
     s.add(
       'I see ${ifBlock_7187bc575} secretly looking at ${ifBlock_6d6326fdf}, shaking her head, smiling.\n',
       isRaw: true,
@@ -17828,10 +16345,7 @@ final observeKnightsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'Both, then. Love _and_ hate.\n',
-      isRaw: true,
-    );
+    s.add('Both, then. Love _and_ hate.\n', isRaw: true);
   }),
 ]);
 
@@ -17842,10 +16356,7 @@ class ObserveKnights extends RoamingAction {
   static final ObserveKnights singleton = ObserveKnights();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Entrance',
-        'Observe',
-      ];
+  List<String> get commandPathTemplate => ['Entrance', 'Observe'];
 
   @override
   bool isApplicable(
@@ -17865,27 +16376,20 @@ class ObserveKnights extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "observe_knights_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "observe_knights_ink"),
+    );
     return '${a.name} successfully performs ObserveKnights';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -17911,12 +16415,7 @@ class ObserveKnights extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -17954,10 +16453,11 @@ final Room pyramidEntrance = Room(
     if (c.inRoomWith(miguelId) &&
         w.actionHasBeenPerformed("talk_to_miguel_greetings")) {
       c.describeWorthiness(
-          who: w.getActorById(miguelId),
-          what: [dragonEggId, katanaId, sixtyFiverShieldId, hawkmanJacketId],
-          especially: [sixtyFiverShieldId],
-          how: "{approvingly|with respect}");
+        who: w.getActorById(miguelId),
+        what: [dragonEggId, katanaId, sixtyFiverShieldId, hawkmanJacketId],
+        especially: [sixtyFiverShieldId],
+        how: "{approvingly|with respect}",
+      );
     }
   },
   null,
@@ -17968,8 +16468,7 @@ final Room pyramidEntrance = Room(
   mapName: 'Pyramid Entrance',
   firstMapName: 'The Pyramid',
   hint: 'This is the only side of the Pyramid that allows access from outside.',
-  firstHint:
-      'This is the place. The legendary structure built by the ancients, still upright after centuries. The rest of San Francisco is a wild forest.',
+  firstHint: 'This is the place. The legendary structure built by the ancients, still upright after centuries. The rest of San Francisco is a wild forest.',
 );
 final talkToKatAboutDevlingInk = InkAst([
   InkParagraphNode((ActionContext c) {
@@ -18021,10 +16520,7 @@ final talkToKatAboutLadyInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '"That\'s Lady Hope. Our local ghost."\n',
-      isRaw: true,
-    );
+    s.add('"That\'s Lady Hope. Our local ghost."\n', isRaw: true);
   }),
   InkForkNode([
     InkChoiceNode(
@@ -18036,10 +16532,7 @@ final talkToKatAboutLadyInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Well, I should say\n',
-            isRaw: true,
-          );
+          s.add('"Well, I should say\n', isRaw: true);
         }),
       ],
     ),
@@ -18052,16 +16545,12 @@ final talkToKatAboutLadyInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"They don\'t? How are you so sure?"\n',
-            isRaw: true,
-          );
+          s.add('"They don\'t? How are you so sure?"\n', isRaw: true);
         }),
         InkForkNode([
           InkChoiceNode(
-            command:
-                r""" "When people die, they don't become transparent and floaty." """
-                    .trim(),
+            command: r""" "When people die, they don't become transparent and floaty." """
+                .trim(),
             consequence: [
               InkParagraphNode((ActionContext c) {
                 final WorldState originalWorld = c.world;
@@ -18148,10 +16637,7 @@ final talkToKatGreetingsInk = InkAst([
           );
         }),
         InkForkNode([
-          InkChoiceNode(
-            command: r""" "Aren." """.trim(),
-            consequence: [],
-          ),
+          InkChoiceNode(command: r""" "Aren." """.trim(), consequence: []),
           InkChoiceNode(
             command: r""" "Kat with a K, like Katherine?" """.trim(),
             consequence: [
@@ -18177,10 +16663,7 @@ final talkToKatGreetingsInk = InkAst([
         ]),
       ],
     ),
-    InkChoiceNode(
-      command: r""" "Mine's Aren." """.trim(),
-      consequence: [],
-    ),
+    InkChoiceNode(command: r""" "Mine's Aren." """.trim(), consequence: []),
   ]),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -18189,10 +16672,7 @@ final talkToKatGreetingsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '"Good to meet you, Aren."\n',
-      isRaw: true,
-    );
+    s.add('"Good to meet you, Aren."\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -18202,11 +16682,12 @@ final talkToKatGreetingsInk = InkAst([
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     w.updateActorById(
-        katId,
-        (b) => b
-          ..name = 'Kat'
-          ..adjective = null
-          ..nameIsProperNoun = true);
+      katId,
+      (b) => b
+        ..name = 'Kat'
+        ..adjective = null
+        ..nameIsProperNoun = true,
+    );
   }),
 ]);
 
@@ -18218,10 +16699,10 @@ class TalkToKatAboutBrother extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Kat, the guardswoman',
-        'Talk',
-        '"I\'m looking for a Sarn of Falling Rock."',
-      ];
+    'Kat, the guardswoman',
+    'Talk',
+    '"I\'m looking for a Sarn of Falling Rock."',
+  ];
 
   @override
   bool isApplicable(
@@ -18242,10 +16723,7 @@ class TalkToKatAboutBrother extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -18264,10 +16742,7 @@ class TalkToKatAboutBrother extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -18293,12 +16768,7 @@ class TalkToKatAboutBrother extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -18320,10 +16790,10 @@ class TalkToKatAboutDevling extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Kat, the guardswoman',
-        'Talk',
-        '“Any advice for someone delving in the Pyramid?”',
-      ];
+    'Kat, the guardswoman',
+    'Talk',
+    '“Any advice for someone delving in the Pyramid?”',
+  ];
 
   @override
   bool isApplicable(
@@ -18344,27 +16814,20 @@ class TalkToKatAboutDevling extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_kat_about_devling_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_kat_about_devling_ink"),
+    );
     return '${a.name} successfully performs TalkToKatAboutDevling';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -18390,12 +16853,7 @@ class TalkToKatAboutDevling extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -18417,10 +16875,10 @@ class TalkToKatAboutLady extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Kat, the guardswoman',
-        'Talk',
-        '“Who\'s that lady up there?”',
-      ];
+    'Kat, the guardswoman',
+    'Talk',
+    '“Who\'s that lady up there?”',
+  ];
 
   @override
   bool isApplicable(
@@ -18444,27 +16902,20 @@ class TalkToKatAboutLady extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_kat_about_lady_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_kat_about_lady_ink"),
+    );
     return '${a.name} successfully performs TalkToKatAboutLady';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -18490,12 +16941,7 @@ class TalkToKatAboutLady extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -18518,10 +16964,10 @@ class TalkToKatAboutMiguelMissing extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Kat, the guardswoman',
-        'Talk',
-        '"Why isn\'t Miguel here?"',
-      ];
+    'Kat, the guardswoman',
+    'Talk',
+    '"Why isn\'t Miguel here?"',
+  ];
 
   @override
   bool isApplicable(
@@ -18545,27 +16991,18 @@ class TalkToKatAboutMiguelMissing extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'She shakes her head. "Left his post. Went inside."\n',
-      isRaw: true,
-    );
+    s.add('She shakes her head. "Left his post. Went inside."\n', isRaw: true);
     return '${a.name} successfully performs TalkToKatAboutMiguelMissing';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -18591,12 +17028,7 @@ class TalkToKatAboutMiguelMissing extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -18618,10 +17050,10 @@ class TalkToKatGreetings extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Guardswoman',
-        'Talk',
-        '"Greetings."',
-      ];
+    'Guardswoman',
+    'Talk',
+    '"Greetings."',
+  ];
 
   @override
   bool isApplicable(
@@ -18638,27 +17070,20 @@ class TalkToKatGreetings extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_kat_greetings_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_kat_greetings_ink"),
+    );
     return '${a.name} successfully performs TalkToKatGreetings';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -18684,12 +17109,7 @@ class TalkToKatGreetings extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -18710,10 +17130,7 @@ final talkToMiguelAboutBrotherInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '"Sarn? Doesn\'t ring a bell. Who is he?"\n',
-      isRaw: true,
-    );
+    s.add('"Sarn? Doesn\'t ring a bell. Who is he?"\n', isRaw: true);
   }),
   InkForkNode([
     InkChoiceNode(
@@ -18797,9 +17214,8 @@ final talkToMiguelAboutBrotherInk = InkAst([
                   ],
                 ),
                 InkChoiceNode(
-                  command:
-                      r""" "Who repairs it when there's a chink in the blade?" """
-                          .trim(),
+                  command: r""" "Who repairs it when there's a chink in the blade?" """
+                      .trim(),
                   consequence: [
                     InkParagraphNode((ActionContext c) {
                       final WorldState originalWorld = c.world;
@@ -18807,10 +17223,7 @@ final talkToMiguelAboutBrotherInk = InkAst([
                       final Actor a = c.actor;
                       final WorldStateBuilder w = c.outputWorld;
                       final Storyline s = c.outputStoryline;
-                      s.add(
-                        '"Oh!" he says.\n',
-                        isRaw: true,
-                      );
+                      s.add('"Oh!" he says.\n', isRaw: true);
                     }),
                   ],
                 ),
@@ -18838,10 +17251,7 @@ final talkToMiguelAboutBrotherInk = InkAst([
                 final Actor a = c.actor;
                 final WorldStateBuilder w = c.outputWorld;
                 final Storyline s = c.outputStoryline;
-                s.add(
-                  '"Oh, you mean a mender," he says.\n',
-                  isRaw: true,
-                );
+                s.add('"Oh, you mean a mender," he says.\n', isRaw: true);
               }),
             ],
           ),
@@ -18855,10 +17265,7 @@ final talkToMiguelAboutBrotherInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '"Well, I don\'t know of a mender called Sarn."\n',
-      isRaw: true,
-    );
+    s.add('"Well, I don\'t know of a mender called Sarn."\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -18919,12 +17326,12 @@ final talkToMiguelAboutDevlingInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final ifBlock_55fca3a2f = w
-            .actionHasBeenPerformed("talk_to_kat_about_devling")
+    final ifBlock_55fca3a2f =
+        w.actionHasBeenPerformed("talk_to_kat_about_devling")
         ? '''What Kat said," he says. "I'd just add that'''
         : '''You should probably ask Kat here. She's the smarter and more experienced of us two," he says, flicking his eyes at her briefly. "But I'll say that''';
-    final ifBlock_c48d1a8b = !w
-            .actionHasBeenPerformed("talk_to_miguel_about_dragon_egg")
+    final ifBlock_c48d1a8b =
+        !w.actionHasBeenPerformed("talk_to_miguel_about_dragon_egg")
         ? '''I've heard locals talk of a device of war called the Dragon Egg.'''
         : '''the Dragon Egg is worth pursuing for someone like you.''';
     s.add(
@@ -19053,10 +17460,7 @@ final talkToMiguelGreetingsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The Knight nods.\n',
-      isRaw: true,
-    );
+    s.add('The Knight nods.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -19071,10 +17475,7 @@ final talkToMiguelGreetingsInk = InkAst([
     );
   }),
   InkForkNode([
-    InkChoiceNode(
-      command: r""" "I am Aren." """.trim(),
-      consequence: [],
-    ),
+    InkChoiceNode(command: r""" "I am Aren." """.trim(), consequence: []),
     InkChoiceNode(
       command: r""" "What's your name?" """.trim(),
       consequence: [],
@@ -19087,10 +17488,7 @@ final talkToMiguelGreetingsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '"Miguel."\n',
-      isRaw: true,
-    );
+    s.add('"Miguel."\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -19100,11 +17498,12 @@ final talkToMiguelGreetingsInk = InkAst([
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     w.updateActorById(
-        miguelId,
-        (b) => b
-          ..name = 'Miguel'
-          ..adjective = null
-          ..nameIsProperNoun = true);
+      miguelId,
+      (b) => b
+        ..name = 'Miguel'
+        ..adjective = null
+        ..nameIsProperNoun = true,
+    );
   }),
 ]);
 
@@ -19116,10 +17515,10 @@ class TalkToMiguelAboutBrother extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Miguel, the guardsman',
-        'Talk',
-        '"I\'m looking for a Sarn of Falling Rock."',
-      ];
+    'Miguel, the guardsman',
+    'Talk',
+    '"I\'m looking for a Sarn of Falling Rock."',
+  ];
 
   @override
   bool isApplicable(
@@ -19138,27 +17537,23 @@ class TalkToMiguelAboutBrother extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_miguel_about_brother_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_miguel_about_brother_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToMiguelAboutBrother';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -19184,12 +17579,7 @@ class TalkToMiguelAboutBrother extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -19211,10 +17601,10 @@ class TalkToMiguelAboutDevling extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Miguel, the guardsman',
-        'Talk',
-        '“Any advice for someone delving in the Pyramid?”',
-      ];
+    'Miguel, the guardsman',
+    'Talk',
+    '“Any advice for someone delving in the Pyramid?”',
+  ];
 
   @override
   bool isApplicable(
@@ -19233,27 +17623,23 @@ class TalkToMiguelAboutDevling extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_miguel_about_devling_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_miguel_about_devling_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToMiguelAboutDevling';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -19279,12 +17665,7 @@ class TalkToMiguelAboutDevling extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -19307,10 +17688,10 @@ class TalkToMiguelAboutDragonEgg extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Miguel, the guardsman',
-        'Talk',
-        '“What do you know about the Dragon Egg?”',
-      ];
+    'Miguel, the guardsman',
+    'Talk',
+    '“What do you know about the Dragon Egg?”',
+  ];
 
   @override
   bool isApplicable(
@@ -19329,27 +17710,23 @@ class TalkToMiguelAboutDragonEgg extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_miguel_about_dragon_egg_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_miguel_about_dragon_egg_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToMiguelAboutDragonEgg';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -19375,12 +17752,7 @@ class TalkToMiguelAboutDragonEgg extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -19403,10 +17775,10 @@ class TalkToMiguelAboutKilledLady extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Miguel, the guardsman',
-        'Talk',
-        '"I took care of Lady Hope."',
-      ];
+    'Miguel, the guardsman',
+    'Talk',
+    '"I took care of Lady Hope."',
+  ];
 
   @override
   bool isApplicable(
@@ -19429,27 +17801,23 @@ class TalkToMiguelAboutKilledLady extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_miguel_about_killed_lady_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_miguel_about_killed_lady_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToMiguelAboutKilledLady';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -19475,12 +17843,7 @@ class TalkToMiguelAboutKilledLady extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -19502,10 +17865,10 @@ class TalkToMiguelAboutLady extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Miguel, the guardsman',
-        'Talk',
-        '“Who\'s that lady up there?”',
-      ];
+    'Miguel, the guardsman',
+    'Talk',
+    '“Who\'s that lady up there?”',
+  ];
 
   @override
   bool isApplicable(
@@ -19529,27 +17892,20 @@ class TalkToMiguelAboutLady extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_miguel_about_lady_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_miguel_about_lady_ink"),
+    );
     return '${a.name} successfully performs TalkToMiguelAboutLady';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -19575,12 +17931,7 @@ class TalkToMiguelAboutLady extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -19601,11 +17952,7 @@ class TalkToMiguelGreetings extends RoamingAction {
   static final TalkToMiguelGreetings singleton = TalkToMiguelGreetings();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Guardsman',
-        'Talk',
-        '"Greetings."',
-      ];
+  List<String> get commandPathTemplate => ['Guardsman', 'Talk', '"Greetings."'];
 
   @override
   bool isApplicable(
@@ -19622,27 +17969,20 @@ class TalkToMiguelGreetings extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_miguel_greetings_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "talk_to_miguel_greetings_ink"),
+    );
     return '${a.name} successfully performs TalkToMiguelGreetings';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -19668,12 +18008,7 @@ class TalkToMiguelGreetings extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -19696,7 +18031,8 @@ final Room pyramidEntranceDuringCaravan = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     throw StateError(
-        "Player should have been here, as the rule above stipulates.");
+      "Player should have been here, as the rule above stipulates.",
+    );
   },
   (ActionContext c) {
     final WorldState originalWorld = c.world;
@@ -19707,28 +18043,24 @@ final Room pyramidEntranceDuringCaravan = Room(
     if (c.inRoomWith(miguelId) &&
         w.actionHasBeenPerformed("talk_to_miguel_greetings")) {
       c.describeWorthiness(
-          who: w.getActorById(miguelId),
-          what: [dragonEggId, katanaId, sixtyFiverShieldId, hawkmanJacketId],
-          especially: [sixtyFiverShieldId],
-          how: "{approvingly|with respect}");
+        who: w.getActorById(miguelId),
+        what: [dragonEggId, katanaId, sixtyFiverShieldId, hawkmanJacketId],
+        especially: [sixtyFiverShieldId],
+        how: "{approvingly|with respect}",
+      );
     }
   },
   null,
   null,
   parent: 'pyramid_entrance',
-  prerequisite: Prerequisite(
-    230852794,
-    3,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evCaravanArrived) &&
-          !c.hasHappened(evCaravanDeparted) &&
-          c.playerHasVisited('pyramid_entrance', includeVariants: true);
-    },
-  ),
+  prerequisite: Prerequisite(230852794, 3, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evCaravanArrived) &&
+        !c.hasHappened(evCaravanDeparted) &&
+        c.playerHasVisited('pyramid_entrance', includeVariants: true);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -19746,8 +18078,7 @@ final Room pyramidEntranceDuringCaravan = Room(
   mapName: 'Pyramid Entrance',
   firstMapName: 'The Pyramid',
   hint: 'This is the only side of the Pyramid that allows access from outside.',
-  firstHint:
-      'This is the place. The legendary structure built by the ancients, still upright after centuries. The rest of San Francisco is a wild forest.',
+  firstHint: 'This is the place. The legendary structure built by the ancients, still upright after centuries. The rest of San Francisco is a wild forest.',
 );
 final talkToKatAfterOrcOffensiveInk = InkAst([
   InkParagraphNode((ActionContext c) {
@@ -19785,10 +18116,10 @@ class TalkToKatAfterOrcOffensive extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Kat, the guardswoman',
-        'Talk',
-        '"What are you doing?"',
-      ];
+    'Kat, the guardswoman',
+    'Talk',
+    '"What are you doing?"',
+  ];
 
   @override
   bool isApplicable(
@@ -19810,27 +18141,23 @@ class TalkToKatAfterOrcOffensive extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "talk_to_kat_after_orc_offensive_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "talk_to_kat_after_orc_offensive_ink",
+      ),
+    );
     return '${a.name} successfully performs TalkToKatAfterOrcOffensive';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -19856,12 +18183,7 @@ class TalkToKatAfterOrcOffensive extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -19894,26 +18216,22 @@ final Room pyramidEntranceAfterOrcOffensive = Room(
     if (c.inRoomWith(miguelId) &&
         w.actionHasBeenPerformed("talk_to_miguel_greetings")) {
       c.describeWorthiness(
-          who: w.getActorById(miguelId),
-          what: [dragonEggId, katanaId, sixtyFiverShieldId, hawkmanJacketId],
-          especially: [sixtyFiverShieldId],
-          how: "{approvingly|with respect}");
+        who: w.getActorById(miguelId),
+        what: [dragonEggId, katanaId, sixtyFiverShieldId, hawkmanJacketId],
+        especially: [sixtyFiverShieldId],
+        how: "{approvingly|with respect}",
+      );
     }
   },
   null,
   null,
   parent: 'pyramid_entrance',
-  prerequisite: Prerequisite(
-    1038023870,
-    1,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evOrcOffensive);
-    },
-  ),
+  prerequisite: Prerequisite(1038023870, 1, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evOrcOffensive);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -19931,8 +18249,7 @@ final Room pyramidEntranceAfterOrcOffensive = Room(
   mapName: 'Pyramid Entrance',
   firstMapName: 'The Pyramid',
   hint: 'This is the only side of the Pyramid that allows access from outside.',
-  firstHint:
-      'This is the place. The legendary structure built by the ancients, still upright after centuries. The rest of San Francisco is a wild forest.',
+  firstHint: 'This is the place. The legendary structure built by the ancients, still upright after centuries. The rest of San Francisco is a wild forest.',
 );
 final Room pyramidEntranceAfterQuake2 = Room(
   'pyramid_entrance_after_quake2',
@@ -19943,7 +18260,8 @@ final Room pyramidEntranceAfterQuake2 = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     throw StateError(
-        "Player should have been here. Quake 2 only happens after player is in the Pyramid, and this is the only entrance.");
+      "Player should have been here. Quake 2 only happens after player is in the Pyramid, and this is the only entrance.",
+    );
   },
   (ActionContext c) {
     final WorldState originalWorld = c.world;
@@ -19954,39 +18272,32 @@ final Room pyramidEntranceAfterQuake2 = Room(
     if (c.inRoomWith(miguelId) &&
         w.actionHasBeenPerformed("talk_to_miguel_greetings")) {
       c.describeWorthiness(
-          who: w.getActorById(miguelId),
-          what: [dragonEggId, katanaId, sixtyFiverShieldId, hawkmanJacketId],
-          especially: [sixtyFiverShieldId],
-          how: "{approvingly|with respect}");
+        who: w.getActorById(miguelId),
+        what: [dragonEggId, katanaId, sixtyFiverShieldId, hawkmanJacketId],
+        especially: [sixtyFiverShieldId],
+        how: "{approvingly|with respect}",
+      );
     }
   },
   null,
   null,
   parent: 'pyramid_entrance',
-  prerequisite: Prerequisite(
-    609066949,
-    4,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake2) &&
-          !c.hasHappened(evCaravanDeparted) &&
-          true &&
-          true;
-    },
-  ),
+  prerequisite: Prerequisite(609066949, 4, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake2) &&
+        !c.hasHappened(evCaravanDeparted) &&
+        true &&
+        true;
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The guardswoman is alone. Her companion has left.\n',
-      isRaw: true,
-    );
+    s.add('The guardswoman is alone. Her companion has left.\n', isRaw: true);
   },
   isIdle: true,
   positionX: 26,
@@ -19994,8 +18305,7 @@ final Room pyramidEntranceAfterQuake2 = Room(
   mapName: 'Pyramid Entrance',
   firstMapName: 'The Pyramid',
   hint: 'This is the only side of the Pyramid that allows access from outside.',
-  firstHint:
-      'This is the place. The legendary structure built by the ancients, still upright after centuries. The rest of San Francisco is a wild forest.',
+  firstHint: 'This is the place. The legendary structure built by the ancients, still upright after centuries. The rest of San Francisco is a wild forest.',
 );
 final Approach bleedsMainFromBleedsTraderHut = Approach(
   'bleeds_trader_hut',
@@ -20059,10 +18369,7 @@ class BleedsMainObserveVillage extends RoamingAction {
   static final BleedsMainObserveVillage singleton = BleedsMainObserveVillage();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Village',
-        'observe',
-      ];
+  List<String> get commandPathTemplate => ['Village', 'observe'];
 
   @override
   bool isApplicable(
@@ -20079,10 +18386,7 @@ class BleedsMainObserveVillage extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -20091,8 +18395,9 @@ class BleedsMainObserveVillage extends RoamingAction {
     final ifBlock_473d070da = c.knows(JisadFacts.name)
         ? '''Jisad sits there.'''
         : '''A blind man sits there, wearing a coat.''';
-    final ifBlock_646ab8e51 =
-        !c.hasHappened(evQuake1) ? '''Something bad is happening.''' : '''''';
+    final ifBlock_646ab8e51 = !c.hasHappened(evQuake1)
+        ? '''Something bad is happening.'''
+        : '''''';
     final ifBlock_2464a34ed = c.knows(JisadFacts.name)
         ? '''Jisad sits outside on a stool.'''
         : '''A blind man sits outside on a stool, wearing a coat.''';
@@ -20150,10 +18455,7 @@ class BleedsMainObserveVillage extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -20179,12 +18481,7 @@ class BleedsMainObserveVillage extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -20222,19 +18519,20 @@ final Room bleedsMain = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: bleedsVillagers,
-        what: [
-          lairOfGodStarId,
-          akxeId,
-          sixtyFiverShieldId,
-          hawkmanJacketId,
-          dragonEggId,
-          familyPortraitId,
-          katanaId,
-          compassId
-        ],
-        especially: [hawkmanJacketId, dragonEggId, katanaId],
-        how: "{approvingly|with respect}");
+      who: bleedsVillagers,
+      what: [
+        lairOfGodStarId,
+        akxeId,
+        sixtyFiverShieldId,
+        hawkmanJacketId,
+        dragonEggId,
+        familyPortraitId,
+        katanaId,
+        compassId,
+      ],
+      especially: [hawkmanJacketId, dragonEggId, katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
@@ -20246,8 +18544,7 @@ final Room bleedsMain = Room(
   mapName: 'The Bleeds',
   firstMapName: 'Some Buildings',
   hint: 'This is a small village close to the entrance to the Pyramid.',
-  firstHint:
-      'There seems to be a village or at least a homestead next to the Pyramid.',
+  firstHint: 'There seems to be a village or at least a homestead next to the Pyramid.',
 );
 final Approach bleedsTraderHutFromBleedsMain = Approach(
   'bleeds_main',
@@ -20274,10 +18571,7 @@ final bleedsTraderGreetInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The trader shrugs.\n',
-      isRaw: true,
-    );
+    s.add('The trader shrugs.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -20318,10 +18612,7 @@ final bleedsTraderGreetInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"People are leaving.\n',
-            isRaw: true,
-          );
+          s.add('"People are leaving.\n', isRaw: true);
         }),
       ],
     ),
@@ -20332,10 +18623,7 @@ final bleedsTraderGreetInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'Even _he_ wants to leave."\n',
-      isRaw: true,
-    );
+    s.add('Even _he_ wants to leave."\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -20404,9 +18692,9 @@ class BleedsTraderGoblinSmoke extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Leroy',
-        '“Can you tell me more about that goblin camp?”',
-      ];
+    'Leroy',
+    '“Can you tell me more about that goblin camp?”',
+  ];
 
   @override
   bool isApplicable(
@@ -20429,10 +18717,7 @@ class BleedsTraderGoblinSmoke extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -20461,10 +18746,7 @@ class BleedsTraderGoblinSmoke extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -20490,12 +18772,7 @@ class BleedsTraderGoblinSmoke extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -20517,9 +18794,9 @@ class BleedsTraderGoblins extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Trader',
-        '“What\'s with all the goblins around here?”',
-      ];
+    'Trader',
+    '“What\'s with all the goblins around here?”',
+  ];
 
   @override
   bool isApplicable(
@@ -20541,10 +18818,7 @@ class BleedsTraderGoblins extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -20566,10 +18840,7 @@ class BleedsTraderGoblins extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -20595,12 +18866,7 @@ class BleedsTraderGoblins extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -20621,10 +18887,7 @@ class BleedsTraderGreet extends RoamingAction {
   static final BleedsTraderGreet singleton = BleedsTraderGreet();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Trader',
-        '“How is business?”',
-      ];
+  List<String> get commandPathTemplate => ['Trader', '“How is business?”'];
 
   @override
   bool isApplicable(
@@ -20644,27 +18907,20 @@ class BleedsTraderGreet extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "bleeds_trader_greet_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "bleeds_trader_greet_ink"),
+    );
     return '${a.name} successfully performs BleedsTraderGreet';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -20690,12 +18946,7 @@ class BleedsTraderGreet extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -20718,9 +18969,9 @@ class BleedsTraderTellAboutClearedCamp extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Trader',
-        '“No need to worry about that camp anymore.”',
-      ];
+    'Trader',
+    '“No need to worry about that camp anymore.”',
+  ];
 
   @override
   bool isApplicable(
@@ -20741,27 +18992,18 @@ class BleedsTraderTellAboutClearedCamp extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '“What happened?”\n\nI describe the battle to him.\n',
-      isRaw: true,
-    );
+    s.add('“What happened?”\n\nI describe the battle to him.\n', isRaw: true);
     return '${a.name} successfully performs BleedsTraderTellAboutClearedCamp';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -20787,12 +19029,7 @@ class BleedsTraderTellAboutClearedCamp extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -20814,8 +19051,12 @@ final Room bleedsTraderHut = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       '${weSubstitutionCapitalized} enter a small building made of stone. It\'s dark in here but cozy.\nA gray-haired trader greets me and gestures around.\n\n"Everything is for sale. And for a good price, too."\n\nI don\'t really have any money, so I just nod and smile.\n',
       isRaw: true,
@@ -20836,8 +19077,9 @@ final Room bleedsTraderHut = Room(
         w.getActorById(leroyId).anatomy.isUndead &&
         !c.hasHappened(evJisadSeesUndeadLeroy)) {
       s.add(
-          'He then takes a second look at his son, and freezes. After a long while of silence, he turns to me. "Please have mercy on the soul of this young boy," he says, his eyes wet. "Please release him from... this. Please give him back his death." He looks back at Leroy, and then down on the wooden counter.',
-          wholeSentence: true);
+        'He then takes a second look at his son, and freezes. After a long while of silence, he turns to me. "Please have mercy on the soul of this young boy," he says, his eyes wet. "Please release him from... this. Please give him back his death." He looks back at Leroy, and then down on the wooden counter.',
+        wholeSentence: true,
+      );
       w.recordCustom(evJisadSeesUndeadLeroy);
     }
   },
@@ -20848,10 +19090,8 @@ final Room bleedsTraderHut = Room(
   positionY: 96,
   mapName: 'Trader\'s Shop',
   firstMapName: 'Trader\'s Shop',
-  hint:
-      'The shop of the local trader and his son, Leroy. Sells basic items for the inhabitants of the Bleeds and for the farmers of the Pyramid.',
-  firstHint:
-      'A mossy, stone building without a porch. The sign "Trader" is written above a window in simple graffiti letters.',
+  hint: 'The shop of the local trader and his son, Leroy. Sells basic items for the inhabitants of the Bleeds and for the farmers of the Pyramid.',
+  firstHint: 'A mossy, stone building without a porch. The sign "Trader" is written above a window in simple graffiti letters.',
 );
 final bleedsBlindGuideBigOInk = InkAst([
   InkParagraphNode((ActionContext c) {
@@ -20884,10 +19124,7 @@ final bleedsBlindGuideBigOInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Yeah, well, he\'s a secretive fella. All we\n',
-            isRaw: true,
-          );
+          s.add('"Yeah, well, he\'s a secretive fella. All we\n', isRaw: true);
         }),
       ],
     ),
@@ -20952,10 +19189,7 @@ final bleedsBlindGuideBrotherInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"That depends. What was he doing here?"\n',
-            isRaw: true,
-          );
+          s.add('"That depends. What was he doing here?"\n', isRaw: true);
         }),
         InkForkNode([
           InkChoiceNode(
@@ -20987,10 +19221,7 @@ final bleedsBlindGuideBrotherInk = InkAst([
                 final Actor a = c.actor;
                 final WorldStateBuilder w = c.outputWorld;
                 final Storyline s = c.outputStoryline;
-                s.add(
-                  '"You can also always\n',
-                  isRaw: true,
-                );
+                s.add('"You can also always\n', isRaw: true);
               }),
             ],
           ),
@@ -21082,10 +19313,7 @@ final bleedsBlindGuideDelvingInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Goodbye."\n',
-            isRaw: true,
-          );
+          s.add('"Goodbye."\n', isRaw: true);
         }),
       ],
     ),
@@ -21263,10 +19491,7 @@ final bleedsBlindGuideGoblinsInk = InkAst([
         ]),
       ],
     ),
-    InkChoiceNode(
-      command: r""" "I see." """.trim(),
-      consequence: [],
-    ),
+    InkChoiceNode(command: r""" "I see." """.trim(), consequence: []),
   ]),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -21306,10 +19531,7 @@ final bleedsBlindGuideGoblinsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"Well, that\'s good to know."\n',
-            isRaw: true,
-          );
+          s.add('"Well, that\'s good to know."\n', isRaw: true);
         }),
       ],
     ),
@@ -21389,10 +19611,7 @@ final bleedsBlindGuideGreetInk = InkAst([
           ),
         ]),
         InkForkNode([
-          InkChoiceNode(
-            command: r""" "Aren." """.trim(),
-            consequence: [],
-          ),
+          InkChoiceNode(command: r""" "Aren." """.trim(), consequence: []),
         ]),
       ],
     ),
@@ -21411,10 +19630,7 @@ final bleedsBlindGuideGreetInk = InkAst([
           final ifBlock_4f472a646 = c.playerHasBurntFace
               ? '''It is so nice to talk to someone who does not see my face.'''
               : '''''';
-          s.add(
-            '${ifBlock_68f52de56}${ifBlock_4f472a646}\n',
-            isRaw: true,
-          );
+          s.add('${ifBlock_68f52de56}${ifBlock_4f472a646}\n', isRaw: true);
         }),
       ],
     ),
@@ -21469,10 +19685,7 @@ final bleedsBlindGuideGreetInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            '"You are welcome."\n',
-            isRaw: true,
-          );
+          s.add('"You are welcome."\n', isRaw: true);
         }),
       ],
     ),
@@ -21484,10 +19697,7 @@ final bleedsBlindGuideGreetInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'I take the apple.\n',
-      isRaw: true,
-    );
+    s.add('I take the apple.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -21504,10 +19714,7 @@ final bleedsBlindGuideGreetInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '"The next one will not be for free, Aren."\n',
-      isRaw: true,
-    );
+    s.add('"The next one will not be for free, Aren."\n', isRaw: true);
   }),
 ]);
 final bleedsBlindGuideOracleInk = InkAst([
@@ -21545,10 +19752,7 @@ final bleedsBlindGuideOracleInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'He sighs. "You\'ll find her\n',
-            isRaw: true,
-          );
+          s.add('He sighs. "You\'ll find her\n', isRaw: true);
         }),
       ],
     ),
@@ -21621,10 +19825,7 @@ final bleedsBlindGuideOrcsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'Jisad shakes his head.\n',
-      isRaw: true,
-    );
+    s.add('Jisad shakes his head.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -21698,10 +19899,7 @@ final bleedsBlindGuideQuake1Ink = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'Jisad nods.\n',
-            isRaw: true,
-          );
+          s.add('Jisad nods.\n', isRaw: true);
         }),
       ],
     ),
@@ -21784,11 +19982,7 @@ class BleedsBlindGuideBigO extends RoamingAction {
   static final BleedsBlindGuideBigO singleton = BleedsBlindGuideBigO();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Jisad',
-        'Talk',
-        '“Who is Big O?”',
-      ];
+  List<String> get commandPathTemplate => ['Jisad', 'Talk', '“Who is Big O?”'];
 
   @override
   bool isApplicable(
@@ -21810,27 +20004,20 @@ class BleedsBlindGuideBigO extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "bleeds_blind_guide_big_o_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "bleeds_blind_guide_big_o_ink"),
+    );
     return '${a.name} successfully performs BleedsBlindGuideBigO';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -21856,12 +20043,7 @@ class BleedsBlindGuideBigO extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -21883,10 +20065,10 @@ class BleedsBlindGuideBrother extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Jisad',
-        'Talk',
-        '"I\'m looking for a Sarn of Falling Rock."',
-      ];
+    'Jisad',
+    'Talk',
+    '"I\'m looking for a Sarn of Falling Rock."',
+  ];
 
   @override
   bool isApplicable(
@@ -21907,27 +20089,20 @@ class BleedsBlindGuideBrother extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "bleeds_blind_guide_brother_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "bleeds_blind_guide_brother_ink"),
+    );
     return '${a.name} successfully performs BleedsBlindGuideBrother';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -21953,12 +20128,7 @@ class BleedsBlindGuideBrother extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -21980,10 +20150,10 @@ class BleedsBlindGuideDelving extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Jisad',
-        'Talk',
-        '“Any advice for someone delving in the Pyramid?”',
-      ];
+    'Jisad',
+    'Talk',
+    '“Any advice for someone delving in the Pyramid?”',
+  ];
 
   @override
   bool isApplicable(
@@ -22003,27 +20173,20 @@ class BleedsBlindGuideDelving extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "bleeds_blind_guide_delving_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "bleeds_blind_guide_delving_ink"),
+    );
     return '${a.name} successfully performs BleedsBlindGuideDelving';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -22049,12 +20212,7 @@ class BleedsBlindGuideDelving extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -22077,10 +20235,10 @@ class BleedsBlindGuideDragonEgg extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Jisad',
-        'Talk',
-        '“What do you know about the Dragon Egg?”',
-      ];
+    'Jisad',
+    'Talk',
+    '“What do you know about the Dragon Egg?”',
+  ];
 
   @override
   bool isApplicable(
@@ -22101,27 +20259,23 @@ class BleedsBlindGuideDragonEgg extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "bleeds_blind_guide_dragon_egg_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "bleeds_blind_guide_dragon_egg_ink",
+      ),
+    );
     return '${a.name} successfully performs BleedsBlindGuideDragonEgg';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -22147,12 +20301,7 @@ class BleedsBlindGuideDragonEgg extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -22174,10 +20323,10 @@ class BleedsBlindGuideGoblins extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Jisad',
-        'Talk',
-        '“The goblins are new here?”',
-      ];
+    'Jisad',
+    'Talk',
+    '“The goblins are new here?”',
+  ];
 
   @override
   bool isApplicable(
@@ -22197,27 +20346,20 @@ class BleedsBlindGuideGoblins extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "bleeds_blind_guide_goblins_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "bleeds_blind_guide_goblins_ink"),
+    );
     return '${a.name} successfully performs BleedsBlindGuideGoblins';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -22243,12 +20385,7 @@ class BleedsBlindGuideGoblins extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -22269,10 +20406,7 @@ class BleedsBlindGuideGreet extends RoamingAction {
   static final BleedsBlindGuideGreet singleton = BleedsBlindGuideGreet();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Blind man',
-        '“Greetings.”',
-      ];
+  List<String> get commandPathTemplate => ['Blind man', '“Greetings.”'];
 
   @override
   bool isApplicable(
@@ -22292,27 +20426,20 @@ class BleedsBlindGuideGreet extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "bleeds_blind_guide_greet_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "bleeds_blind_guide_greet_ink"),
+    );
     return '${a.name} successfully performs BleedsBlindGuideGreet';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -22338,12 +20465,7 @@ class BleedsBlindGuideGreet extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -22364,11 +20486,7 @@ class BleedsBlindGuideOracle extends RoamingAction {
   static final BleedsBlindGuideOracle singleton = BleedsBlindGuideOracle();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Jisad',
-        'Talk',
-        '"Who\'s Oracle?"',
-      ];
+  List<String> get commandPathTemplate => ['Jisad', 'Talk', '"Who\'s Oracle?"'];
 
   @override
   bool isApplicable(
@@ -22390,27 +20508,20 @@ class BleedsBlindGuideOracle extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "bleeds_blind_guide_oracle_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "bleeds_blind_guide_oracle_ink"),
+    );
     return '${a.name} successfully performs BleedsBlindGuideOracle';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -22436,12 +20547,7 @@ class BleedsBlindGuideOracle extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -22463,10 +20569,10 @@ class BleedsBlindGuideOrcs extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Jisad',
-        'Talk',
-        '“What are the orcs doing in the Pyramid?”',
-      ];
+    'Jisad',
+    'Talk',
+    '“What are the orcs doing in the Pyramid?”',
+  ];
 
   @override
   bool isApplicable(
@@ -22487,27 +20593,20 @@ class BleedsBlindGuideOrcs extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "bleeds_blind_guide_orcs_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "bleeds_blind_guide_orcs_ink"),
+    );
     return '${a.name} successfully performs BleedsBlindGuideOrcs';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -22533,12 +20632,7 @@ class BleedsBlindGuideOrcs extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -22560,10 +20654,10 @@ class BleedsBlindGuideQuake1 extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Jisad',
-        'Talk',
-        '“Was that an earthquake?”',
-      ];
+    'Jisad',
+    'Talk',
+    '“Was that an earthquake?”',
+  ];
 
   @override
   bool isApplicable(
@@ -22585,27 +20679,20 @@ class BleedsBlindGuideQuake1 extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "bleeds_blind_guide_quake_1_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "bleeds_blind_guide_quake_1_ink"),
+    );
     return '${a.name} successfully performs BleedsBlindGuideQuake1';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -22631,12 +20718,7 @@ class BleedsBlindGuideQuake1 extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -22659,10 +20741,10 @@ class BleedsBlindGuideWhatsWrong extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Jisad',
-        'Talk',
-        '“What\'s wrong here?”',
-      ];
+    'Jisad',
+    'Talk',
+    '“What\'s wrong here?”',
+  ];
 
   @override
   bool isApplicable(
@@ -22682,27 +20764,23 @@ class BleedsBlindGuideWhatsWrong extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "bleeds_blind_guide_whats_wrong_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(
+        w.randomInt(),
+        "bleeds_blind_guide_whats_wrong_ink",
+      ),
+    );
     return '${a.name} successfully performs BleedsBlindGuideWhatsWrong';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -22728,12 +20806,7 @@ class BleedsBlindGuideWhatsWrong extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -22785,10 +20858,7 @@ final sarnTalkInBleedsInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          s.add(
-            'Sarn continues rocking, and\n',
-            isRaw: true,
-          );
+          s.add('Sarn continues rocking, and\n', isRaw: true);
         }),
       ],
     ),
@@ -22799,10 +20869,7 @@ final sarnTalkInBleedsInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'he keeps staring into distance.\n',
-      isRaw: true,
-    );
+    s.add('he keeps staring into distance.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -22858,10 +20925,7 @@ class SarnExamineHisHammer extends RoamingAction {
   static final SarnExamineHisHammer singleton = SarnExamineHisHammer();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Sarn\'s hammer',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Sarn\'s hammer', 'Examine'];
 
   @override
   bool isApplicable(
@@ -22882,27 +20946,18 @@ class SarnExamineHisHammer extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The hammer is extremely well made and menacing.\n',
-      isRaw: true,
-    );
+    s.add('The hammer is extremely well made and menacing.\n', isRaw: true);
     return '${a.name} successfully performs SarnExamineHisHammer';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -22928,12 +20983,7 @@ class SarnExamineHisHammer extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -22955,10 +21005,10 @@ class SarnReadLetter extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Inventory',
-        'Letter from my father',
-        'Read to Sarn',
-      ];
+    'Inventory',
+    'Letter from my father',
+    'Read to Sarn',
+  ];
 
   @override
   bool isApplicable(
@@ -22978,10 +21028,7 @@ class SarnReadLetter extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -22995,10 +21042,7 @@ class SarnReadLetter extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -23024,12 +21068,7 @@ class SarnReadLetter extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -23050,10 +21089,7 @@ class SarnTakeHisHammer extends RoamingAction {
   static final SarnTakeHisHammer singleton = SarnTakeHisHammer();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Sarn\'s hammer',
-        'Take',
-      ];
+  List<String> get commandPathTemplate => ['Sarn\'s hammer', 'Take'];
 
   @override
   bool isApplicable(
@@ -23073,29 +21109,20 @@ class SarnTakeHisHammer extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'I take the hammer.\n\n',
-      isRaw: true,
-    );
+    s.add('I take the hammer.\n\n', isRaw: true);
     c.giveNewItemToPlayer(sarnHammer);
 
     return '${a.name} successfully performs SarnTakeHisHammer';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -23121,12 +21148,7 @@ class SarnTakeHisHammer extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -23148,10 +21170,10 @@ class SarnTalkInBleeds extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Sarn',
-        'Talk',
-        '"What happened up there?"',
-      ];
+    'Sarn',
+    'Talk',
+    '"What happened up there?"',
+  ];
 
   @override
   bool isApplicable(
@@ -23171,27 +21193,20 @@ class SarnTalkInBleeds extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "sarn_talk_in_bleeds_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "sarn_talk_in_bleeds_ink"),
+    );
     return '${a.name} successfully performs SarnTalkInBleeds';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -23217,12 +21232,7 @@ class SarnTalkInBleeds extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -23253,37 +21263,32 @@ final Room bleedsMainDuringCaravan = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: bleedsVillagers,
-        what: [
-          lairOfGodStarId,
-          akxeId,
-          sixtyFiverShieldId,
-          hawkmanJacketId,
-          dragonEggId,
-          familyPortraitId,
-          katanaId,
-          compassId
-        ],
-        especially: [hawkmanJacketId, dragonEggId, katanaId],
-        how: "{approvingly|with respect}");
+      who: bleedsVillagers,
+      what: [
+        lairOfGodStarId,
+        akxeId,
+        sixtyFiverShieldId,
+        hawkmanJacketId,
+        dragonEggId,
+        familyPortraitId,
+        katanaId,
+        compassId,
+      ],
+      especially: [hawkmanJacketId, dragonEggId, katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
   null,
   null,
   parent: 'bleeds_main',
-  prerequisite: Prerequisite(
-    1072163588,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evCaravanArrived) &&
-          !c.hasHappened(evCaravanDeparted);
-    },
-  ),
+  prerequisite: Prerequisite(1072163588, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evCaravanArrived) && !c.hasHappened(evCaravanDeparted);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -23295,19 +21300,20 @@ final Room bleedsMainDuringCaravan = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: bleedsVillagers,
-        what: [
-          lairOfGodStarId,
-          akxeId,
-          sixtyFiverShieldId,
-          hawkmanJacketId,
-          dragonEggId,
-          familyPortraitId,
-          katanaId,
-          compassId
-        ],
-        especially: [hawkmanJacketId, dragonEggId, katanaId],
-        how: "{approvingly|with respect}");
+      who: bleedsVillagers,
+      what: [
+        lairOfGodStarId,
+        akxeId,
+        sixtyFiverShieldId,
+        hawkmanJacketId,
+        dragonEggId,
+        familyPortraitId,
+        katanaId,
+        compassId,
+      ],
+      especially: [hawkmanJacketId, dragonEggId, katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
@@ -23317,8 +21323,7 @@ final Room bleedsMainDuringCaravan = Room(
   mapName: 'The Bleeds',
   firstMapName: 'Some Buildings',
   hint: 'This is a small village close to the entrance to the Pyramid.',
-  firstHint:
-      'There seems to be a village or at least a homestead next to the Pyramid.',
+  firstHint: 'There seems to be a village or at least a homestead next to the Pyramid.',
 );
 final Room bleedsMainAfterCaravan = Room(
   'bleeds_main_after_caravan',
@@ -23337,36 +21342,32 @@ final Room bleedsMainAfterCaravan = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: bleedsVillagers,
-        what: [
-          lairOfGodStarId,
-          akxeId,
-          sixtyFiverShieldId,
-          hawkmanJacketId,
-          dragonEggId,
-          familyPortraitId,
-          katanaId,
-          compassId
-        ],
-        especially: [hawkmanJacketId, dragonEggId, katanaId],
-        how: "{approvingly|with respect}");
+      who: bleedsVillagers,
+      what: [
+        lairOfGodStarId,
+        akxeId,
+        sixtyFiverShieldId,
+        hawkmanJacketId,
+        dragonEggId,
+        familyPortraitId,
+        katanaId,
+        compassId,
+      ],
+      especially: [hawkmanJacketId, dragonEggId, katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
   null,
   null,
   parent: 'bleeds_main',
-  prerequisite: Prerequisite(
-    497066215,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evCaravanDeparted) && !c.hasHappened(evOrcOffensive);
-    },
-  ),
+  prerequisite: Prerequisite(497066215, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evCaravanDeparted) && !c.hasHappened(evOrcOffensive);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -23381,19 +21382,20 @@ final Room bleedsMainAfterCaravan = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: bleedsVillagers,
-        what: [
-          lairOfGodStarId,
-          akxeId,
-          sixtyFiverShieldId,
-          hawkmanJacketId,
-          dragonEggId,
-          familyPortraitId,
-          katanaId,
-          compassId
-        ],
-        especially: [hawkmanJacketId, dragonEggId, katanaId],
-        how: "{approvingly|with respect}");
+      who: bleedsVillagers,
+      what: [
+        lairOfGodStarId,
+        akxeId,
+        sixtyFiverShieldId,
+        hawkmanJacketId,
+        dragonEggId,
+        familyPortraitId,
+        katanaId,
+        compassId,
+      ],
+      especially: [hawkmanJacketId, dragonEggId, katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
@@ -23403,8 +21405,7 @@ final Room bleedsMainAfterCaravan = Room(
   mapName: 'The Bleeds',
   firstMapName: 'Some Buildings',
   hint: 'This is a small village close to the entrance to the Pyramid.',
-  firstHint:
-      'There seems to be a village or at least a homestead next to the Pyramid.',
+  firstHint: 'There seems to be a village or at least a homestead next to the Pyramid.',
 );
 final Room bleedsMainAfterQuake1 = Room(
   'bleeds_main_after_quake_1',
@@ -23430,36 +21431,32 @@ final Room bleedsMainAfterQuake1 = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: bleedsVillagers,
-        what: [
-          lairOfGodStarId,
-          akxeId,
-          sixtyFiverShieldId,
-          hawkmanJacketId,
-          dragonEggId,
-          familyPortraitId,
-          katanaId,
-          compassId
-        ],
-        especially: [hawkmanJacketId, dragonEggId, katanaId],
-        how: "{approvingly|with respect}");
+      who: bleedsVillagers,
+      what: [
+        lairOfGodStarId,
+        akxeId,
+        sixtyFiverShieldId,
+        hawkmanJacketId,
+        dragonEggId,
+        familyPortraitId,
+        katanaId,
+        compassId,
+      ],
+      especially: [hawkmanJacketId, dragonEggId, katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
   null,
   null,
   parent: 'bleeds_main',
-  prerequisite: Prerequisite(
-    477348122,
-    2,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake1) && !c.hasHappened(evCaravanArrived);
-    },
-  ),
+  prerequisite: Prerequisite(477348122, 2, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake1) && !c.hasHappened(evCaravanArrived);
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -23471,19 +21468,20 @@ final Room bleedsMainAfterQuake1 = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: bleedsVillagers,
-        what: [
-          lairOfGodStarId,
-          akxeId,
-          sixtyFiverShieldId,
-          hawkmanJacketId,
-          dragonEggId,
-          familyPortraitId,
-          katanaId,
-          compassId
-        ],
-        especially: [hawkmanJacketId, dragonEggId, katanaId],
-        how: "{approvingly|with respect}");
+      who: bleedsVillagers,
+      what: [
+        lairOfGodStarId,
+        akxeId,
+        sixtyFiverShieldId,
+        hawkmanJacketId,
+        dragonEggId,
+        familyPortraitId,
+        katanaId,
+        compassId,
+      ],
+      especially: [hawkmanJacketId, dragonEggId, katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
@@ -23493,8 +21491,7 @@ final Room bleedsMainAfterQuake1 = Room(
   mapName: 'The Bleeds',
   firstMapName: 'Some Buildings',
   hint: 'This is a small village close to the entrance to the Pyramid.',
-  firstHint:
-      'There seems to be a village or at least a homestead next to the Pyramid.',
+  firstHint: 'There seems to be a village or at least a homestead next to the Pyramid.',
 );
 final Room bleedsMainAfterQuake2 = Room(
   'bleeds_main_after_quake_2',
@@ -23520,38 +21517,34 @@ final Room bleedsMainAfterQuake2 = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     c.describeWorthiness(
-        who: bleedsVillagers,
-        what: [
-          lairOfGodStarId,
-          akxeId,
-          sixtyFiverShieldId,
-          hawkmanJacketId,
-          dragonEggId,
-          familyPortraitId,
-          katanaId,
-          compassId
-        ],
-        especially: [hawkmanJacketId, dragonEggId, katanaId],
-        how: "{approvingly|with respect}");
+      who: bleedsVillagers,
+      what: [
+        lairOfGodStarId,
+        akxeId,
+        sixtyFiverShieldId,
+        hawkmanJacketId,
+        dragonEggId,
+        familyPortraitId,
+        katanaId,
+        compassId,
+      ],
+      especially: [hawkmanJacketId, dragonEggId, katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
   null,
   null,
   parent: 'bleeds_main',
-  prerequisite: Prerequisite(
-    580504930,
-    3,
-    true,
-    (ApplicabilityContext c) {
-      final WorldState w = c.world;
-      final Simulation sim = c.simulation;
-      final Actor a = c.actor;
-      return c.hasHappened(evQuake2) &&
-          !c.hasHappened(evCaravanDeparted) &&
-          c.playerHasVisited("bleeds_main_during_caravan");
-    },
-  ),
+  prerequisite: Prerequisite(580504930, 3, true, (ApplicabilityContext c) {
+    final WorldState w = c.world;
+    final Simulation sim = c.simulation;
+    final Actor a = c.actor;
+    return c.hasHappened(evQuake2) &&
+        !c.hasHappened(evCaravanDeparted) &&
+        c.playerHasVisited("bleeds_main_during_caravan");
+  }),
   variantUpdateDescribe: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -23563,19 +21556,20 @@ final Room bleedsMainAfterQuake2 = Room(
       isRaw: true,
     );
     c.describeWorthiness(
-        who: bleedsVillagers,
-        what: [
-          lairOfGodStarId,
-          akxeId,
-          sixtyFiverShieldId,
-          hawkmanJacketId,
-          dragonEggId,
-          familyPortraitId,
-          katanaId,
-          compassId
-        ],
-        especially: [hawkmanJacketId, dragonEggId, katanaId],
-        how: "{approvingly|with respect}");
+      who: bleedsVillagers,
+      what: [
+        lairOfGodStarId,
+        akxeId,
+        sixtyFiverShieldId,
+        hawkmanJacketId,
+        dragonEggId,
+        familyPortraitId,
+        katanaId,
+        compassId,
+      ],
+      especially: [hawkmanJacketId, dragonEggId, katanaId],
+      how: "{approvingly|with respect}",
+    );
 
     c.increaseSanityFromPeople();
   },
@@ -23585,8 +21579,7 @@ final Room bleedsMainAfterQuake2 = Room(
   mapName: 'The Bleeds',
   firstMapName: 'Some Buildings',
   hint: 'This is a small village close to the entrance to the Pyramid.',
-  firstHint:
-      'There seems to be a village or at least a homestead next to the Pyramid.',
+  firstHint: 'There seems to be a village or at least a homestead next to the Pyramid.',
 );
 final Approach goblinSkirmishPatrolFromBleedsMain = Approach(
   'bleeds_main',
@@ -23627,8 +21620,12 @@ final Room goblinSkirmishPatrol = Room(
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     final weSubstitution = getWeOrI(a, sim, originalWorld, capitalized: false);
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       'There is no path in the direction of the smoke. ${weSubstitutionCapitalized} go through the brush and step over logs and ancient rubble.\n\nWhen ${weSubstitution} come out of a particularly nasty shrub, I hear a short, guttural sound. I look up and see a lone goblin with a gray spear. The goblin is completely white — even his eyebrows are unpigmented.\n\n"You lost, peasant?"\n\nHe doesn\'t wait for an answer and readies a spear. The spear is painted white: as white as the albino\'s skin.\n\nThe goblin is starting to advance toward me.\n',
       isRaw: true,
@@ -23640,10 +21637,7 @@ final Room goblinSkirmishPatrol = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateBleedsGoblinSkirmishPatrol,
   null,
@@ -23652,18 +21646,14 @@ final Room goblinSkirmishPatrol = Room(
   mapName: 'Wilderness near the Bleeds',
   firstMapName: 'Smoke',
   hint: 'It\'s the place where I met the albino goblin.',
-  firstHint:
-      'The smoke is as black as death but the pillar is narrow. Looks like nothing more than a campfire. Someone is not afraid to be found.',
+  firstHint: 'The smoke is as black as death but the pillar is narrow. Looks like nothing more than a campfire. Someone is not afraid to be found.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The fight is over.\n',
-      isRaw: true,
-    );
+    s.add('The fight is over.\n', isRaw: true);
   },
 );
 
@@ -23674,10 +21664,7 @@ class ListenContinue extends RoamingAction {
   static final ListenContinue singleton = ListenContinue();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Goblins',
-        'Continue listening',
-      ];
+  List<String> get commandPathTemplate => ['Goblins', 'Continue listening'];
 
   @override
   bool isApplicable(
@@ -23698,10 +21685,7 @@ class ListenContinue extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -23715,10 +21699,7 @@ class ListenContinue extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -23744,12 +21725,7 @@ class ListenContinue extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -23770,10 +21746,7 @@ class ListenMore extends RoamingAction {
   static final ListenMore singleton = ListenMore();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Goblins',
-        'Continue listening',
-      ];
+  List<String> get commandPathTemplate => ['Goblins', 'Continue listening'];
 
   @override
   bool isApplicable(
@@ -23794,27 +21767,18 @@ class ListenMore extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'The two goblins say no more.\n',
-      isRaw: true,
-    );
+    s.add('The two goblins say no more.\n', isRaw: true);
     return '${a.name} successfully performs ListenMore';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -23840,12 +21804,7 @@ class ListenMore extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -23866,10 +21825,7 @@ class ListenToThemArguing extends RoamingAction {
   static final ListenToThemArguing singleton = ListenToThemArguing();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Goblins',
-        'Listen',
-      ];
+  List<String> get commandPathTemplate => ['Goblins', 'Listen'];
 
   @override
   bool isApplicable(
@@ -23889,10 +21845,7 @@ class ListenToThemArguing extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -23906,10 +21859,7 @@ class ListenToThemArguing extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -23935,12 +21885,7 @@ class ListenToThemArguing extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -23961,10 +21906,7 @@ class ObserveGoblinCamp extends RoamingAction {
   static final ObserveGoblinCamp singleton = ObserveGoblinCamp();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Goblins',
-        'Peek',
-      ];
+  List<String> get commandPathTemplate => ['Goblins', 'Peek'];
 
   @override
   bool isApplicable(
@@ -23984,10 +21926,7 @@ class ObserveGoblinCamp extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -24002,10 +21941,7 @@ class ObserveGoblinCamp extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -24031,12 +21967,7 @@ class ObserveGoblinCamp extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -24070,10 +22001,7 @@ class BarbecuedSquirrelExamine extends RoamingAction {
   static final BarbecuedSquirrelExamine singleton = BarbecuedSquirrelExamine();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Barbecued squirrel',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Barbecued squirrel', 'Examine'];
 
   @override
   bool isApplicable(
@@ -24093,10 +22021,7 @@ class BarbecuedSquirrelExamine extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -24110,10 +22035,7 @@ class BarbecuedSquirrelExamine extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -24139,12 +22061,7 @@ class BarbecuedSquirrelExamine extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -24165,10 +22082,7 @@ class BarbecuedSquirrelTake extends RoamingAction {
   static final BarbecuedSquirrelTake singleton = BarbecuedSquirrelTake();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Barbecued Squirrel',
-        'Take',
-      ];
+  List<String> get commandPathTemplate => ['Barbecued Squirrel', 'Take'];
 
   @override
   bool isApplicable(
@@ -24189,29 +22103,20 @@ class BarbecuedSquirrelTake extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'I put it in my bag. It smells great.\n\n',
-      isRaw: true,
-    );
+    s.add('I put it in my bag. It smells great.\n\n', isRaw: true);
     c.giveNewItemToPlayer(barbecuedSquirrel);
 
     return '${a.name} successfully performs BarbecuedSquirrelTake';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -24237,12 +22142,7 @@ class BarbecuedSquirrelTake extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -24263,10 +22163,7 @@ class CompassExamine extends RoamingAction {
   static final CompassExamine singleton = CompassExamine();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Device',
-        'Examine',
-      ];
+  List<String> get commandPathTemplate => ['Device', 'Examine'];
 
   @override
   bool isApplicable(
@@ -24286,10 +22183,7 @@ class CompassExamine extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -24303,10 +22197,7 @@ class CompassExamine extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -24332,12 +22223,7 @@ class CompassExamine extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -24358,10 +22244,7 @@ class CompassTake extends RoamingAction {
   static final CompassTake singleton = CompassTake();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Compass',
-        'Take',
-      ];
+  List<String> get commandPathTemplate => ['Compass', 'Take'];
 
   @override
   bool isApplicable(
@@ -24382,10 +22265,7 @@ class CompassTake extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -24401,10 +22281,7 @@ class CompassTake extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -24430,12 +22307,7 @@ class CompassTake extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -24456,10 +22328,7 @@ class GoblinCampAttack extends RoamingAction {
   static final GoblinCampAttack singleton = GoblinCampAttack();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Goblins',
-        'Attack',
-      ];
+  List<String> get commandPathTemplate => ['Goblins', 'Attack'];
 
   @override
   bool isApplicable(
@@ -24476,17 +22345,18 @@ class GoblinCampAttack extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     Ruleset(
       Rule(
         209276019,
@@ -24544,10 +22414,7 @@ class GoblinCampAttack extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -24573,12 +22440,7 @@ class GoblinCampAttack extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -24600,8 +22462,12 @@ final Room goblinSkirmishMain = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final weSubstitutionCapitalized =
-        getWeOrI(a, sim, originalWorld, capitalized: true);
+    final weSubstitutionCapitalized = getWeOrI(
+      a,
+      sim,
+      originalWorld,
+      capitalized: true,
+    );
     s.add(
       'Suddenly, I hear voices ahead. Two goblins are arguing about something. ${weSubstitutionCapitalized} find a hiding spot behind a tree stump and lay low.\n',
       isRaw: true,
@@ -24613,10 +22479,7 @@ final Room goblinSkirmishMain = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateGoblinCampFight,
   null,
@@ -24667,9 +22530,8 @@ final startInkInk = InkAst([
   }),
   InkForkNode([
     InkChoiceNode(
-      command:
-          r""" I am a young woman >> ... with black hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
-              .trim(),
+      command: r""" I am a young woman >> ... with black hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24682,9 +22544,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young woman >> ... with black hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
-              .trim(),
+      command: r""" I am a young woman >> ... with black hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24697,9 +22558,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young woman >> ... with black hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
-              .trim(),
+      command: r""" I am a young woman >> ... with black hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24712,9 +22572,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young woman >> ... with brown hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
-              .trim(),
+      command: r""" I am a young woman >> ... with brown hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24727,9 +22586,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young woman >> ... with brown hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
-              .trim(),
+      command: r""" I am a young woman >> ... with brown hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24742,9 +22600,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young woman >> ... with brown hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
-              .trim(),
+      command: r""" I am a young woman >> ... with brown hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24757,9 +22614,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young woman >> ... with blond hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
-              .trim(),
+      command: r""" I am a young woman >> ... with blond hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24772,9 +22628,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young woman >> ... with blond hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
-              .trim(),
+      command: r""" I am a young woman >> ... with blond hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24787,9 +22642,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young woman >> ... with blond hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
-              .trim(),
+      command: r""" I am a young woman >> ... with blond hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24802,9 +22656,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young man >> ... with black hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
-              .trim(),
+      command: r""" I am a young man >> ... with black hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24817,9 +22670,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young man >> ... with black hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
-              .trim(),
+      command: r""" I am a young man >> ... with black hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24832,9 +22684,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young man >> ... with black hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
-              .trim(),
+      command: r""" I am a young man >> ... with black hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24847,9 +22698,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young man >> ... with brown hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
-              .trim(),
+      command: r""" I am a young man >> ... with brown hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24862,9 +22712,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young man >> ... with brown hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
-              .trim(),
+      command: r""" I am a young man >> ... with brown hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24877,9 +22726,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young man >> ... with brown hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
-              .trim(),
+      command: r""" I am a young man >> ... with brown hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24892,9 +22740,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young man >> ... with blond hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
-              .trim(),
+      command: r""" I am a young man >> ... with blond hair >> ... and a hideous burn over the right side of my face. ((Others will be repulsed by the gruesome sight.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24907,9 +22754,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young man >> ... with blond hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
-              .trim(),
+      command: r""" I am a young man >> ... with blond hair >> ... and a wooden stump where my left foot used to be. ((The stump will make me less nimble and more conspicuous.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24922,9 +22768,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" I am a young man >> ... with blond hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
-              .trim(),
+      command: r""" I am a young man >> ... with blond hair >> ... and asthma. ((The illness is a constant nightmare, causing coughing fits and reducing stamina.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -24956,7 +22801,8 @@ final startInkInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final ifBlock_a78affd5 = c.outputWorld
+    final ifBlock_a78affd5 =
+        c.outputWorld
             .build()
             .customHistory
             .query(name: 'player_is_male')
@@ -24987,10 +22833,7 @@ final startInkInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'Then of course, a moment later, I\'m proven wrong.\n',
-      isRaw: true,
-    );
+    s.add('Then of course, a moment later, I\'m proven wrong.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -25018,9 +22861,8 @@ final startInkInk = InkAst([
   }),
   InkForkNode([
     InkChoiceNode(
-      command:
-          r""" Run ((This is a goblin: a killing machine. No one would fault me for fleeing a fight I will hardly win.)) """
-              .trim(),
+      command: r""" Run ((This is a goblin: a killing machine. No one would fault me for fleeing a fight I will hardly win.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -25059,14 +22901,17 @@ final startInkInk = InkAst([
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
           w.updateActorById(
-              tamaraId,
-              (b) => b
-                ..pose = Pose.onGround
-                ..initiative = 0
-                ..inventory.add(tamarasDagger));
+            tamaraId,
+            (b) => b
+              ..pose = Pose.onGround
+              ..initiative = 0
+              ..inventory.add(tamarasDagger),
+          );
           w.updateActorById(firstGoblinId, (b) => b.initiative = 10);
           w.updateActorById(
-              playerId, (b) => b.inventory.equip(startBranch, a.anatomy));
+            playerId,
+            (b) => b.inventory.equip(startBranch, a.anatomy),
+          );
         }),
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -25082,9 +22927,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" Attack ((There is no way around this. The goblin is clearly set on fighting us. May as well seize the initiative before more of them show up.)) """
-              .trim(),
+      command: r""" Attack ((There is no way around this. The goblin is clearly set on fighting us. May as well seize the initiative before more of them show up.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -25106,7 +22950,9 @@ final startInkInk = InkAst([
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
           w.updateActorById(
-              playerId, (b) => b.inventory.equip(tamarasDagger, a.anatomy));
+            playerId,
+            (b) => b.inventory.equip(tamarasDagger, a.anatomy),
+          );
           w.updateActorById(firstGoblinId, (b) => b.initiative = 0);
         }),
         InkParagraphNode((ActionContext c) {
@@ -25123,9 +22969,8 @@ final startInkInk = InkAst([
       ],
     ),
     InkChoiceNode(
-      command:
-          r""" Wait ((It could be a trap. Or the goblin could decide we are more than he can chew. Either way, a little caution might save our necks.)) """
-              .trim(),
+      command: r""" Wait ((It could be a trap. Or the goblin could decide we are more than he can chew. Either way, a little caution might save our necks.)) """
+          .trim(),
       consequence: [
         InkParagraphNode((ActionContext c) {
           final WorldState originalWorld = c.world;
@@ -25149,8 +22994,10 @@ final startInkInk = InkAst([
                 final Actor a = c.actor;
                 final WorldStateBuilder w = c.outputWorld;
                 final Storyline s = c.outputStoryline;
-                w.updateActorById(playerId,
-                    (b) => b.inventory.equip(tamarasDagger, a.anatomy));
+                w.updateActorById(
+                  playerId,
+                  (b) => b.inventory.equip(tamarasDagger, a.anatomy),
+                );
               }),
               InkParagraphNode((ActionContext c) {
                 final WorldState originalWorld = c.world;
@@ -25187,9 +23034,13 @@ final startInkInk = InkAst([
                 final WorldStateBuilder w = c.outputWorld;
                 final Storyline s = c.outputStoryline;
                 w.updateActorById(
-                    tamaraId, (b) => b.inventory.add(tamarasDagger));
-                w.updateActorById(playerId,
-                    (b) => b.inventory.equip(rockFromMeadow, a.anatomy));
+                  tamaraId,
+                  (b) => b.inventory.add(tamarasDagger),
+                );
+                w.updateActorById(
+                  playerId,
+                  (b) => b.inventory.equip(rockFromMeadow, a.anatomy),
+                );
               }),
               InkParagraphNode((ActionContext c) {
                 final WorldState originalWorld = c.world;
@@ -25214,10 +23065,7 @@ final startInkInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'aims his rusty sword, grinning.\n',
-      isRaw: true,
-    );
+    s.add('aims his rusty sword, grinning.\n', isRaw: true);
   }),
 ]);
 
@@ -25245,27 +23093,18 @@ class StartInk extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "start_ink_ink",
-    ));
+    w.pushSituation(InkSituation.initialized(w.randomInt(), "start_ink_ink"));
     return '${a.name} successfully performs StartInk';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -25291,12 +23130,7 @@ class StartInk extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -25318,10 +23152,7 @@ final Room start = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "start_ink_ink",
-    ));
+    w.pushSituation(InkSituation.initialized(w.randomInt(), "start_ink_ink"));
   },
   (ActionContext c) {
     final WorldState originalWorld = c.world;
@@ -25365,10 +23196,7 @@ class FirstPyramidApproach extends RoamingAction {
   static final FirstPyramidApproach singleton = FirstPyramidApproach();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Path',
-        'Press onwards',
-      ];
+  List<String> get commandPathTemplate => ['Path', 'Press onwards'];
 
   @override
   bool isApplicable(
@@ -25388,10 +23216,7 @@ class FirstPyramidApproach extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -25403,10 +23228,7 @@ class FirstPyramidApproach extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -25432,12 +23254,7 @@ class FirstPyramidApproach extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -25466,18 +23283,14 @@ final Room meadowFight = Room(
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '',
-      isRaw: true,
-    );
+    s.add('', isRaw: true);
   },
   generateStartFight,
   null,
   positionX: 49,
   positionY: 99,
   mapName: 'Forest Clearing',
-  hint:
-      'The clearing in the forest of San Francisco where Tamara and I were ambushed.',
+  hint: 'The clearing in the forest of San Francisco where Tamara and I were ambushed.',
   afterMonstersCleared: (ActionContext c) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
@@ -25491,8 +23304,9 @@ final Room meadowFight = Room(
     final ifBlock_519842faa = c.isHurt(tamaraId)
         ? '''Tamara is sitting on the ground now and tending to her wounds. "This place is not for me, ${youngSirSubstitution}," she declares. "And I say it's not for you, either." She winces, and looks at me.'''
         : '''Tamara checks her gear and sheathes her sword. Then she looks at me.''';
-    final ifBlock_781966055 =
-        c.isHurt(tamaraId) ? '''She slowly stands up, and shrugs.''' : '''''';
+    final ifBlock_781966055 = c.isHurt(tamaraId)
+        ? '''She slowly stands up, and shrugs.'''
+        : '''''';
     w.updateActorById(firstGoblinId, (b) => b.initiative = 10);
 
     s.add(
@@ -25501,8 +23315,9 @@ final Room meadowFight = Room(
     );
     if (!originalWorld.wasKilled(tamaraId)) {
       if (c.hasItem(tamaraSwordId)) {
-        final sword = c.player.inventory.items
-            .singleWhere((item) => item.id == tamaraSwordId);
+        final sword = c.player.inventory.items.singleWhere(
+          (item) => item.id == tamaraSwordId,
+        );
         c.removeItemFromPlayer(tamaraSwordId);
         w.updateActorById(tamaraId, (b) => b..inventory.add(sword));
         w.recordCustom('gives_sword_back_to_tamara');
@@ -25642,7 +23457,8 @@ final Room meadowFight = Room(
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
           throw StateError(
-              "Tamara's state wasn't planned for: ${w.getActorById(tamaraId)}");
+            "Tamara's state wasn't planned for: ${w.getActorById(tamaraId)}",
+          );
         },
       ),
     ).apply(ActionContext.updatedFrom(c));
@@ -25660,11 +23476,7 @@ class CompassUse extends RoamingAction {
   static final CompassUse singleton = CompassUse();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Inventory',
-        'compass',
-        'use',
-      ];
+  List<String> get commandPathTemplate => ['Inventory', 'compass', 'use'];
 
   @override
   bool isApplicable(
@@ -25684,10 +23496,7 @@ class CompassUse extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -25699,10 +23508,7 @@ class CompassUse extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -25728,12 +23534,7 @@ class CompassUse extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -25755,10 +23556,7 @@ class PerformNecromancyElsewhere extends RoamingAction {
       PerformNecromancyElsewhere();
 
   @override
-  List<String> get commandPathTemplate => [
-        'Skills',
-        'Necromancy',
-      ];
+  List<String> get commandPathTemplate => ['Skills', 'Necromancy'];
 
   @override
   bool isApplicable(
@@ -25778,10 +23576,7 @@ class PerformNecromancyElsewhere extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -25795,19 +23590,17 @@ class PerformNecromancyElsewhere extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    final ifBlock_6c782c6c =
-        a.sanity < 1 ? '''My sanity is already gone.''' : '''''';
-    final ifBlock_4fd98517e = isFollowedByUndeadActor(c, a) ||
-            isFollowedByUndeadInsect(c)
+    final ifBlock_6c782c6c = a.sanity < 1
+        ? '''My sanity is already gone.'''
+        : '''''';
+    final ifBlock_4fd98517e =
+        isFollowedByUndeadActor(c, a) || isFollowedByUndeadInsect(c)
         ? '''My powers are not strong enough to hold two unliving minds, and I already have an undead follower.'''
         : '''''';
     s.add(
@@ -25840,12 +23633,7 @@ class PerformNecromancyElsewhere extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -25867,10 +23655,7 @@ final readLetterFromFatherInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      'I take the letter from my pocket and read it.\n',
-      isRaw: true,
-    );
+    s.add('I take the letter from my pocket and read it.\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -25880,10 +23665,7 @@ final readLetterFromFatherInk = InkAst([
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
     final ifBlock_1561e0ee8 = c.playerIsMale ? '''Son''' : '''Daughter''';
-    s.add(
-      '${ifBlock_1561e0ee8},\n',
-      isRaw: true,
-    );
+    s.add('${ifBlock_1561e0ee8},\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -25928,10 +23710,7 @@ final readLetterFromFatherInk = InkAst([
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    s.add(
-      '— Father\n',
-      isRaw: true,
-    );
+    s.add('— Father\n', isRaw: true);
   }),
   InkParagraphNode((c) => c.outputStoryline.addParagraph()),
   InkParagraphNode((ActionContext c) {
@@ -25963,10 +23742,7 @@ final readLetterFromFatherInk = InkAst([
     final ifBlock_5065ca633 = !c.hasHappened(evSavedSarn)
         ? '''_No,_ _Father._ _I_ _must_ _find_ _the_ _coward,_ _and_ _confront_ _him._'''
         : '''''';
-    s.add(
-      '${ifBlock_5065ca633}\n',
-      isRaw: true,
-    );
+    s.add('${ifBlock_5065ca633}\n', isRaw: true);
   }),
   InkForkNode([
     InkChoiceNode(
@@ -26022,8 +23798,9 @@ final readLetterFromFatherInk = InkAst([
           final Actor a = c.actor;
           final WorldStateBuilder w = c.outputWorld;
           final Storyline s = c.outputStoryline;
-          final ifBlock_56c7cddbe =
-              c.playerIsMale ? '''brother''' : '''sister''';
+          final ifBlock_56c7cddbe = c.playerIsMale
+              ? '''brother'''
+              : '''sister''';
           s.add(
             'Sarn took off just after Mother died. He left behind a devastated Father, and a little ${ifBlock_56c7cddbe}, terrified of what would come next. Is it possible that Sarn didn\'t know what he was doing? Could he not imagine what _another_ loss of a member would do to a struggling family?\n',
             isRaw: true,
@@ -26090,10 +23867,10 @@ class ReadLetterFromFather extends RoamingAction {
 
   @override
   List<String> get commandPathTemplate => [
-        'Inventory',
-        'Letter from my father',
-        'Read',
-      ];
+    'Inventory',
+    'Letter from my father',
+    'Read',
+  ];
 
   @override
   bool isApplicable(
@@ -26110,27 +23887,20 @@ class ReadLetterFromFather extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
     final WorldStateBuilder w = c.outputWorld;
     final Storyline s = c.outputStoryline;
-    w.pushSituation(InkSituation.initialized(
-      w.randomInt(),
-      "read_letter_from_father_ink",
-    ));
+    w.pushSituation(
+      InkSituation.initialized(w.randomInt(), "read_letter_from_father_ink"),
+    );
     return '${a.name} successfully performs ReadLetterFromFather';
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -26156,12 +23926,7 @@ class ReadLetterFromFather extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -26203,10 +23968,7 @@ class GuardpostAboveChurchTakeShield extends RoamingAction {
   }
 
   @override
-  String applySuccess(
-    ActionContext c,
-    void _,
-  ) {
+  String applySuccess(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -26220,10 +23982,7 @@ class GuardpostAboveChurchTakeShield extends RoamingAction {
   }
 
   @override
-  String applyFailure(
-    ActionContext c,
-    void _,
-  ) {
+  String applyFailure(ActionContext c, void _) {
     final WorldState originalWorld = c.world;
     final Simulation sim = c.simulation;
     final Actor a = c.actor;
@@ -26233,8 +23992,9 @@ class GuardpostAboveChurchTakeShield extends RoamingAction {
       'You silently approach the goblin, then wait a few moments. The goblin sniffs, moves, but stays asleep. You shift your weight on your right leg, leaning over the goblin and using the other leg as a counterweight. Briana watches you with amusement.\n\n\nYou touch the shield to lift it, but freeze. The goblin sniffs again, and shifts. If you move an inch, he\'ll wake up.\n',
       isRaw: true,
     );
-    w.pushSituation(GuardpostAboveChurchTakeShieldRescueSituation.initialized(
-        w.randomInt()));
+    w.pushSituation(
+      GuardpostAboveChurchTakeShieldRescueSituation.initialized(w.randomInt()),
+    );
     return '${a.name} fails to perform GuardpostAboveChurchTakeShield';
   }
 
@@ -26255,12 +24015,7 @@ class GuardpostAboveChurchTakeShield extends RoamingAction {
   Resource? get rerollResource => null;
 
   @override
-  String getRollReason(
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    void _,
-  ) {
+  String getRollReason(Actor a, Simulation sim, WorldState w, void _) {
     return 'Will I be successful?';
   }
 
@@ -26276,14 +24031,15 @@ class GuardpostAboveChurchTakeShield extends RoamingAction {
 }
 
 abstract class GuardpostAboveChurchTakeShieldRescueSituation extends Object
-    with
-        SituationBaseBehavior
+    with SituationBaseBehavior
     implements
-        Built<GuardpostAboveChurchTakeShieldRescueSituation,
-            GuardpostAboveChurchTakeShieldRescueSituationBuilder> {
-  factory GuardpostAboveChurchTakeShieldRescueSituation(
-      [void Function(GuardpostAboveChurchTakeShieldRescueSituationBuilder)
-          updates]) = _$GuardpostAboveChurchTakeShieldRescueSituation;
+        Built<
+          GuardpostAboveChurchTakeShieldRescueSituation,
+          GuardpostAboveChurchTakeShieldRescueSituationBuilder
+        > {
+  factory GuardpostAboveChurchTakeShieldRescueSituation([
+    void Function(GuardpostAboveChurchTakeShieldRescueSituationBuilder) updates,
+  ]) = _$GuardpostAboveChurchTakeShieldRescueSituation;
 
   factory GuardpostAboveChurchTakeShieldRescueSituation.initialized(int id) {
     return GuardpostAboveChurchTakeShieldRescueSituation((b) {
@@ -26295,8 +24051,7 @@ abstract class GuardpostAboveChurchTakeShieldRescueSituation extends Object
   GuardpostAboveChurchTakeShieldRescueSituation._();
 
   static Serializer<GuardpostAboveChurchTakeShieldRescueSituation>
-      get serializer =>
-          _$guardpostAboveChurchTakeShieldRescueSituationSerializer;
+  get serializer => _$guardpostAboveChurchTakeShieldRescueSituationSerializer;
 
   @override
   List<RoamingAction> get actions {
@@ -26304,10 +24059,7 @@ abstract class GuardpostAboveChurchTakeShieldRescueSituation extends Object
       SimpleAction(
         'guardpost_above_church_take_shield_rescue',
         'Stay perfectly still',
-        (
-          ActionContext c,
-          self,
-        ) {
+        (ActionContext c, self) {
           final WorldState originalWorld = c.world;
           final Simulation sim = c.simulation;
           final Actor a = c.actor;
@@ -26323,23 +24075,21 @@ abstract class GuardpostAboveChurchTakeShieldRescueSituation extends Object
           return 'GuardpostAboveChurchTakeShieldRescueSituation resolved with rescue/continuation (Stay perfectly still)';
         },
         'If you stop moving, the guard will probably go back to sleep. But in this position, staying perfectly still even for a single minute will be quite a feat. (It will cost you 1 stamina.)',
-        isApplicableClosure: (
-          ApplicabilityContext c,
-          Actor a,
-          Simulation sim,
-          WorldState w,
-          self,
-        ) {
-          return a.stamina > 0;
-        },
+        isApplicableClosure:
+            (
+              ApplicabilityContext c,
+              Actor a,
+              Simulation sim,
+              WorldState w,
+              self,
+            ) {
+              return a.stamina > 0;
+            },
       ),
       SimpleAction(
         'guardpost_above_church_take_shield_continuation_of_failure',
         'Snatch the shield',
-        (
-          ActionContext c,
-          self,
-        ) {
+        (ActionContext c, self) {
           final WorldState originalWorld = c.world;
           final Simulation sim = c.simulation;
           final Actor a = c.actor;
@@ -26368,31 +24118,22 @@ abstract class GuardpostAboveChurchTakeShieldRescueSituation extends Object
 
   @override
   Situation elapseTurn() => rebuild((b) {
-        return b..turn = b.turn! + 1;
-      });
+    return b..turn = b.turn! + 1;
+  });
 
   @override
-  ActorTurn getNextTurn(
-    Simulation sim,
-    WorldState w,
-  ) {
+  ActorTurn getNextTurn(Simulation sim, WorldState w) {
     if (turn != 0) return ActorTurn.never;
     var player = w.actors.singleWhere((a) => a.isPlayer);
-    return ActorTurn(
-      player,
-      w.time,
-    );
+    return ActorTurn(player, w.time);
   }
 
   @override
-  Iterable<Actor> getActors(
-    Simulation sim,
-    WorldState w,
-  ) {
+  Iterable<Actor> getActors(Simulation sim, WorldState w) {
     return [
       w.actors.singleWhere((Actor a) {
         return a.isPlayer;
-      })
+      }),
     ];
   }
 }

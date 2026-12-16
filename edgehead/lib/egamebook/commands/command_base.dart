@@ -12,4 +12,4 @@ part 'command_base.g.dart';
 /// annotation:
 /// https://github.com/google/built_value.dart/blob/master/example/lib/polymorphism.dart#L36
 @BuiltValue(instantiable: false)
-abstract class CommandBase {}
+abstract class CommandBase;

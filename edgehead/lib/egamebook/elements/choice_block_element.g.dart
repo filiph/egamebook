@@ -6,7 +6,7 @@ part of 'choice_block_element.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<ChoiceBlock> _$choiceBlockSerializer = new _$ChoiceBlockSerializer();
+Serializer<ChoiceBlock> _$choiceBlockSerializer = _$ChoiceBlockSerializer();
 
 class _$ChoiceBlockSerializer implements StructuredSerializer<ChoiceBlock> {
   @override
@@ -15,25 +15,36 @@ class _$ChoiceBlockSerializer implements StructuredSerializer<ChoiceBlock> {
   final String wireName = 'ChoiceBlock';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, ChoiceBlock object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    ChoiceBlock object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'choices',
-      serializers.serialize(object.choices,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(Choice)])),
+      serializers.serialize(
+        object.choices,
+        specifiedType: const FullType(BuiltList, const [
+          const FullType(Choice),
+        ]),
+      ),
       'saveGame',
-      serializers.serialize(object.saveGame,
-          specifiedType: const FullType(SaveGame)),
+      serializers.serialize(
+        object.saveGame,
+        specifiedType: const FullType(SaveGame),
+      ),
     ];
 
     return result;
   }
 
   @override
-  ChoiceBlock deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new ChoiceBlockBuilder();
+  ChoiceBlock deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = ChoiceBlockBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -42,14 +53,24 @@ class _$ChoiceBlockSerializer implements StructuredSerializer<ChoiceBlock> {
       final Object? value = iterator.current;
       switch (key) {
         case 'choices':
-          result.choices.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(
-                      BuiltList, const [const FullType(Choice)]))!
-              as BuiltList<Object?>);
+          result.choices.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(Choice),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'saveGame':
-          result.saveGame.replace(serializers.deserialize(value,
-              specifiedType: const FullType(SaveGame))! as SaveGame);
+          result.saveGame.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(SaveGame),
+                )!
+                as SaveGame,
+          );
           break;
       }
     }
@@ -65,19 +86,15 @@ class _$ChoiceBlock extends ChoiceBlock {
   final SaveGame saveGame;
 
   factory _$ChoiceBlock([void Function(ChoiceBlockBuilder)? updates]) =>
-      (new ChoiceBlockBuilder()..update(updates))._build();
+      (ChoiceBlockBuilder()..update(updates))._build();
 
-  _$ChoiceBlock._({required this.choices, required this.saveGame}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(choices, r'ChoiceBlock', 'choices');
-    BuiltValueNullFieldError.checkNotNull(saveGame, r'ChoiceBlock', 'saveGame');
-  }
-
+  _$ChoiceBlock._({required this.choices, required this.saveGame}) : super._();
   @override
   ChoiceBlock rebuild(void Function(ChoiceBlockBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  ChoiceBlockBuilder toBuilder() => new ChoiceBlockBuilder()..replace(this);
+  ChoiceBlockBuilder toBuilder() => ChoiceBlockBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -109,12 +126,11 @@ class ChoiceBlockBuilder implements Builder<ChoiceBlock, ChoiceBlockBuilder> {
   _$ChoiceBlock? _$v;
 
   ListBuilder<Choice>? _choices;
-  ListBuilder<Choice> get choices =>
-      _$this._choices ??= new ListBuilder<Choice>();
+  ListBuilder<Choice> get choices => _$this._choices ??= ListBuilder<Choice>();
   set choices(ListBuilder<Choice>? choices) => _$this._choices = choices;
 
   SaveGameBuilder? _saveGame;
-  SaveGameBuilder get saveGame => _$this._saveGame ??= new SaveGameBuilder();
+  SaveGameBuilder get saveGame => _$this._saveGame ??= SaveGameBuilder();
   set saveGame(SaveGameBuilder? saveGame) => _$this._saveGame = saveGame;
 
   ChoiceBlockBuilder();
@@ -131,7 +147,6 @@ class ChoiceBlockBuilder implements Builder<ChoiceBlock, ChoiceBlockBuilder> {
 
   @override
   void replace(ChoiceBlock other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$ChoiceBlock;
   }
 
@@ -146,9 +161,9 @@ class ChoiceBlockBuilder implements Builder<ChoiceBlock, ChoiceBlockBuilder> {
   _$ChoiceBlock _build() {
     _$ChoiceBlock _$result;
     try {
-      _$result = _$v ??
-          new _$ChoiceBlock._(
-              choices: choices.build(), saveGame: saveGame.build());
+      _$result =
+          _$v ??
+          _$ChoiceBlock._(choices: choices.build(), saveGame: saveGame.build());
     } catch (_) {
       late String _$failedField;
       try {
@@ -157,8 +172,11 @@ class ChoiceBlockBuilder implements Builder<ChoiceBlock, ChoiceBlockBuilder> {
         _$failedField = 'saveGame';
         saveGame.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'ChoiceBlock', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'ChoiceBlock',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

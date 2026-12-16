@@ -12,16 +12,17 @@ bool isWeaponHeld(Item? currentWeapon, BodyPart rootPart, Inventory inventory) {
   }
 
   assert(
-      !WeaponType.bodyPartWeapons.contains(currentWeapon.damageCapability.type),
-      "Body-part weapons aren't held, they _are_ the body. This method should"
-      "never be called with a 'body part weapon'.");
+    !WeaponType.bodyPartWeapons.contains(currentWeapon.damageCapability.type),
+    "Body-part weapons aren't held, they _are_ the body. This method should"
+    "never be called with a 'body part weapon'.",
+  );
 
   // The kind of body part that is holding the current weapon.
   final soughtDesignation = inventory.weaponInPrimaryAppendage
       ? BodyPartDesignation.primaryHand
       : BodyPartDesignation.secondaryHand;
 
-  return rootPart
-      .getDescendantParts()
-      .any((part) => part.designation == soughtDesignation);
+  return rootPart.getDescendantParts().any(
+    (part) => part.designation == soughtDesignation,
+  );
 }

@@ -9,8 +9,12 @@ import 'src/test_random.dart';
 
 void main() {
   final aren = Actor.initialized(1, testRandomIdGetter, "aren", dexterity: 150);
-  final goblin =
-      Actor.initialized(1000, testRandomIdGetter, "goblin", dexterity: 100);
+  final goblin = Actor.initialized(
+    1000,
+    testRandomIdGetter,
+    "goblin",
+    dexterity: 100,
+  );
 
   test('player gets ~70% chance over goblin with a max50 dexterity roll', () {
     final chance = getCombatMoveChance(aren, goblin, 0.6, null, [
@@ -57,8 +61,12 @@ void main() {
   });
 
   test('bonus maxAdjustment sets a limit to adjustment', () {
-    final superman =
-        Actor.initialized(111, testRandomIdGetter, "superman", dexterity: 999);
+    final superman = Actor.initialized(
+      111,
+      testRandomIdGetter,
+      "superman",
+      dexterity: 999,
+    );
 
     final chance = getCombatMoveChance(superman, goblin, 0.5, null, [
       const Modifier(50, CombatReason.dexterity),
@@ -105,11 +113,12 @@ void main() {
     // the missing combat reasons).
     int sorter(CombatReason a, CombatReason b) => a.index.compareTo(b.index);
 
-    var categorized = reasonsRequiringModifiers
-        .followedBy(reasonsRequiringBonuses)
-        .followedBy(reasonsRequiringPenalties)
-        .toList()
-      ..sort(sorter);
+    var categorized =
+        reasonsRequiringModifiers
+            .followedBy(reasonsRequiringBonuses)
+            .followedBy(reasonsRequiringPenalties)
+            .toList()
+          ..sort(sorter);
 
     var all = CombatReason.values.toList()..sort(sorter);
 

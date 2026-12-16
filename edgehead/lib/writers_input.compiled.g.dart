@@ -7,29 +7,31 @@ part of 'writers_input.compiled.dart';
 // **************************************************************************
 
 Serializer<ReservoirDamWheelLeftRescueSituation>
-    _$reservoirDamWheelLeftRescueSituationSerializer =
-    new _$ReservoirDamWheelLeftRescueSituationSerializer();
+_$reservoirDamWheelLeftRescueSituationSerializer =
+    _$ReservoirDamWheelLeftRescueSituationSerializer();
 Serializer<ReservoirDamWheelRightRescueSituation>
-    _$reservoirDamWheelRightRescueSituationSerializer =
-    new _$ReservoirDamWheelRightRescueSituationSerializer();
+_$reservoirDamWheelRightRescueSituationSerializer =
+    _$ReservoirDamWheelRightRescueSituationSerializer();
 Serializer<GuardpostAboveChurchTakeShieldRescueSituation>
-    _$guardpostAboveChurchTakeShieldRescueSituationSerializer =
-    new _$GuardpostAboveChurchTakeShieldRescueSituationSerializer();
+_$guardpostAboveChurchTakeShieldRescueSituationSerializer =
+    _$GuardpostAboveChurchTakeShieldRescueSituationSerializer();
 
 class _$ReservoirDamWheelLeftRescueSituationSerializer
     implements StructuredSerializer<ReservoirDamWheelLeftRescueSituation> {
   @override
   final Iterable<Type> types = const [
     ReservoirDamWheelLeftRescueSituation,
-    _$ReservoirDamWheelLeftRescueSituation
+    _$ReservoirDamWheelLeftRescueSituation,
   ];
   @override
   final String wireName = 'ReservoirDamWheelLeftRescueSituation';
 
   @override
   Iterable<Object?> serialize(
-      Serializers serializers, ReservoirDamWheelLeftRescueSituation object,
-      {FullType specifiedType = FullType.unspecified}) {
+    Serializers serializers,
+    ReservoirDamWheelLeftRescueSituation object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
@@ -42,9 +44,11 @@ class _$ReservoirDamWheelLeftRescueSituationSerializer
 
   @override
   ReservoirDamWheelLeftRescueSituation deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new ReservoirDamWheelLeftRescueSituationBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = ReservoirDamWheelLeftRescueSituationBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -53,12 +57,20 @@ class _$ReservoirDamWheelLeftRescueSituationSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'turn':
-          result.turn = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.turn =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -72,15 +84,17 @@ class _$ReservoirDamWheelRightRescueSituationSerializer
   @override
   final Iterable<Type> types = const [
     ReservoirDamWheelRightRescueSituation,
-    _$ReservoirDamWheelRightRescueSituation
+    _$ReservoirDamWheelRightRescueSituation,
   ];
   @override
   final String wireName = 'ReservoirDamWheelRightRescueSituation';
 
   @override
   Iterable<Object?> serialize(
-      Serializers serializers, ReservoirDamWheelRightRescueSituation object,
-      {FullType specifiedType = FullType.unspecified}) {
+    Serializers serializers,
+    ReservoirDamWheelRightRescueSituation object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
@@ -93,9 +107,11 @@ class _$ReservoirDamWheelRightRescueSituationSerializer
 
   @override
   ReservoirDamWheelRightRescueSituation deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new ReservoirDamWheelRightRescueSituationBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = ReservoirDamWheelRightRescueSituationBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -104,12 +120,20 @@ class _$ReservoirDamWheelRightRescueSituationSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'turn':
-          result.turn = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.turn =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -124,15 +148,17 @@ class _$GuardpostAboveChurchTakeShieldRescueSituationSerializer
   @override
   final Iterable<Type> types = const [
     GuardpostAboveChurchTakeShieldRescueSituation,
-    _$GuardpostAboveChurchTakeShieldRescueSituation
+    _$GuardpostAboveChurchTakeShieldRescueSituation,
   ];
   @override
   final String wireName = 'GuardpostAboveChurchTakeShieldRescueSituation';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers,
-      GuardpostAboveChurchTakeShieldRescueSituation object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    GuardpostAboveChurchTakeShieldRescueSituation object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
@@ -145,9 +171,11 @@ class _$GuardpostAboveChurchTakeShieldRescueSituationSerializer
 
   @override
   GuardpostAboveChurchTakeShieldRescueSituation deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new GuardpostAboveChurchTakeShieldRescueSituationBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = GuardpostAboveChurchTakeShieldRescueSituationBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -156,12 +184,20 @@ class _$GuardpostAboveChurchTakeShieldRescueSituationSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'turn':
-          result.turn = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.turn =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -177,29 +213,23 @@ class _$ReservoirDamWheelLeftRescueSituation
   @override
   final int turn;
 
-  factory _$ReservoirDamWheelLeftRescueSituation(
-          [void Function(ReservoirDamWheelLeftRescueSituationBuilder)?
-              updates]) =>
-      (new ReservoirDamWheelLeftRescueSituationBuilder()..update(updates))
-          ._build();
+  factory _$ReservoirDamWheelLeftRescueSituation([
+    void Function(ReservoirDamWheelLeftRescueSituationBuilder)? updates,
+  ]) =>
+      (ReservoirDamWheelLeftRescueSituationBuilder()..update(updates))._build();
 
-  _$ReservoirDamWheelLeftRescueSituation._(
-      {required this.id, required this.turn})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        id, r'ReservoirDamWheelLeftRescueSituation', 'id');
-    BuiltValueNullFieldError.checkNotNull(
-        turn, r'ReservoirDamWheelLeftRescueSituation', 'turn');
-  }
-
+  _$ReservoirDamWheelLeftRescueSituation._({
+    required this.id,
+    required this.turn,
+  }) : super._();
   @override
   ReservoirDamWheelLeftRescueSituation rebuild(
-          void Function(ReservoirDamWheelLeftRescueSituationBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(ReservoirDamWheelLeftRescueSituationBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   ReservoirDamWheelLeftRescueSituationBuilder toBuilder() =>
-      new ReservoirDamWheelLeftRescueSituationBuilder()..replace(this);
+      ReservoirDamWheelLeftRescueSituationBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -229,8 +259,10 @@ class _$ReservoirDamWheelLeftRescueSituation
 
 class ReservoirDamWheelLeftRescueSituationBuilder
     implements
-        Builder<ReservoirDamWheelLeftRescueSituation,
-            ReservoirDamWheelLeftRescueSituationBuilder> {
+        Builder<
+          ReservoirDamWheelLeftRescueSituation,
+          ReservoirDamWheelLeftRescueSituationBuilder
+        > {
   _$ReservoirDamWheelLeftRescueSituation? _$v;
 
   int? _id;
@@ -255,13 +287,13 @@ class ReservoirDamWheelLeftRescueSituationBuilder
 
   @override
   void replace(ReservoirDamWheelLeftRescueSituation other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$ReservoirDamWheelLeftRescueSituation;
   }
 
   @override
   void update(
-      void Function(ReservoirDamWheelLeftRescueSituationBuilder)? updates) {
+    void Function(ReservoirDamWheelLeftRescueSituationBuilder)? updates,
+  ) {
     if (updates != null) updates(this);
   }
 
@@ -269,12 +301,20 @@ class ReservoirDamWheelLeftRescueSituationBuilder
   ReservoirDamWheelLeftRescueSituation build() => _build();
 
   _$ReservoirDamWheelLeftRescueSituation _build() {
-    final _$result = _$v ??
-        new _$ReservoirDamWheelLeftRescueSituation._(
-            id: BuiltValueNullFieldError.checkNotNull(
-                id, r'ReservoirDamWheelLeftRescueSituation', 'id'),
-            turn: BuiltValueNullFieldError.checkNotNull(
-                turn, r'ReservoirDamWheelLeftRescueSituation', 'turn'));
+    final _$result =
+        _$v ??
+        _$ReservoirDamWheelLeftRescueSituation._(
+          id: BuiltValueNullFieldError.checkNotNull(
+            id,
+            r'ReservoirDamWheelLeftRescueSituation',
+            'id',
+          ),
+          turn: BuiltValueNullFieldError.checkNotNull(
+            turn,
+            r'ReservoirDamWheelLeftRescueSituation',
+            'turn',
+          ),
+        );
     replace(_$result);
     return _$result;
   }
@@ -287,30 +327,23 @@ class _$ReservoirDamWheelRightRescueSituation
   @override
   final int turn;
 
-  factory _$ReservoirDamWheelRightRescueSituation(
-          [void Function(ReservoirDamWheelRightRescueSituationBuilder)?
-              updates]) =>
-      (new ReservoirDamWheelRightRescueSituationBuilder()..update(updates))
-          ._build();
+  factory _$ReservoirDamWheelRightRescueSituation([
+    void Function(ReservoirDamWheelRightRescueSituationBuilder)? updates,
+  ]) => (ReservoirDamWheelRightRescueSituationBuilder()..update(updates))
+      ._build();
 
-  _$ReservoirDamWheelRightRescueSituation._(
-      {required this.id, required this.turn})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        id, r'ReservoirDamWheelRightRescueSituation', 'id');
-    BuiltValueNullFieldError.checkNotNull(
-        turn, r'ReservoirDamWheelRightRescueSituation', 'turn');
-  }
-
+  _$ReservoirDamWheelRightRescueSituation._({
+    required this.id,
+    required this.turn,
+  }) : super._();
   @override
   ReservoirDamWheelRightRescueSituation rebuild(
-          void Function(ReservoirDamWheelRightRescueSituationBuilder)
-              updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(ReservoirDamWheelRightRescueSituationBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   ReservoirDamWheelRightRescueSituationBuilder toBuilder() =>
-      new ReservoirDamWheelRightRescueSituationBuilder()..replace(this);
+      ReservoirDamWheelRightRescueSituationBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -332,7 +365,8 @@ class _$ReservoirDamWheelRightRescueSituation
   @override
   String toString() {
     return (newBuiltValueToStringHelper(
-            r'ReservoirDamWheelRightRescueSituation')
+            r'ReservoirDamWheelRightRescueSituation',
+          )
           ..add('id', id)
           ..add('turn', turn))
         .toString();
@@ -341,8 +375,10 @@ class _$ReservoirDamWheelRightRescueSituation
 
 class ReservoirDamWheelRightRescueSituationBuilder
     implements
-        Builder<ReservoirDamWheelRightRescueSituation,
-            ReservoirDamWheelRightRescueSituationBuilder> {
+        Builder<
+          ReservoirDamWheelRightRescueSituation,
+          ReservoirDamWheelRightRescueSituationBuilder
+        > {
   _$ReservoirDamWheelRightRescueSituation? _$v;
 
   int? _id;
@@ -367,13 +403,13 @@ class ReservoirDamWheelRightRescueSituationBuilder
 
   @override
   void replace(ReservoirDamWheelRightRescueSituation other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$ReservoirDamWheelRightRescueSituation;
   }
 
   @override
   void update(
-      void Function(ReservoirDamWheelRightRescueSituationBuilder)? updates) {
+    void Function(ReservoirDamWheelRightRescueSituationBuilder)? updates,
+  ) {
     if (updates != null) updates(this);
   }
 
@@ -381,12 +417,20 @@ class ReservoirDamWheelRightRescueSituationBuilder
   ReservoirDamWheelRightRescueSituation build() => _build();
 
   _$ReservoirDamWheelRightRescueSituation _build() {
-    final _$result = _$v ??
-        new _$ReservoirDamWheelRightRescueSituation._(
-            id: BuiltValueNullFieldError.checkNotNull(
-                id, r'ReservoirDamWheelRightRescueSituation', 'id'),
-            turn: BuiltValueNullFieldError.checkNotNull(
-                turn, r'ReservoirDamWheelRightRescueSituation', 'turn'));
+    final _$result =
+        _$v ??
+        _$ReservoirDamWheelRightRescueSituation._(
+          id: BuiltValueNullFieldError.checkNotNull(
+            id,
+            r'ReservoirDamWheelRightRescueSituation',
+            'id',
+          ),
+          turn: BuiltValueNullFieldError.checkNotNull(
+            turn,
+            r'ReservoirDamWheelRightRescueSituation',
+            'turn',
+          ),
+        );
     replace(_$result);
     return _$result;
   }
@@ -399,31 +443,25 @@ class _$GuardpostAboveChurchTakeShieldRescueSituation
   @override
   final int turn;
 
-  factory _$GuardpostAboveChurchTakeShieldRescueSituation(
-          [void Function(GuardpostAboveChurchTakeShieldRescueSituationBuilder)?
-              updates]) =>
-      (new GuardpostAboveChurchTakeShieldRescueSituationBuilder()
-            ..update(updates))
+  factory _$GuardpostAboveChurchTakeShieldRescueSituation([
+    void Function(GuardpostAboveChurchTakeShieldRescueSituationBuilder)?
+    updates,
+  ]) =>
+      (GuardpostAboveChurchTakeShieldRescueSituationBuilder()..update(updates))
           ._build();
 
-  _$GuardpostAboveChurchTakeShieldRescueSituation._(
-      {required this.id, required this.turn})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        id, r'GuardpostAboveChurchTakeShieldRescueSituation', 'id');
-    BuiltValueNullFieldError.checkNotNull(
-        turn, r'GuardpostAboveChurchTakeShieldRescueSituation', 'turn');
-  }
-
+  _$GuardpostAboveChurchTakeShieldRescueSituation._({
+    required this.id,
+    required this.turn,
+  }) : super._();
   @override
   GuardpostAboveChurchTakeShieldRescueSituation rebuild(
-          void Function(GuardpostAboveChurchTakeShieldRescueSituationBuilder)
-              updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(GuardpostAboveChurchTakeShieldRescueSituationBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   GuardpostAboveChurchTakeShieldRescueSituationBuilder toBuilder() =>
-      new GuardpostAboveChurchTakeShieldRescueSituationBuilder()..replace(this);
+      GuardpostAboveChurchTakeShieldRescueSituationBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -445,7 +483,8 @@ class _$GuardpostAboveChurchTakeShieldRescueSituation
   @override
   String toString() {
     return (newBuiltValueToStringHelper(
-            r'GuardpostAboveChurchTakeShieldRescueSituation')
+            r'GuardpostAboveChurchTakeShieldRescueSituation',
+          )
           ..add('id', id)
           ..add('turn', turn))
         .toString();
@@ -454,8 +493,10 @@ class _$GuardpostAboveChurchTakeShieldRescueSituation
 
 class GuardpostAboveChurchTakeShieldRescueSituationBuilder
     implements
-        Builder<GuardpostAboveChurchTakeShieldRescueSituation,
-            GuardpostAboveChurchTakeShieldRescueSituationBuilder> {
+        Builder<
+          GuardpostAboveChurchTakeShieldRescueSituation,
+          GuardpostAboveChurchTakeShieldRescueSituationBuilder
+        > {
   _$GuardpostAboveChurchTakeShieldRescueSituation? _$v;
 
   int? _id;
@@ -480,14 +521,14 @@ class GuardpostAboveChurchTakeShieldRescueSituationBuilder
 
   @override
   void replace(GuardpostAboveChurchTakeShieldRescueSituation other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$GuardpostAboveChurchTakeShieldRescueSituation;
   }
 
   @override
   void update(
-      void Function(GuardpostAboveChurchTakeShieldRescueSituationBuilder)?
-          updates) {
+    void Function(GuardpostAboveChurchTakeShieldRescueSituationBuilder)?
+    updates,
+  ) {
     if (updates != null) updates(this);
   }
 
@@ -495,12 +536,20 @@ class GuardpostAboveChurchTakeShieldRescueSituationBuilder
   GuardpostAboveChurchTakeShieldRescueSituation build() => _build();
 
   _$GuardpostAboveChurchTakeShieldRescueSituation _build() {
-    final _$result = _$v ??
-        new _$GuardpostAboveChurchTakeShieldRescueSituation._(
-            id: BuiltValueNullFieldError.checkNotNull(
-                id, r'GuardpostAboveChurchTakeShieldRescueSituation', 'id'),
-            turn: BuiltValueNullFieldError.checkNotNull(turn,
-                r'GuardpostAboveChurchTakeShieldRescueSituation', 'turn'));
+    final _$result =
+        _$v ??
+        _$GuardpostAboveChurchTakeShieldRescueSituation._(
+          id: BuiltValueNullFieldError.checkNotNull(
+            id,
+            r'GuardpostAboveChurchTakeShieldRescueSituation',
+            'id',
+          ),
+          turn: BuiltValueNullFieldError.checkNotNull(
+            turn,
+            r'GuardpostAboveChurchTakeShieldRescueSituation',
+            'turn',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

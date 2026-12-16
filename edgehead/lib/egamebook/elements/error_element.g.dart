@@ -6,8 +6,7 @@ part of 'error_element.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<ErrorElement> _$errorElementSerializer =
-    new _$ErrorElementSerializer();
+Serializer<ErrorElement> _$errorElementSerializer = _$ErrorElementSerializer();
 
 class _$ErrorElementSerializer implements StructuredSerializer<ErrorElement> {
   @override
@@ -16,15 +15,22 @@ class _$ErrorElementSerializer implements StructuredSerializer<ErrorElement> {
   final String wireName = 'ErrorElement';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, ErrorElement object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    ErrorElement object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'message',
-      serializers.serialize(object.message,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.message,
+        specifiedType: const FullType(String),
+      ),
       'stackTrace',
-      serializers.serialize(object.stackTrace,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.stackTrace,
+        specifiedType: const FullType(String),
+      ),
     ];
 
     return result;
@@ -32,9 +38,11 @@ class _$ErrorElementSerializer implements StructuredSerializer<ErrorElement> {
 
   @override
   ErrorElement deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new ErrorElementBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = ErrorElementBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -43,12 +51,20 @@ class _$ErrorElementSerializer implements StructuredSerializer<ErrorElement> {
       final Object? value = iterator.current;
       switch (key) {
         case 'message':
-          result.message = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.message =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'stackTrace':
-          result.stackTrace = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.stackTrace =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
       }
     }
@@ -64,21 +80,16 @@ class _$ErrorElement extends ErrorElement {
   final String stackTrace;
 
   factory _$ErrorElement([void Function(ErrorElementBuilder)? updates]) =>
-      (new ErrorElementBuilder()..update(updates))._build();
+      (ErrorElementBuilder()..update(updates))._build();
 
   _$ErrorElement._({required this.message, required this.stackTrace})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(message, r'ErrorElement', 'message');
-    BuiltValueNullFieldError.checkNotNull(
-        stackTrace, r'ErrorElement', 'stackTrace');
-  }
-
+    : super._();
   @override
   ErrorElement rebuild(void Function(ErrorElementBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  ErrorElementBuilder toBuilder() => new ErrorElementBuilder()..replace(this);
+  ErrorElementBuilder toBuilder() => ErrorElementBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -132,7 +143,6 @@ class ErrorElementBuilder
 
   @override
   void replace(ErrorElement other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$ErrorElement;
   }
 
@@ -145,12 +155,20 @@ class ErrorElementBuilder
   ErrorElement build() => _build();
 
   _$ErrorElement _build() {
-    final _$result = _$v ??
-        new _$ErrorElement._(
-            message: BuiltValueNullFieldError.checkNotNull(
-                message, r'ErrorElement', 'message'),
-            stackTrace: BuiltValueNullFieldError.checkNotNull(
-                stackTrace, r'ErrorElement', 'stackTrace'));
+    final _$result =
+        _$v ??
+        _$ErrorElement._(
+          message: BuiltValueNullFieldError.checkNotNull(
+            message,
+            r'ErrorElement',
+            'message',
+          ),
+          stackTrace: BuiltValueNullFieldError.checkNotNull(
+            stackTrace,
+            r'ErrorElement',
+            'stackTrace',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

@@ -25,7 +25,8 @@ class StartThrustAtEye extends StartDefensibleActionBase {
   CombatCommandType get combatCommandType => CombatCommandType.body;
 
   @override
-  String get helpMessage => "Eyes are hard to hit but if this move is "
+  String get helpMessage =>
+      "Eyes are hard to hit but if this move is "
       "successful, opponents lose much of their fighting ability.";
 
   @override
@@ -44,42 +45,65 @@ class StartThrustAtEye extends StartDefensibleActionBase {
   bool get shouldShortCircuitWhenFailed => false;
 
   @override
-  void applyShortCircuit(Actor actor, Simulation sim, WorldStateBuilder world,
-      Storyline storyline, Actor enemy, Situation mainSituation) {
+  void applyShortCircuit(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
     throw StateError("This action doesn't short-circuit on failure.");
   }
 
   @override
-  void applyStart(Actor a, Simulation sim, WorldStateBuilder world, Storyline s,
-      Actor enemy, Situation mainSituation) {
+  void applyStart(
+    Actor a,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline s,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
     Randomly.run(
       () => a.report(
-          s,
-          "<subject> thrust<s> at "
-          "<objectOwner's> <object>",
-          object: _getTargetEye(enemy, world.time!.millisecondsSinceEpoch),
-          objectOwner: enemy,
-          positive: true,
-          actionThread: mainSituation.id,
-          startsThread: true),
+        s,
+        "<subject> thrust<s> at "
+        "<objectOwner's> <object>",
+        object: _getTargetEye(enemy, world.time!.millisecondsSinceEpoch),
+        objectOwner: enemy,
+        positive: true,
+        actionThread: mainSituation.id,
+        startsThread: true,
+      ),
       () => a.report(
-          s,
-          "<subject> thrust<s> <object2> at "
-          "<objectOwner's> <object>",
-          object: _getTargetEye(enemy, world.time!.millisecondsSinceEpoch),
-          objectOwner: enemy,
-          object2: a.currentWeaponOrBodyPart,
-          positive: true,
-          actionThread: mainSituation.id,
-          startsThread: true),
+        s,
+        "<subject> thrust<s> <object2> at "
+        "<objectOwner's> <object>",
+        object: _getTargetEye(enemy, world.time!.millisecondsSinceEpoch),
+        objectOwner: enemy,
+        object2: a.currentWeaponOrBodyPart,
+        positive: true,
+        actionThread: mainSituation.id,
+        startsThread: true,
+      ),
     );
   }
 
   @override
-  DefenseSituation defenseSituationBuilder(Actor a, Simulation sim,
-      WorldStateBuilder w, Actor enemy, Predetermination predetermination) {
+  DefenseSituation defenseSituationBuilder(
+    Actor a,
+    Simulation sim,
+    WorldStateBuilder w,
+    Actor enemy,
+    Predetermination predetermination,
+  ) {
     return createThrustDefenseSituation(
-        w.randomInt(), a, enemy, predetermination);
+      w.randomInt(),
+      a,
+      enemy,
+      predetermination,
+    );
   }
 
   @override
@@ -87,31 +111,51 @@ class StartThrustAtEye extends StartDefensibleActionBase {
       "stab <objectPronoun's> eye";
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) =>
       _isApplicableBase(a, sim, w, enemy) &&
       // This action assumes we're targeting just one of (several?) eyes.
       _getAllEyes(enemy).length >= 2;
 
   @override
   Situation mainSituationBuilder(
-      Actor a, Simulation sim, WorldStateBuilder w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldStateBuilder w,
+    Actor enemy,
+  ) {
     final eye = _getTargetEye(enemy, w.time!.millisecondsSinceEpoch);
 
-    return createThrustSituation(w.randomInt(), a, enemy,
-        designation: eye.designation);
+    return createThrustSituation(
+      w.randomInt(),
+      a,
+      enemy,
+      designation: eye.designation,
+    );
   }
 
   @override
   ReasonedSuccessChance successChanceGetter(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final eye = _getTargetEye(enemy, w.time.millisecondsSinceEpoch);
     return computeThrustAtBodyPartChance(eye.designation, a, sim, w, enemy);
   }
 
   static Iterable<BodyPart> _getAllEyes(Actor target) =>
-      target.anatomy.allParts.where((part) =>
-          part.function == BodyPartFunction.vision && part.isAnimatedAndActive);
+      target.anatomy.allParts.where(
+        (part) =>
+            part.function == BodyPartFunction.vision &&
+            part.isAnimatedAndActive,
+      );
 
   static BodyPart _getTargetEye(Actor enemy, int time) {
     final eyes = _getAllEyes(enemy).toList(growable: false);
@@ -124,7 +168,11 @@ class StartThrustAtEye extends StartDefensibleActionBase {
   /// Requirements shared between [StartThrustAtEye]
   /// and [StartThrustAtRemainingEye]
   static bool _isApplicableBase(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) =>
       !a.isOnGround &&
       // This is here because we currently don't have a way to dodge
       // a thrust while on ground. TODO: fix and remove
@@ -149,8 +197,13 @@ class StartThrustAtRemainingEye extends StartThrustAtEye {
       "stab <objectPronoun's> remaining eye";
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) =>
       StartThrustAtEye._isApplicableBase(a, sim, w, enemy) &&
       // This action assumes we're targeting just one of (several?) eyes.
       StartThrustAtEye._getAllEyes(enemy).length == 1;

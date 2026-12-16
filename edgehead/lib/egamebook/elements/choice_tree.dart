@@ -31,19 +31,26 @@ Map<T, List<S>> _groupBy<S, T>(Iterable<S> values, T key(S element)) {
 /// Recursively creates a tree from given [choices]. The node given
 /// by this function will be [order] deep, with [prefix].
 ChoiceTreeNode _makeNode(int order, String prefix, Iterable<_Choice> choices) {
-  assert(prefix.trim() != 'go',
-      "All 'map' actions must be under 'Go' command, case sensitive.");
-  assert(prefix.trim() != 'inventory',
-      "All 'item' actions must be under 'Inventory' command, case sensitive.");
-  assert(prefix.trim() != 'skills',
-      "All 'skills' actions must be under 'Skills' command, case sensitive.");
+  assert(
+    prefix.trim() != 'go',
+    "All 'map' actions must be under 'Go' command, case sensitive.",
+  );
+  assert(
+    prefix.trim() != 'inventory',
+    "All 'item' actions must be under 'Inventory' command, case sensitive.",
+  );
+  assert(
+    prefix.trim() != 'skills',
+    "All 'skills' actions must be under 'Skills' command, case sensitive.",
+  );
 
   final list = choices.toList(growable: false);
 
   // A list of choices that are at the current order and shouldn't be made
   // into a group.
-  final singles =
-      list.where((choice) => choice.order == order - 1).toList(growable: false);
+  final singles = list
+      .where((choice) => choice.order == order - 1)
+      .toList(growable: false);
 
   // A closure that gets the current prefix of a choice. For example, in
   // order 0, the prefix will be always "", for level 1 it could be "Attack",
@@ -51,9 +58,10 @@ ChoiceTreeNode _makeNode(int order, String prefix, Iterable<_Choice> choices) {
   String getPrefix(_Choice choice) {
     if (order == 0) return '';
     assert(
-        order - 1 < choice.commandPath.length,
-        "Trying to get prefix of $choice at order $order, "
-        "which is out of bounds of ${choice.commandPath}");
+      order - 1 < choice.commandPath.length,
+      "Trying to get prefix of $choice at order $order, "
+      "which is out of bounds of ${choice.commandPath}",
+    );
     final prefix = choice.commandPath[order - 1];
     return prefix.trim();
   }
@@ -63,12 +71,13 @@ ChoiceTreeNode _makeNode(int order, String prefix, Iterable<_Choice> choices) {
   final groups = _groupBy(nonSingles, getPrefix);
 
   return ChoiceTreeNode(
-      order,
-      prefix,
-      singles.map((choice) => choice.choice).toList(growable: false),
-      groups.entries
-          .map((entry) => _makeNode(order + 1, entry.key, entry.value))
-          .toList(growable: false));
+    order,
+    prefix,
+    singles.map((choice) => choice.choice).toList(growable: false),
+    groups.entries
+        .map((entry) => _makeNode(order + 1, entry.key, entry.value))
+        .toList(growable: false),
+  );
 }
 
 /// This is the special case for the top of the [ChoiceTree].
@@ -102,7 +111,7 @@ class ChoiceTree {
   final ChoiceTreeNode root;
 
   ChoiceTree(this.choiceBlock)
-      : root = _makeTree(0, '', _choicesFromBlock(choiceBlock));
+    : root = _makeTree(0, '', _choicesFromBlock(choiceBlock));
 }
 
 class ChoiceTreeNode {
@@ -133,9 +142,11 @@ class _Choice {
   final int order;
 
   _Choice(this.choice)
-      : assert(choice.commandPath.isNotEmpty,
-            "Command path must have at least one member: $choice"),
-        order = choice.commandPath.length - 1;
+    : assert(
+        choice.commandPath.isNotEmpty,
+        "Command path must have at least one member: $choice",
+      ),
+      order = choice.commandPath.length - 1;
 
   BuiltList<String> get commandPath => choice.commandPath;
 }

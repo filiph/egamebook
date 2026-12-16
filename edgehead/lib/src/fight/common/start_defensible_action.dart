@@ -12,7 +12,10 @@ import 'package:meta/meta.dart';
 
 /// Function that is called to create the last part of the command path.
 typedef CommandPathTailGenerator = String Function(
-    ApplicabilityContext context, Actor attacker, Actor defender);
+  ApplicabilityContext context,
+  Actor attacker,
+  Actor defender,
+);
 
 /// Function that is called as part of a [StartDefensibleAction].
 ///
@@ -20,25 +23,35 @@ typedef CommandPathTailGenerator = String Function(
 /// [StartDefensibleAction.applyStart] is only the first part of the resulting
 /// [Action.applySuccess] (_and_ [Action.applyFailure]).
 typedef PartialApplyFunction = void Function(
-    Actor actor,
-    Simulation sim,
-    WorldStateBuilder world,
-    Storyline storyline,
-    Actor enemy,
-    Situation mainSituation);
+  Actor actor,
+  Simulation sim,
+  WorldStateBuilder world,
+  Storyline storyline,
+  Actor enemy,
+  Situation mainSituation,
+);
 
 typedef SuccessChanceGetter = ReasonedSuccessChance Function(
-    Actor a, Simulation sim, WorldState w, Actor enemy);
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+);
 
 typedef DefenseSituationBuilder = DefenseSituation Function(
-    Actor actor,
-    Simulation sim,
-    WorldStateBuilder world,
-    Actor enemy,
-    Predetermination predetermination);
+  Actor actor,
+  Simulation sim,
+  WorldStateBuilder world,
+  Actor enemy,
+  Predetermination predetermination,
+);
 
 typedef MainSituationBuilder = Situation Function(
-    Actor actor, Simulation sim, WorldStateBuilder world, Actor enemy);
+  Actor actor,
+  Simulation sim,
+  WorldStateBuilder world,
+  Actor enemy,
+);
 
 /// This is a utility class that makes it easier to build actions that put
 /// 2 situations on the stack at once: one is the attack, and on top of it
@@ -106,7 +119,7 @@ class StartDefensibleAction extends StartDefensibleActionBase {
 
   /// Creates a defensible action with the provided callbacks.
   ///
-  /// The [successChanceGetter] callback is only applied to the player.
+  /// The [_successChanceGetter] callback is only applied to the player.
   /// The NPC/enemy's success is given by the defense. In other words,
   /// the _start_ of a slash is a given, what's contested is if the target
   /// is able to avoid the slash. The special case for the player is there
@@ -116,57 +129,62 @@ class StartDefensibleAction extends StartDefensibleActionBase {
     required this.name,
     required this.combatCommandType,
     required this.helpMessage,
-    required OtherActorApplicabilityFunction isApplicable,
-    required PartialApplyFunction applyStart,
-    required MainSituationBuilder mainSituationBuilder,
-    required DefenseSituationBuilder defenseSituationBuilder,
-    required SuccessChanceGetter successChanceGetter,
+    required this._isApplicable,
+    required this._applyStart,
+    required this._mainSituationBuilder,
+    required this._defenseSituationBuilder,
+    required this._successChanceGetter,
     required this.rerollable,
     this.commandPathTail,
     this.commandPathTailGenerator,
     this.rerollResource,
     this.rollReasonTemplate,
-    PartialApplyFunction? applyShortCircuit,
+    this._applyShortCircuit,
     this.isProactive = true,
-  })  : _applyStart = applyStart,
-        _mainSituationBuilder = mainSituationBuilder,
-        _defenseSituationBuilder = defenseSituationBuilder,
-        _successChanceGetter = successChanceGetter,
-        _isApplicable = isApplicable,
-        _applyShortCircuit = applyShortCircuit,
-        assert(!rerollable || rerollResource != null),
-        assert(!rerollable || rollReasonTemplate != null),
-        assert(commandPathTail != null || commandPathTailGenerator != null);
+  }) : assert(!rerollable || rerollResource != null),
+       assert(!rerollable || rollReasonTemplate != null),
+       assert(commandPathTail != null || commandPathTailGenerator != null);
 
   @override
   bool get shouldShortCircuitWhenFailed => _applyShortCircuit != null;
 
   @override
-  void applyShortCircuit(Actor actor, Simulation sim, WorldStateBuilder world,
-          Storyline storyline, Actor enemy, Situation mainSituation) =>
-      _applyShortCircuit!(actor, sim, world, storyline, enemy, mainSituation);
+  void applyShortCircuit(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  ) => _applyShortCircuit!(actor, sim, world, storyline, enemy, mainSituation);
 
   @override
-  void applyStart(Actor actor, Simulation sim, WorldStateBuilder world,
-          Storyline storyline, Actor enemy, Situation mainSituation) =>
-      _applyStart(actor, sim, world, storyline, enemy, mainSituation);
+  void applyStart(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  ) => _applyStart(actor, sim, world, storyline, enemy, mainSituation);
 
   @override
   DefenseSituation defenseSituationBuilder(
-          Actor actor,
-          Simulation sim,
-          WorldStateBuilder world,
-          Actor enemy,
-          Predetermination predetermination) =>
-      _defenseSituationBuilder(actor, sim, world, enemy, predetermination);
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Actor enemy,
+    Predetermination predetermination,
+  ) => _defenseSituationBuilder(actor, sim, world, enemy, predetermination);
 
   @override
   String getCommandPathTail(ApplicabilityContext context, Actor object) {
     if (commandPathTailGenerator != null) {
       assert(
-          commandPathTail == null,
-          "Supply either commandPathTailGenerator or commandPathTail, "
-          "not both.");
+        commandPathTail == null,
+        "Supply either commandPathTailGenerator or commandPathTail, "
+        "not both.",
+      );
       return commandPathTailGenerator!(context, context.actor, object);
     }
     assert(commandPathTail != null);
@@ -174,19 +192,29 @@ class StartDefensibleAction extends StartDefensibleActionBase {
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      _isApplicable(a, sim, w, enemy);
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => _isApplicable(a, sim, w, enemy);
 
   @override
   Situation mainSituationBuilder(
-          Actor actor, Simulation sim, WorldStateBuilder world, Actor enemy) =>
-      _mainSituationBuilder(actor, sim, world, enemy);
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Actor enemy,
+  ) => _mainSituationBuilder(actor, sim, world, enemy);
 
   @override
   ReasonedSuccessChance successChanceGetter(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      _successChanceGetter(a, sim, w, enemy);
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => _successChanceGetter(a, sim, w, enemy);
 }
 
 /// This is a utility class that makes it easier to build actions that put
@@ -233,10 +261,16 @@ abstract class StartDefensibleActionBase extends EnemyTargetAction
     // If this action is performed by the player and it failed, then
     // we need to make sure that the defense situation (performed by the enemy)
     // succeeds.
-    final predetermination =
-        a.isPlayer ? Predetermination.successGuaranteed : Predetermination.none;
-    final defenseSituation =
-        defenseSituationBuilder(a, sim, w, enemy, predetermination);
+    final predetermination = a.isPlayer
+        ? Predetermination.successGuaranteed
+        : Predetermination.none;
+    final defenseSituation = defenseSituationBuilder(
+      a,
+      sim,
+      w,
+      enemy,
+      predetermination,
+    );
     applyStart(a, sim, w, s, enemy, mainSituation);
     w.pushSituation(mainSituation);
     w.pushSituation(defenseSituation);
@@ -256,8 +290,14 @@ abstract class StartDefensibleActionBase extends EnemyTargetAction
   /// be called. Nor will the action generate any situations (using
   /// [mainSituationBuilder] and [defenseSituationBuilder].
   @protected
-  void applyShortCircuit(Actor actor, Simulation sim, WorldStateBuilder world,
-      Storyline storyline, Actor enemy, Situation mainSituation);
+  void applyShortCircuit(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  );
 
   /// This function should use [storyline] to report the start of the action.
   /// It can modify [world].
@@ -269,8 +309,14 @@ abstract class StartDefensibleActionBase extends EnemyTargetAction
   /// When the action fails and [applyShortCircuit] is non-null, then that
   /// function will be called instead (and no situation will be created).
   @protected
-  void applyStart(Actor actor, Simulation sim, WorldStateBuilder world,
-      Storyline storyline, Actor enemy, Situation mainSituation);
+  void applyStart(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  );
 
   @override
   String applySuccess(ActionContext context, Actor enemy) {
@@ -282,10 +328,16 @@ abstract class StartDefensibleActionBase extends EnemyTargetAction
     // If this action is performed by the player and it succeeded, then
     // we need to make sure that the defense situation (performed by the enemy)
     // fails.
-    final predetermination =
-        a.isPlayer ? Predetermination.failureGuaranteed : Predetermination.none;
-    final defenseSituation =
-        defenseSituationBuilder(a, sim, w, enemy, predetermination);
+    final predetermination = a.isPlayer
+        ? Predetermination.failureGuaranteed
+        : Predetermination.none;
+    final defenseSituation = defenseSituationBuilder(
+      a,
+      sim,
+      w,
+      enemy,
+      predetermination,
+    );
     applyStart(a, sim, w, s, enemy, mainSituation);
     w.pushSituation(mainSituation);
     w.pushSituation(defenseSituation);
@@ -295,12 +347,21 @@ abstract class StartDefensibleActionBase extends EnemyTargetAction
   /// This should build the defense situation (Aren is trying to deflect
   /// the orc's swing).
   @protected
-  DefenseSituation defenseSituationBuilder(Actor actor, Simulation sim,
-      WorldStateBuilder world, Actor enemy, Predetermination predetermination);
+  DefenseSituation defenseSituationBuilder(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Actor enemy,
+    Predetermination predetermination,
+  );
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     if (a.isPlayer) {
       return successChanceGetter(a, sim, w, enemy);
     }
@@ -313,7 +374,11 @@ abstract class StartDefensibleActionBase extends EnemyTargetAction
   /// `new SomeSituation(actor, enemy)`.
   @protected
   Situation mainSituationBuilder(
-      Actor actor, Simulation sim, WorldStateBuilder world, Actor enemy);
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Actor enemy,
+  );
 
   /// This is the chance of successfully _finishing_ this move.
   ///
@@ -325,5 +390,9 @@ abstract class StartDefensibleActionBase extends EnemyTargetAction
   /// is decided in the defensive situation.
   @protected
   ReasonedSuccessChance successChanceGetter(
-      Actor a, Simulation sim, WorldState w, Actor enemy);
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  );
 }

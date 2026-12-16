@@ -6,17 +6,20 @@ import 'package:edgehead/src/fight/feint/actions/finish_feint.dart';
 const String feintSituationName = "FeintSituation";
 
 Situation createFeintSituation(
-        int id, Actor attacker, Actor target, FeintType type) =>
-    AttackerSituation.initialized(
-      id,
-      feintSituationName,
-      [FinishFeint.singleton],
-      [],
-      attacker,
-      target,
-      "feint",
-      additionalData: _feintTypeToString(type),
-    );
+  int id,
+  Actor attacker,
+  Actor target,
+  FeintType type,
+) => AttackerSituation.initialized(
+  id,
+  feintSituationName,
+  [FinishFeint.singleton],
+  [],
+  attacker,
+  target,
+  "feint",
+  additionalData: _feintTypeToString(type),
+);
 
 String _feintTypeToString(FeintType type) {
   switch (type) {
@@ -27,10 +30,7 @@ String _feintTypeToString(FeintType type) {
   }
 }
 
-enum FeintType {
-  slash,
-  jab,
-}
+enum FeintType { slash, jab }
 
 FeintType feintTypeFromSituation(AttackerSituation situation) {
   assert(situation.additionalData != null);

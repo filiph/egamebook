@@ -35,25 +35,26 @@ class ActionContext extends ApplicabilityContext {
   final Storyline outputStoryline;
 
   const ActionContext(
-      this.currentAction,
-      Actor actor,
-      Simulation simulation,
-      WorldState world,
-      this.outputWorld,
-      this.outputStoryline,
-      this.successChance)
-      : super(actor, simulation, world);
+    this.currentAction,
+    Actor actor,
+    Simulation simulation,
+    WorldState world,
+    this.outputWorld,
+    this.outputStoryline,
+    this.successChance,
+  ) : super(actor, simulation, world);
 
   /// Creates a copy of [other] with updated values from [other.outputWorld].
   ActionContext.updatedFrom(ActionContext other)
-      : this(
-            other.currentAction,
-            other.outputWorld.getActorById(other.actor.id),
-            other.simulation,
-            other.outputWorld.build(),
-            other.outputWorld,
-            other.outputStoryline,
-            other.successChance);
+    : this(
+        other.currentAction,
+        other.outputWorld.getActorById(other.actor.id),
+        other.simulation,
+        other.outputWorld.build(),
+        other.outputWorld,
+        other.outputStoryline,
+        other.successChance,
+      );
 
   /// Same as [ApplicabilityContext.player], except this getter gets
   /// the most recent player (updates in [outputWorld] count).

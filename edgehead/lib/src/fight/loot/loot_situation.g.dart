@@ -7,7 +7,7 @@ part of 'loot_situation.dart';
 // **************************************************************************
 
 Serializer<LootSituation> _$lootSituationSerializer =
-    new _$LootSituationSerializer();
+    _$LootSituationSerializer();
 
 class _$LootSituationSerializer implements StructuredSerializer<LootSituation> {
   @override
@@ -16,22 +16,29 @@ class _$LootSituationSerializer implements StructuredSerializer<LootSituation> {
   final String wireName = 'LootSituation';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, LootSituation object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    LootSituation object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'droppedItems',
-      serializers.serialize(object.droppedItems,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(Item)])),
+      serializers.serialize(
+        object.droppedItems,
+        specifiedType: const FullType(BuiltList, const [const FullType(Item)]),
+      ),
       'groundMaterial',
-      serializers.serialize(object.groundMaterial,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.groundMaterial,
+        specifiedType: const FullType(String),
+      ),
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
       'playerTeamIds',
-      serializers.serialize(object.playerTeamIds,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(int)])),
+      serializers.serialize(
+        object.playerTeamIds,
+        specifiedType: const FullType(BuiltList, const [const FullType(int)]),
+      ),
       'turn',
       serializers.serialize(object.turn, specifiedType: const FullType(int)),
     ];
@@ -41,9 +48,11 @@ class _$LootSituationSerializer implements StructuredSerializer<LootSituation> {
 
   @override
   LootSituation deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new LootSituationBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = LootSituationBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -52,28 +61,50 @@ class _$LootSituationSerializer implements StructuredSerializer<LootSituation> {
       final Object? value = iterator.current;
       switch (key) {
         case 'droppedItems':
-          result.droppedItems.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltList, const [const FullType(Item)]))!
-              as BuiltList<Object?>);
+          result.droppedItems.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(Item),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'groundMaterial':
-          result.groundMaterial = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.groundMaterial =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'playerTeamIds':
-          result.playerTeamIds.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltList, const [const FullType(int)]))!
-              as BuiltList<Object?>);
+          result.playerTeamIds.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(int),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'turn':
-          result.turn = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.turn =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -95,31 +126,21 @@ class _$LootSituation extends LootSituation {
   final int turn;
 
   factory _$LootSituation([void Function(LootSituationBuilder)? updates]) =>
-      (new LootSituationBuilder()..update(updates))._build();
+      (LootSituationBuilder()..update(updates))._build();
 
-  _$LootSituation._(
-      {required this.droppedItems,
-      required this.groundMaterial,
-      required this.id,
-      required this.playerTeamIds,
-      required this.turn})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        droppedItems, r'LootSituation', 'droppedItems');
-    BuiltValueNullFieldError.checkNotNull(
-        groundMaterial, r'LootSituation', 'groundMaterial');
-    BuiltValueNullFieldError.checkNotNull(id, r'LootSituation', 'id');
-    BuiltValueNullFieldError.checkNotNull(
-        playerTeamIds, r'LootSituation', 'playerTeamIds');
-    BuiltValueNullFieldError.checkNotNull(turn, r'LootSituation', 'turn');
-  }
-
+  _$LootSituation._({
+    required this.droppedItems,
+    required this.groundMaterial,
+    required this.id,
+    required this.playerTeamIds,
+    required this.turn,
+  }) : super._();
   @override
   LootSituation rebuild(void Function(LootSituationBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  LootSituationBuilder toBuilder() => new LootSituationBuilder()..replace(this);
+  LootSituationBuilder toBuilder() => LootSituationBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -162,7 +183,7 @@ class LootSituationBuilder
 
   ListBuilder<Item>? _droppedItems;
   ListBuilder<Item> get droppedItems =>
-      _$this._droppedItems ??= new ListBuilder<Item>();
+      _$this._droppedItems ??= ListBuilder<Item>();
   set droppedItems(ListBuilder<Item>? droppedItems) =>
       _$this._droppedItems = droppedItems;
 
@@ -177,7 +198,7 @@ class LootSituationBuilder
 
   ListBuilder<int>? _playerTeamIds;
   ListBuilder<int> get playerTeamIds =>
-      _$this._playerTeamIds ??= new ListBuilder<int>();
+      _$this._playerTeamIds ??= ListBuilder<int>();
   set playerTeamIds(ListBuilder<int>? playerTeamIds) =>
       _$this._playerTeamIds = playerTeamIds;
 
@@ -202,7 +223,6 @@ class LootSituationBuilder
 
   @override
   void replace(LootSituation other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$LootSituation;
   }
 
@@ -217,16 +237,27 @@ class LootSituationBuilder
   _$LootSituation _build() {
     _$LootSituation _$result;
     try {
-      _$result = _$v ??
-          new _$LootSituation._(
-              droppedItems: droppedItems.build(),
-              groundMaterial: BuiltValueNullFieldError.checkNotNull(
-                  groundMaterial, r'LootSituation', 'groundMaterial'),
-              id: BuiltValueNullFieldError.checkNotNull(
-                  id, r'LootSituation', 'id'),
-              playerTeamIds: playerTeamIds.build(),
-              turn: BuiltValueNullFieldError.checkNotNull(
-                  turn, r'LootSituation', 'turn'));
+      _$result =
+          _$v ??
+          _$LootSituation._(
+            droppedItems: droppedItems.build(),
+            groundMaterial: BuiltValueNullFieldError.checkNotNull(
+              groundMaterial,
+              r'LootSituation',
+              'groundMaterial',
+            ),
+            id: BuiltValueNullFieldError.checkNotNull(
+              id,
+              r'LootSituation',
+              'id',
+            ),
+            playerTeamIds: playerTeamIds.build(),
+            turn: BuiltValueNullFieldError.checkNotNull(
+              turn,
+              r'LootSituation',
+              'turn',
+            ),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -236,8 +267,11 @@ class LootSituationBuilder
         _$failedField = 'playerTeamIds';
         playerTeamIds.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'LootSituation', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'LootSituation',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

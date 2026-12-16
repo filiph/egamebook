@@ -14,7 +14,11 @@ import 'package:edgehead/src/fight/counter_attack/counter_attack_situation.dart'
 import 'package:edgehead/src/fight/fight_situation.dart';
 
 ReasonedSuccessChance computeDodgeBite(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.5, w.statefulRandomState, [
     const Modifier(60, CombatReason.dexterity),
     const Modifier(50, CombatReason.balance),
@@ -31,7 +35,8 @@ class DodgeBite extends OtherActorAction {
   static const String className = "DodgeBite";
 
   @override
-  final String helpMessage = "Dodging means moving my body out of harm's "
+  final String helpMessage =
+      "Dodging means moving my body out of harm's "
       "way. When done correctly, the enemy's momentum will carry them "
       "right past me, and I'll have a chance to counter attack. "
       "When botched, I will get bitten.";
@@ -65,18 +70,33 @@ class DodgeBite extends OtherActorAction {
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, biteSituationName);
 
-    final dodgeDescription =
-        a.isOnGround ? '{dodge|roll out of the way}' : '{dodge|sidestep}';
+    final dodgeDescription = a.isOnGround
+        ? '{dodge|roll out of the way}'
+        : '{dodge|sidestep}';
     a.report(s, "<subject> tr<ies> to $dodgeDescription", actionThread: thread);
     if (a.pose == Pose.offBalance) {
-      a.report(s, "<subject> <is> out of balance",
-          but: true, actionThread: thread);
+      a.report(
+        s,
+        "<subject> <is> out of balance",
+        but: true,
+        actionThread: thread,
+      );
     } else {
       Randomly.run(
-          () => a.report(s, "<subject> {can't|fail<s>|<does>n't succeed}",
-              but: true, actionThread: thread),
-          () => enemy.report(s, "<subject> <is> too quick for <object>",
-              object: a, but: true, actionThread: thread));
+        () => a.report(
+          s,
+          "<subject> {can't|fail<s>|<does>n't succeed}",
+          but: true,
+          actionThread: thread,
+        ),
+        () => enemy.report(
+          s,
+          "<subject> <is> too quick for <object>",
+          object: a,
+          but: true,
+          actionThread: thread,
+        ),
+      );
     }
     w.popSituation(context);
     return "${a.name} fails to dodge ${enemy.name}";
@@ -91,40 +111,51 @@ class DodgeBite extends OtherActorAction {
     final thread = getThreadId(sim, w, biteSituationName);
 
     if (a.isOnGround) {
-      a.report(s, "<subject> roll<s> out of the way",
-          positive: true, actionThread: thread);
+      a.report(
+        s,
+        "<subject> roll<s> out of the way",
+        positive: true,
+        actionThread: thread,
+      );
     } else {
-      a.report(s, "<subject> {dodge<s>|sidestep<s>} <objectPronoun>",
-          object: MoveEntity.getFromAttackerSituation(context.world),
-          positive: true,
-          actionThread: thread);
+      a.report(
+        s,
+        "<subject> {dodge<s>|sidestep<s>} <objectPronoun>",
+        object: MoveEntity.getFromAttackerSituation(context.world),
+        positive: true,
+        actionThread: thread,
+      );
     }
 
-    assert(enemy.anatomy.isHumanoid,
-        "Not prepared for non-humanoids. They should fall to ground.");
+    assert(
+      enemy.anatomy.isHumanoid,
+      "Not prepared for non-humanoids. They should fall to ground.",
+    );
 
     if (a.isOnGround) {
       // If the actor is on the ground, the enemy must have landed
       // on the ground as well.
       final groundMaterial = getGroundMaterial(w);
       enemy.report(
-          s,
-          "<subject> {land<s>|crash<es>|hit<s> the $groundMaterial} "
-          "next to <object>",
-          object: a,
-          negative: true,
-          actionThread: thread);
+        s,
+        "<subject> {land<s>|crash<es>|hit<s> the $groundMaterial} "
+        "next to <object>",
+        object: a,
+        negative: true,
+        actionThread: thread,
+      );
       w.updateActorById(enemy.id, (b) => b.pose = Pose.onGround);
     } else if (enemy.pose > Pose.offBalance) {
       // If the actor _isn't_ on the ground, then the attacker
       // at least staggers.
       enemy.report(
-          s,
-          "<subject> {stagger<s>|stumble<s>|lurch<es>|sway<s>} "
-          "next to <object>",
-          object: a,
-          negative: true,
-          actionThread: thread);
+        s,
+        "<subject> {stagger<s>|stumble<s>|lurch<es>|sway<s>} "
+        "next to <object>",
+        object: a,
+        negative: true,
+        actionThread: thread,
+      );
       w.updateActorById(enemy.id, (b) => b.pose = Pose.offBalance);
     }
 
@@ -138,21 +169,32 @@ class DodgeBite extends OtherActorAction {
     if (a.isPlayer) {
       s.add("this opens an opportunity for a counter attack");
     }
-    var counterAttackSituation =
-        CounterAttackSituation.initialized(w.randomInt(), a, enemy);
+    var counterAttackSituation = CounterAttackSituation.initialized(
+      w.randomInt(),
+      a,
+      enemy,
+    );
     w.pushSituation(counterAttackSituation);
     return "${a.name} dodges ${enemy.name}";
   }
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance.or(computeDodgeBite(a, sim, w, enemy));
+    return situation.predeterminedChance ?? computeDodgeBite(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind;
 }

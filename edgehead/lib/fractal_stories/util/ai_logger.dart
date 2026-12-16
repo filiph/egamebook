@@ -13,12 +13,13 @@ const _separator = ';';
 ///
 /// Please keep in sync with `tool/ai/extract.sh`.
 String formatAiConsequence(
-    Actor? actor,
-    PlanConsequence initial,
-    Performance<dynamic> firstPerformance,
-    PlanConsequence consequence,
-    ActorScore score,
-    ActorScoreChange scoreChange) {
+  Actor? actor,
+  PlanConsequence initial,
+  Performance<dynamic> firstPerformance,
+  PlanConsequence consequence,
+  ActorScore score,
+  ActorScoreChange scoreChange,
+) {
   var buf = StringBuffer();
   buf.write('AI_CONSEQUENCE:');
   // ID of decision.
@@ -40,8 +41,10 @@ String formatAiConsequence(
   buf.write(consequence.order);
   buf.write(_separator);
   // Actor who made the last action.
-  buf.write('${consequence.performance!.actor.name} '
-      '(${consequence.performance!.actor.id})');
+  buf.write(
+    '${consequence.performance!.actor.name} '
+    '(${consequence.performance!.actor.id})',
+  );
   buf.write(_separator);
   // Action (the last action before getting to this state).
   buf.write(consequence.performance!.action.name);

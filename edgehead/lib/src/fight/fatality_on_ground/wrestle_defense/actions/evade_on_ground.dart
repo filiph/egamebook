@@ -9,11 +9,14 @@ import 'package:edgehead/src/fight/common/conflict_chance.dart';
 import 'package:edgehead/src/fight/common/defense_situation.dart';
 
 ReasonedSuccessChance computeEvadeOnGroundChance(
-        Actor a, Simulation sim, WorldState w, Actor enemy) =>
-    getCombatMoveChance(a, enemy, 0.6, w.statefulRandomState, [
-      const Modifier(50, CombatReason.dexterity),
-      const Penalty(50, CombatReason.performerHasLimitedVision),
-    ]);
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) => getCombatMoveChance(a, enemy, 0.6, w.statefulRandomState, [
+  const Modifier(50, CombatReason.dexterity),
+  const Penalty(50, CombatReason.performerHasLimitedVision),
+]);
 
 class EvadeOnGround extends OtherActorAction {
   static const String className = "EvadeOnGround";
@@ -21,7 +24,8 @@ class EvadeOnGround extends OtherActorAction {
   static final EvadeOnGround singleton = EvadeOnGround();
 
   @override
-  final String helpMessage = "This looks dangerous. Trying to evade this "
+  final String helpMessage =
+      "This looks dangerous. Trying to evade this "
       "close-quarter move seems prudent.";
 
   @override
@@ -56,9 +60,14 @@ class EvadeOnGround extends OtherActorAction {
       a.report(s, "<subject> tr<ies> to {dodge|roll away}");
     }
     Randomly.run(
-        () => a.report(s, "<subject> {can't|fail<s>}", but: true),
-        () => enemy.report(s, "<subject> <is> too quick for <object>",
-            object: a, but: true));
+      () => a.report(s, "<subject> {can't|fail<s>}", but: true),
+      () => enemy.report(
+        s,
+        "<subject> <is> too quick for <object>",
+        object: a,
+        but: true,
+      ),
+    );
     w.popSituation(context);
     return "${a.name} fails to evade ${enemy.name}";
   }
@@ -79,14 +88,22 @@ class EvadeOnGround extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeEvadeOnGroundChance(enemy, sim, w, a));
+    return situation.predeterminedChance ??
+        computeEvadeOnGroundChance(enemy, sim, w, a);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      true;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => true;
 }

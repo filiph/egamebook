@@ -11,7 +11,11 @@ import 'package:edgehead/src/fight/common/fall.dart';
 import 'package:edgehead/src/fight/fight_situation.dart';
 
 ReasonedSuccessChance computeCounterTackle(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.5, w.statefulRandomState, [
     const Modifier(90, CombatReason.dexterity),
     const Modifier(50, CombatReason.balance),
@@ -28,7 +32,8 @@ class CounterTackle extends EnemyTargetAction {
   static final CounterTackle singleton = CounterTackle();
 
   @override
-  final String helpMessage = "When an opponent misses me like that, it's "
+  final String helpMessage =
+      "When an opponent misses me like that, it's "
       "a rare (though still dangerous) opportunity to bring them down.";
 
   @override
@@ -59,16 +64,19 @@ class CounterTackle extends EnemyTargetAction {
     Storyline s = context.outputStoryline;
     a.report(s, "<subject> tr<ies> to tackle <object>", object: enemy);
     Randomly.run(
-        () => a.report(s, "<subject> go<es> wide", but: true),
-        () =>
-            enemy.report(s, "<subject> {evade<s>|sidestep<s>} it", but: true));
-    assert(enemy.anatomy.isHumanoid,
-        "The next report assumes humanoid anatomy with feet.");
+      () => a.report(s, "<subject> go<es> wide", but: true),
+      () => enemy.report(s, "<subject> {evade<s>|sidestep<s>} it", but: true),
+    );
+    assert(
+      enemy.anatomy.isHumanoid,
+      "The next report assumes humanoid anatomy with feet.",
+    );
     a.report(
-        s,
-        "<subject> land<s> on the ${getGroundMaterial(w)} "
-        "next to <object's> feet",
-        object: enemy);
+      s,
+      "<subject> land<s> on the ${getGroundMaterial(w)} "
+      "next to <object's> feet",
+      object: enemy,
+    );
     w.updateActorById(a.id, (b) => b..pose = Pose.onGround);
     return "${a.name} fails to tackle ${enemy.name}";
   }
@@ -86,12 +94,20 @@ class CounterTackle extends EnemyTargetAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     return computeCounterTackle(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.isOnGround && !a.anatomy.isBlind && !enemy.isOnGround;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.isOnGround && !a.anatomy.isBlind && !enemy.isOnGround;
 }

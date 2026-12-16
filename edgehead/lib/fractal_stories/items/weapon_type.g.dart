@@ -49,12 +49,11 @@ WeaponType _$valueOf(String name) {
     case 'shield':
       return _$shield;
     default:
-      throw new ArgumentError(name);
+      throw ArgumentError(name);
   }
 }
 
-final BuiltSet<WeaponType> _$values =
-    new BuiltSet<WeaponType>(const <WeaponType>[
+final BuiltSet<WeaponType> _$values = BuiltSet<WeaponType>(const <WeaponType>[
   _$invalid,
   _$harmless,
   _$clothing,
@@ -70,7 +69,7 @@ final BuiltSet<WeaponType> _$values =
   _$shield,
 ]);
 
-Serializer<WeaponType> _$weaponTypeSerializer = new _$WeaponTypeSerializer();
+Serializer<WeaponType> _$weaponTypeSerializer = _$WeaponTypeSerializer();
 
 class _$WeaponTypeSerializer implements PrimitiveSerializer<WeaponType> {
   @override
@@ -79,14 +78,18 @@ class _$WeaponTypeSerializer implements PrimitiveSerializer<WeaponType> {
   final String wireName = 'WeaponType';
 
   @override
-  Object serialize(Serializers serializers, WeaponType object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      object.name;
+  Object serialize(
+    Serializers serializers,
+    WeaponType object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => object.name;
 
   @override
-  WeaponType deserialize(Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      WeaponType.valueOf(serialized as String);
+  WeaponType deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => WeaponType.valueOf(serialized as String);
 }
 
 // ignore_for_file: deprecated_member_use_from_same_package,type=lint

@@ -37,10 +37,11 @@ class InkAst extends InkSequenceNode {
     InkNode current = this;
     for (final position in path) {
       assert(
-          current is InkSequenceNode,
-          "Path asks for a position ($position) "
-          "but $current is not an InkSequenceNode "
-          "(it's a ${current.runtimeType})");
+        current is InkSequenceNode,
+        "Path asks for a position ($position) "
+        "but $current is not an InkSequenceNode "
+        "(it's a ${current.runtimeType})",
+      );
 
       current = (current as InkSequenceNode).children[position];
     }
@@ -72,8 +73,10 @@ class InkChoiceNode extends InkSequenceNode {
     final helpMessageStart = command.indexOf('((');
     if (helpMessageStart == -1) return null;
     final helpMessageEnd = command.indexOf('))');
-    assert(helpMessageStart < helpMessageEnd,
-        'Command starts a helpMessage region but never closes it: $command');
+    assert(
+      helpMessageStart < helpMessageEnd,
+      'Command starts a helpMessage region but never closes it: $command',
+    );
     return command.substring(helpMessageStart + '(('.length, helpMessageEnd);
   }
 }

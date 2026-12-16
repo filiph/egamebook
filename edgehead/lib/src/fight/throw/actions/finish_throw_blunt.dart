@@ -53,25 +53,32 @@ class FinishThrowBlunt extends OtherActorAction {
     final projectile = a.currentWeapon!;
     assert(projectile.damageCapability.isBlunt);
 
-    final bodyPart =
-        enemy.anatomy.pickRandomBodyPartFromFront(w.randomInt, false);
+    final bodyPart = enemy.anatomy.pickRandomBodyPartFromFront(
+      w.randomInt,
+      false,
+    );
     projectile.report(
-        s,
-        "<subject> {hit<s>|strike<s>} "
-        "<objectOwner's> <object>",
-        owner: a,
-        objectOwner: enemy,
-        object: bodyPart,
-        positive: true);
+      s,
+      "<subject> {hit<s>|strike<s>} "
+      "<objectOwner's> <object>",
+      owner: a,
+      objectOwner: enemy,
+      object: bodyPart,
+      positive: true,
+    );
     enemy.report(
-        s,
-        "<subject> "
-        "{step<s> back|take<s> two steps back|falter<s>|waver<s>}",
-        negative: true);
+      s,
+      "<subject> "
+      "{step<s> back|take<s> two steps back|falter<s>|waver<s>}",
+      negative: true,
+    );
 
     if (enemy.pose > Pose.offBalance) {
-      enemy.report(s, "<subject> barely keep<s> <subject's> {balance|footing}",
-          negative: true);
+      enemy.report(
+        s,
+        "<subject> barely keep<s> <subject's> {balance|footing}",
+        negative: true,
+      );
       w.updateActorById(enemy.id, (b) => b.pose = Pose.offBalance);
     } else {
       enemy.report(s, "<subject> <is> knocked to the ground", negative: true);
@@ -84,11 +91,18 @@ class FinishThrowBlunt extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      a.currentWeapon!.damageCapability.isBlunt;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => a.currentWeapon!.damageCapability.isBlunt;
 }

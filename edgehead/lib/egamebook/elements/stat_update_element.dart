@@ -1,4 +1,4 @@
-library egamebook.element.stat_update;
+library;
 
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -41,23 +41,24 @@ abstract class StatUpdate extends ElementBase
   /// Creates a sanity update.
   /// ignore: prefer_constructors_over_static_methods
   static StatUpdate sanity(int initial, int change) {
-    return StatUpdate((b) => b
-      ..name = "sanity"
-      ..change = change
-      ..newValue = initial + change);
+    return StatUpdate(
+      (b) => b
+        ..name = "sanity"
+        ..change = change
+        ..newValue = initial + change,
+    );
   }
 
   /// Creates a stamina update.
   /// ignore: prefer_constructors_over_static_methods
   static StatUpdate stamina(int initial, int change) {
-    return StatUpdate((b) => b
-      ..name = "stamina"
-      ..change = change
-      ..newValue = initial + change);
+    return StatUpdate(
+      (b) => b
+        ..name = "stamina"
+        ..change = change
+        ..newValue = initial + change,
+    );
   }
 }
 
-enum StatUpdateType {
-  sanity,
-  stamina,
-}
+enum StatUpdateType { sanity, stamina }

@@ -20,7 +20,8 @@ class EquipWeapon extends InventoryItemAction {
   final bool isImplicit = false;
 
   @override
-  final String helpMessage = "Picking a different weapon can be a smart move. "
+  final String helpMessage =
+      "Picking a different weapon can be a smart move. "
       "Different weapons excel in different situations.";
 
   @override
@@ -57,12 +58,17 @@ class EquipWeapon extends InventoryItemAction {
           ? "behind <subject's> back"
           // The rest can go in the belt.
           : "to <subject's> belt";
-      a.report(s, "<subject> replace<s> <object> $beltOrBack",
-          object: a.currentWeapon);
+      a.report(
+        s,
+        "<subject> replace<s> <object> $beltOrBack",
+        object: a.currentWeapon,
+      );
     }
 
-    context.outputWorld
-        .updateActorById(a.id, (b) => b.inventory.equip(object, a.anatomy));
+    context.outputWorld.updateActorById(
+      a.id,
+      (b) => b.inventory.equip(object, a.anatomy),
+    );
 
     a.report(s, "<subject> draw<s> <object>", object: object);
 
@@ -72,11 +78,13 @@ class EquipWeapon extends InventoryItemAction {
   @override
   Iterable<Item> generateObjects(ApplicabilityContext context) {
     // Takes all items from inventory...
-    return context.actor.inventory.items.where((w) =>
-        // ... except from the one currently held ...
-        w.id != context.actor.currentWeapon?.id &&
-        // ... and except for shields.
-        w.damageCapability.type != WeaponType.shield);
+    return context.actor.inventory.items.where(
+      (w) =>
+          // ... except from the one currently held ...
+          w.id != context.actor.currentWeapon?.id &&
+          // ... and except for shields.
+          w.damageCapability.type != WeaponType.shield,
+    );
   }
 
   @override
@@ -86,12 +94,20 @@ class EquipWeapon extends InventoryItemAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Item object) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Item object,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, Item object) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Item object,
+  ) {
     if (!a.anatomy.anyWeaponAppendageAvailable) return false;
     if (a.isPlayer) return true;
 
@@ -130,11 +146,14 @@ abstract class InventoryItemAction extends Action<Item> {
 
     // Realize the template, optionally with "<object>".
     return (Storyline(
-            referredEntities:
-                context.world.actors.where((actor) => !actor.isDirector))
-          ..add(commandPathTemplate.join(' >> '),
-              // ignore: dead_code
-              object: templateContainsObject ? object : null))
+          referredEntities: context.world.actors.where(
+            (actor) => !actor.isDirector,
+          ),
+        )..add(
+          commandPathTemplate.join(' >> '),
+          // ignore: dead_code
+          object: templateContainsObject ? object : null,
+        ))
         .realizeAsString()
         // Then split again into a list.
         .split(' >> ');

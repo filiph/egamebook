@@ -27,7 +27,8 @@ class SmackWithHarmlessItem extends EnemyTargetAction with CombatCommandPath {
   final bool isProactive = true;
 
   @override
-  final String helpMessage = "It's unlikely this will have any effect. "
+  final String helpMessage =
+      "It's unlikely this will have any effect. "
       "Actual weapons tend to be better at this.";
 
   @override
@@ -46,8 +47,12 @@ class SmackWithHarmlessItem extends EnemyTargetAction with CombatCommandPath {
     Storyline s = context.outputStoryline;
     assert(a.currentDamageCapability.isHarmless);
 
-    a.report(s, "<subject> swing at <object> with <object2>",
-        object: enemy, object2: a.currentWeaponOrBodyPart);
+    a.report(
+      s,
+      "<subject> swing at <object> with <object2>",
+      object: enemy,
+      object2: a.currentWeaponOrBodyPart,
+    );
     a.report(s, "<subject> miss<es> completely", but: true, negative: true);
 
     if (a.pose > Pose.offBalance) {
@@ -65,8 +70,13 @@ class SmackWithHarmlessItem extends EnemyTargetAction with CombatCommandPath {
 
     assert(a.currentDamageCapability.isHarmless);
 
-    a.report(s, "<subject> hit <object> with <object2>",
-        object: enemy, object2: a.currentWeaponOrBodyPart, positive: true);
+    a.report(
+      s,
+      "<subject> hit <object> with <object2>",
+      object: enemy,
+      object2: a.currentWeaponOrBodyPart,
+      positive: true,
+    );
     s.add('it has no effect');
 
     return "${a.name} hits ${enemy.name} with harmless weapon";
@@ -79,7 +89,11 @@ class SmackWithHarmlessItem extends EnemyTargetAction with CombatCommandPath {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState world, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) {
     return getCombatMoveChance(a, enemy, 0.3, world.statefulRandomState, [
       const Modifier(50, CombatReason.dexterity),
       const Modifier(30, CombatReason.balance),
@@ -88,8 +102,13 @@ class SmackWithHarmlessItem extends EnemyTargetAction with CombatCommandPath {
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) =>
       // This is just fun for the player.
       a.isPlayer &&
       a.currentDamageCapability.isHarmless &&

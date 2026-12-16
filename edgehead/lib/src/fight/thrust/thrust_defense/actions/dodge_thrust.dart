@@ -12,7 +12,11 @@ import 'package:edgehead/src/fight/common/defense_situation.dart';
 import 'package:edgehead/src/fight/counter_attack/counter_attack_situation.dart';
 
 ReasonedSuccessChance computeDodgeThrust(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.6, w.statefulRandomState, [
     const Modifier(60, CombatReason.dexterity),
     const Modifier(50, CombatReason.balance),
@@ -29,7 +33,8 @@ class DodgeThrust extends OtherActorAction {
   static const String className = "DodgeThrust";
 
   @override
-  final String helpMessage = "Dodging means moving my body out of harm's "
+  final String helpMessage =
+      "Dodging means moving my body out of harm's "
       "way. When done correctly, it will throw my opponent off balance and "
       "it will open an opportunity for a counter attack. When botched, it "
       "could get me killed.";
@@ -65,10 +70,18 @@ class DodgeThrust extends OtherActorAction {
       a.report(s, "<subject> <is> out of balance", but: true);
     } else {
       Randomly.run(
-          () => a.report(s, "<subject> {can't|fail<s>|<does>n't succeed}",
-              but: true),
-          () => enemy.report(s, "<subject> <is> too quick for <object>",
-              object: a, but: true));
+        () => a.report(
+          s,
+          "<subject> {can't|fail<s>|<does>n't succeed}",
+          but: true,
+        ),
+        () => enemy.report(
+          s,
+          "<subject> <is> too quick for <object>",
+          object: a,
+          but: true,
+        ),
+      );
     }
     w.popSituation(context);
     return "${a.name} fails to dodge ${enemy.name}'s thrust";
@@ -86,30 +99,45 @@ class DodgeThrust extends OtherActorAction {
       positive: true,
     );
     if (enemy.pose > Pose.offBalance) {
-      enemy.report(s, "<subject> lose<s> balance because of that",
-          endSentence: true, negative: true);
+      enemy.report(
+        s,
+        "<subject> lose<s> balance because of that",
+        endSentence: true,
+        negative: true,
+      );
       w.updateActorById(enemy.id, (b) => b.pose = Pose.offBalance);
     }
     w.popSituationsUntil("FightSituation", context);
     if (a.isPlayer) {
       s.add("this opens an opportunity for a counter attack");
     }
-    var counterAttackSituation =
-        CounterAttackSituation.initialized(w.randomInt(), a, enemy);
+    var counterAttackSituation = CounterAttackSituation.initialized(
+      w.randomInt(),
+      a,
+      enemy,
+    );
     w.pushSituation(counterAttackSituation);
     return "${a.name} dodges ${enemy.name}'s thrust";
   }
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeDodgeThrust(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeDodgeThrust(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind && !a.isOnGround;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind && !a.isOnGround;
 }

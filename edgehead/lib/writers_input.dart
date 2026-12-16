@@ -1,4 +1,4 @@
 @GatherWriterInputFrom(['assets/text/**/*'])
-library writers_input;
+library;
 
 import 'package:egamebook_builder/writers_builder.dart';

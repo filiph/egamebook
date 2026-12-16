@@ -6,7 +6,7 @@ part of 'world_state.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<WorldState> _$worldStateSerializer = new _$WorldStateSerializer();
+Serializer<WorldState> _$worldStateSerializer = _$WorldStateSerializer();
 
 class _$WorldStateSerializer implements StructuredSerializer<WorldState> {
   @override
@@ -15,38 +15,59 @@ class _$WorldStateSerializer implements StructuredSerializer<WorldState> {
   final String wireName = 'WorldState';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, WorldState object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    WorldState object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'actionHistory',
-      serializers.serialize(object.actionHistory,
-          specifiedType: const FullType(ActionHistory)),
+      serializers.serialize(
+        object.actionHistory,
+        specifiedType: const FullType(ActionHistory),
+      ),
       'actors',
-      serializers.serialize(object.actors,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(Actor)])),
+      serializers.serialize(
+        object.actors,
+        specifiedType: const FullType(BuiltList, const [const FullType(Actor)]),
+      ),
       'customHistory',
-      serializers.serialize(object.customHistory,
-          specifiedType: const FullType(CustomEventHistory)),
+      serializers.serialize(
+        object.customHistory,
+        specifiedType: const FullType(CustomEventHistory),
+      ),
       'ruleHistory',
-      serializers.serialize(object.ruleHistory,
-          specifiedType: const FullType(RuleHistory)),
+      serializers.serialize(
+        object.ruleHistory,
+        specifiedType: const FullType(RuleHistory),
+      ),
       'situations',
-      serializers.serialize(object.situations,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(Situation)])),
+      serializers.serialize(
+        object.situations,
+        specifiedType: const FullType(BuiltList, const [
+          const FullType(Situation),
+        ]),
+      ),
       'slayHistory',
-      serializers.serialize(object.slayHistory,
-          specifiedType: const FullType(SlayHistory)),
+      serializers.serialize(
+        object.slayHistory,
+        specifiedType: const FullType(SlayHistory),
+      ),
       'statefulRandomState',
-      serializers.serialize(object.statefulRandomState,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.statefulRandomState,
+        specifiedType: const FullType(int),
+      ),
       'time',
-      serializers.serialize(object.time,
-          specifiedType: const FullType(DateTime)),
+      serializers.serialize(
+        object.time,
+        specifiedType: const FullType(DateTime),
+      ),
       'visitHistory',
-      serializers.serialize(object.visitHistory,
-          specifiedType: const FullType(VisitHistory)),
+      serializers.serialize(
+        object.visitHistory,
+        specifiedType: const FullType(VisitHistory),
+      ),
     ];
     Object? value;
     value = object.director;
@@ -54,22 +75,30 @@ class _$WorldStateSerializer implements StructuredSerializer<WorldState> {
       result
         ..add('director')
         ..add(
-            serializers.serialize(value, specifiedType: const FullType(Actor)));
+          serializers.serialize(value, specifiedType: const FullType(Actor)),
+        );
     }
     value = object.global;
     if (value != null) {
       result
         ..add('global')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(WorldStateFlags)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(WorldStateFlags),
+          ),
+        );
     }
     return result;
   }
 
   @override
-  WorldState deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new WorldStateBuilder();
+  WorldState deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = WorldStateBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -78,54 +107,102 @@ class _$WorldStateSerializer implements StructuredSerializer<WorldState> {
       final Object? value = iterator.current;
       switch (key) {
         case 'actionHistory':
-          result.actionHistory.replace(serializers.deserialize(value,
-              specifiedType: const FullType(ActionHistory))! as ActionHistory);
+          result.actionHistory.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(ActionHistory),
+                )!
+                as ActionHistory,
+          );
           break;
         case 'actors':
-          result.actors.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltList, const [const FullType(Actor)]))!
-              as BuiltList<Object?>);
+          result.actors.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(Actor),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'customHistory':
-          result.customHistory.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(CustomEventHistory))!
-              as CustomEventHistory);
+          result.customHistory.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(CustomEventHistory),
+                )!
+                as CustomEventHistory,
+          );
           break;
         case 'director':
-          result.director.replace(serializers.deserialize(value,
-              specifiedType: const FullType(Actor))! as Actor);
+          result.director.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(Actor),
+                )!
+                as Actor,
+          );
           break;
         case 'global':
-          result.global = serializers.deserialize(value,
-                  specifiedType: const FullType(WorldStateFlags))
-              as WorldStateFlags?;
+          result.global = serializers.deserialize(
+            value,
+            specifiedType: const FullType(WorldStateFlags),
+          ) as WorldStateFlags?;
           break;
         case 'ruleHistory':
-          result.ruleHistory.replace(serializers.deserialize(value,
-              specifiedType: const FullType(RuleHistory))! as RuleHistory);
+          result.ruleHistory.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(RuleHistory),
+                )!
+                as RuleHistory,
+          );
           break;
         case 'situations':
-          result.situations.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(
-                      BuiltList, const [const FullType(Situation)]))!
-              as BuiltList<Object?>);
+          result.situations.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(Situation),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'slayHistory':
-          result.slayHistory.replace(serializers.deserialize(value,
-              specifiedType: const FullType(SlayHistory))! as SlayHistory);
+          result.slayHistory.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(SlayHistory),
+                )!
+                as SlayHistory,
+          );
           break;
         case 'statefulRandomState':
-          result.statefulRandomState = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.statefulRandomState =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'time':
-          result.time = serializers.deserialize(value,
-              specifiedType: const FullType(DateTime))! as DateTime;
+          result.time =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(DateTime),
+                  )!
+                  as DateTime;
           break;
         case 'visitHistory':
-          result.visitHistory.replace(serializers.deserialize(value,
-              specifiedType: const FullType(VisitHistory))! as VisitHistory);
+          result.visitHistory.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(VisitHistory),
+                )!
+                as VisitHistory,
+          );
           break;
       }
     }
@@ -159,45 +236,27 @@ class _$WorldState extends WorldState {
   final VisitHistory visitHistory;
 
   factory _$WorldState([void Function(WorldStateBuilder)? updates]) =>
-      (new WorldStateBuilder()..update(updates))._build();
+      (WorldStateBuilder()..update(updates))._build();
 
-  _$WorldState._(
-      {required this.actionHistory,
-      required this.actors,
-      required this.customHistory,
-      this.director,
-      this.global,
-      required this.ruleHistory,
-      required this.situations,
-      required this.slayHistory,
-      required this.statefulRandomState,
-      required this.time,
-      required this.visitHistory})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        actionHistory, r'WorldState', 'actionHistory');
-    BuiltValueNullFieldError.checkNotNull(actors, r'WorldState', 'actors');
-    BuiltValueNullFieldError.checkNotNull(
-        customHistory, r'WorldState', 'customHistory');
-    BuiltValueNullFieldError.checkNotNull(
-        ruleHistory, r'WorldState', 'ruleHistory');
-    BuiltValueNullFieldError.checkNotNull(
-        situations, r'WorldState', 'situations');
-    BuiltValueNullFieldError.checkNotNull(
-        slayHistory, r'WorldState', 'slayHistory');
-    BuiltValueNullFieldError.checkNotNull(
-        statefulRandomState, r'WorldState', 'statefulRandomState');
-    BuiltValueNullFieldError.checkNotNull(time, r'WorldState', 'time');
-    BuiltValueNullFieldError.checkNotNull(
-        visitHistory, r'WorldState', 'visitHistory');
-  }
-
+  _$WorldState._({
+    required this.actionHistory,
+    required this.actors,
+    required this.customHistory,
+    this.director,
+    this.global,
+    required this.ruleHistory,
+    required this.situations,
+    required this.slayHistory,
+    required this.statefulRandomState,
+    required this.time,
+    required this.visitHistory,
+  }) : super._();
   @override
   WorldState rebuild(void Function(WorldStateBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  WorldStateBuilder toBuilder() => new WorldStateBuilder()..replace(this);
+  WorldStateBuilder toBuilder() => WorldStateBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -240,22 +299,22 @@ class WorldStateBuilder implements Builder<WorldState, WorldStateBuilder> {
 
   ActionHistoryBuilder? _actionHistory;
   ActionHistoryBuilder get actionHistory =>
-      _$this._actionHistory ??= new ActionHistoryBuilder();
+      _$this._actionHistory ??= ActionHistoryBuilder();
   set actionHistory(ActionHistoryBuilder? actionHistory) =>
       _$this._actionHistory = actionHistory;
 
   ListBuilder<Actor>? _actors;
-  ListBuilder<Actor> get actors => _$this._actors ??= new ListBuilder<Actor>();
+  ListBuilder<Actor> get actors => _$this._actors ??= ListBuilder<Actor>();
   set actors(ListBuilder<Actor>? actors) => _$this._actors = actors;
 
   CustomEventHistoryBuilder? _customHistory;
   CustomEventHistoryBuilder get customHistory =>
-      _$this._customHistory ??= new CustomEventHistoryBuilder();
+      _$this._customHistory ??= CustomEventHistoryBuilder();
   set customHistory(CustomEventHistoryBuilder? customHistory) =>
       _$this._customHistory = customHistory;
 
   ActorBuilder? _director;
-  ActorBuilder get director => _$this._director ??= new ActorBuilder();
+  ActorBuilder get director => _$this._director ??= ActorBuilder();
   set director(ActorBuilder? director) => _$this._director = director;
 
   WorldStateFlags? _global;
@@ -264,19 +323,19 @@ class WorldStateBuilder implements Builder<WorldState, WorldStateBuilder> {
 
   RuleHistoryBuilder? _ruleHistory;
   RuleHistoryBuilder get ruleHistory =>
-      _$this._ruleHistory ??= new RuleHistoryBuilder();
+      _$this._ruleHistory ??= RuleHistoryBuilder();
   set ruleHistory(RuleHistoryBuilder? ruleHistory) =>
       _$this._ruleHistory = ruleHistory;
 
   ListBuilder<Situation>? _situations;
   ListBuilder<Situation> get situations =>
-      _$this._situations ??= new ListBuilder<Situation>();
+      _$this._situations ??= ListBuilder<Situation>();
   set situations(ListBuilder<Situation>? situations) =>
       _$this._situations = situations;
 
   SlayHistoryBuilder? _slayHistory;
   SlayHistoryBuilder get slayHistory =>
-      _$this._slayHistory ??= new SlayHistoryBuilder();
+      _$this._slayHistory ??= SlayHistoryBuilder();
   set slayHistory(SlayHistoryBuilder? slayHistory) =>
       _$this._slayHistory = slayHistory;
 
@@ -291,7 +350,7 @@ class WorldStateBuilder implements Builder<WorldState, WorldStateBuilder> {
 
   VisitHistoryBuilder? _visitHistory;
   VisitHistoryBuilder get visitHistory =>
-      _$this._visitHistory ??= new VisitHistoryBuilder();
+      _$this._visitHistory ??= VisitHistoryBuilder();
   set visitHistory(VisitHistoryBuilder? visitHistory) =>
       _$this._visitHistory = visitHistory;
 
@@ -320,7 +379,6 @@ class WorldStateBuilder implements Builder<WorldState, WorldStateBuilder> {
 
   @override
   void replace(WorldState other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$WorldState;
   }
 
@@ -335,21 +393,29 @@ class WorldStateBuilder implements Builder<WorldState, WorldStateBuilder> {
   _$WorldState _build() {
     _$WorldState _$result;
     try {
-      _$result = _$v ??
-          new _$WorldState._(
-              actionHistory: actionHistory.build(),
-              actors: actors.build(),
-              customHistory: customHistory.build(),
-              director: _director?.build(),
-              global: global,
-              ruleHistory: ruleHistory.build(),
-              situations: situations.build(),
-              slayHistory: slayHistory.build(),
-              statefulRandomState: BuiltValueNullFieldError.checkNotNull(
-                  statefulRandomState, r'WorldState', 'statefulRandomState'),
-              time: BuiltValueNullFieldError.checkNotNull(
-                  time, r'WorldState', 'time'),
-              visitHistory: visitHistory.build());
+      _$result =
+          _$v ??
+          _$WorldState._(
+            actionHistory: actionHistory.build(),
+            actors: actors.build(),
+            customHistory: customHistory.build(),
+            director: _director?.build(),
+            global: global,
+            ruleHistory: ruleHistory.build(),
+            situations: situations.build(),
+            slayHistory: slayHistory.build(),
+            statefulRandomState: BuiltValueNullFieldError.checkNotNull(
+              statefulRandomState,
+              r'WorldState',
+              'statefulRandomState',
+            ),
+            time: BuiltValueNullFieldError.checkNotNull(
+              time,
+              r'WorldState',
+              'time',
+            ),
+            visitHistory: visitHistory.build(),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -372,8 +438,11 @@ class WorldStateBuilder implements Builder<WorldState, WorldStateBuilder> {
         _$failedField = 'visitHistory';
         visitHistory.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'WorldState', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'WorldState',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

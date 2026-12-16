@@ -39,10 +39,11 @@ WeaponAssaultResult decideSlashingHit(
       throw ArgumentError("$designation not found in $target");
     }
     assert(
-        !part.isSevered,
-        "$part is being slashed even though it has been already severed: "
-        "target $target, designation $designation, body part $bodyPart. "
-        "savegame = ${savegameGetter != null ? savegameGetter() : 'NONE'}");
+      !part.isSevered,
+      "$part is being slashed even though it has been already severed: "
+      "target $target, designation $designation, body part $bodyPart. "
+      "savegame = ${savegameGetter != null ? savegameGetter() : 'NONE'}",
+    );
   }
 
   SlashSuccessLevel success = weapon.damageCapability.isCleaving
@@ -66,28 +67,45 @@ WeaponAssaultResult decideSlashingHit(
 /// with [weapon] and [success].
 ///
 /// Supports anything from minor cuts to decapitation.
-WeaponAssaultResult decideSlashingHitFromDirection(Actor target,
-    SlashDirection direction, Item weapon, RandomIntGetter randomIntGenerator) {
+WeaponAssaultResult decideSlashingHitFromDirection(
+  Actor target,
+  SlashDirection direction,
+  Item weapon,
+  RandomIntGetter randomIntGenerator,
+) {
   final fromLeft = direction == SlashDirection.left;
-  assert(fromLeft || direction == SlashDirection.right,
-      "The logic below assumes only two possible directions. Update it.");
+  assert(
+    fromLeft || direction == SlashDirection.right,
+    "The logic below assumes only two possible directions. Update it.",
+  );
 
   // Only slash vital parts if the enemy is almost ready to go down.
   final avoidVital =
       target.hitpoints > 1 || target.isSurvivor || target.isInvincible;
 
   final bodyPart = fromLeft
-      ? target.anatomy
-          .pickRandomBodyPartFromLeft(randomIntGenerator, avoidVital)
-      : target.anatomy
-          .pickRandomBodyPartFromRight(randomIntGenerator, avoidVital);
+      ? target.anatomy.pickRandomBodyPartFromLeft(
+          randomIntGenerator,
+          avoidVital,
+        )
+      : target.anatomy.pickRandomBodyPartFromRight(
+          randomIntGenerator,
+          avoidVital,
+        );
 
-  return decideSlashingHit(target, weapon, randomIntGenerator,
-      bodyPart: bodyPart);
+  return decideSlashingHit(
+    target,
+    weapon,
+    randomIntGenerator,
+    bodyPart: bodyPart,
+  );
 }
 
 WeaponAssaultResult _addMajorCut(
-    Actor target, BodyPart designated, Item weapon) {
+  Actor target,
+  BodyPart designated,
+  Item weapon,
+) {
   assert(designated.hitpoints >= 0);
 
   if (designated.hitpoints == 1) {
@@ -102,16 +120,12 @@ WeaponAssaultResult _addMajorCut(
   }
 
   // Add a major cut to the body part that was hit.
-  deepReplaceBodyPart(
-    victim,
-    (part) => part.id == designated.id,
-    (b) {
-      b.majorCutsCount = b.majorCutsCount! + 1;
-      if (b.hitpoints! > 0) {
-        b.hitpoints = b.hitpoints! - 1;
-      }
-    },
-  );
+  deepReplaceBodyPart(victim, (part) => part.id == designated.id, (b) {
+    b.majorCutsCount = b.majorCutsCount! + 1;
+    if (b.hitpoints! > 0) {
+      b.hitpoints = b.hitpoints! - 1;
+    }
+  });
 
   return WeaponAssaultResult(
     victim.build(),
@@ -128,11 +142,17 @@ WeaponAssaultResult _addMajorCut(
 
 /// Cuts off the body part. The [bodyPart] must be severable (and mustn't be
 /// already [BodyPart.isSevered]).
-WeaponAssaultResult _cleaveOff(Actor target, BodyPart bodyPart, Item weapon,
-    RandomIntGetter randomGetter) {
+WeaponAssaultResult _cleaveOff(
+  Actor target,
+  BodyPart bodyPart,
+  Item weapon,
+  RandomIntGetter randomGetter,
+) {
   assert(bodyPart.isSeverable);
-  assert(!bodyPart.isSevered,
-      "$bodyPart is already severed when we're cleaving it off");
+  assert(
+    !bodyPart.isSevered,
+    "$bodyPart is already severed when we're cleaving it off",
+  );
 
   bool startedBlind = target.anatomy.isBlind;
 
@@ -143,21 +163,17 @@ WeaponAssaultResult _cleaveOff(Actor target, BodyPart bodyPart, Item weapon,
 
   bool victimWillFall = false;
   if (target.pose != Pose.onGround &&
-      bodyPart
-          .getDescendantParts()
-          .any((part) => part.function == BodyPartFunction.mobile)) {
+      bodyPart.getDescendantParts().any(
+        (part) => part.function == BodyPartFunction.mobile,
+      )) {
     victimWillFall = true;
   }
 
-  deepReplaceBodyPart(
-    victim,
-    (part) => part.id == bodyPart.id,
-    (b) {
-      b.children.clear();
-      b.isSevered = true;
-      b.hitpoints = 0;
-    },
-  );
+  deepReplaceBodyPart(victim, (part) => part.id == bodyPart.id, (b) {
+    b.children.clear();
+    b.isSevered = true;
+    b.hitpoints = 0;
+  });
 
   final BodyPartBuilder severedPartBuilder = bodyPart.toBuilder();
   severedPartBuilder.isSevered = true;
@@ -171,18 +187,25 @@ WeaponAssaultResult _cleaveOff(Actor target, BodyPart bodyPart, Item weapon,
     bodyPart,
     slashSuccessLevel: SlashSuccessLevel.cleave,
     severedPart: Item.bodyPart(randomGetter(), severedPart),
-    willDropCurrentWeapon:
-        isWeaponHeld(target.currentWeapon, severedPart, target.inventory),
+    willDropCurrentWeapon: isWeaponHeld(
+      target.currentWeapon,
+      severedPart,
+      target.inventory,
+    ),
     disabled: false,
     willFall: victimWillFall,
-    wasBlinding: builtVictim.isAnimatedAndActive &&
+    wasBlinding:
+        builtVictim.isAnimatedAndActive &&
         !startedBlind &&
         builtVictim.anatomy.isBlind,
   );
 }
 
 WeaponAssaultResult _disableBySlash(
-    Actor target, BodyPart bodyPart, Item weapon) {
+  Actor target,
+  BodyPart bodyPart,
+  Item weapon,
+) {
   final ActorBuilder victim = target.toBuilder();
   if (!target.isInvincible &&
       (bodyPart.isVital || bodyPart.hasVitalDescendants)) {
@@ -191,16 +214,12 @@ WeaponAssaultResult _disableBySlash(
 
   bool startedBlind = target.anatomy.isBlind;
 
-  deepReplaceBodyPart(
-    victim,
-    (part) => part.id == bodyPart.id,
-    (b) {
-      b.majorCutsCount = b.majorCutsCount! + 1;
-      if (!target.isInvincible) {
-        b.hitpoints = 0;
-      }
-    },
-  );
+  deepReplaceBodyPart(victim, (part) => part.id == bodyPart.id, (b) {
+    b.majorCutsCount = b.majorCutsCount! + 1;
+    if (!target.isInvincible) {
+      b.hitpoints = 0;
+    }
+  });
 
   bool victimWillFall = false;
   if (target.pose != Pose.onGround &&
@@ -210,9 +229,9 @@ WeaponAssaultResult _disableBySlash(
       // The only realistic exception would be the torso (to which _everything_
       // is recursively attached). But that doesn't matter because if we
       // disable the torso, the target dies and falls anyway.
-      bodyPart
-          .getDescendantParts()
-          .any((part) => part.function == BodyPartFunction.mobile)) {
+      bodyPart.getDescendantParts().any(
+        (part) => part.function == BodyPartFunction.mobile,
+      )) {
     victimWillFall = true;
   }
 
@@ -224,10 +243,14 @@ WeaponAssaultResult _disableBySlash(
     slashSuccessLevel: SlashSuccessLevel.majorCut,
     willFall: victimWillFall,
     disabled: true,
-    willDropCurrentWeapon:
-        isWeaponHeld(target.currentWeapon, bodyPart, target.inventory),
+    willDropCurrentWeapon: isWeaponHeld(
+      target.currentWeapon,
+      bodyPart,
+      target.inventory,
+    ),
     severedPart: null,
-    wasBlinding: builtVictim.isAnimatedAndActive &&
+    wasBlinding:
+        builtVictim.isAnimatedAndActive &&
         !startedBlind &&
         builtVictim.anatomy.isBlind,
   );
@@ -238,10 +261,7 @@ WeaponAssaultResult _disableBySlash(
 ///
 /// Therefore, an attack from the (attacker's) [left] will likely land
 /// on the target's _right_ hand.
-enum SlashDirection {
-  left,
-  right,
-}
+enum SlashDirection { left, right }
 
 enum SlashSuccessLevel {
   /// A slash capable of inflicting a major, bleeding cut.

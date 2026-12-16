@@ -22,19 +22,26 @@ class FullRunBenchmark extends _BenchmarkBase {
   @override
   Future<void> run() async {
     const seed = 42;
-    final runner = CliRunner(true, true, null,
-        random: Random(seed), maxAutomatedChoicesTaken: 2);
-    await runner.initialize(EdgeheadGame(
-      saveGameSerialized: defaultSavegames['bleedsFight'],
-      randomizeAfterPlayerChoice: false,
-    ));
+    final runner = CliRunner(
+      true,
+      true,
+      null,
+      random: Random(seed),
+      maxAutomatedChoicesTaken: 2,
+    );
+    await runner.initialize(
+      EdgeheadGame(
+        saveGameSerialized: defaultSavegames['bleedsFight'],
+        randomizeAfterPlayerChoice: false,
+      ),
+    );
     runner.startBook();
     await runner.bookEnd.first;
     runner.close();
   }
 
   @override
-  FutureOr<void> warmup() {
+  Future<void> warmup() async {
     // No warmup. We are testing AOT, so there's no JIT compiler to warm up.
   }
 
@@ -65,7 +72,7 @@ class _BenchmarkBase {
 
   // The benchmark code.
   // This function is not used, if both [warmup] and [exercise] are overwritten.
-  FutureOr<void> exercise() async {
+  Future<void> exercise() async {
     await run();
   }
 
@@ -88,7 +95,7 @@ class _BenchmarkBase {
   }
 
   // Not measured setup code executed prior to the benchmark runs.
-  FutureOr<void> run() {}
+  Future<void> run() async {}
 
   // Not measures teardown code executed after the benchmark runs.
   void setup() {}
@@ -98,12 +105,14 @@ class _BenchmarkBase {
   void teardown() {}
 
   // Measures the score for the benchmark and returns it.
-  FutureOr<void> warmup() async {
+  Future<void> warmup() async {
     await run();
   }
 
   static Future<Statistic> measureFor(
-      FutureOr<void> Function() f, int minimumMillis) async {
+    Future<void> Function() f,
+    int minimumMillis,
+  ) async {
     int minimumMicros = minimumMillis * 1000;
     Stopwatch watch = Stopwatch();
     watch.start();

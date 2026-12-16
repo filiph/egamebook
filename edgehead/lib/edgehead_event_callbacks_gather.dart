@@ -1,4 +1,4 @@
-library edgehead.event_callbacks;
+library;
 
 // ignore_for_file: type_annotate_public_apis
 // ignore_for_file: non_constant_identifier_names
@@ -15,16 +15,20 @@ final amak_will_teach_you = EventCallback((c, sim, w, s) {
 
   amak.report(s, "<subject> bare<s> <subject's> teeth");
   s.addParagraph();
-  amak.report(s, '“Amak will teach you to stay in your village,” he says.',
-      wholeSentence: true);
+  amak.report(
+    s,
+    '“Amak will teach you to stay in your village,” he says.',
+    wholeSentence: true,
+  );
   s.addParagraph();
 
   w.updateActorById(
-      albinoGoblinId,
-      (b) => b
-        ..name = 'Amak'
-        ..nameIsProperNoun = true
-        ..adjective = null);
+    albinoGoblinId,
+    (b) => b
+      ..name = 'Amak'
+      ..nameIsProperNoun = true
+      ..adjective = null,
+  );
 });
 
 final battlefield_floor_have_that_scalp = EventCallback((c, sim, w, s) {
@@ -36,9 +40,10 @@ final battlefield_floor_have_that_scalp = EventCallback((c, sim, w, s) {
   orc.report(s, '<subject> growl<s>');
   s.addParagraph();
   s.add(
-      '“Darg will get that scalp,” he says. '
-      ' “One way or another.”',
-      isRaw: true);
+    '“Darg will get that scalp,” he says. '
+    ' “One way or another.”',
+    isRaw: true,
+  );
   s.addParagraph();
 });
 
@@ -57,17 +62,21 @@ final big_o_realize = EventCallback((c, sim, w, s) {
   s.addParagraph();
   bigO.report(s, "<subject> stare<s> at me with hatred", endSentence: true);
   s.add(
-      'He says: “I hope you live just long enough to realize what '
-      'a terrible choice you\'ve made.”',
-      isRaw: true);
+    'He says: “I hope you live just long enough to realize what '
+    'a terrible choice you\'ve made.”',
+    isRaw: true,
+  );
   s.addParagraph();
 });
 
 final big_o_shame = EventCallback((c, sim, w, s) {
   final bigO = w.getActorById(bigOId);
 
-  bigO.report(s, "<subject> shake<s> <subject's> head, looking at me",
-      endSentence: true);
+  bigO.report(
+    s,
+    "<subject> shake<s> <subject's> head, looking at me",
+    endSentence: true,
+  );
   s.addParagraph();
   s.add('“Such a shame,” he says. “You would have been perfect.”', isRaw: true);
   s.addParagraph();
@@ -81,10 +90,11 @@ final darg_fight_berserk = EventCallback((c, sim, w, s) {
 
   s.addParagraph();
   s.add(
-      "Darg's expression has been getting darker "
-      "since the start of the fight. "
-      "Now, he's in some kind of a battle trance.",
-      isRaw: true);
+    "Darg's expression has been getting darker "
+    "since the start of the fight. "
+    "Now, he's in some kind of a battle trance.",
+    isRaw: true,
+  );
   s.addParagraph();
 });
 
@@ -96,9 +106,10 @@ final darg_fight_impressed = EventCallback((c, sim, w, s) {
 
   s.addParagraph();
   s.add(
-      'Darg shows his teeth and pauses to observe me. '
-      '“You fight better than you look,” he says.',
-      isRaw: true);
+    'Darg shows his teeth and pauses to observe me. '
+    '“You fight better than you look,” he says.',
+    isRaw: true,
+  );
   s.addParagraph();
 });
 
@@ -118,8 +129,10 @@ final goblin_camp_thats_new = EventCallback((c, sim, w, s) {
 
   s.addParagraph();
   scarFacedGoblin.report(
-      s, '''“Well, that's new,” <subject> say<s>. “Peasants attacking.”''',
-      wholeSentence: true);
+    s,
+    '''“Well, that's new,” <subject> say<s>. “Peasants attacking.”''',
+    wholeSentence: true,
+  );
   s.addParagraph();
 });
 
@@ -138,23 +151,28 @@ final gods_lair_stand_still = EventCallback((c, sim, w, s) {
 final jailer_fight_sarn_looking = EventCallback((c, sim, world, storyline) {
   storyline.addParagraph();
   storyline.add(
-      "I look over at Sarn. He stopped working, "
-      "but he’s not joining the fight. He just looks on.",
-      isRaw: true);
+    "I look over at Sarn. He stopped working, "
+    "but he’s not joining the fight. He just looks on.",
+    isRaw: true,
+  );
   storyline.addParagraph();
 });
 
 final jailer_fight_spit = EventCallback((c, sim, w, s) {
   final jailer = w.getActorById(jailerId);
 
-  jailer.report(s, '<subject> spit<s> on the floor, visibly out of breath',
-      endSentence: true);
+  jailer.report(
+    s,
+    '<subject> spit<s> on the floor, visibly out of breath',
+    endSentence: true,
+  );
   s.addParagraph();
   s.add(
-      '“I thought I’d make you an inmate,” he says. '
-      '“But now I just want to kill you dead.” '
-      'This somewhat improves his mood, and he shows his teeth.',
-      isRaw: true);
+    '“I thought I’d make you an inmate,” he says. '
+    '“But now I just want to kill you dead.” '
+    'This somewhat improves his mood, and he shows his teeth.',
+    isRaw: true,
+  );
   s.addParagraph();
 });
 
@@ -163,34 +181,40 @@ final kobold_fight_not_fun = EventCallback((c, sim, w, s) {
 
   kobold.report(s, '<subject> fume<s>', endSentence: true);
   s.addParagraph();
-  s.add('“This fighting,” he says, “is not as fun as I remembered it.”',
-      isRaw: true);
+  s.add(
+    '“This fighting,” he says, “is not as fun as I remembered it.”',
+    isRaw: true,
+  );
   s.addParagraph();
 });
 
 final lady_hope_interested = EventCallback((c, sim, w, s) {
   var ladyHope = w.getActorById(ladyHopeId);
 
-  ladyHope.report(s,
-      '''Lady Hope moves her jaw in some uncanny approximation of interest.''',
-      wholeSentence: true);
+  ladyHope.report(
+    s,
+    '''Lady Hope moves her jaw in some uncanny approximation of interest.''',
+    wholeSentence: true,
+  );
 });
 
 final lady_hope_worm = EventCallback((c, sim, w, s) {
   c.player.report(
-      s,
-      '<subject> notice<s> a worm wiggling just under the paper-thin surface '
-      "of Lady Hope's skin",
-      endSentence: true);
+    s,
+    '<subject> notice<s> a worm wiggling just under the paper-thin surface '
+    "of Lady Hope's skin",
+    endSentence: true,
+  );
   s.add('At least _something_ is living in there.', wholeSentence: true);
 });
 
 final lizardman_good_fight = EventCallback((c, sim, w, s) {
   s.addParagraph();
   s.add(
-      'The lizardman cackles — a strange, wet sound. '
-      '“Good fffight,” he says. “For fffood such as yourself.”',
-      isRaw: true);
+    'The lizardman cackles — a strange, wet sound. '
+    '“Good fffight,” he says. “For fffood such as yourself.”',
+    isRaw: true,
+  );
   s.addParagraph();
 });
 

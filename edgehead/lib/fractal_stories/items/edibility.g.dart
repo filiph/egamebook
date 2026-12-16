@@ -6,7 +6,7 @@ part of 'edibility.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<Edibility> _$edibilitySerializer = new _$EdibilitySerializer();
+Serializer<Edibility> _$edibilitySerializer = _$EdibilitySerializer();
 
 class _$EdibilitySerializer implements StructuredSerializer<Edibility> {
   @override
@@ -15,31 +15,42 @@ class _$EdibilitySerializer implements StructuredSerializer<Edibility> {
   final String wireName = 'Edibility';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, Edibility object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    Edibility object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'isEdibleByHumanoids',
-      serializers.serialize(object.isEdibleByHumanoids,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isEdibleByHumanoids,
+        specifiedType: const FullType(bool),
+      ),
       'staminaBonus',
-      serializers.serialize(object.staminaBonus,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.staminaBonus,
+        specifiedType: const FullType(int),
+      ),
     ];
     Object? value;
     value = object.eatingReport;
     if (value != null) {
       result
         ..add('eatingReport')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     return result;
   }
 
   @override
-  Edibility deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new EdibilityBuilder();
+  Edibility deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = EdibilityBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -48,16 +59,26 @@ class _$EdibilitySerializer implements StructuredSerializer<Edibility> {
       final Object? value = iterator.current;
       switch (key) {
         case 'eatingReport':
-          result.eatingReport = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
+          result.eatingReport = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'isEdibleByHumanoids':
-          result.isEdibleByHumanoids = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isEdibleByHumanoids =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'staminaBonus':
-          result.staminaBonus = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.staminaBonus =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -75,25 +96,19 @@ class _$Edibility extends Edibility {
   final int staminaBonus;
 
   factory _$Edibility([void Function(EdibilityBuilder)? updates]) =>
-      (new EdibilityBuilder()..update(updates))._build();
+      (EdibilityBuilder()..update(updates))._build();
 
-  _$Edibility._(
-      {this.eatingReport,
-      required this.isEdibleByHumanoids,
-      required this.staminaBonus})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        isEdibleByHumanoids, r'Edibility', 'isEdibleByHumanoids');
-    BuiltValueNullFieldError.checkNotNull(
-        staminaBonus, r'Edibility', 'staminaBonus');
-  }
-
+  _$Edibility._({
+    this.eatingReport,
+    required this.isEdibleByHumanoids,
+    required this.staminaBonus,
+  }) : super._();
   @override
   Edibility rebuild(void Function(EdibilityBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  EdibilityBuilder toBuilder() => new EdibilityBuilder()..replace(this);
+  EdibilityBuilder toBuilder() => EdibilityBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -155,7 +170,6 @@ class EdibilityBuilder implements Builder<Edibility, EdibilityBuilder> {
 
   @override
   void replace(Edibility other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$Edibility;
   }
 
@@ -168,13 +182,21 @@ class EdibilityBuilder implements Builder<Edibility, EdibilityBuilder> {
   Edibility build() => _build();
 
   _$Edibility _build() {
-    final _$result = _$v ??
-        new _$Edibility._(
-            eatingReport: eatingReport,
-            isEdibleByHumanoids: BuiltValueNullFieldError.checkNotNull(
-                isEdibleByHumanoids, r'Edibility', 'isEdibleByHumanoids'),
-            staminaBonus: BuiltValueNullFieldError.checkNotNull(
-                staminaBonus, r'Edibility', 'staminaBonus'));
+    final _$result =
+        _$v ??
+        _$Edibility._(
+          eatingReport: eatingReport,
+          isEdibleByHumanoids: BuiltValueNullFieldError.checkNotNull(
+            isEdibleByHumanoids,
+            r'Edibility',
+            'isEdibleByHumanoids',
+          ),
+          staminaBonus: BuiltValueNullFieldError.checkNotNull(
+            staminaBonus,
+            r'Edibility',
+            'staminaBonus',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

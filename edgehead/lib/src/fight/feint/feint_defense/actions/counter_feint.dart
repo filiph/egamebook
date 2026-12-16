@@ -10,7 +10,11 @@ import 'package:edgehead/src/fight/counter_attack/counter_attack_situation.dart'
 import 'package:edgehead/src/fight/feint/feint_situation.dart';
 
 ReasonedSuccessChance computeCounterFeint(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.3, w.statefulRandomState, const [
     Modifier(20, CombatReason.dexterity),
     Modifier(20, CombatReason.balance),
@@ -24,7 +28,8 @@ class CounterAttackFeint extends OtherActorAction {
   static const String className = "CounterAttackFeint";
 
   @override
-  final String helpMessage = "By calling the bluff, I can try and steal "
+  final String helpMessage =
+      "By calling the bluff, I can try and steal "
       "the initiative.";
 
   @override
@@ -55,8 +60,13 @@ class CounterAttackFeint extends OtherActorAction {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, feintSituationName);
-    a.report(s, "<subject's> attempt to counter <object's> feint fails",
-        object: enemy, negative: true, actionThread: thread);
+    a.report(
+      s,
+      "<subject's> attempt to counter <object's> feint fails",
+      object: enemy,
+      negative: true,
+      actionThread: thread,
+    );
     w.popSituation(context);
     return "${a.name} fails to counter a feint from ${enemy.name}";
   }
@@ -70,19 +80,23 @@ class CounterAttackFeint extends OtherActorAction {
     final thread = getThreadId(sim, w, feintSituationName);
     a.report(s, "<subject> <isn't> fooled", actionThread: thread);
     a.report(
-        s,
-        "<subject> {retain<s>|keep<s>} "
-        "<subject's> {stance|footing}",
-        positive: true,
-        actionThread: thread);
+      s,
+      "<subject> {retain<s>|keep<s>} "
+      "<subject's> {stance|footing}",
+      positive: true,
+      actionThread: thread,
+    );
     w.popSituationsUntil("FightSituation", context);
 
     if (a.isPlayer) {
       s.add("this opens an opportunity for a counter attack");
     }
 
-    var counterAttackSituation =
-        CounterAttackSituation.initialized(w.randomInt(), a, enemy);
+    var counterAttackSituation = CounterAttackSituation.initialized(
+      w.randomInt(),
+      a,
+      enemy,
+    );
     w.pushSituation(counterAttackSituation);
 
     return "${a.name} successfully counters a feint from ${enemy.name}";
@@ -90,14 +104,22 @@ class CounterAttackFeint extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeCounterFeint(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeCounterFeint(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind;
 }

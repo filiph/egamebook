@@ -22,12 +22,18 @@ class FeintJab extends FeintSlash {
   String get name => className;
 
   @override
-  String get rollReasonTemplate => "will <subject> spoil "
+  String get rollReasonTemplate =>
+      "will <subject> spoil "
       "<object's> stance?";
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) =>
       !a.isOnGround &&
       !a.anatomy.isBlind &&
       !enemy.anatomy.isBlind &&

@@ -18,8 +18,13 @@ class TakeImplicitApproachAction extends TakeApproachAction {
   String get name => className;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, RoomPath path) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    RoomPath path,
+  ) {
     if (!path.approach!.isImplicit) {
       // Non-implicit approaches are covered by TakeApproachAction.
       return false;

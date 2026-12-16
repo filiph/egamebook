@@ -22,12 +22,11 @@ SlotResult _$valueOf(String name) {
     case 'criticalFailure':
       return _$criticalFailure;
     default:
-      throw new ArgumentError(name);
+      throw ArgumentError(name);
   }
 }
 
-final BuiltSet<SlotResult> _$values =
-    new BuiltSet<SlotResult>(const <SlotResult>[
+final BuiltSet<SlotResult> _$values = BuiltSet<SlotResult>(const <SlotResult>[
   _$success,
   _$failure,
   _$criticalSuccess,
@@ -35,8 +34,8 @@ final BuiltSet<SlotResult> _$values =
 ]);
 
 Serializer<ResolveSlotMachine> _$resolveSlotMachineSerializer =
-    new _$ResolveSlotMachineSerializer();
-Serializer<SlotResult> _$slotResultSerializer = new _$SlotResultSerializer();
+    _$ResolveSlotMachineSerializer();
+Serializer<SlotResult> _$slotResultSerializer = _$SlotResultSerializer();
 
 class _$ResolveSlotMachineSerializer
     implements StructuredSerializer<ResolveSlotMachine> {
@@ -47,15 +46,21 @@ class _$ResolveSlotMachineSerializer
 
   @override
   Iterable<Object?> serialize(
-      Serializers serializers, ResolveSlotMachine object,
-      {FullType specifiedType = FullType.unspecified}) {
+    Serializers serializers,
+    ResolveSlotMachine object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'result',
-      serializers.serialize(object.result,
-          specifiedType: const FullType(SlotResult)),
+      serializers.serialize(
+        object.result,
+        specifiedType: const FullType(SlotResult),
+      ),
       'wasRerolled',
-      serializers.serialize(object.wasRerolled,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.wasRerolled,
+        specifiedType: const FullType(bool),
+      ),
     ];
 
     return result;
@@ -63,9 +68,11 @@ class _$ResolveSlotMachineSerializer
 
   @override
   ResolveSlotMachine deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new ResolveSlotMachineBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = ResolveSlotMachineBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -74,12 +81,20 @@ class _$ResolveSlotMachineSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'result':
-          result.result = serializers.deserialize(value,
-              specifiedType: const FullType(SlotResult))! as SlotResult;
+          result.result =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(SlotResult),
+                  )!
+                  as SlotResult;
           break;
         case 'wasRerolled':
-          result.wasRerolled = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.wasRerolled =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
       }
     }
@@ -95,14 +110,18 @@ class _$SlotResultSerializer implements PrimitiveSerializer<SlotResult> {
   final String wireName = 'SlotResult';
 
   @override
-  Object serialize(Serializers serializers, SlotResult object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      object.name;
+  Object serialize(
+    Serializers serializers,
+    SlotResult object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => object.name;
 
   @override
-  SlotResult deserialize(Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      SlotResult.valueOf(serialized as String);
+  SlotResult deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => SlotResult.valueOf(serialized as String);
 }
 
 class _$ResolveSlotMachine extends ResolveSlotMachine {
@@ -111,26 +130,20 @@ class _$ResolveSlotMachine extends ResolveSlotMachine {
   @override
   final bool wasRerolled;
 
-  factory _$ResolveSlotMachine(
-          [void Function(ResolveSlotMachineBuilder)? updates]) =>
-      (new ResolveSlotMachineBuilder()..update(updates))._build();
+  factory _$ResolveSlotMachine([
+    void Function(ResolveSlotMachineBuilder)? updates,
+  ]) => (ResolveSlotMachineBuilder()..update(updates))._build();
 
   _$ResolveSlotMachine._({required this.result, required this.wasRerolled})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        result, r'ResolveSlotMachine', 'result');
-    BuiltValueNullFieldError.checkNotNull(
-        wasRerolled, r'ResolveSlotMachine', 'wasRerolled');
-  }
-
+    : super._();
   @override
   ResolveSlotMachine rebuild(
-          void Function(ResolveSlotMachineBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(ResolveSlotMachineBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   ResolveSlotMachineBuilder toBuilder() =>
-      new ResolveSlotMachineBuilder()..replace(this);
+      ResolveSlotMachineBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -184,7 +197,6 @@ class ResolveSlotMachineBuilder
 
   @override
   void replace(ResolveSlotMachine other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$ResolveSlotMachine;
   }
 
@@ -197,12 +209,20 @@ class ResolveSlotMachineBuilder
   ResolveSlotMachine build() => _build();
 
   _$ResolveSlotMachine _build() {
-    final _$result = _$v ??
-        new _$ResolveSlotMachine._(
-            result: BuiltValueNullFieldError.checkNotNull(
-                result, r'ResolveSlotMachine', 'result'),
-            wasRerolled: BuiltValueNullFieldError.checkNotNull(
-                wasRerolled, r'ResolveSlotMachine', 'wasRerolled'));
+    final _$result =
+        _$v ??
+        _$ResolveSlotMachine._(
+          result: BuiltValueNullFieldError.checkNotNull(
+            result,
+            r'ResolveSlotMachine',
+            'result',
+          ),
+          wasRerolled: BuiltValueNullFieldError.checkNotNull(
+            wasRerolled,
+            r'ResolveSlotMachine',
+            'wasRerolled',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

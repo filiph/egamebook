@@ -12,7 +12,11 @@ import 'package:edgehead/src/fight/common/defense_situation.dart';
 import 'package:edgehead/src/fight/counter_attack/counter_attack_situation.dart';
 
 ReasonedSuccessChance computeParryBluntSwing(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.6, w.statefulRandomState, [
     const Modifier(50, CombatReason.dexterity),
     const Modifier(70, CombatReason.balance),
@@ -26,7 +30,8 @@ class ParryBluntSwing extends OtherActorAction {
   static const String className = "ParryBluntSwing";
 
   @override
-  final String helpMessage = "Parrying means deflecting the opponent's move "
+  final String helpMessage =
+      "Parrying means deflecting the opponent's move "
       "with my weapon. When successful, "
       "it will give me an opportunity for a counter attack. It won't "
       "throw my opponent off balance like dodging does, but it's also "
@@ -63,9 +68,14 @@ class ParryBluntSwing extends OtherActorAction {
       a.report(s, "<subject> <is> out of balance", but: true);
     } else {
       Randomly.run(
-          () => a.report(s, "<subject> {fail<s>|<does>n't succeed}", but: true),
-          () => enemy.report(s, "<subject> <is> too quick for <object>",
-              object: a, but: true));
+        () => a.report(s, "<subject> {fail<s>|<does>n't succeed}", but: true),
+        () => enemy.report(
+          s,
+          "<subject> <is> too quick for <object>",
+          object: a,
+          but: true,
+        ),
+      );
     }
     w.popSituation(context);
     return "${a.name} fails to parry ${enemy.name}";
@@ -77,48 +87,67 @@ class ParryBluntSwing extends OtherActorAction {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     if (enemy.pose == Pose.offBalance) {
-      s.add("<subject> <is> out of balance",
-          subject: enemy, negative: true, startSentence: true);
-      s.add("so <ownerPronoun's> <subject> is {weak|feeble}",
-          owner: enemy,
-          subject: MoveEntity.getFromAttackerSituation(context.world));
+      s.add(
+        "<subject> <is> out of balance",
+        subject: enemy,
+        negative: true,
+        startSentence: true,
+      );
+      s.add(
+        "so <ownerPronoun's> <subject> is {weak|feeble}",
+        owner: enemy,
+        subject: MoveEntity.getFromAttackerSituation(context.world),
+      );
       a.report(
-          s,
-          "<subject> {parr<ies> it easily|"
-          "easily meet<s> it|"
-          "fend<s> it off easily} with <object2>",
-          object2: a.currentWeaponOrBodyPart,
-          positive: true);
+        s,
+        "<subject> {parr<ies> it easily|"
+        "easily meet<s> it|"
+        "fend<s> it off easily} with <object2>",
+        object2: a.currentWeaponOrBodyPart,
+        positive: true,
+      );
     } else {
       a.report(
-          s,
-          "<subject> {parr<ies> it|"
-          "meet<s> it|"
-          "fend<s> it off} with <object2>",
-          object2: a.currentWeaponOrBodyPart,
-          positive: true);
+        s,
+        "<subject> {parr<ies> it|"
+        "meet<s> it|"
+        "fend<s> it off} with <object2>",
+        object2: a.currentWeaponOrBodyPart,
+        positive: true,
+      );
     }
     w.popSituationsUntil("FightSituation", context);
 
     if (a.isPlayer) {
       s.add("this opens an opportunity for a counter attack");
     }
-    var counterAttackSituation =
-        CounterAttackSituation.initialized(w.randomInt(), a, enemy);
+    var counterAttackSituation = CounterAttackSituation.initialized(
+      w.randomInt(),
+      a,
+      enemy,
+    );
     w.pushSituation(counterAttackSituation);
     return "${a.name} parries ${enemy.name}";
   }
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeParryBluntSwing(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeParryBluntSwing(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind && a.currentDamageCapability.type.canParryBlunt;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind && a.currentDamageCapability.type.canParryBlunt;
 }

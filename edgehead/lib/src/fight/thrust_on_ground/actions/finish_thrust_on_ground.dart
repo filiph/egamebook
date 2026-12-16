@@ -59,8 +59,11 @@ class FinishThrustOnGround extends OtherActorAction {
             BodyPartDesignation.leftLeg,
             BodyPartDesignation.rightLeg,
           ]);
-    final result =
-        executeThrustingHit(enemy, a.currentWeaponOrBodyPart!, designation);
+    final result = executeThrustingHit(
+      enemy,
+      a.currentWeaponOrBodyPart!,
+      designation,
+    );
 
     w.updateActorById(enemy.id, (b) => b.replace(result.victim));
 
@@ -72,11 +75,18 @@ class FinishThrustOnGround extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      a.currentDamageCapability.isThrusting;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => a.currentDamageCapability.isThrusting;
 }

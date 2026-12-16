@@ -52,17 +52,13 @@ class FinishFeint extends OtherActorAction {
     assert(context.world.currentSituation is AttackerSituation);
 
     var type = feintTypeFromSituation(
-        context.world.currentSituation! as AttackerSituation);
+      context.world.currentSituation! as AttackerSituation,
+    );
 
-    String stringType;
-    switch (type) {
-      case FeintType.jab:
-        stringType = "jab";
-      case FeintType.slash:
-        stringType = "slash";
-      default:
-        throw UnimplementedError('No string for $type');
-    }
+    final stringType = switch (type) {
+      FeintType.jab => "jab",
+      FeintType.slash => "slash",
+    };
 
     Actor a = context.actor;
     WorldStateBuilder w = context.outputWorld;
@@ -73,18 +69,29 @@ class FinishFeint extends OtherActorAction {
     final feint = MoveEntity.getFromAttackerSituation(context.world);
     feint.report(s, "<subject> is successful", actionThread: thread);
 
-    a.report(s, "<subject> feint<s> a $stringType",
-        replacesThread: true, actionThread: thread, positive: true);
+    a.report(
+      s,
+      "<subject> feint<s> a $stringType",
+      replacesThread: true,
+      actionThread: thread,
+      positive: true,
+    );
 
-    enemy.report(s, "<subject> expose<s> <subject's> arm",
-        actionThread: thread, negative: true);
+    enemy.report(
+      s,
+      "<subject> expose<s> <subject's> arm",
+      actionThread: thread,
+      negative: true,
+    );
 
     w.updateActorById(enemy.id, (b) => b..pose = Pose.extended);
     w.recordCustom(lostStanceCustomEvent, actor: enemy);
 
     var situation = OffBalanceOpportunitySituation.initialized(
-        w.randomInt(), enemy,
-        culprit: a);
+      w.randomInt(),
+      enemy,
+      culprit: a,
+    );
     w.pushSituation(situation);
 
     return "${a.name} feints ${enemy.name} out of stance with a $stringType";
@@ -92,11 +99,18 @@ class FinishFeint extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      true;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => true;
 }

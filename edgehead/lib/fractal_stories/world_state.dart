@@ -1,4 +1,4 @@
-library stranded.world_state;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -120,10 +120,14 @@ abstract class WorldState implements Built<WorldState, WorldStateBuilder> {
     // Using two asserts because the message is then much more concrete.
     // Instead of 'number of actors with id is not 1', we can show the
     // more helpful messages below.
-    assert(actors.any((actor) => actor.id == id),
-        "No actor of id=$id in world: $this.");
-    assert(actors.where((actor) => actor.id == id).length < 2,
-        "Too many actors of id=$id in world: $this.");
+    assert(
+      actors.any((actor) => actor.id == id),
+      "No actor of id=$id in world: $this.",
+    );
+    assert(
+      actors.where((actor) => actor.id == id).length < 2,
+      "Too many actors of id=$id in world: $this.",
+    );
     return actors.singleWhere((actor) => actor.id == id);
   }
 
@@ -160,22 +164,26 @@ abstract class WorldState implements Built<WorldState, WorldStateBuilder> {
   /// the specified named parameters was performed.
   ///
   /// Returns `null` when such a record doesn't exist.
-  int? timeSinceLastActionRecord(
-      {String? actionName,
-      Actor? protagonist,
-      Actor? sufferer,
-      bool? wasSuccess,
-      bool? wasAggressive}) {
-    assert(!(protagonist != null && sufferer != null && wasAggressive!),
-        "Use timeSinceLastAggressiveAction for a major speedup.");
+  int? timeSinceLastActionRecord({
+    String? actionName,
+    Actor? protagonist,
+    Actor? sufferer,
+    bool? wasSuccess,
+    bool? wasAggressive,
+  }) {
+    assert(
+      !(protagonist != null && sufferer != null && wasAggressive!),
+      "Use timeSinceLastAggressiveAction for a major speedup.",
+    );
 
     final latest = actionHistory
         .query(
-            actionName: actionName,
-            actor: protagonist,
-            sufferer: sufferer,
-            wasSuccess: wasSuccess,
-            wasAggressive: wasAggressive)
+          actionName: actionName,
+          actor: protagonist,
+          sufferer: sufferer,
+          wasSuccess: wasSuccess,
+          wasAggressive: wasAggressive,
+        )
         .latest;
     if (latest == null) {
       // ignore: avoid_returning_null
@@ -198,8 +206,10 @@ abstract class WorldState implements Built<WorldState, WorldStateBuilder> {
   /// performed by [protagonist] on [sufferer]. Otherwise, returns
   /// number of seconds since the last time this happened. In other words,
   /// the return is the same as with [timeSinceLastActionRecord].
-  int? timeSinceLastAggressiveAction(
-      {required Actor protagonist, required Actor sufferer}) {
+  int? timeSinceLastAggressiveAction({
+    required Actor protagonist,
+    required Actor sufferer,
+  }) {
     final hash = Actor.hashTwoActorIds(protagonist.id, sufferer.id);
     final latest = actionHistory.latestAggression[hash];
     if (latest == null) {
@@ -236,10 +246,13 @@ abstract class WorldState implements Built<WorldState, WorldStateBuilder> {
   /// and their corpse is lost, for example).
   bool wasKilled(int actorId) {
     // First, check if the the actor exists in [actors] and their hitpoints.
-    final candidates =
-        actors.where((actor) => actor.id == actorId).toList(growable: false);
-    assert(candidates.length <= 1,
-        'Too many actors with the same id: $candidates');
+    final candidates = actors
+        .where((actor) => actor.id == actorId)
+        .toList(growable: false);
+    assert(
+      candidates.length <= 1,
+      'Too many actors with the same id: $candidates',
+    );
     if (candidates.length == 1 && candidates.single.isActive) {
       if (candidates.single.isAnimated) {
         // The actor is fine.
@@ -317,7 +330,9 @@ extension WorldStateBuilderHelpers on WorldStateBuilder {
       build().getSituationByName<S>(situationName);
 
   void insertSituationAbove(
-      Situation newSituation, Situation existingSituation) {
+    Situation newSituation,
+    Situation existingSituation,
+  ) {
     int? index;
     for (var i = situations.length - 1; i >= 0; i -= 1) {
       if (situations[i].id == existingSituation.id) {
@@ -326,8 +341,10 @@ extension WorldStateBuilderHelpers on WorldStateBuilder {
       }
     }
     if (index == null) {
-      throw StateError('Cannot find $existingSituation while trying '
-          'to insert $newSituation above it.');
+      throw StateError(
+        'Cannot find $existingSituation while trying '
+        'to insert $newSituation above it.',
+      );
     }
 
     situations.insert(index + 1, newSituation);
@@ -350,11 +367,14 @@ extension WorldStateBuilderHelpers on WorldStateBuilder {
       built = situations.build();
     }
     assert(
-        built.isNotEmpty,
-        "Tried to pop situations until $situationName "
-        "but none was found in stack.");
-    assert(built.length < originalLength,
-        "popSituationsUntil($situationName) had no effect");
+      built.isNotEmpty,
+      "Tried to pop situations until $situationName "
+      "but none was found in stack.",
+    );
+    assert(
+      built.length < originalLength,
+      "popSituationsUntil($situationName) had no effect",
+    );
   }
 
   void pushSituation(Situation situation) {
@@ -413,13 +433,9 @@ extension WorldStateBuilderHelpers on WorldStateBuilder {
 
   void recordCustom(String eventName, {Object? data, Entity? actor}) {
     customHistory.records.add(
-        CustomEventHistory.getKey(eventName),
-        CustomEvent(
-          time: time!,
-          name: eventName,
-          data: data,
-          actorId: actor?.id,
-        ));
+      CustomEventHistory.getKey(eventName),
+      CustomEvent(time: time!, name: eventName, data: data, actorId: actor?.id),
+    );
   }
 
   void recordRule(Rule rule) {
@@ -435,31 +451,37 @@ extension WorldStateBuilderHelpers on WorldStateBuilder {
   void recordSlaying(Actor actor, Room room) {
     final key = SlayHistory.getKey(room);
     slayHistory.records.add(
-        key,
-        SlayRecord(
-            time: time!,
-            actorId: actor.id,
-            roomName: room.name,
-            parentRoomName: room.parent));
+      key,
+      SlayRecord(
+        time: time!,
+        actorId: actor.id,
+        roomName: room.name,
+        parentRoomName: room.parent,
+      ),
+    );
   }
 
   void recordVisit(Actor actor, Room room, String fromRoomName) {
     final key = VisitHistory.getKey(room);
     visitHistory.records.add(
-        key,
-        VisitRecord(
-            time: time!,
-            actorId: actor.id,
-            roomName: room.name,
-            parentRoomName: room.parent,
-            fromRoomName: fromRoomName));
+      key,
+      VisitRecord(
+        time: time!,
+        actorId: actor.id,
+        roomName: room.name,
+        parentRoomName: room.parent,
+        fromRoomName: fromRoomName,
+      ),
+    );
   }
 
   void replaceSituationById<T extends Situation>(int id, T updatedSituation) {
     int? index = build()._findSituationIndex(id);
     if (index == null) {
-      throw ArgumentError("Situation with id $id does not "
-          "exist in $situations");
+      throw ArgumentError(
+        "Situation with id $id does not "
+        "exist in $situations",
+      );
     }
     situations[index] = updatedSituation;
   }

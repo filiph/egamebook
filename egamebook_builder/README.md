@@ -6,7 +6,7 @@ A library of builders intended for [egamebook.com][] projects.
 
 ## Installation
 
-Add `egamebook_builder` to your dependencies and run `pub get`.
+Add `egamebook_builder` to your dependencies and run `dart pub get`.
 
 Then, just use the annotations mentioned below and run 
 `dart run build_runner build` (or `dart run build_runner watch` for continuous

@@ -17,11 +17,12 @@ import 'package:edgehead/src/fight/thrust/thrust_situation.dart';
 const String startThrustHelpMessage = "The basic move with a pointy weapon.";
 
 ReasonedSuccessChance computeThrustAtBodyPartChance(
-    BodyPartDesignation designation,
-    Actor a,
-    Simulation sim,
-    WorldState w,
-    Actor enemy) {
+  BodyPartDesignation designation,
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   assert(a.isPlayer);
   final bodyPart = enemy.anatomy.findByDesignation(designation)!;
 
@@ -39,7 +40,8 @@ ReasonedSuccessChance computeThrustAtBodyPartChance(
 }
 
 EnemyTargetAction startThrustAtBodyPartGenerator(
-    BodyPartDesignation designation) {
+  BodyPartDesignation designation,
+) {
   return StartDefensibleAction(
     name: "StartThrust",
     combatCommandType: _startThrustCombatCommandType(designation),
@@ -57,8 +59,11 @@ EnemyTargetAction startThrustAtBodyPartGenerator(
         !(enemy.isInvincible &&
             enemy.anatomy.findByDesignation(designation)!.isVital),
     mainSituationBuilder: (a, sim, w, enemy) => createThrustSituation(
-        w.randomInt(), a, enemy,
-        designation: designation),
+      w.randomInt(),
+      a,
+      enemy,
+      designation: designation,
+    ),
     defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
         createThrustDefenseSituation(w.randomInt(), a, enemy, predetermination),
     successChanceGetter: (Actor a, Simulation sim, WorldState w, Actor enemy) {
@@ -75,33 +80,43 @@ String _startThrustCommandPathTail(BodyPartDesignation designation) {
 }
 
 CombatCommandType _startThrustCombatCommandType(
-    BodyPartDesignation designation) {
-  bool body = designation == BodyPartDesignation.head ||
+  BodyPartDesignation designation,
+) {
+  bool body =
+      designation == BodyPartDesignation.head ||
       designation == BodyPartDesignation.neck ||
       designation == BodyPartDesignation.torso;
   return body ? CombatCommandType.body : CombatCommandType.limbs;
 }
 
 PartialApplyFunction startThrustReportStart(BodyPartDesignation designation) =>
-    (Actor a, Simulation sim, WorldStateBuilder w, Storyline s, Actor enemy,
-        Situation mainSituation) {
+    (
+      Actor a,
+      Simulation sim,
+      WorldStateBuilder w,
+      Storyline s,
+      Actor enemy,
+      Situation mainSituation,
+    ) {
       Randomly.run(
         () => a.report(
-            s,
-            "<subject> thrust<s> at "
-            "<objectOwner's> <object>",
-            object: enemy.anatomy.findByDesignation(designation),
-            objectOwner: enemy,
-            actionThread: mainSituation.id,
-            startsThread: true),
+          s,
+          "<subject> thrust<s> at "
+          "<objectOwner's> <object>",
+          object: enemy.anatomy.findByDesignation(designation),
+          objectOwner: enemy,
+          actionThread: mainSituation.id,
+          startsThread: true,
+        ),
         () => a.report(
-            s,
-            "<subject> thrust<s> <object2> at "
-            "<objectOwner's> <object>",
-            object: enemy.anatomy.findByDesignation(designation),
-            objectOwner: enemy,
-            object2: a.currentWeapon,
-            actionThread: mainSituation.id,
-            startsThread: true),
+          s,
+          "<subject> thrust<s> <object2> at "
+          "<objectOwner's> <object>",
+          object: enemy.anatomy.findByDesignation(designation),
+          objectOwner: enemy,
+          object2: a.currentWeapon,
+          actionThread: mainSituation.id,
+          startsThread: true,
+        ),
       );
     };

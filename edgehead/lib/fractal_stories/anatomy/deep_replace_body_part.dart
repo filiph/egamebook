@@ -10,9 +10,12 @@ import 'package:edgehead/fractal_stories/anatomy/body_part.dart';
 ///
 /// This is complex because we're dealing with an immutable tree of built
 /// values that need to be updated.
-void deepReplaceBodyPart(ActorBuilder builder,
-    bool whereFilter(BodyPart bodyPart), BodyPartUpdater update,
-    {BodyPartUpdater? descendantUpdate}) {
+void deepReplaceBodyPart(
+  ActorBuilder builder,
+  bool whereFilter(BodyPart bodyPart),
+  BodyPartUpdater update, {
+  BodyPartUpdater? descendantUpdate,
+}) {
   final actor = builder.build();
 
   // If the torso passes `whereFilter`, then we need to update that first.
@@ -22,25 +25,38 @@ void deepReplaceBodyPart(ActorBuilder builder,
     update(builder.anatomy.torso);
   }
 
-  _updateWalker(builder.anatomy.torso.build(), builder.anatomy.torso,
-      whereFilter, update, descendantUpdate, torsoPassesFilter);
+  _updateWalker(
+    builder.anatomy.torso.build(),
+    builder.anatomy.torso,
+    whereFilter,
+    update,
+    descendantUpdate,
+    torsoPassesFilter,
+  );
 }
 
 void _updateWalker(
-    BodyPart built,
-    BodyPartBuilder builder,
-    bool Function(BodyPart bodyPart) whereFilter,
-    BodyPartUpdater update,
-    BodyPartUpdater? descendantUpdate,
-    bool hasAfflictedParent) {
+  BodyPart built,
+  BodyPartBuilder builder,
+  bool Function(BodyPart bodyPart) whereFilter,
+  BodyPartUpdater update,
+  BodyPartUpdater? descendantUpdate,
+  bool hasAfflictedParent,
+) {
   // ListBuilder.map updates the list in place.
   builder.children.map((child) {
     final isAfflicted = whereFilter(child);
     final updated = child.toBuilder();
 
     // Update children recursively.
-    _updateWalker(child, updated, whereFilter, update, descendantUpdate,
-        hasAfflictedParent || isAfflicted);
+    _updateWalker(
+      child,
+      updated,
+      whereFilter,
+      update,
+      descendantUpdate,
+      hasAfflictedParent || isAfflicted,
+    );
 
     if (isAfflicted) {
       update(updated);

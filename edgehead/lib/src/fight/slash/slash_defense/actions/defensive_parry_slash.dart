@@ -10,7 +10,11 @@ import 'package:edgehead/src/fight/common/conflict_chance.dart';
 import 'package:edgehead/src/fight/common/defense_situation.dart';
 
 ReasonedSuccessChance computeDefensiveParrySlash(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.9, w.statefulRandomState, [
     const Modifier(95, CombatReason.dexterity),
     const Modifier(30, CombatReason.balance),
@@ -24,7 +28,8 @@ class DefensiveParrySlash extends OtherActorAction {
   static const String className = "DefensiveParrySlash";
 
   @override
-  final String helpMessage = "Stepping back is the safest way to get out of "
+  final String helpMessage =
+      "Stepping back is the safest way to get out of "
       "harm's way.";
 
   @override
@@ -54,10 +59,7 @@ class DefensiveParrySlash extends OtherActorAction {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     Randomly.run(
-      () => a.report(
-        s,
-        "<subject> tr<ies> to {parry|deflect it|fend it off}",
-      ),
+      () => a.report(s, "<subject> tr<ies> to {parry|deflect it|fend it off}"),
       () => a.report(
         s,
         "<subject> tr<ies> to {deflect it|meet it|fend it off} "
@@ -69,9 +71,14 @@ class DefensiveParrySlash extends OtherActorAction {
       a.report(s, "<subject> <is> out of balance", but: true);
     } else {
       Randomly.run(
-          () => a.report(s, "<subject> {fail<s>|<does>n't succeed}", but: true),
-          () => enemy.report(s, "<subject> <is> too quick for <object>",
-              object: a, but: true));
+        () => a.report(s, "<subject> {fail<s>|<does>n't succeed}", but: true),
+        () => enemy.report(
+          s,
+          "<subject> <is> too quick for <object>",
+          object: a,
+          but: true,
+        ),
+      );
     }
     w.popSituation(context);
     return "${a.name} fails to parry ${enemy.name}";
@@ -86,10 +93,7 @@ class DefensiveParrySlash extends OtherActorAction {
       a.report(s, "<subject> {step<s>|take<s> a step} back");
     }
     Randomly.run(
-      () => a.report(
-        s,
-        "<subject> {parr<ies>|deflect<s> it|fend<s> it off}",
-      ),
+      () => a.report(s, "<subject> {parr<ies>|deflect<s> it|fend<s> it off}"),
       () => a.report(
         s,
         "<subject> {deflect<s> it|meet<s> it|fend<s> it off} "
@@ -110,14 +114,22 @@ class DefensiveParrySlash extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeDefensiveParrySlash(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeDefensiveParrySlash(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind && a.currentDamageCapability.type.canParrySlash;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind && a.currentDamageCapability.type.canParrySlash;
 }

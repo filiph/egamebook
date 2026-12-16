@@ -60,8 +60,9 @@ abstract class Book {
   void accept(CommandBase command) {
     if (command is LoadGame) {
       _showChoicesCompleter?.completeError(const CancelledInteraction.load());
-      _showSlotMachineCompleter
-          ?.completeError(const CancelledInteraction.load());
+      _showSlotMachineCompleter?.completeError(
+        const CancelledInteraction.load(),
+      );
       _showChoicesCompleter = null;
       _showSlotMachineCompleter = null;
 
@@ -85,7 +86,8 @@ abstract class Book {
       assert(_showChoicesCompleter == null);
       assert(_showSlotMachineCompleter != null);
       _showSlotMachineCompleter?.complete(
-          slot.SessionResult(command.result.asResult, command.wasRerolled));
+        slot.SessionResult(command.result.asResult, command.wasRerolled),
+      );
       _showSlotMachineCompleter = null;
       isWaitingForInput = false;
       return;
@@ -136,15 +138,22 @@ abstract class Book {
 
   @protected
   Future<slot.SessionResult> showSlotMachine(
-      double probability, String rollReason,
-      {bool rerollable = false, String? rerollEffectDescription}) {
+    double probability,
+    String rollReason, {
+    bool rerollable = false,
+    String? rerollEffectDescription,
+  }) {
     assert(_showSlotMachineCompleter == null);
     _showSlotMachineCompleter = Completer<slot.SessionResult>();
-    _elementsController.add(SlotMachine((b) => b
-      ..probability = probability
-      ..rollReason = rollReason
-      ..rerollable = rerollable
-      ..rerollEffectDescription = rerollEffectDescription));
+    _elementsController.add(
+      SlotMachine(
+        (b) => b
+          ..probability = probability
+          ..rollReason = rollReason
+          ..rerollable = rerollable
+          ..rerollEffectDescription = rerollEffectDescription,
+      ),
+    );
     isWaitingForInput = true;
     return _showSlotMachineCompleter!.future;
   }

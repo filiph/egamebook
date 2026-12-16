@@ -6,7 +6,7 @@ part of 'pick_choice_command.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<PickChoice> _$pickChoiceSerializer = new _$PickChoiceSerializer();
+Serializer<PickChoice> _$pickChoiceSerializer = _$PickChoiceSerializer();
 
 class _$PickChoiceSerializer implements StructuredSerializer<PickChoice> {
   @override
@@ -15,21 +15,29 @@ class _$PickChoiceSerializer implements StructuredSerializer<PickChoice> {
   final String wireName = 'PickChoice';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, PickChoice object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    PickChoice object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'choice',
-      serializers.serialize(object.choice,
-          specifiedType: const FullType(Choice)),
+      serializers.serialize(
+        object.choice,
+        specifiedType: const FullType(Choice),
+      ),
     ];
 
     return result;
   }
 
   @override
-  PickChoice deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new PickChoiceBuilder();
+  PickChoice deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = PickChoiceBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -38,8 +46,13 @@ class _$PickChoiceSerializer implements StructuredSerializer<PickChoice> {
       final Object? value = iterator.current;
       switch (key) {
         case 'choice':
-          result.choice.replace(serializers.deserialize(value,
-              specifiedType: const FullType(Choice))! as Choice);
+          result.choice.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(Choice),
+                )!
+                as Choice,
+          );
           break;
       }
     }
@@ -53,18 +66,15 @@ class _$PickChoice extends PickChoice {
   final Choice choice;
 
   factory _$PickChoice([void Function(PickChoiceBuilder)? updates]) =>
-      (new PickChoiceBuilder()..update(updates))._build();
+      (PickChoiceBuilder()..update(updates))._build();
 
-  _$PickChoice._({required this.choice}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(choice, r'PickChoice', 'choice');
-  }
-
+  _$PickChoice._({required this.choice}) : super._();
   @override
   PickChoice rebuild(void Function(PickChoiceBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  PickChoiceBuilder toBuilder() => new PickChoiceBuilder()..replace(this);
+  PickChoiceBuilder toBuilder() => PickChoiceBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -82,8 +92,9 @@ class _$PickChoice extends PickChoice {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'PickChoice')..add('choice', choice))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'PickChoice',
+    )..add('choice', choice)).toString();
   }
 }
 
@@ -91,7 +102,7 @@ class PickChoiceBuilder implements Builder<PickChoice, PickChoiceBuilder> {
   _$PickChoice? _$v;
 
   ChoiceBuilder? _choice;
-  ChoiceBuilder get choice => _$this._choice ??= new ChoiceBuilder();
+  ChoiceBuilder get choice => _$this._choice ??= ChoiceBuilder();
   set choice(ChoiceBuilder? choice) => _$this._choice = choice;
 
   PickChoiceBuilder();
@@ -107,7 +118,6 @@ class PickChoiceBuilder implements Builder<PickChoice, PickChoiceBuilder> {
 
   @override
   void replace(PickChoice other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$PickChoice;
   }
 
@@ -122,15 +132,18 @@ class PickChoiceBuilder implements Builder<PickChoice, PickChoiceBuilder> {
   _$PickChoice _build() {
     _$PickChoice _$result;
     try {
-      _$result = _$v ?? new _$PickChoice._(choice: choice.build());
+      _$result = _$v ?? _$PickChoice._(choice: choice.build());
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'choice';
         choice.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'PickChoice', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'PickChoice',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

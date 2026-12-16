@@ -54,32 +54,59 @@ class FinishSweepFeet extends OtherActorAction {
 
     var threadId = getThreadId(context.simulation, w, sweepFeetSituationName);
 
-    Randomly.run(() {
-      a.report(s, "<subject> sweep<s> <object's> feet away",
+    Randomly.run(
+      () {
+        a.report(
+          s,
+          "<subject> sweep<s> <object's> feet away",
           object: enemy,
           positive: true,
           endSentence: true,
-          actionThread: threadId);
-    }, () {
-      a.report(s, "<subject> kick<s> <object's> {right|left} shin",
-          object: enemy, positive: true, actionThread: threadId);
-      if (!enemy.isUndead) {
-        enemy.report(s, "<subject> {grunt|shriek}<s>", actionThread: threadId);
-      }
-    });
+          actionThread: threadId,
+        );
+      },
+      () {
+        a.report(
+          s,
+          "<subject> kick<s> <object's> {right|left} shin",
+          object: enemy,
+          positive: true,
+          actionThread: threadId,
+        );
+        if (!enemy.isUndead) {
+          enemy.report(
+            s,
+            "<subject> {grunt|shriek}<s>",
+            actionThread: threadId,
+          );
+        }
+      },
+    );
 
     final groundMaterial = getGroundMaterial(w);
-    enemy.report(s, "<subject> fall<s> to the $groundMaterial",
-        actionThread: threadId, negative: true);
+    enemy.report(
+      s,
+      "<subject> fall<s> to the $groundMaterial",
+      actionThread: threadId,
+      negative: true,
+    );
 
     // Summary
-    a.report(s, "<subject> sweep<s> <object's> feet away",
-        object: enemy,
-        positive: true,
-        actionThread: threadId,
-        replacesThread: true);
-    enemy.report(s, "<subject> fall<s> to the $groundMaterial",
-        actionThread: threadId, replacesThread: true, negative: true);
+    a.report(
+      s,
+      "<subject> sweep<s> <object's> feet away",
+      object: enemy,
+      positive: true,
+      actionThread: threadId,
+      replacesThread: true,
+    );
+    enemy.report(
+      s,
+      "<subject> fall<s> to the $groundMaterial",
+      actionThread: threadId,
+      replacesThread: true,
+      negative: true,
+    );
 
     makeActorFall(context.world, w, s, enemy);
     return "${a.name} sweeps ${enemy.name} off feet";
@@ -87,11 +114,18 @@ class FinishSweepFeet extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      true;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => true;
 }

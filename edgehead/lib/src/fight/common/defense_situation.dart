@@ -1,4 +1,4 @@
-library stranded.fight.defense_situation;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -25,24 +25,28 @@ abstract class DefenseSituation extends Object
       _$DefenseSituation;
 
   factory DefenseSituation.initialized(
-          int id,
-          String situationName,
-          Iterable<OtherActorAction> builtOtherActorActionGenerators,
-          Iterable<EnemyTargetAction> builtEnemyTargetActionGenerators,
-          Actor attacker,
-          Actor target,
-          Predetermination predetermination) =>
-      DefenseSituation((b) => b
-        ..id = id
-        ..name = situationName
-        ..builtOtherActorActionGenerators =
-            ListBuilder<OtherActorAction>(builtOtherActorActionGenerators)
-        ..builtEnemyTargetActionGenerators =
-            ListBuilder<EnemyTargetAction>(builtEnemyTargetActionGenerators)
-        ..turn = 0
-        ..attacker = attacker.id
-        ..target = target.id
-        ..predeterminedResult = predetermination);
+    int id,
+    String situationName,
+    Iterable<OtherActorAction> builtOtherActorActionGenerators,
+    Iterable<EnemyTargetAction> builtEnemyTargetActionGenerators,
+    Actor attacker,
+    Actor target,
+    Predetermination predetermination,
+  ) => DefenseSituation(
+    (b) => b
+      ..id = id
+      ..name = situationName
+      ..builtOtherActorActionGenerators = ListBuilder<OtherActorAction>(
+        builtOtherActorActionGenerators,
+      )
+      ..builtEnemyTargetActionGenerators = ListBuilder<EnemyTargetAction>(
+        builtEnemyTargetActionGenerators,
+      )
+      ..turn = 0
+      ..attacker = attacker.id
+      ..target = target.id
+      ..predeterminedResult = predetermination,
+  );
 
   DefenseSituation._();
 

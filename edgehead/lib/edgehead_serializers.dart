@@ -1,4 +1,4 @@
-library edgehead.serializers;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/serializer.dart';
@@ -81,7 +81,8 @@ part 'edgehead_serializers.g.dart';
   WeaponType,
   WorldState,
 ])
-final Serializers serializers = (_$serializers.toBuilder()
-      ..add(event_callbacks.eventCallbackSerializer)
-      ..add(action_builders.actionSerializer))
-    .build();
+final Serializers serializers =
+    (_$serializers.toBuilder()
+          ..add(event_callbacks.eventCallbackSerializer)
+          ..add(action_builders.actionSerializer))
+        .build();

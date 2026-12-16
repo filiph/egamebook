@@ -16,8 +16,8 @@ abstract class GeneratedGameObject {
   final Logger log;
 
   GeneratedGameObject(String writersName, this.name, this.type, this.path)
-      : writersName = validateAndRemoveDollarSign(writersName),
-        log = Logger('GeneratedGameObject<${type.symbol}, $writersName>');
+    : writersName = validateAndRemoveDollarSign(writersName),
+      log = Logger('GeneratedGameObject<${type.symbol}, $writersName>');
 
   /// The method responsible for building the `code_builder` representation
   /// of this game object.
@@ -25,8 +25,10 @@ abstract class GeneratedGameObject {
 
   static String validateAndRemoveDollarSign(String writersName) {
     if (!writersName.startsWith(r'$')) {
-      throw ArgumentError("Writer's name doesn't contain a dollar sign: "
-          "$writersName");
+      throw ArgumentError(
+        "Writer's name doesn't contain a dollar sign: "
+        "$writersName",
+      );
     }
     return writersName.substring(1);
   }

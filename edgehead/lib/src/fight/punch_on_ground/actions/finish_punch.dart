@@ -49,33 +49,52 @@ class FinishPunchOnGround extends OtherActorAction {
     Simulation sim = context.simulation;
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
-    assert(a.isOnGround && enemy.isOnGround,
-        "This is only for people on the ground.");
+    assert(
+      a.isOnGround && enemy.isOnGround,
+      "This is only for people on the ground.",
+    );
     final thread = getThreadId(sim, w, punchOnGroundSituationName);
 
-    const string = "<subject> {punch<es> <object> in the {face|nose|eye|jaw}|"
+    const string =
+        "<subject> {punch<es> <object> in the {face|nose|eye|jaw}|"
         "punch<es> <object's> {face|nose|eye|jaw}}";
-    s.add(string,
-        subject: a, object: enemy, actionThread: thread, positive: true);
-    enemy.report(s, "<subject> {blink<s>|sway<s>} in a {short|brief} daze",
-        actionThread: thread, negative: true);
+    s.add(
+      string,
+      subject: a,
+      object: enemy,
+      actionThread: thread,
+      positive: true,
+    );
+    enemy.report(
+      s,
+      "<subject> {blink<s>|sway<s>} in a {short|brief} daze",
+      actionThread: thread,
+      negative: true,
+    );
 
     // Summary
-    s.add(string,
-        subject: a,
-        object: enemy,
-        actionThread: thread,
-        replacesThread: true,
-        positive: true);
-    enemy.report(s, "<subject> {blink<s>|sway<s>} in a {short|brief} daze",
-        actionThread: thread, replacesThread: true, negative: true);
+    s.add(
+      string,
+      subject: a,
+      object: enemy,
+      actionThread: thread,
+      replacesThread: true,
+      positive: true,
+    );
+    enemy.report(
+      s,
+      "<subject> {blink<s>|sway<s>} in a {short|brief} daze",
+      actionThread: thread,
+      replacesThread: true,
+      negative: true,
+    );
 
     if (!enemy.isPlayer) {
       w.updateActorById(
-          enemy.id,
-          (b) => b
-            ..recoveringUntil =
-                w.time!.add(Action.defaultRecoveryDuration * 1.5));
+        enemy.id,
+        (b) => b
+          ..recoveringUntil = w.time!.add(Action.defaultRecoveryDuration * 1.5),
+      );
     }
 
     return "${a.name} punches ${enemy.name} on ground";
@@ -83,11 +102,18 @@ class FinishPunchOnGround extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      true;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => true;
 }

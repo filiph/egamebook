@@ -1,4 +1,4 @@
-library storyline.pronoun;
+library;
 
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -31,12 +31,17 @@ abstract class Pronoun implements Built<Pronoun, PronounBuilder> {
   static Serializer<Pronoun> get serializer => _$pronounSerializer;
 
   factory Pronoun(
-          String nominative, String accusative, String genitive, String self) =>
-      _$Pronoun((b) => b
-        ..nominative = nominative
-        ..accusative = accusative
-        ..genitive = genitive
-        ..self = self);
+    String nominative,
+    String accusative,
+    String genitive,
+    String self,
+  ) => _$Pronoun(
+    (b) => b
+      ..nominative = nominative
+      ..accusative = accusative
+      ..genitive = genitive
+      ..self = self,
+  );
 
   Pronoun._();
 

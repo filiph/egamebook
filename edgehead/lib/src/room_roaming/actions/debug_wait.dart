@@ -60,12 +60,20 @@ class WaitWhileRoamingAction extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Nothing? _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Nothing? _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, Nothing? _) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Nothing? _,
+  ) {
     if (!(w.global! as EdgeheadGlobalState).isInTesterMode) {
       // Not available in normal gameplay.
       return false;

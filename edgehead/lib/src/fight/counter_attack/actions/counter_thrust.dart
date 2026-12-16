@@ -17,7 +17,11 @@ const String counterThrustHelpMessage =
     "If it doesn't succeed, though, it will throw me off balance.";
 
 ReasonedSuccessChance computeCounterThrust(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.4, w.statefulRandomState, [
     const Modifier(30, CombatReason.dexterity),
     const Penalty(30, CombatReason.targetHasShield),
@@ -27,53 +31,82 @@ ReasonedSuccessChance computeCounterThrust(
 }
 
 EnemyTargetAction counterThrustBuilder() => StartDefensibleAction(
-      name: "CounterThrust",
-      combatCommandType: CombatCommandType.reaction,
-      commandPathTail: "thrust at <object>",
-      helpMessage: counterThrustHelpMessage,
-      applyStart: counterThrustReportStart,
-      applyShortCircuit: counterThrustShortCircuitFailure,
-      isApplicable: (a, sim, w, enemy) =>
-          a.currentDamageCapability.isThrusting &&
-          !a.isOnGround &&
-          !a.anatomy.isBlind,
-      mainSituationBuilder: (a, sim, w, enemy) =>
-          createThrustSituation(w.randomInt(), a, enemy,
-              designation: w.randomChoose([
-                BodyPartDesignation.torso,
-                BodyPartDesignation.primaryArm,
-                BodyPartDesignation.leftEye,
-                BodyPartDesignation.rightEye,
-              ])),
-      defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
-          createThrustDefenseSituation(
-              w.randomInt(), a, enemy, predetermination),
-      successChanceGetter: computeCounterThrust,
-      rerollable: true,
-      rerollResource: Resource.stamina,
-      rollReasonTemplate: "will <subject> hit <objectPronoun>?",
-      // This is a reaction to an attack.
-      isProactive: false,
-    );
+  name: "CounterThrust",
+  combatCommandType: CombatCommandType.reaction,
+  commandPathTail: "thrust at <object>",
+  helpMessage: counterThrustHelpMessage,
+  applyStart: counterThrustReportStart,
+  applyShortCircuit: counterThrustShortCircuitFailure,
+  isApplicable: (a, sim, w, enemy) =>
+      a.currentDamageCapability.isThrusting &&
+      !a.isOnGround &&
+      !a.anatomy.isBlind,
+  mainSituationBuilder: (a, sim, w, enemy) => createThrustSituation(
+    w.randomInt(),
+    a,
+    enemy,
+    designation: w.randomChoose([
+      BodyPartDesignation.torso,
+      BodyPartDesignation.primaryArm,
+      BodyPartDesignation.leftEye,
+      BodyPartDesignation.rightEye,
+    ]),
+  ),
+  defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
+      createThrustDefenseSituation(w.randomInt(), a, enemy, predetermination),
+  successChanceGetter: computeCounterThrust,
+  rerollable: true,
+  rerollResource: Resource.stamina,
+  rollReasonTemplate: "will <subject> hit <objectPronoun>?",
+  // This is a reaction to an attack.
+  isProactive: false,
+);
 
-void counterThrustReportStart(Actor a, Simulation sim, WorldStateBuilder w,
-        Storyline s, Actor enemy, Situation mainSituation) =>
-    a.report(s, "<subject> thrust<s> <object2> at <object>",
-        object: enemy, object2: a.currentWeapon);
+void counterThrustReportStart(
+  Actor a,
+  Simulation sim,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor enemy,
+  Situation mainSituation,
+) => a.report(
+  s,
+  "<subject> thrust<s> <object2> at <object>",
+  object: enemy,
+  object2: a.currentWeapon,
+);
 
-void counterThrustShortCircuitFailure(Actor a, Simulation sim,
-    WorldStateBuilder w, Storyline s, Actor enemy, Situation situation) {
-  a.report(s, "<subject> tr<ies> to thrust <object2> at <object>",
-      object: enemy, object2: a.currentWeapon);
+void counterThrustShortCircuitFailure(
+  Actor a,
+  Simulation sim,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor enemy,
+  Situation situation,
+) {
+  a.report(
+    s,
+    "<subject> tr<ies> to thrust <object2> at <object>",
+    object: enemy,
+    object2: a.currentWeapon,
+  );
   a.report(s, "<subject> {go<es> wide|miss<es>}", but: true, negative: true);
   if (a.pose > Pose.offBalance) {
     w.updateActorById(a.id, (b) => b..pose = Pose.offBalance);
-    a.report(s, "<subject> lose<s> balance because of that",
-        negative: true, endSentence: true);
+    a.report(
+      s,
+      "<subject> lose<s> balance because of that",
+      negative: true,
+      endSentence: true,
+    );
   } else if (a.pose == Pose.offBalance) {
     w.updateActorById(a.id, (b) => b..pose = Pose.onGround);
     a.report(s, "<subject> lose<s> balance because of that", negative: true);
-    a.report(s, "<subject> fall<s> to the ground",
-        negative: true, endSentence: true);
+    a.report(
+      s,
+      "<subject> fall<s> to the ground",
+      negative: true,
+      endSentence: true,
+    );
   }
 }

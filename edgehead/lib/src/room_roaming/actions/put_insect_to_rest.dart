@@ -17,7 +17,8 @@ class PutInsectToRest extends Action<String> {
   List<String> get commandPathTemplate => throw UnimplementedError();
 
   @override
-  String get helpMessage => "I can put the undead to rest, "
+  String get helpMessage =>
+      "I can put the undead to rest, "
       "undoing the unlife I created. "
       "I can only do this while in relative peace, not in combat.";
 
@@ -50,8 +51,11 @@ class PutInsectToRest extends Action<String> {
     final s = context.outputStoryline;
     final w = context.outputWorld;
 
-    w.recordCustom(CustomEvent.actorPuttingInsectToRest,
-        data: insectName, actor: a);
+    w.recordCustom(
+      CustomEvent.actorPuttingInsectToRest,
+      data: insectName,
+      actor: a,
+    );
 
     final insect = Entity(
       name: insectName,
@@ -91,12 +95,20 @@ class PutInsectToRest extends Action<String> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, String object) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    String object,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, String object) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    String object,
+  ) {
     // Much of the applicability happens in [generateObjects]. If we're here,
     // it means there's an insect we can put to rest.
 

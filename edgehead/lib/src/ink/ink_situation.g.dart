@@ -6,8 +6,7 @@ part of 'ink_situation.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<InkSituation> _$inkSituationSerializer =
-    new _$InkSituationSerializer();
+Serializer<InkSituation> _$inkSituationSerializer = _$InkSituationSerializer();
 
 class _$InkSituationSerializer implements StructuredSerializer<InkSituation> {
   @override
@@ -16,18 +15,24 @@ class _$InkSituationSerializer implements StructuredSerializer<InkSituation> {
   final String wireName = 'InkSituation';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, InkSituation object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    InkSituation object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'currentPath',
-      serializers.serialize(object.currentPath,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(int)])),
+      serializers.serialize(
+        object.currentPath,
+        specifiedType: const FullType(BuiltList, const [const FullType(int)]),
+      ),
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
       'inkAstName',
-      serializers.serialize(object.inkAstName,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.inkAstName,
+        specifiedType: const FullType(String),
+      ),
       'turn',
       serializers.serialize(object.turn, specifiedType: const FullType(int)),
     ];
@@ -37,9 +42,11 @@ class _$InkSituationSerializer implements StructuredSerializer<InkSituation> {
 
   @override
   InkSituation deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new InkSituationBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = InkSituationBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -48,22 +55,39 @@ class _$InkSituationSerializer implements StructuredSerializer<InkSituation> {
       final Object? value = iterator.current;
       switch (key) {
         case 'currentPath':
-          result.currentPath.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltList, const [const FullType(int)]))!
-              as BuiltList<Object?>);
+          result.currentPath.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(int),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'inkAstName':
-          result.inkAstName = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.inkAstName =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'turn':
-          result.turn = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.turn =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -83,28 +107,20 @@ class _$InkSituation extends InkSituation {
   final int turn;
 
   factory _$InkSituation([void Function(InkSituationBuilder)? updates]) =>
-      (new InkSituationBuilder()..update(updates))._build();
+      (InkSituationBuilder()..update(updates))._build();
 
-  _$InkSituation._(
-      {required this.currentPath,
-      required this.id,
-      required this.inkAstName,
-      required this.turn})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        currentPath, r'InkSituation', 'currentPath');
-    BuiltValueNullFieldError.checkNotNull(id, r'InkSituation', 'id');
-    BuiltValueNullFieldError.checkNotNull(
-        inkAstName, r'InkSituation', 'inkAstName');
-    BuiltValueNullFieldError.checkNotNull(turn, r'InkSituation', 'turn');
-  }
-
+  _$InkSituation._({
+    required this.currentPath,
+    required this.id,
+    required this.inkAstName,
+    required this.turn,
+  }) : super._();
   @override
   InkSituation rebuild(void Function(InkSituationBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  InkSituationBuilder toBuilder() => new InkSituationBuilder()..replace(this);
+  InkSituationBuilder toBuilder() => InkSituationBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -144,7 +160,7 @@ class InkSituationBuilder
 
   ListBuilder<int>? _currentPath;
   ListBuilder<int> get currentPath =>
-      _$this._currentPath ??= new ListBuilder<int>();
+      _$this._currentPath ??= ListBuilder<int>();
   set currentPath(ListBuilder<int>? currentPath) =>
       _$this._currentPath = currentPath;
 
@@ -176,7 +192,6 @@ class InkSituationBuilder
 
   @override
   void replace(InkSituation other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$InkSituation;
   }
 
@@ -191,23 +206,37 @@ class InkSituationBuilder
   _$InkSituation _build() {
     _$InkSituation _$result;
     try {
-      _$result = _$v ??
-          new _$InkSituation._(
-              currentPath: currentPath.build(),
-              id: BuiltValueNullFieldError.checkNotNull(
-                  id, r'InkSituation', 'id'),
-              inkAstName: BuiltValueNullFieldError.checkNotNull(
-                  inkAstName, r'InkSituation', 'inkAstName'),
-              turn: BuiltValueNullFieldError.checkNotNull(
-                  turn, r'InkSituation', 'turn'));
+      _$result =
+          _$v ??
+          _$InkSituation._(
+            currentPath: currentPath.build(),
+            id: BuiltValueNullFieldError.checkNotNull(
+              id,
+              r'InkSituation',
+              'id',
+            ),
+            inkAstName: BuiltValueNullFieldError.checkNotNull(
+              inkAstName,
+              r'InkSituation',
+              'inkAstName',
+            ),
+            turn: BuiltValueNullFieldError.checkNotNull(
+              turn,
+              r'InkSituation',
+              'turn',
+            ),
+          );
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'currentPath';
         currentPath.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'InkSituation', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'InkSituation',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

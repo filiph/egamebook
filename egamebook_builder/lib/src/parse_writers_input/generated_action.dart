@@ -32,10 +32,14 @@ class GeneratedAction extends GeneratedGameObject {
   final GeneratedInk? ink;
 
   GeneratedAction(Map<String, String> map, String path)
-      : _map = map,
-        ink = _constructInk(map['INK'], map['ACTION'], path),
-        super(map['ACTION']!, reCase(map['ACTION']!).pascalCase, actionType,
-            path);
+    : _map = map,
+      ink = _constructInk(map['INK'], map['ACTION'], path),
+      super(
+        map['ACTION']!,
+        reCase(map['ACTION']!).pascalCase,
+        actionType,
+        path,
+      );
 
   @override
   Iterable<Spec> finalizeAst() sync* {
@@ -48,7 +52,8 @@ class GeneratedAction extends GeneratedGameObject {
       ..name = className
       ..extend = actionType;
 
-    bool hasRescue = _map.containsKey('RESCUE_COMMAND') &&
+    bool hasRescue =
+        _map.containsKey('RESCUE_COMMAND') &&
         _map['RESCUE_COMMAND']!.isNotEmpty;
     var rescueSituationClassName = '${className}RescueSituation';
 
@@ -57,12 +62,14 @@ class GeneratedAction extends GeneratedGameObject {
     String command = _map['COMMAND']!;
     var isImplicit = command == implicitPattern;
     var commandPathTemplate = isImplicit ? const [] : command.split(' >> ');
-    final getCommandPathBuilder = Method((b) => b
-      ..type = MethodType.getter
-      ..name = 'commandPathTemplate'
-      ..returns = listOfString
-      ..annotations.add(overrideAnnotation)
-      ..body = literalList(commandPathTemplate).code);
+    final getCommandPathBuilder = Method(
+      (b) => b
+        ..type = MethodType.getter
+        ..name = 'commandPathTemplate'
+        ..returns = listOfString
+        ..annotations.add(overrideAnnotation)
+        ..body = literalList(commandPathTemplate).code,
+    );
 
     classBuilder.methods.add(getCommandPathBuilder);
 
@@ -72,30 +79,37 @@ class GeneratedAction extends GeneratedGameObject {
       classBuilder.methods.add(isImplicitGetter);
     }
 
-    final nameField = Field((b) => b
-      ..name = 'name'
-      ..modifier = FieldModifier.final$
-      ..type = stringType
-      ..assignment = literal(writersName).code
-      ..annotations.add(overrideAnnotation));
+    final nameField = Field(
+      (b) => b
+        ..name = 'name'
+        ..modifier = FieldModifier.final$
+        ..type = stringType
+        ..assignment = literal(writersName).code
+        ..annotations.add(overrideAnnotation),
+    );
     classBuilder.fields.add(nameField);
 
     Method isApplicableBuilder = _createIsApplicableBuilder(forLocation);
     classBuilder.methods.add(isApplicableBuilder);
 
-    var successChance = _map['COMPLETE_SUCCESS_PROBABILITY'] ??
+    var successChance =
+        _map['COMPLETE_SUCCESS_PROBABILITY'] ??
         'return ReasonedSuccessChance.sureSuccess;';
 
     Method applySuccessBuilder = _createApplySuccessBuilder(className);
     classBuilder.methods.add(applySuccessBuilder);
 
     Method applyFailureBuilder = _createApplyFailureBuilder(
-        hasRescue, rescueSituationClassName, className);
+      hasRescue,
+      rescueSituationClassName,
+      className,
+    );
     classBuilder.methods.add(applyFailureBuilder);
 
     final successChanceBuilder = createActorSimWorldVoidMethod(
-        'getSuccessChance', reasonedSuccessChanceOfVoidType)
-      ..block.statements.add(Code(successChance));
+      'getSuccessChance',
+      reasonedSuccessChanceOfVoidType,
+    )..block.statements.add(Code(successChance));
     classBuilder.methods.add(successChanceBuilder.bake());
 
     if (_map.containsKey('REROLL_RESOURCE')) {
@@ -111,20 +125,27 @@ class GeneratedAction extends GeneratedGameObject {
       }
 
       classBuilder.methods.add(_createGetter('rerollable', boolType, true));
-      classBuilder.methods.add(_createGetterExpression('rerollResource',
-          resourceType, refer('Resource').property(resourceName)));
+      classBuilder.methods.add(
+        _createGetterExpression(
+          'rerollResource',
+          resourceType,
+          refer('Resource').property(resourceName),
+        ),
+      );
     } else {
       // This action is not rerollable.
       classBuilder.methods.add(_createGetter('rerollable', boolType, false));
-      classBuilder.methods
-          .add(_createGetter('rerollResource', resourceTypeNullable, null));
+      classBuilder.methods.add(
+        _createGetter('rerollResource', resourceTypeNullable, null),
+      );
     }
 
     // Roll reason will just not be used it the action is non-rerollable.
     // So it's okay to define it for every action.
-    var rollReasonBuilder =
-        createActorSimWorldVoidMethod('getRollReason', stringType)
-          ..block.addExpression(literal('Will I be successful?').returned);
+    var rollReasonBuilder = createActorSimWorldVoidMethod(
+      'getRollReason',
+      stringType,
+    )..block.addExpression(literal('Will I be successful?').returned);
     classBuilder.methods.add(rollReasonBuilder.bake());
 
     String? helpMessage = _map['HINT'];
@@ -134,28 +155,35 @@ class GeneratedAction extends GeneratedGameObject {
       // TODO: create the other action, with ADVANTAGE_HINT_ADDENDUM
     }
 
-    classBuilder.methods
-        .add(_createGetter('helpMessage', stringTypeNullable, helpMessage));
+    classBuilder.methods.add(
+      _createGetter('helpMessage', stringTypeNullable, helpMessage),
+    );
 
     classBuilder.methods.add(_createGetter('isAggressive', boolType, false));
 
-    classBuilder.fields.add(Field((b) => b
-      ..static = true
-      ..modifier = FieldModifier.final$
-      ..name = 'singleton'
-      ..type = classType
-      ..assignment = classType.newInstance([]).code));
+    classBuilder.fields.add(
+      Field(
+        (b) => b
+          ..static = true
+          ..modifier = FieldModifier.final$
+          ..name = 'singleton'
+          ..type = classType
+          ..assignment = classType.newInstance([]).code,
+      ),
+    );
 
     bool isImmediate = _map['IS_IMMEDIATE'] == '\$TRUE';
     if (!isImmediate) {
       assert(
-          !_map.containsKey('IS_IMMEDIATE'),
-          "We only allow one value for "
-          "IS_IMMEDIATE, and that is \$TRUE. Instead, "
-          "${_map['IS_IMMEDIATE']} was provided in $name.");
+        !_map.containsKey('IS_IMMEDIATE'),
+        "We only allow one value for "
+        "IS_IMMEDIATE, and that is \$TRUE. Instead, "
+        "${_map['IS_IMMEDIATE']} was provided in $name.",
+      );
     }
-    classBuilder.methods
-        .add(_createGetter('isImmediate', boolType, isImmediate));
+    classBuilder.methods.add(
+      _createGetter('isImmediate', boolType, isImmediate),
+    );
 
     //  TODO add FAILURE_BEGINNING_DESCRIPTION in applyFailure
     //   https://trello.com/c/S1XPDQ7/1-parser-for-writer-s-output#comment-58682ee019b9e7b833655fb7
@@ -163,61 +191,76 @@ class GeneratedAction extends GeneratedGameObject {
 
     if (hasRescue) {
       yield generateRescueSituation(
-          rescueSituationClassName,
-          writersName,
-          _map['RESCUE_COMMAND'],
-          _map['RESCUE_DESCRIPTION']!,
-          _map['RESCUE_PREREQUISITES'],
-          _map['RESCUE_EFFECT'],
-          _map['RESCUE_HINT'],
-          _map['CONTINUATION_OF_FAILURE_COMMAND'],
-          _map['CONTINUATION_OF_FAILURE_DESCRIPTION']!,
-          _map['CONTINUATION_OF_FAILURE_EFFECT'],
-          _map['CONTINUATION_OF_FAILURE_HINT'],
-          _map['SUCCESS_EFFECT']);
+        rescueSituationClassName,
+        writersName,
+        _map['RESCUE_COMMAND'],
+        _map['RESCUE_DESCRIPTION']!,
+        _map['RESCUE_PREREQUISITES'],
+        _map['RESCUE_EFFECT'],
+        _map['RESCUE_HINT'],
+        _map['CONTINUATION_OF_FAILURE_COMMAND'],
+        _map['CONTINUATION_OF_FAILURE_DESCRIPTION']!,
+        _map['CONTINUATION_OF_FAILURE_EFFECT'],
+        _map['CONTINUATION_OF_FAILURE_HINT'],
+        _map['SUCCESS_EFFECT'],
+      );
     }
   }
 
   Method _createApplyFailureBuilder(
-      bool hasRescue, String rescueSituationClassName, String className) {
-    var applyFailureBuilder =
-        createActionContextVoidMethod('applyFailure', stringType);
+    bool hasRescue,
+    String rescueSituationClassName,
+    String className,
+  ) {
+    var applyFailureBuilder = createActionContextVoidMethod(
+      'applyFailure',
+      stringType,
+    );
     var failureBeginningDescription = _map['FAILURE_BEGINNING_DESCRIPTION'];
-    applyFailureBuilder.block.statements
-        .addAll(createDescriptionStatements(failureBeginningDescription ?? ''));
+    applyFailureBuilder.block.statements.addAll(
+      createDescriptionStatements(failureBeginningDescription ?? ''),
+    );
     if (hasRescue) {
-      applyFailureBuilder.block
-          .addExpression(refer('w').property('pushSituation').call([
-        refer(rescueSituationClassName).newInstanceNamed(
-            'initialized', [refer('w').property('randomInt').call([])])
-      ]));
+      applyFailureBuilder.block.addExpression(
+        refer('w').property('pushSituation').call([
+          refer(rescueSituationClassName).newInstanceNamed('initialized', [
+            refer('w').property('randomInt').call([]),
+          ]),
+        ]),
+      );
     } else {
       // No rescue, but we might have FAILURE_EFFECT and FAILURE_DESCRIPTION
       var failureDescription = _map['FAILURE_DESCRIPTION'];
-      applyFailureBuilder.block.statements
-          .addAll(createDescriptionStatements(failureDescription ?? ''));
+      applyFailureBuilder.block.statements.addAll(
+        createDescriptionStatements(failureDescription ?? ''),
+      );
       if (_map.containsKey('FAILURE_EFFECT')) {
         addStatements(_map['FAILURE_EFFECT']!, applyFailureBuilder.block);
       }
     }
     applyFailureBuilder.block.addExpression(
-        literal('\${a.name} fails to perform $className').returned);
+      literal('\${a.name} fails to perform $className').returned,
+    );
     return applyFailureBuilder.bake();
   }
 
   Method _createApplySuccessBuilder(String className) {
-    final applySuccessBuilder =
-        createActionContextVoidMethod('applySuccess', stringType);
+    final applySuccessBuilder = createActionContextVoidMethod(
+      'applySuccess',
+      stringType,
+    );
 
     assert(
-        _map.containsKey('COMPLETE_SUCCESS_DESCRIPTION') ||
-            _map.containsKey('INK'),
-        "$name is missing COMPLETE_SUCCESS_DESCRIPTION or INK: $_map");
+      _map.containsKey('COMPLETE_SUCCESS_DESCRIPTION') ||
+          _map.containsKey('INK'),
+      "$name is missing COMPLETE_SUCCESS_DESCRIPTION or INK: $_map",
+    );
 
     if (_map['COMPLETE_SUCCESS_DESCRIPTION'] != null) {
       var successDescription = _map['COMPLETE_SUCCESS_DESCRIPTION'];
-      applySuccessBuilder.block.statements
-          .addAll(createDescriptionStatements(successDescription ?? ''));
+      applySuccessBuilder.block.statements.addAll(
+        createDescriptionStatements(successDescription ?? ''),
+      );
     }
 
     if (_map['SUCCESS_EFFECT'] != null) {
@@ -230,35 +273,44 @@ class GeneratedAction extends GeneratedGameObject {
       // Push the InkSituation with the correct name at
       // the end of applySuccess.
       addStatements(
-          'w.pushSituation(InkSituation.initialized('
-          'w.randomInt(),'
-          '"${ink!.writersName}",'
-          '));',
-          applySuccessBuilder.block);
+        'w.pushSituation(InkSituation.initialized('
+        'w.randomInt(),'
+        '"${ink!.writersName}",'
+        '));',
+        applySuccessBuilder.block,
+      );
     }
 
     applySuccessBuilder.block.addExpression(
-        literal('\${a.name} successfully performs $className').returned);
+      literal('\${a.name} successfully performs $className').returned,
+    );
     return applySuccessBuilder.bake();
   }
 
   Method _createGetter(String name, TypeReference type, Object? returnValue) {
-    return Method((b) => b
-      ..type = MethodType.getter
-      ..name = name
-      ..returns = type
-      ..annotations.add(overrideAnnotation)
-      ..body = literal(returnValue).code);
+    return Method(
+      (b) => b
+        ..type = MethodType.getter
+        ..name = name
+        ..returns = type
+        ..annotations.add(overrideAnnotation)
+        ..body = literal(returnValue).code,
+    );
   }
 
   Method _createGetterExpression(
-      String name, TypeReference type, Expression expression) {
-    return Method((b) => b
-      ..type = MethodType.getter
-      ..name = name
-      ..returns = type
-      ..annotations.add(overrideAnnotation)
-      ..body = expression.code);
+    String name,
+    TypeReference type,
+    Expression expression,
+  ) {
+    return Method(
+      (b) => b
+        ..type = MethodType.getter
+        ..name = name
+        ..returns = type
+        ..annotations.add(overrideAnnotation)
+        ..body = expression.code,
+    );
   }
 
   /// Generates a piece of code that will return literal [returnValue]
@@ -278,28 +330,35 @@ class GeneratedAction extends GeneratedGameObject {
   /// If [forLocation] is provided, it will add code that checks whether
   /// the actor is in the correct location (using `c.inRoomParent()`).
   Method _createIsApplicableBuilder(String? forLocation) {
-    var isApplicableBuilder =
-        createContextActorSimWorldVoidMethod("isApplicable", boolType);
+    var isApplicableBuilder = createContextActorSimWorldVoidMethod(
+      "isApplicable",
+      boolType,
+    );
     if (forLocation != null) {
       final locationCondition = refer(applicabilityContextParameter.name)
           .property('inRoomParent')
-          .call([literal(forLocation)]).notEqualTo(literalTrue);
-      isApplicableBuilder.block.statements
-          .add(_createIfGuard(locationCondition, false));
+          .call([literal(forLocation)])
+          .notEqualTo(literalTrue);
+      isApplicableBuilder.block.statements.add(
+        _createIfGuard(locationCondition, false),
+      );
     }
     if (_map['PREREQUISITES'] != null) {
-      final rawIfStatement = Code('if (!(${_map['PREREQUISITES']})) {'
-          '  return false;'
-          '}');
+      final rawIfStatement = Code(
+        'if (!(${_map['PREREQUISITES']})) {'
+        '  return false;'
+        '}',
+      );
       isApplicableBuilder.block.statements.add(rawIfStatement);
     }
 
     if (_map['REPEATABLE'] != '\$TRUE') {
       assert(
-          !_map.containsKey('REPEATABLE'),
-          "We only allow one value for "
-          "REPEATABLE, and that is \$TRUE. Instead, "
-          "${_map['REPEATABLE']} was provided in $name.");
+        !_map.containsKey('REPEATABLE'),
+        "We only allow one value for "
+        "REPEATABLE, and that is \$TRUE. Instead, "
+        "${_map['REPEATABLE']} was provided in $name.",
+      );
 
       // By default, we only allow actions to be used once.
       final actionNeverUsedCheck = refer(worldParameter.name)
@@ -316,7 +375,10 @@ class GeneratedAction extends GeneratedGameObject {
   /// Returns a [GeneratedInk] if [source] is non-null. Returns `null`
   /// if [source] is `null`.
   static GeneratedInk? _constructInk(
-      String? source, String? writersName, String path) {
+    String? source,
+    String? writersName,
+    String path,
+  ) {
     if (source == null) return null;
     final name = reCase(writersName!).camelCase + 'Ink';
     return GeneratedInk('${writersName}_ink', name, path, source);

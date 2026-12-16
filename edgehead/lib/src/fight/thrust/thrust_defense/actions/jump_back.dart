@@ -8,7 +8,11 @@ import 'package:edgehead/src/fight/common/conflict_chance.dart';
 import 'package:edgehead/src/fight/common/defense_situation.dart';
 
 ReasonedSuccessChance computeJumpBackThrust(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.9, w.statefulRandomState, [
     const Modifier(90, CombatReason.dexterity),
     const Modifier(10, CombatReason.balance),
@@ -64,28 +68,40 @@ class JumpBackFromThrust extends OtherActorAction {
     Actor a = context.actor;
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
-    a.report(s, "<subject> {leap<s>|jump<s>} {back|backwards|out of reach}",
-        positive: true);
+    a.report(
+      s,
+      "<subject> {leap<s>|jump<s>} {back|backwards|out of reach}",
+      positive: true,
+    );
     s.add(
-        "<owner's> <subject> {stop<s> {inches|an inch} from|only touch<es>} "
-        "<object's> skin",
-        subject: enemy.currentWeaponOrBodyPart,
-        owner: enemy,
-        object: a);
+      "<owner's> <subject> {stop<s> {inches|an inch} from|only touch<es>} "
+      "<object's> skin",
+      subject: enemy.currentWeaponOrBodyPart,
+      owner: enemy,
+      object: a,
+    );
     w.popSituationsUntil("FightSituation", context);
     return "${a.name} jumps back from ${enemy.name}'s attack";
   }
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeJumpBackThrust(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeJumpBackThrust(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind && !a.anatomy.hasCrippledLegs && !a.isOnGround;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind && !a.anatomy.hasCrippledLegs && !a.isOnGround;
 }

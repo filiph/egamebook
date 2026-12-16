@@ -53,12 +53,13 @@ class FinishCrackSkull extends OtherActorAction {
     assert(a.currentWeaponOrBodyPart!.damageCapability.isBlunt);
 
     a.currentWeaponOrBodyPart!.report(
-        s,
-        "<owner's> <subject> land<s> on <object's> head "
-        "{hard|with a {sickening|loud} crack}",
-        owner: a,
-        object: enemy,
-        positive: true);
+      s,
+      "<owner's> <subject> land<s> on <object's> head "
+      "{hard|with a {sickening|loud} crack}",
+      owner: a,
+      object: enemy,
+      positive: true,
+    );
 
     final victim = enemy.toBuilder();
 
@@ -67,8 +68,13 @@ class FinishCrackSkull extends OtherActorAction {
     } else {
       // Target is invincible.
       enemy.report(s, '<subject> briefly stop<s> moving', negative: true);
-      enemy.report(s, 'then <subject> start<s> again',
-          but: true, positive: true, endSentence: true);
+      enemy.report(
+        s,
+        'then <subject> start<s> again',
+        but: true,
+        positive: true,
+        endSentence: true,
+      );
     }
 
     deepReplaceBodyPart(
@@ -88,8 +94,12 @@ class FinishCrackSkull extends OtherActorAction {
     if (!enemy.isInvincible) {
       killHumanoid(context, enemy.id);
     } else {
-      inflictPain(context, enemy.id, 1,
-          enemy.anatomy.findByDesignation(BodyPartDesignation.head)!);
+      inflictPain(
+        context,
+        enemy.id,
+        1,
+        enemy.anatomy.findByDesignation(BodyPartDesignation.head)!,
+      );
     }
 
     return "${a.name} cracks ${enemy.name}'s skull on ground";
@@ -97,11 +107,18 @@ class FinishCrackSkull extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      a.currentWeaponOrBodyPart?.damageCapability.isBlunt ?? false;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => a.currentWeaponOrBodyPart?.damageCapability.isBlunt ?? false;
 }

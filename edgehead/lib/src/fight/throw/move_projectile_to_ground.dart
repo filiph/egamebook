@@ -7,16 +7,22 @@ import 'package:edgehead/src/fight/fight_situation.dart';
 /// Moves [projectile] from actor's hand ([Actor.currentWeapon])
 /// to the ground.
 void moveProjectileToGround(
-    WorldStateBuilder w, Actor a, Item projectile, bool outOfReach) {
+  WorldStateBuilder w,
+  Actor a,
+  Item projectile,
+  bool outOfReach,
+) {
   assert(projectile == a.currentWeapon);
   w.updateActorById(
-      a.id,
-      (b) => b
-        ..inventory.remove(projectile)
-        ..inventory.goBarehanded(a.anatomy));
+    a.id,
+    (b) => b
+      ..inventory.remove(projectile)
+      ..inventory.goBarehanded(a.anatomy),
+  );
 
-  final fightSituation =
-      w.getSituationByName<FightSituation>(FightSituation.className);
+  final fightSituation = w.getSituationByName<FightSituation>(
+    FightSituation.className,
+  );
 
   if (outOfReach) {
     if (projectile.damageCapability.type == WeaponType.rock) {
@@ -24,13 +30,19 @@ void moveProjectileToGround(
       return;
     }
 
-    w.replaceSituationById(fightSituation.id, fightSituation.rebuild((b) {
-      b.droppedItemsOutOfReach.add(projectile);
-    }));
+    w.replaceSituationById(
+      fightSituation.id,
+      fightSituation.rebuild((b) {
+        b.droppedItemsOutOfReach.add(projectile);
+      }),
+    );
     return;
   }
 
-  w.replaceSituationById(fightSituation.id, fightSituation.rebuild((b) {
-    b.droppedItems.add(projectile);
-  }));
+  w.replaceSituationById(
+    fightSituation.id,
+    fightSituation.rebuild((b) {
+      b.droppedItems.add(projectile);
+    }),
+  );
 }

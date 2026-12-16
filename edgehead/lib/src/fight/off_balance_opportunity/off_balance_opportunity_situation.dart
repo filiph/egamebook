@@ -1,4 +1,4 @@
-library stranded.fight.off_balance_situation;
+library;
 
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -16,34 +16,39 @@ import 'package:edgehead/src/fight/off_balance_opportunity/actions/off_balance_o
 part 'off_balance_opportunity_situation.g.dart';
 
 abstract class OffBalanceOpportunitySituation extends Object
-    with
-        SituationBaseBehavior
+    with SituationBaseBehavior
     implements
-        Built<OffBalanceOpportunitySituation,
-            OffBalanceOpportunitySituationBuilder> {
+        Built<
+          OffBalanceOpportunitySituation,
+          OffBalanceOpportunitySituationBuilder
+        > {
   static Serializer<OffBalanceOpportunitySituation> get serializer =>
       _$offBalanceOpportunitySituationSerializer;
 
-  factory OffBalanceOpportunitySituation(
-          [void updates(OffBalanceOpportunitySituationBuilder b)]) =
-      _$OffBalanceOpportunitySituation;
+  factory OffBalanceOpportunitySituation([
+    void updates(OffBalanceOpportunitySituationBuilder b),
+  ]) = _$OffBalanceOpportunitySituation;
 
-  factory OffBalanceOpportunitySituation.initialized(int id, Actor actor,
-          {Actor? culprit}) =>
-      OffBalanceOpportunitySituation((b) => b
-        ..id = id
-        ..turn = 0
-        ..actorId = actor.id
-        ..culpritId = culprit?.id);
+  factory OffBalanceOpportunitySituation.initialized(
+    int id,
+    Actor actor, {
+    Actor? culprit,
+  }) => OffBalanceOpportunitySituation(
+    (b) => b
+      ..id = id
+      ..turn = 0
+      ..actorId = actor.id
+      ..culpritId = culprit?.id,
+  );
 
   OffBalanceOpportunitySituation._();
 
   @override
   List<Action<dynamic>> get actions => [
-        Pass.singleton,
-        PassWhileBlind.singleton,
-        OffBalanceOpportunityThrust.singleton,
-      ];
+    Pass.singleton,
+    PassWhileBlind.singleton,
+    OffBalanceOpportunityThrust.singleton,
+  ];
 
   /// The actor who is off balance.
   int get actorId;
@@ -69,11 +74,13 @@ abstract class OffBalanceOpportunitySituation extends Object
     if (turn > 0) return ActorTurn.never;
     var actor = world.getActorById(actorId);
     List<Actor> enemies = world.actors
-        .where((Actor a) =>
-            a.isAnimatedAndActive &&
-            a.id != culpritId &&
-            a.currentRoomName == actor.currentRoomName &&
-            a.hates(actor, world, sim))
+        .where(
+          (Actor a) =>
+              a.isAnimatedAndActive &&
+              a.id != culpritId &&
+              a.currentRoomName == actor.currentRoomName &&
+              a.hates(actor, world, sim),
+        )
         .toList();
 
     if (enemies.isEmpty) return ActorTurn.never;
@@ -84,7 +91,12 @@ abstract class OffBalanceOpportunitySituation extends Object
     // Only change the situation when the candidate can actually pull it off.
     var context = ApplicabilityContext(candidate, sim, world);
     if (offBalanceOpportunityThrust.isApplicable(
-        context, candidate, sim, world, actor)) {
+      context,
+      candidate,
+      sim,
+      world,
+      actor,
+    )) {
       return ActorTurn(candidate, world.time);
     }
     return ActorTurn.never;

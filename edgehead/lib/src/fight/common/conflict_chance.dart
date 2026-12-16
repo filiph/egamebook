@@ -91,7 +91,9 @@ ReasonedSuccessChance<CombatReason> getCombatMoveChance(
 ) {
   assert(base > 0.0, "For sureFailures, use ReasonedSuccessChance.sureFailure");
   assert(
-      base < 1.0, "For sureSuccesses, use ReasonedSuccessChance.sureSuccess");
+    base < 1.0,
+    "For sureSuccesses, use ReasonedSuccessChance.sureSuccess",
+  );
 
   double value = base;
   final successReasons = <Reason<CombatReason>>[];
@@ -99,27 +101,35 @@ ReasonedSuccessChance<CombatReason> getCombatMoveChance(
 
   for (final modifier in modifiers) {
     assert(
-        modifier.maxAdjustment > 0,
-        "There is no reason to have modifiers with maxAdjustment "
-        "of 0 or below.");
+      modifier.maxAdjustment > 0,
+      "There is no reason to have modifiers with maxAdjustment "
+      "of 0 or below.",
+    );
     assert(
-        !reasonsRequiringModifiers.contains(modifier.reason) ||
-            (modifier is! Bonus && modifier is! Penalty),
-        "$modifier should be a Modifier");
+      !reasonsRequiringModifiers.contains(modifier.reason) ||
+          (modifier is! Bonus && modifier is! Penalty),
+      "$modifier should be a Modifier",
+    );
     assert(
-        !reasonsRequiringBonuses.contains(modifier.reason) || modifier is Bonus,
-        "$modifier should be a Bonus");
+      !reasonsRequiringBonuses.contains(modifier.reason) || modifier is Bonus,
+      "$modifier should be a Bonus",
+    );
     assert(
-        !reasonsRequiringPenalties.contains(modifier.reason) ||
-            modifier is Penalty,
-        "$modifier should be a Penalty");
+      !reasonsRequiringPenalties.contains(modifier.reason) ||
+          modifier is Penalty,
+      "$modifier should be a Penalty",
+    );
     final scale = _getAdjustmentScale(performer, target, modifier.reason);
     assert(scale >= -1.0);
     assert(scale <= 1.0);
     assert(
-        modifier is! Bonus || scale >= 0.0, "Bonuses must always be positive.");
-    assert(modifier is! Penalty || scale <= 0.0,
-        "Penalties must always be negative.");
+      modifier is! Bonus || scale >= 0.0,
+      "Bonuses must always be positive.",
+    );
+    assert(
+      modifier is! Penalty || scale <= 0.0,
+      "Penalties must always be negative.",
+    );
     if (scale == 0.0) continue;
 
     final previous = value;
@@ -139,8 +149,11 @@ ReasonedSuccessChance<CombatReason> getCombatMoveChance(
     value = varyChance(value, randomSeed);
   }
 
-  return ReasonedSuccessChance<CombatReason>(value,
-      successReasons: successReasons, failureReasons: failureReasons);
+  return ReasonedSuccessChance<CombatReason>(
+    value,
+    successReasons: successReasons,
+    failureReasons: failureReasons,
+  );
 }
 
 /// Takes a chance [value] (from 0.0 to 1.0) and a [randomSeed], and varies
@@ -215,8 +228,9 @@ double _getAdjustmentScale(Actor performer, Actor target, CombatReason reason) {
     case CombatReason.dexterity:
       return (performer.dexterity - target.dexterity).clamp(-100, 100) / 100;
     case CombatReason.balance:
-      final num difference =
-          performer.pose.differenceFrom(target.pose).clamp(-2, 2);
+      final num difference = performer.pose
+          .differenceFrom(target.pose)
+          .clamp(-2, 2);
       return difference / 2;
     case CombatReason.height:
       if (performer.isOnGround && !target.isOnGround) {

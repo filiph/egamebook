@@ -9,7 +9,11 @@ import 'package:edgehead/src/fight/common/recently_forced_to_ground.dart';
 /// For player and on their first fall, it also warns about the dangers
 /// of lying on the ground during combat.
 void makeActorFall(
-    WorldState originalWorld, WorldStateBuilder w, Storyline s, Actor actor) {
+  WorldState originalWorld,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor actor,
+) {
   if (actor.isPlayer &&
       !originalWorld.customHistory
           .query(name: fellToGroundCustomEventName, actorId: actor.id)
@@ -17,9 +21,10 @@ void makeActorFall(
     // This is the first time the player has fallen. Make sure she understands
     // that being on the ground is a terrible idea.
     s.add(
-        "This is bad. If there is one thing I know about sword fighting, "
-        "it is that lying on the ground is considered a great disadvantage.",
-        isRaw: true);
+      "This is bad. If there is one thing I know about sword fighting, "
+      "it is that lying on the ground is considered a great disadvantage.",
+      isRaw: true,
+    );
   }
 
   w.updateActorById(actor.id, (b) => b.pose = Pose.onGround);

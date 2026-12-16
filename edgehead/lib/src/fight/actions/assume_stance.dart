@@ -14,7 +14,8 @@ class AssumeStance extends Action<Nothing?> {
   static const String className = "AssumeStance";
 
   @override
-  final String helpMessage = "When in proper combat stance, the enemy has "
+  final String helpMessage =
+      "When in proper combat stance, the enemy has "
       "fewer opportunities for attack, and my own attacks are faster.";
 
   @override
@@ -39,7 +40,7 @@ class AssumeStance extends Action<Nothing?> {
   String get name => className;
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -49,13 +50,18 @@ class AssumeStance extends Action<Nothing?> {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     Entity stance = Entity(
-        name: "stance",
-        team: neutralTeam,
-        nameIsProperNoun: true,
-        firstOwnerId: a.id,
-        isCommon: true);
-    a.report(s, "<subject> assume<s> better <object>",
-        object: stance, positive: true);
+      name: "stance",
+      team: neutralTeam,
+      nameIsProperNoun: true,
+      firstOwnerId: a.id,
+      isCommon: true,
+    );
+    a.report(
+      s,
+      "<subject> assume<s> better <object>",
+      object: stance,
+      positive: true,
+    );
     w.updateActorById(a.id, (b) => b.pose = a.poseMax);
     return "${a.name} assumes better stance";
   }
@@ -76,12 +82,20 @@ class AssumeStance extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, void _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, void _) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    void _,
+  ) =>
       // Only player is able to assume better stance.
       // It's boring to look at when enemies do it.
       a.isPlayer &&

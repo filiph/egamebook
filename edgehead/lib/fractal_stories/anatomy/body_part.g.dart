@@ -13,18 +13,23 @@ const BodyPartDesignation _$rightLeg = const BodyPartDesignation._('rightLeg');
 const BodyPartDesignation _$teeth = const BodyPartDesignation._('teeth');
 const BodyPartDesignation _$leftEye = const BodyPartDesignation._('leftEye');
 const BodyPartDesignation _$rightEye = const BodyPartDesignation._('rightEye');
-const BodyPartDesignation _$primaryArm =
-    const BodyPartDesignation._('primaryArm');
-const BodyPartDesignation _$primaryHand =
-    const BodyPartDesignation._('primaryHand');
-const BodyPartDesignation _$secondaryArm =
-    const BodyPartDesignation._('secondaryArm');
-const BodyPartDesignation _$secondaryHand =
-    const BodyPartDesignation._('secondaryHand');
+const BodyPartDesignation _$primaryArm = const BodyPartDesignation._(
+  'primaryArm',
+);
+const BodyPartDesignation _$primaryHand = const BodyPartDesignation._(
+  'primaryHand',
+);
+const BodyPartDesignation _$secondaryArm = const BodyPartDesignation._(
+  'secondaryArm',
+);
+const BodyPartDesignation _$secondaryHand = const BodyPartDesignation._(
+  'secondaryHand',
+);
 const BodyPartDesignation _$torso = const BodyPartDesignation._('torso');
 const BodyPartDesignation _$tail = const BodyPartDesignation._('tail');
-const BodyPartDesignation _$noSpecification =
-    const BodyPartDesignation._('none');
+const BodyPartDesignation _$noSpecification = const BodyPartDesignation._(
+  'none',
+);
 
 BodyPartDesignation _$valueOfSpecifiedBodyPart(String name) {
   switch (name) {
@@ -57,33 +62,34 @@ BodyPartDesignation _$valueOfSpecifiedBodyPart(String name) {
     case 'none':
       return _$noSpecification;
     default:
-      throw new ArgumentError(name);
+      throw ArgumentError(name);
   }
 }
 
 final BuiltSet<BodyPartDesignation> _$specificBodyPartValues =
-    new BuiltSet<BodyPartDesignation>(const <BodyPartDesignation>[
-  _$neck,
-  _$head,
-  _$leftLeg,
-  _$rightLeg,
-  _$teeth,
-  _$leftEye,
-  _$rightEye,
-  _$primaryArm,
-  _$primaryHand,
-  _$secondaryArm,
-  _$secondaryHand,
-  _$torso,
-  _$tail,
-  _$noSpecification,
-]);
+    BuiltSet<BodyPartDesignation>(const <BodyPartDesignation>[
+      _$neck,
+      _$head,
+      _$leftLeg,
+      _$rightLeg,
+      _$teeth,
+      _$leftEye,
+      _$rightEye,
+      _$primaryArm,
+      _$primaryHand,
+      _$secondaryArm,
+      _$secondaryHand,
+      _$torso,
+      _$tail,
+      _$noSpecification,
+    ]);
 
 const BodyPartFunction _$wielding = const BodyPartFunction._('wielding');
 const BodyPartFunction _$mobile = const BodyPartFunction._('mobile');
 const BodyPartFunction _$vision = const BodyPartFunction._('vision');
-const BodyPartFunction _$damageDealing =
-    const BodyPartFunction._('damageDealing');
+const BodyPartFunction _$damageDealing = const BodyPartFunction._(
+  'damageDealing',
+);
 const BodyPartFunction _$noFunction = const BodyPartFunction._('none');
 
 BodyPartFunction _$valueOfBodyPartFunction(String name) {
@@ -99,24 +105,24 @@ BodyPartFunction _$valueOfBodyPartFunction(String name) {
     case 'none':
       return _$noFunction;
     default:
-      throw new ArgumentError(name);
+      throw ArgumentError(name);
   }
 }
 
 final BuiltSet<BodyPartFunction> _$bodyPartFunctionValues =
-    new BuiltSet<BodyPartFunction>(const <BodyPartFunction>[
-  _$wielding,
-  _$mobile,
-  _$vision,
-  _$damageDealing,
-  _$noFunction,
-]);
+    BuiltSet<BodyPartFunction>(const <BodyPartFunction>[
+      _$wielding,
+      _$mobile,
+      _$vision,
+      _$damageDealing,
+      _$noFunction,
+    ]);
 
-Serializer<BodyPart> _$bodyPartSerializer = new _$BodyPartSerializer();
+Serializer<BodyPart> _$bodyPartSerializer = _$BodyPartSerializer();
 Serializer<BodyPartDesignation> _$bodyPartDesignationSerializer =
-    new _$BodyPartDesignationSerializer();
+    _$BodyPartDesignationSerializer();
 Serializer<BodyPartFunction> _$bodyPartFunctionSerializer =
-    new _$BodyPartFunctionSerializer();
+    _$BodyPartFunctionSerializer();
 
 class _$BodyPartSerializer implements StructuredSerializer<BodyPart> {
   @override
@@ -125,81 +131,126 @@ class _$BodyPartSerializer implements StructuredSerializer<BodyPart> {
   final String wireName = 'BodyPart';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, BodyPart object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    BodyPart object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'bluntHitsCount',
-      serializers.serialize(object.bluntHitsCount,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.bluntHitsCount,
+        specifiedType: const FullType(int),
+      ),
       'children',
-      serializers.serialize(object.children,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(BodyPart)])),
+      serializers.serialize(
+        object.children,
+        specifiedType: const FullType(BuiltList, const [
+          const FullType(BodyPart),
+        ]),
+      ),
       'designation',
-      serializers.serialize(object.designation,
-          specifiedType: const FullType(BodyPartDesignation)),
+      serializers.serialize(
+        object.designation,
+        specifiedType: const FullType(BodyPartDesignation),
+      ),
       'firstOwnerId',
-      serializers.serialize(object.firstOwnerId,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.firstOwnerId,
+        specifiedType: const FullType(int),
+      ),
       'function',
-      serializers.serialize(object.function,
-          specifiedType: const FullType(BodyPartFunction)),
+      serializers.serialize(
+        object.function,
+        specifiedType: const FullType(BodyPartFunction),
+      ),
       'hitpoints',
-      serializers.serialize(object.hitpoints,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.hitpoints,
+        specifiedType: const FullType(int),
+      ),
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
       'isActive',
-      serializers.serialize(object.isActive,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isActive,
+        specifiedType: const FullType(bool),
+      ),
       'isSeverable',
-      serializers.serialize(object.isSeverable,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isSeverable,
+        specifiedType: const FullType(bool),
+      ),
       'isSevered',
-      serializers.serialize(object.isSevered,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isSevered,
+        specifiedType: const FullType(bool),
+      ),
       'isVital',
-      serializers.serialize(object.isVital,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isVital,
+        specifiedType: const FullType(bool),
+      ),
       'majorCutsCount',
-      serializers.serialize(object.majorCutsCount,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.majorCutsCount,
+        specifiedType: const FullType(int),
+      ),
       'maxHitpoints',
-      serializers.serialize(object.maxHitpoints,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.maxHitpoints,
+        specifiedType: const FullType(int),
+      ),
       'minorCutsCount',
-      serializers.serialize(object.minorCutsCount,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.minorCutsCount,
+        specifiedType: const FullType(int),
+      ),
       'name',
       serializers.serialize(object.name, specifiedType: const FullType(String)),
       'randomDesignation',
-      serializers.serialize(object.randomDesignation,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.randomDesignation,
+        specifiedType: const FullType(String),
+      ),
       'swingSurfaceLeft',
-      serializers.serialize(object.swingSurfaceLeft,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.swingSurfaceLeft,
+        specifiedType: const FullType(int),
+      ),
       'swingSurfaceRight',
-      serializers.serialize(object.swingSurfaceRight,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.swingSurfaceRight,
+        specifiedType: const FullType(int),
+      ),
       'thrustSurface',
-      serializers.serialize(object.thrustSurface,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.thrustSurface,
+        specifiedType: const FullType(int),
+      ),
     ];
     Object? value;
     value = object.damageCapability;
     if (value != null) {
       result
         ..add('damageCapability')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(DamageCapability)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(DamageCapability),
+          ),
+        );
     }
     return result;
   }
 
   @override
-  BodyPart deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new BodyPartBuilder();
+  BodyPart deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = BodyPartBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -208,89 +259,168 @@ class _$BodyPartSerializer implements StructuredSerializer<BodyPart> {
       final Object? value = iterator.current;
       switch (key) {
         case 'bluntHitsCount':
-          result.bluntHitsCount = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.bluntHitsCount =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'children':
-          result.children.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(
-                      BuiltList, const [const FullType(BodyPart)]))!
-              as BuiltList<Object?>);
+          result.children.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(BodyPart),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'damageCapability':
-          result.damageCapability.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(DamageCapability))!
-              as DamageCapability);
+          result.damageCapability.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(DamageCapability),
+                )!
+                as DamageCapability,
+          );
           break;
         case 'designation':
-          result.designation = serializers.deserialize(value,
-                  specifiedType: const FullType(BodyPartDesignation))!
-              as BodyPartDesignation;
+          result.designation =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(BodyPartDesignation),
+                  )!
+                  as BodyPartDesignation;
           break;
         case 'firstOwnerId':
-          result.firstOwnerId = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.firstOwnerId =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'function':
-          result.function = serializers.deserialize(value,
-                  specifiedType: const FullType(BodyPartFunction))!
-              as BodyPartFunction;
+          result.function =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(BodyPartFunction),
+                  )!
+                  as BodyPartFunction;
           break;
         case 'hitpoints':
-          result.hitpoints = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.hitpoints =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'isActive':
-          result.isActive = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isActive =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'isSeverable':
-          result.isSeverable = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isSeverable =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'isSevered':
-          result.isSevered = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isSevered =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'isVital':
-          result.isVital = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isVital =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'majorCutsCount':
-          result.majorCutsCount = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.majorCutsCount =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'maxHitpoints':
-          result.maxHitpoints = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.maxHitpoints =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'minorCutsCount':
-          result.minorCutsCount = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.minorCutsCount =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'name':
-          result.name = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.name =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'randomDesignation':
-          result.randomDesignation = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.randomDesignation =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'swingSurfaceLeft':
-          result.swingSurfaceLeft = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.swingSurfaceLeft =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'swingSurfaceRight':
-          result.swingSurfaceRight = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.swingSurfaceRight =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'thrustSurface':
-          result.thrustSurface = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.thrustSurface =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -307,14 +437,18 @@ class _$BodyPartDesignationSerializer
   final String wireName = 'BodyPartDesignation';
 
   @override
-  Object serialize(Serializers serializers, BodyPartDesignation object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      object.name;
+  Object serialize(
+    Serializers serializers,
+    BodyPartDesignation object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => object.name;
 
   @override
-  BodyPartDesignation deserialize(Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      BodyPartDesignation.valueOf(serialized as String);
+  BodyPartDesignation deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => BodyPartDesignation.valueOf(serialized as String);
 }
 
 class _$BodyPartFunctionSerializer
@@ -325,14 +459,18 @@ class _$BodyPartFunctionSerializer
   final String wireName = 'BodyPartFunction';
 
   @override
-  Object serialize(Serializers serializers, BodyPartFunction object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      object.name;
+  Object serialize(
+    Serializers serializers,
+    BodyPartFunction object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => object.name;
 
   @override
-  BodyPartFunction deserialize(Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      BodyPartFunction.valueOf(serialized as String);
+  BodyPartFunction deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => BodyPartFunction.valueOf(serialized as String);
 }
 
 class _$BodyPart extends BodyPart {
@@ -378,68 +516,36 @@ class _$BodyPart extends BodyPart {
   final int thrustSurface;
 
   factory _$BodyPart([void Function(BodyPartBuilder)? updates]) =>
-      (new BodyPartBuilder()..update(updates))._build();
+      (BodyPartBuilder()..update(updates))._build();
 
-  _$BodyPart._(
-      {required this.bluntHitsCount,
-      required this.children,
-      this.damageCapability,
-      required this.designation,
-      required this.firstOwnerId,
-      required this.function,
-      required this.hitpoints,
-      required this.id,
-      required this.isActive,
-      required this.isSeverable,
-      required this.isSevered,
-      required this.isVital,
-      required this.majorCutsCount,
-      required this.maxHitpoints,
-      required this.minorCutsCount,
-      required this.name,
-      required this.randomDesignation,
-      required this.swingSurfaceLeft,
-      required this.swingSurfaceRight,
-      required this.thrustSurface})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        bluntHitsCount, r'BodyPart', 'bluntHitsCount');
-    BuiltValueNullFieldError.checkNotNull(children, r'BodyPart', 'children');
-    BuiltValueNullFieldError.checkNotNull(
-        designation, r'BodyPart', 'designation');
-    BuiltValueNullFieldError.checkNotNull(
-        firstOwnerId, r'BodyPart', 'firstOwnerId');
-    BuiltValueNullFieldError.checkNotNull(function, r'BodyPart', 'function');
-    BuiltValueNullFieldError.checkNotNull(hitpoints, r'BodyPart', 'hitpoints');
-    BuiltValueNullFieldError.checkNotNull(id, r'BodyPart', 'id');
-    BuiltValueNullFieldError.checkNotNull(isActive, r'BodyPart', 'isActive');
-    BuiltValueNullFieldError.checkNotNull(
-        isSeverable, r'BodyPart', 'isSeverable');
-    BuiltValueNullFieldError.checkNotNull(isSevered, r'BodyPart', 'isSevered');
-    BuiltValueNullFieldError.checkNotNull(isVital, r'BodyPart', 'isVital');
-    BuiltValueNullFieldError.checkNotNull(
-        majorCutsCount, r'BodyPart', 'majorCutsCount');
-    BuiltValueNullFieldError.checkNotNull(
-        maxHitpoints, r'BodyPart', 'maxHitpoints');
-    BuiltValueNullFieldError.checkNotNull(
-        minorCutsCount, r'BodyPart', 'minorCutsCount');
-    BuiltValueNullFieldError.checkNotNull(name, r'BodyPart', 'name');
-    BuiltValueNullFieldError.checkNotNull(
-        randomDesignation, r'BodyPart', 'randomDesignation');
-    BuiltValueNullFieldError.checkNotNull(
-        swingSurfaceLeft, r'BodyPart', 'swingSurfaceLeft');
-    BuiltValueNullFieldError.checkNotNull(
-        swingSurfaceRight, r'BodyPart', 'swingSurfaceRight');
-    BuiltValueNullFieldError.checkNotNull(
-        thrustSurface, r'BodyPart', 'thrustSurface');
-  }
-
+  _$BodyPart._({
+    required this.bluntHitsCount,
+    required this.children,
+    this.damageCapability,
+    required this.designation,
+    required this.firstOwnerId,
+    required this.function,
+    required this.hitpoints,
+    required this.id,
+    required this.isActive,
+    required this.isSeverable,
+    required this.isSevered,
+    required this.isVital,
+    required this.majorCutsCount,
+    required this.maxHitpoints,
+    required this.minorCutsCount,
+    required this.name,
+    required this.randomDesignation,
+    required this.swingSurfaceLeft,
+    required this.swingSurfaceRight,
+    required this.thrustSurface,
+  }) : super._();
   @override
   BodyPart rebuild(void Function(BodyPartBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  BodyPartBuilder toBuilder() => new BodyPartBuilder()..replace(this);
+  BodyPartBuilder toBuilder() => BodyPartBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -505,12 +611,12 @@ class BodyPartBuilder implements Builder<BodyPart, BodyPartBuilder> {
 
   ListBuilder<BodyPart>? _children;
   ListBuilder<BodyPart> get children =>
-      _$this._children ??= new ListBuilder<BodyPart>();
+      _$this._children ??= ListBuilder<BodyPart>();
   set children(ListBuilder<BodyPart>? children) => _$this._children = children;
 
   DamageCapabilityBuilder? _damageCapability;
   DamageCapabilityBuilder get damageCapability =>
-      _$this._damageCapability ??= new DamageCapabilityBuilder();
+      _$this._damageCapability ??= DamageCapabilityBuilder();
   set damageCapability(DamageCapabilityBuilder? damageCapability) =>
       _$this._damageCapability = damageCapability;
 
@@ -621,7 +727,6 @@ class BodyPartBuilder implements Builder<BodyPart, BodyPartBuilder> {
 
   @override
   void replace(BodyPart other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$BodyPart;
   }
 
@@ -636,36 +741,98 @@ class BodyPartBuilder implements Builder<BodyPart, BodyPartBuilder> {
   _$BodyPart _build() {
     _$BodyPart _$result;
     try {
-      _$result = _$v ??
-          new _$BodyPart._(
-              bluntHitsCount: BuiltValueNullFieldError.checkNotNull(
-                  bluntHitsCount, r'BodyPart', 'bluntHitsCount'),
-              children: children.build(),
-              damageCapability: _damageCapability?.build(),
-              designation: BuiltValueNullFieldError.checkNotNull(
-                  designation, r'BodyPart', 'designation'),
-              firstOwnerId: BuiltValueNullFieldError.checkNotNull(
-                  firstOwnerId, r'BodyPart', 'firstOwnerId'),
-              function: BuiltValueNullFieldError.checkNotNull(
-                  function, r'BodyPart', 'function'),
-              hitpoints: BuiltValueNullFieldError.checkNotNull(
-                  hitpoints, r'BodyPart', 'hitpoints'),
-              id: BuiltValueNullFieldError.checkNotNull(id, r'BodyPart', 'id'),
-              isActive: BuiltValueNullFieldError.checkNotNull(
-                  isActive, r'BodyPart', 'isActive'),
-              isSeverable: BuiltValueNullFieldError.checkNotNull(
-                  isSeverable, r'BodyPart', 'isSeverable'),
-              isSevered: BuiltValueNullFieldError.checkNotNull(
-                  isSevered, r'BodyPart', 'isSevered'),
-              isVital: BuiltValueNullFieldError.checkNotNull(isVital, r'BodyPart', 'isVital'),
-              majorCutsCount: BuiltValueNullFieldError.checkNotNull(majorCutsCount, r'BodyPart', 'majorCutsCount'),
-              maxHitpoints: BuiltValueNullFieldError.checkNotNull(maxHitpoints, r'BodyPart', 'maxHitpoints'),
-              minorCutsCount: BuiltValueNullFieldError.checkNotNull(minorCutsCount, r'BodyPart', 'minorCutsCount'),
-              name: BuiltValueNullFieldError.checkNotNull(name, r'BodyPart', 'name'),
-              randomDesignation: BuiltValueNullFieldError.checkNotNull(randomDesignation, r'BodyPart', 'randomDesignation'),
-              swingSurfaceLeft: BuiltValueNullFieldError.checkNotNull(swingSurfaceLeft, r'BodyPart', 'swingSurfaceLeft'),
-              swingSurfaceRight: BuiltValueNullFieldError.checkNotNull(swingSurfaceRight, r'BodyPart', 'swingSurfaceRight'),
-              thrustSurface: BuiltValueNullFieldError.checkNotNull(thrustSurface, r'BodyPart', 'thrustSurface'));
+      _$result =
+          _$v ??
+          _$BodyPart._(
+            bluntHitsCount: BuiltValueNullFieldError.checkNotNull(
+              bluntHitsCount,
+              r'BodyPart',
+              'bluntHitsCount',
+            ),
+            children: children.build(),
+            damageCapability: _damageCapability?.build(),
+            designation: BuiltValueNullFieldError.checkNotNull(
+              designation,
+              r'BodyPart',
+              'designation',
+            ),
+            firstOwnerId: BuiltValueNullFieldError.checkNotNull(
+              firstOwnerId,
+              r'BodyPart',
+              'firstOwnerId',
+            ),
+            function: BuiltValueNullFieldError.checkNotNull(
+              function,
+              r'BodyPart',
+              'function',
+            ),
+            hitpoints: BuiltValueNullFieldError.checkNotNull(
+              hitpoints,
+              r'BodyPart',
+              'hitpoints',
+            ),
+            id: BuiltValueNullFieldError.checkNotNull(id, r'BodyPart', 'id'),
+            isActive: BuiltValueNullFieldError.checkNotNull(
+              isActive,
+              r'BodyPart',
+              'isActive',
+            ),
+            isSeverable: BuiltValueNullFieldError.checkNotNull(
+              isSeverable,
+              r'BodyPart',
+              'isSeverable',
+            ),
+            isSevered: BuiltValueNullFieldError.checkNotNull(
+              isSevered,
+              r'BodyPart',
+              'isSevered',
+            ),
+            isVital: BuiltValueNullFieldError.checkNotNull(
+              isVital,
+              r'BodyPart',
+              'isVital',
+            ),
+            majorCutsCount: BuiltValueNullFieldError.checkNotNull(
+              majorCutsCount,
+              r'BodyPart',
+              'majorCutsCount',
+            ),
+            maxHitpoints: BuiltValueNullFieldError.checkNotNull(
+              maxHitpoints,
+              r'BodyPart',
+              'maxHitpoints',
+            ),
+            minorCutsCount: BuiltValueNullFieldError.checkNotNull(
+              minorCutsCount,
+              r'BodyPart',
+              'minorCutsCount',
+            ),
+            name: BuiltValueNullFieldError.checkNotNull(
+              name,
+              r'BodyPart',
+              'name',
+            ),
+            randomDesignation: BuiltValueNullFieldError.checkNotNull(
+              randomDesignation,
+              r'BodyPart',
+              'randomDesignation',
+            ),
+            swingSurfaceLeft: BuiltValueNullFieldError.checkNotNull(
+              swingSurfaceLeft,
+              r'BodyPart',
+              'swingSurfaceLeft',
+            ),
+            swingSurfaceRight: BuiltValueNullFieldError.checkNotNull(
+              swingSurfaceRight,
+              r'BodyPart',
+              'swingSurfaceRight',
+            ),
+            thrustSurface: BuiltValueNullFieldError.checkNotNull(
+              thrustSurface,
+              r'BodyPart',
+              'thrustSurface',
+            ),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -674,8 +841,11 @@ class BodyPartBuilder implements Builder<BodyPart, BodyPartBuilder> {
         _$failedField = 'damageCapability';
         _damageCapability?.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'BodyPart', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'BodyPart',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

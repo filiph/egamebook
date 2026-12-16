@@ -5,8 +5,8 @@ class Stat<T> {
   T value;
 
   Stat(this.setting, T initialValue)
-      // ignore: prefer_initializing_formals
-      : value = initialValue;
+    // ignore: prefer_initializing_formals
+    : value = initialValue;
 }
 
 class StatSetting<T> {
@@ -16,5 +16,9 @@ class StatSetting<T> {
   final T maxValue;
 
   const StatSetting(
-      this.name, this.description, this.valueToShortString, this.maxValue);
+    this.name,
+    this.description,
+    this.valueToShortString,
+    this.maxValue,
+  );
 }

@@ -6,7 +6,7 @@ part of 'inventory.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<Inventory> _$inventorySerializer = new _$InventorySerializer();
+Serializer<Inventory> _$inventorySerializer = _$InventorySerializer();
 
 class _$InventorySerializer implements StructuredSerializer<Inventory> {
   @override
@@ -15,16 +15,22 @@ class _$InventorySerializer implements StructuredSerializer<Inventory> {
   final String wireName = 'Inventory';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, Inventory object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    Inventory object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'items',
-      serializers.serialize(object.items,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(Item)])),
+      serializers.serialize(
+        object.items,
+        specifiedType: const FullType(BuiltList, const [const FullType(Item)]),
+      ),
       'weaponInPrimaryAppendage',
-      serializers.serialize(object.weaponInPrimaryAppendage,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.weaponInPrimaryAppendage,
+        specifiedType: const FullType(bool),
+      ),
     ];
     Object? value;
     value = object.currentShield;
@@ -32,22 +38,27 @@ class _$InventorySerializer implements StructuredSerializer<Inventory> {
       result
         ..add('currentShield')
         ..add(
-            serializers.serialize(value, specifiedType: const FullType(Item)));
+          serializers.serialize(value, specifiedType: const FullType(Item)),
+        );
     }
     value = object.currentWeapon;
     if (value != null) {
       result
         ..add('currentWeapon')
         ..add(
-            serializers.serialize(value, specifiedType: const FullType(Item)));
+          serializers.serialize(value, specifiedType: const FullType(Item)),
+        );
     }
     return result;
   }
 
   @override
-  Inventory deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new InventoryBuilder();
+  Inventory deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = InventoryBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -56,22 +67,35 @@ class _$InventorySerializer implements StructuredSerializer<Inventory> {
       final Object? value = iterator.current;
       switch (key) {
         case 'currentShield':
-          result.currentShield = serializers.deserialize(value,
-              specifiedType: const FullType(Item)) as Item?;
+          result.currentShield = serializers.deserialize(
+            value,
+            specifiedType: const FullType(Item),
+          ) as Item?;
           break;
         case 'currentWeapon':
-          result.currentWeapon = serializers.deserialize(value,
-              specifiedType: const FullType(Item)) as Item?;
+          result.currentWeapon = serializers.deserialize(
+            value,
+            specifiedType: const FullType(Item),
+          ) as Item?;
           break;
         case 'items':
-          result.items.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltList, const [const FullType(Item)]))!
-              as BuiltList<Object?>);
+          result.items.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(Item),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'weaponInPrimaryAppendage':
-          result.weaponInPrimaryAppendage = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.weaponInPrimaryAppendage =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
       }
     }
@@ -91,25 +115,20 @@ class _$Inventory extends Inventory {
   final bool weaponInPrimaryAppendage;
 
   factory _$Inventory([void Function(InventoryBuilder)? updates]) =>
-      (new InventoryBuilder()..update(updates)).build() as _$Inventory;
+      (InventoryBuilder()..update(updates)).build() as _$Inventory;
 
-  _$Inventory._(
-      {this.currentShield,
-      this.currentWeapon,
-      required this.items,
-      required this.weaponInPrimaryAppendage})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(items, r'Inventory', 'items');
-    BuiltValueNullFieldError.checkNotNull(
-        weaponInPrimaryAppendage, r'Inventory', 'weaponInPrimaryAppendage');
-  }
-
+  _$Inventory._({
+    this.currentShield,
+    this.currentWeapon,
+    required this.items,
+    required this.weaponInPrimaryAppendage,
+  }) : super._();
   @override
   Inventory rebuild(void Function(InventoryBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  _$InventoryBuilder toBuilder() => new _$InventoryBuilder()..replace(this);
+  _$InventoryBuilder toBuilder() => _$InventoryBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -210,7 +229,6 @@ class _$InventoryBuilder extends InventoryBuilder {
 
   @override
   void replace(Inventory other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$Inventory;
   }
 
@@ -225,23 +243,29 @@ class _$InventoryBuilder extends InventoryBuilder {
   _$Inventory _build() {
     _$Inventory _$result;
     try {
-      _$result = _$v ??
-          new _$Inventory._(
-              currentShield: currentShield,
-              currentWeapon: currentWeapon,
-              items: items.build(),
-              weaponInPrimaryAppendage: BuiltValueNullFieldError.checkNotNull(
-                  weaponInPrimaryAppendage,
-                  r'Inventory',
-                  'weaponInPrimaryAppendage'));
+      _$result =
+          _$v ??
+          _$Inventory._(
+            currentShield: currentShield,
+            currentWeapon: currentWeapon,
+            items: items.build(),
+            weaponInPrimaryAppendage: BuiltValueNullFieldError.checkNotNull(
+              weaponInPrimaryAppendage,
+              r'Inventory',
+              'weaponInPrimaryAppendage',
+            ),
+          );
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'items';
         items.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'Inventory', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'Inventory',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

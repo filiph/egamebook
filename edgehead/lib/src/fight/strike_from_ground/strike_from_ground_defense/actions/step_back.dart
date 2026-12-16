@@ -9,7 +9,11 @@ import 'package:edgehead/src/fight/common/defense_situation.dart';
 import 'package:edgehead/src/fight/strike_from_ground/strike_from_ground_situation.dart';
 
 ReasonedSuccessChance computeStepBack(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.7, w.statefulRandomState, [
     const Modifier(95, CombatReason.dexterity),
     const Bonus(30, CombatReason.targetHasOneLegDisabled),
@@ -69,21 +73,34 @@ class StepBackFromStrikeFromGround extends OtherActorAction {
     Simulation sim = context.simulation;
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, strikeFromGroundSituationName);
-    a.report(s, "<subject> <is> able to step back in time",
-        but: true, positive: true, actionThread: thread);
+    a.report(
+      s,
+      "<subject> <is> able to step back in time",
+      but: true,
+      positive: true,
+      actionThread: thread,
+    );
     w.popSituationsUntil("FightSituation", context);
     return "${a.name} steps back from ${enemy.name}";
   }
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance.or(computeStepBack(a, sim, w, enemy));
+    return situation.predeterminedChance ?? computeStepBack(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
-      true;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) => true;
 }

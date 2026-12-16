@@ -19,7 +19,8 @@ mixin CombatCommandPath on EnemyTargetAction {
 
   @override
   List<String> get commandPathTemplate => throw UnimplementedError(
-      'CombatCommandPath defines its own getCommandPath');
+    'CombatCommandPath defines its own getCommandPath',
+  );
 
   @override
   List<String> getCommandPath(ApplicabilityContext context, Actor target) {
@@ -49,13 +50,15 @@ mixin CombatCommandPath on EnemyTargetAction {
     }
 
     var commandPathJoined = commandPathTemplate.join(' >> ');
-    var commandContainsObject =
-        commandPathJoined.contains(Storyline.OBJECT_NOT_OBJECT2_REGEXP);
+    var commandContainsObject = commandPathJoined.contains(
+      Storyline.OBJECT_NOT_OBJECT2_REGEXP,
+    );
     // Realize the "<object>" parts of the template.
-    return (Storyline()
-          ..add(commandPathJoined,
-              subject: context.actor,
-              object: commandContainsObject ? target : null))
+    return (Storyline()..add(
+          commandPathJoined,
+          subject: context.actor,
+          object: commandContainsObject ? target : null,
+        ))
         .realizeAsString()
         // Then split again into a list.
         .split(' >> ');
@@ -72,8 +75,9 @@ mixin CombatCommandPath on EnemyTargetAction {
   String toString() => 'EnemyTargetAction<$combatCommandType>';
 
   String _getBodyCommand(Actor target) {
-    var nonLimbParts = target.anatomy.allParts
-        .where((part) => !part.designation.isHumanoidLimb);
+    var nonLimbParts = target.anatomy.allParts.where(
+      (part) => !part.designation.isHumanoidLimb,
+    );
 
     var blindPrefix = target.anatomy.isBlind ? "blind & " : "";
 
@@ -112,8 +116,9 @@ mixin CombatCommandPath on EnemyTargetAction {
       return "limbs ($legStatus maimed)";
     }
 
-    var limbParts = target.anatomy.allParts
-        .where((part) => part.designation.isHumanoidLimb);
+    var limbParts = target.anatomy.allParts.where(
+      (part) => part.designation.isHumanoidLimb,
+    );
 
     String status = _getStatusString(limbParts);
 

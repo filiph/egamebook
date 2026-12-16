@@ -9,16 +9,16 @@ import 'package:edgehead/src/fight/fatality_on_ground/actions/finish_crack_skull
 const String breakNeckOnGroundSituationName = "FatalityOnGroundSituation";
 
 Situation createFatalityOnGroundSituation(
-        Actor actor, Simulation _, WorldStateBuilder world, Actor enemy) =>
-    AttackerSituation.initialized(
-      world.randomInt(),
-      breakNeckOnGroundSituationName,
-      [
-        FinishBreakNeck.singleton,
-        FinishCrackSkull.singleton,
-      ],
-      [],
-      actor,
-      enemy,
-      "maneuver",
-    );
+  Actor actor,
+  Simulation _,
+  WorldStateBuilder world,
+  Actor enemy,
+) => AttackerSituation.initialized(
+  world.randomInt(),
+  breakNeckOnGroundSituationName,
+  [FinishBreakNeck.singleton, FinishCrackSkull.singleton],
+  [],
+  actor,
+  enemy,
+  "maneuver",
+);

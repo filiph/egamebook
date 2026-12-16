@@ -13,8 +13,12 @@ import 'package:edgehead/writers_input.compiled.dart';
 import 'package:logging/logging.dart';
 import 'package:meta/meta.dart';
 
-typedef EventCallbackFunction = void Function(ActionContext c, Simulation sim,
-    WorldStateBuilder world, Storyline storyline);
+typedef EventCallbackFunction = void Function(
+  ActionContext c,
+  Simulation sim,
+  WorldStateBuilder world,
+  Storyline storyline,
+);
 
 /// A function to be called at a specified time.
 ///
@@ -31,9 +35,12 @@ class EventCallback {
   ///
   /// This method should have the same signature as [EventCallbackFunction]
   /// itself.
-  void run(ActionContext c, Simulation sim, WorldStateBuilder world,
-          Storyline storyline) =>
-      _function(c, sim, world, storyline);
+  void run(
+    ActionContext c,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+  ) => _function(c, sim, world, storyline);
 }
 
 /// This object contains everything that is completely immutable about the world
@@ -102,42 +109,47 @@ class Simulation {
     this.directorRuleset,
     this.inks,
     this.actorDescribeOverrides,
-  )   : rooms = Set<Room>.from(rooms),
-        approaches = Set<Approach>.from(approaches),
-        assert(!hasDuplicities(rooms.map((r) => r.name))),
-        assert(() {
-          final allNames = rooms.map((r) => r.name);
-          for (final approach in approaches) {
-            if (!allNames.contains(approach.from)) {
-              print("MISSING FROM: ${approach.from}");
-              return false;
-            }
-            if (!allNames.contains(approach.to)) {
-              print("MISSING TO: ${approach.to}");
-              return false;
-            }
+  ) : rooms = Set<Room>.from(rooms),
+      approaches = Set<Approach>.from(approaches),
+      assert(!hasDuplicities(rooms.map((r) => r.name))),
+      assert(() {
+        final allNames = rooms.map((r) => r.name);
+        for (final approach in approaches) {
+          if (!allNames.contains(approach.from)) {
+            print("MISSING FROM: ${approach.from}");
+            return false;
           }
-          return true;
-        }(), "Approaches must specify existing rooms") {
-    assert(() {
-      for (final room in rooms) {
-        if (room.parent != null) {
-          final parent = getRoomByName(room.parent!);
-          if (parent.parent != null) return false;
+          if (!allNames.contains(approach.to)) {
+            print("MISSING TO: ${approach.to}");
+            return false;
+          }
         }
-      }
-      return true;
-    }(),
-        "Cannot have more than one level of parent-child variants in Rooms: "
-        "$rooms");
+        return true;
+      }(), "Approaches must specify existing rooms") {
+    assert(
+      () {
+        for (final room in rooms) {
+          if (room.parent != null) {
+            final parent = getRoomByName(room.parent!);
+            if (parent.parent != null) return false;
+          }
+        }
+        return true;
+      }(),
+      "Cannot have more than one level of parent-child variants in Rooms: "
+      "$rooms",
+    );
   }
 
   /// Generates all applicable actions for [actor] given a [world]. This goes
   /// through all [Situation.actions] as well as [Situation.actionGenerators].
   Iterable<Performance<Object?>> generateAllPerformances(
-      ApplicabilityContext context) sync* {
-    assert(context.world.currentSituation!.actions.isNotEmpty,
-        "There are no actions defined for ${context.world.currentSituation}");
+    ApplicabilityContext context,
+  ) sync* {
+    assert(
+      context.world.currentSituation!.actions.isNotEmpty,
+      "There are no actions defined for ${context.world.currentSituation}",
+    );
 
     bool correspondsToDirectorStatus(Action action) {
       if (action.isDirectorAction && context.actor.isDirector) return true;
@@ -151,33 +163,63 @@ class Simulation {
       if (action is Action<Nothing?>) {
         assert(action is! Action<Approach>);
         if (!action.isApplicable(
-            context, context.actor, context.simulation, context.world, null)) {
+          context,
+          context.actor,
+          context.simulation,
+          context.world,
+          null,
+        )) {
           log.finer(() => "- action '${action.name}' isn't applicable");
           continue;
         }
         final successChance = action.getSuccessChance(
-            context.actor, context.simulation, context.world, null);
+          context.actor,
+          context.simulation,
+          context.world,
+          null,
+        );
         final additionalData = action.getAdditionalData(context, null);
         final additionalStrings = action.getAdditionalStrings(context, null);
-        yield Performance<Nothing?>(action, context, null, successChance,
-            additionalData, additionalStrings);
+        yield Performance<Nothing?>(
+          action,
+          context,
+          null,
+          successChance,
+          additionalData,
+          additionalStrings,
+        );
         continue;
       }
 
       final targets = action.generateObjects(context);
 
       for (final target in targets) {
-        if (!action.isApplicable(context, context.actor, context.simulation,
-            context.world, target)) {
+        if (!action.isApplicable(
+          context,
+          context.actor,
+          context.simulation,
+          context.world,
+          target,
+        )) {
           log.finer(() => "- action '${action.name}' isn't applicable");
           continue;
         }
         final successChance = action.getSuccessChance(
-            context.actor, context.simulation, context.world, target);
+          context.actor,
+          context.simulation,
+          context.world,
+          target,
+        );
         final additionalData = action.getAdditionalData(context, target);
         final additionalStrings = action.getAdditionalStrings(context, target);
-        yield Performance<Object>(action as Action<Object>, context,
-            target as Object, successChance, additionalData, additionalStrings);
+        yield Performance<Object>(
+          action as Action<Object>,
+          context,
+          target as Object,
+          successChance,
+          additionalData,
+          additionalStrings,
+        );
       }
     }
   }
@@ -203,22 +245,28 @@ class Simulation {
   ///   * Group together rules with same destination, and choose according
   ///     to RULESET
   Iterable<Approach> getAvailableApproaches(
-      Room room, ApplicabilityContext context) sync* {
+    Room room,
+    ApplicabilityContext context,
+  ) sync* {
     final List<_ApproachRule> allExits = context.simulation.approaches
         .where((a) => a.from == room.name || a.from == room.parent)
         .map((a) => _createApproachRule(room, a))
         .toList();
 
     for (final variant in _getVariants(room)) {
-      allExits.addAll(context.simulation.approaches
-          .where((a) => a.from == variant.name)
-          .map((a) => _createApproachRule(variant, a)));
+      allExits.addAll(
+        context.simulation.approaches
+            .where((a) => a.from == variant.name)
+            .map((a) => _createApproachRule(variant, a)),
+      );
     }
 
     final Map<int, List<_ApproachRule>> paths = {};
     for (final approachRule in allExits) {
       paths.putIfAbsent(
-          approachRule.sourceDestinationHash, () => <_ApproachRule>[]);
+        approachRule.sourceDestinationHash,
+        () => <_ApproachRule>[],
+      );
       paths[approachRule.sourceDestinationHash]!.add(approachRule);
     }
 
@@ -247,9 +295,10 @@ class Simulation {
   /// Fetches the [Room] with the [roomName].
   Room getRoomByName(String roomName) {
     assert(
-        rooms.any((room) => room.name == roomName),
-        "Room with name $roomName not defined.\n"
-        "Rooms: ${rooms.map((r) => r.name).join(', ')}.");
+      rooms.any((room) => room.name == roomName),
+      "Room with name $roomName not defined.\n"
+      "Rooms: ${rooms.map((r) => r.name).join(', ')}.",
+    );
 
     return rooms.singleWhere((room) => room.name == roomName);
   }
@@ -316,8 +365,12 @@ class Simulation {
       final combinedOnlyOnce = secondPart.onlyOnce;
       bool combinedPrerequisite(ApplicabilityContext context) =>
           firstPart.isSatisfiedBy(context) && secondPart.isSatisfiedBy(context);
-      prerequisite = Prerequisite(combinedHash, combinedPriority,
-          combinedOnlyOnce, combinedPrerequisite);
+      prerequisite = Prerequisite(
+        combinedHash,
+        combinedPriority,
+        combinedOnlyOnce,
+        combinedPrerequisite,
+      );
     }
     return _ApproachRule(approach, source, destination, prerequisite);
   }
@@ -337,7 +390,11 @@ class _ApproachRule implements Comparable<_ApproachRule> {
   final String destination;
 
   const _ApproachRule(
-      this.approach, this.source, this.destination, this.prerequisite);
+    this.approach,
+    this.source,
+    this.destination,
+    this.prerequisite,
+  );
 
   int get sourceDestinationHash => "$source>>>$destination".hashCode;
 

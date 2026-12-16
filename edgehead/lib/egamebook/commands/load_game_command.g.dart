@@ -6,7 +6,7 @@ part of 'load_game_command.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<LoadGame> _$loadGameSerializer = new _$LoadGameSerializer();
+Serializer<LoadGame> _$loadGameSerializer = _$LoadGameSerializer();
 
 class _$LoadGameSerializer implements StructuredSerializer<LoadGame> {
   @override
@@ -15,21 +15,29 @@ class _$LoadGameSerializer implements StructuredSerializer<LoadGame> {
   final String wireName = 'LoadGame';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, LoadGame object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    LoadGame object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'saveGameSerialized',
-      serializers.serialize(object.saveGameSerialized,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.saveGameSerialized,
+        specifiedType: const FullType(String),
+      ),
     ];
 
     return result;
   }
 
   @override
-  LoadGame deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new LoadGameBuilder();
+  LoadGame deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = LoadGameBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -38,8 +46,12 @@ class _$LoadGameSerializer implements StructuredSerializer<LoadGame> {
       final Object? value = iterator.current;
       switch (key) {
         case 'saveGameSerialized':
-          result.saveGameSerialized = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.saveGameSerialized =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
       }
     }
@@ -53,19 +65,15 @@ class _$LoadGame extends LoadGame {
   final String saveGameSerialized;
 
   factory _$LoadGame([void Function(LoadGameBuilder)? updates]) =>
-      (new LoadGameBuilder()..update(updates))._build();
+      (LoadGameBuilder()..update(updates))._build();
 
-  _$LoadGame._({required this.saveGameSerialized}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        saveGameSerialized, r'LoadGame', 'saveGameSerialized');
-  }
-
+  _$LoadGame._({required this.saveGameSerialized}) : super._();
   @override
   LoadGame rebuild(void Function(LoadGameBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  LoadGameBuilder toBuilder() => new LoadGameBuilder()..replace(this);
+  LoadGameBuilder toBuilder() => LoadGameBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -83,9 +91,9 @@ class _$LoadGame extends LoadGame {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'LoadGame')
-          ..add('saveGameSerialized', saveGameSerialized))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'LoadGame',
+    )..add('saveGameSerialized', saveGameSerialized)).toString();
   }
 }
 
@@ -110,7 +118,6 @@ class LoadGameBuilder implements Builder<LoadGame, LoadGameBuilder> {
 
   @override
   void replace(LoadGame other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$LoadGame;
   }
 
@@ -123,10 +130,15 @@ class LoadGameBuilder implements Builder<LoadGame, LoadGameBuilder> {
   LoadGame build() => _build();
 
   _$LoadGame _build() {
-    final _$result = _$v ??
-        new _$LoadGame._(
-            saveGameSerialized: BuiltValueNullFieldError.checkNotNull(
-                saveGameSerialized, r'LoadGame', 'saveGameSerialized'));
+    final _$result =
+        _$v ??
+        _$LoadGame._(
+          saveGameSerialized: BuiltValueNullFieldError.checkNotNull(
+            saveGameSerialized,
+            r'LoadGame',
+            'saveGameSerialized',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

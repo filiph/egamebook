@@ -26,13 +26,20 @@ const String startSlashHelpMessage =
 /// are predetermined, there is little difference for the planner between
 /// the various defense moves.
 ReasonedSuccessChance computeStartSlashAtBodyPartGenerator(
-    BodyPart bodyPart, Actor a, Simulation sim, WorldState w, Actor enemy) {
+  BodyPart bodyPart,
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   assert(a.isPlayer);
 
   const minBase = 0.1;
   const maxBase = 0.7;
   final relativeSlashSurface = math.min(
-      math.max(bodyPart.swingSurfaceLeft, bodyPart.swingSurfaceRight) / 10, 1);
+    math.max(bodyPart.swingSurfaceLeft, bodyPart.swingSurfaceRight) / 10,
+    1,
+  );
   final base = minBase + maxBase * relativeSlashSurface;
 
   return getCombatMoveChance(a, enemy, base, w.statefulRandomState, const [
@@ -47,7 +54,8 @@ ReasonedSuccessChance computeStartSlashAtBodyPartGenerator(
 /// Higher order function that generates an [ActionBuilder] depending on
 /// the provided [BodyPartDesignation].
 EnemyTargetAction startSlashAtBodyPartGenerator(
-    BodyPartDesignation designation) {
+  BodyPartDesignation designation,
+) {
   return StartDefensibleAction(
     name: "StartSlashAt$designation",
     combatCommandType: _startSlashCombatCommandType(designation),
@@ -76,8 +84,10 @@ String _startSlashCommandPathTail(BodyPartDesignation designation) {
 }
 
 CombatCommandType _startSlashCombatCommandType(
-    BodyPartDesignation designation) {
-  bool body = designation == BodyPartDesignation.head ||
+  BodyPartDesignation designation,
+) {
+  bool body =
+      designation == BodyPartDesignation.head ||
       designation == BodyPartDesignation.neck ||
       designation == BodyPartDesignation.torso;
   return body ? CombatCommandType.body : CombatCommandType.limbs;
@@ -86,19 +96,30 @@ CombatCommandType _startSlashCombatCommandType(
 /// Creates the [StartDefensibleAction.applyStart] function for given
 /// [designation].
 PartialApplyFunction startSlashReportStart(BodyPartDesignation designation) =>
-    (Actor a, Simulation sim, WorldStateBuilder w, Storyline s, Actor enemy,
-            Situation mainSituation) =>
-        a.report(
-            s,
-            "<subject> swing<s> at "
-            "<objectOwner's> <object>",
-            object: enemy.anatomy.findByDesignation(designation),
-            objectOwner: enemy,
-            actionThread: mainSituation.id,
-            startsThread: true);
+    (
+      Actor a,
+      Simulation sim,
+      WorldStateBuilder w,
+      Storyline s,
+      Actor enemy,
+      Situation mainSituation,
+    ) => a.report(
+      s,
+      "<subject> swing<s> at "
+      "<objectOwner's> <object>",
+      object: enemy.anatomy.findByDesignation(designation),
+      objectOwner: enemy,
+      actionThread: mainSituation.id,
+      startsThread: true,
+    );
 
-bool _resolveIsApplicable(Actor a, Simulation sim, WorldState w, Actor enemy,
-    BodyPartDesignation designation) {
+bool _resolveIsApplicable(
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+  BodyPartDesignation designation,
+) {
   assert(!designation.isLeg, "Use SlashAtLeg instead.");
   assert(!designation.isArm, "Use SlashAtArm instead.");
   if (a.isOnGround) return false;

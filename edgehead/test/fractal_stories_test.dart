@@ -32,14 +32,22 @@ void main() {
   group("fractal_stories", () {
     group("Actor", () {
       test("rebuilt actor has different hashcode", () {
-        Actor filip = Actor.initialized(1, testRandomIdGetter, "Filip",
-            isPlayer: true,
-            pronoun: Pronoun.YOU,
-            currentWeapon: Item.weapon(42, WeaponType.sword,
-                adjective: 'serrated', firstOwnerId: 1),
-            constitution: 2,
-            stamina: 1,
-            initiative: 1000);
+        Actor filip = Actor.initialized(
+          1,
+          testRandomIdGetter,
+          "Filip",
+          isPlayer: true,
+          pronoun: Pronoun.YOU,
+          currentWeapon: Item.weapon(
+            42,
+            WeaponType.sword,
+            adjective: 'serrated',
+            firstOwnerId: 1,
+          ),
+          constitution: 2,
+          stamina: 1,
+          initiative: 1000,
+        );
 
         var filip2 = filip.rebuild((b) => b);
         var richard = filip.rebuild((b) => b..name = "Richard");
@@ -52,13 +60,21 @@ void main() {
     group("Situation", () {
       late Actor a;
       late Actor b;
-      final sim = Simulation(const [], const [], const {},
-          const Ruleset.empty(), const {}, const {});
-      final world = WorldState((b) => b
-        ..actors = ListBuilder<Actor>(<Actor>[])
-        ..situations = ListBuilder<Situation>(<Situation>[])
-        ..statefulRandomState = 1337
-        ..time = DateTime.utc(1000)).toBuilder();
+      final sim = Simulation(
+        const [],
+        const [],
+        const {},
+        const Ruleset.empty(),
+        const {},
+        const {},
+      );
+      final world = WorldState(
+        (b) => b
+          ..actors = ListBuilder<Actor>(<Actor>[])
+          ..situations = ListBuilder<Situation>(<Situation>[])
+          ..statefulRandomState = 1337
+          ..time = DateTime.utc(1000),
+      ).toBuilder();
 
       setUp(() {
         a = Actor.initialized(1001, testRandomIdGetter, "A");
@@ -67,15 +83,35 @@ void main() {
 
       test("FightSituation", () {
         var roomRoamingSituation = RoomRoamingSituation.initialized(
-            1, Room("something", (c) {}, (c) {}, null, null), false);
-        checkSituationBuild(() => FightSituation.initialized(
-            2, [], [], "ground", roomRoamingSituation, {}));
-        checkSituationBuild(() => FightSituation.initialized(
-            3, [a], [b], "ground", roomRoamingSituation, {}));
+          1,
+          Room("something", (c) {}, (c) {}, null, null),
+          false,
+        );
+        checkSituationBuild(
+          () => FightSituation.initialized(
+            2,
+            [],
+            [],
+            "ground",
+            roomRoamingSituation,
+            {},
+          ),
+        );
+        checkSituationBuild(
+          () => FightSituation.initialized(
+            3,
+            [a],
+            [b],
+            "ground",
+            roomRoamingSituation,
+            {},
+          ),
+        );
       });
       test("OnGroundDefenseSituation", () {
-        checkSituationBuild(() =>
-            createOnGroundDefenseSituation(1, a, b, Predetermination.none));
+        checkSituationBuild(
+          () => createOnGroundDefenseSituation(1, a, b, Predetermination.none),
+        );
       });
       test("StrikeDownSituation", () {
         checkSituationBuild(() => createStrikeSlashDownSituation(1, a, b));
@@ -85,25 +121,36 @@ void main() {
       });
       test("OffBalanceOpportunitySituation", () {
         checkSituationBuild(
-            () => OffBalanceOpportunitySituation.initialized(1, a));
+          () => OffBalanceOpportunitySituation.initialized(1, a),
+        );
         checkSituationBuild(
-            () => OffBalanceOpportunitySituation.initialized(2, a, culprit: b));
+          () => OffBalanceOpportunitySituation.initialized(2, a, culprit: b),
+        );
       });
       test("SlashDefenseSituation", () {
         checkSituationBuild(
-            () => createSlashDefenseSituation(1, a, b, Predetermination.none));
+          () => createSlashDefenseSituation(1, a, b, Predetermination.none),
+        );
       });
       test("SlashSituation from direction", () {
-        checkSituationBuild(() =>
-            createSlashSituation(1, a, b, direction: SlashDirection.left));
+        checkSituationBuild(
+          () => createSlashSituation(1, a, b, direction: SlashDirection.left),
+        );
       });
       test("SlashSituation as designation", () {
-        checkSituationBuild(() => createSlashSituation(1, a, b,
-            designation: BodyPartDesignation.primaryArm));
+        checkSituationBuild(
+          () => createSlashSituation(
+            1,
+            a,
+            b,
+            designation: BodyPartDesignation.primaryArm,
+          ),
+        );
       });
       test("FatalityOnGroundSituation", () {
         checkSituationBuild(
-            () => createFatalityOnGroundSituation(a, sim, world, b));
+          () => createFatalityOnGroundSituation(a, sim, world, b),
+        );
       });
     });
 
@@ -114,89 +161,161 @@ void main() {
         forgeIsAfterFire = false;
       });
 
-      final aren =
-          Actor.initialized(1, testRandomIdGetter, "Aren", isPlayer: true);
-      final mockAction =
-          SimpleAction('', '', (c, a) => 'mockAction applied', '');
+      final aren = Actor.initialized(
+        1,
+        testRandomIdGetter,
+        "Aren",
+        isPlayer: true,
+      );
+      final mockAction = SimpleAction(
+        '',
+        '',
+        (c, a) => 'mockAction applied',
+        '',
+      );
       final mockOutputWorldState = WorldStateBuilder()..time = DateTime(200);
       final mockWorldState = mockOutputWorldState.build();
 
-      final afterFireCrevice = Room("after_fire_hidden_crevice",
-          emptyRoomDescription, emptyRoomDescription, null, null);
+      final afterFireCrevice = Room(
+        "after_fire_hidden_crevice",
+        emptyRoomDescription,
+        emptyRoomDescription,
+        null,
+        null,
+      );
 
       const forgeName = "forge";
 
       const forgeAfterFireName = "forge_after_fire";
 
-      final creviceExit = Approach(forgeAfterFireName, afterFireCrevice.name,
-          "explore to hidden crevice", (_) {});
+      final creviceExit = Approach(
+        forgeAfterFireName,
+        afterFireCrevice.name,
+        "explore to hidden crevice",
+        (_) {},
+      );
 
       const outsideName = "outside";
 
       final forgeEntryAfterFire = Approach(
-          outsideName, forgeAfterFireName, "enter the charred forge", (_) {});
+        outsideName,
+        forgeAfterFireName,
+        "enter the charred forge",
+        (_) {},
+      );
 
-      final forgeEntry =
-          Approach(outsideName, forgeName, "enter the forge", (_) {});
+      final forgeEntry = Approach(
+        outsideName,
+        forgeName,
+        "enter the forge",
+        (_) {},
+      );
 
       final outside = Room(
-          outsideName, emptyRoomDescription, emptyRoomDescription, null, null);
+        outsideName,
+        emptyRoomDescription,
+        emptyRoomDescription,
+        null,
+        null,
+      );
 
-      final outsideExit =
-          Approach(forgeName, outside.name, "go outside", (_) {});
+      final outsideExit = Approach(
+        forgeName,
+        outside.name,
+        "go outside",
+        (_) {},
+      );
 
       final forge = Room(
-          forgeName, emptyRoomDescription, emptyRoomDescription, null, null);
+        forgeName,
+        emptyRoomDescription,
+        emptyRoomDescription,
+        null,
+        null,
+      );
 
-      final forgeAfterFire = Room(forgeAfterFireName, emptyRoomDescription,
-          emptyRoomDescription, null, null,
-          parent: forgeName,
-          prerequisite: Prerequisite(
-              forgeAfterFireName.hashCode, 1, false, (_) => forgeIsAfterFire));
+      final forgeAfterFire = Room(
+        forgeAfterFireName,
+        emptyRoomDescription,
+        emptyRoomDescription,
+        null,
+        null,
+        parent: forgeName,
+        prerequisite: Prerequisite(
+          forgeAfterFireName.hashCode,
+          1,
+          false,
+          (_) => forgeIsAfterFire,
+        ),
+      );
 
       final simulation = Simulation(
-          [forge, forgeAfterFire, afterFireCrevice, outside],
-          [creviceExit, forgeEntryAfterFire, forgeEntry, outsideExit],
-          const {},
-          const Ruleset.empty(),
-          const {},
-          const {});
+        [forge, forgeAfterFire, afterFireCrevice, outside],
+        [creviceExit, forgeEntryAfterFire, forgeEntry, outsideExit],
+        const {},
+        const Ruleset.empty(),
+        const {},
+        const {},
+      );
 
       final context = ApplicabilityContext(aren, simulation, mockWorldState);
 
       test("the default is picked when no more specific apply", () {
-        expect(simulation.getAvailableApproaches(outside, context),
-            unorderedEquals(<Approach>[forgeEntry]));
+        expect(
+          simulation.getAvailableApproaches(outside, context),
+          unorderedEquals(<Approach>[forgeEntry]),
+        );
       });
 
       test("variants get parent's exits if not overridden", () {
         forgeIsAfterFire = true;
-        expect(simulation.getAvailableApproaches(forgeAfterFire, context),
-            unorderedEquals(<Approach>[outsideExit, creviceExit]));
+        expect(
+          simulation.getAvailableApproaches(forgeAfterFire, context),
+          unorderedEquals(<Approach>[outsideExit, creviceExit]),
+        );
       });
 
       test("variants use own exits over parent's when overridden", () {
         forgeIsAfterFire = true;
-        expect(simulation.getAvailableApproaches(outside, context),
-            unorderedEquals(<Approach>[forgeEntryAfterFire]));
+        expect(
+          simulation.getAvailableApproaches(outside, context),
+          unorderedEquals(<Approach>[forgeEntryAfterFire]),
+        );
       });
 
       group("RoomRoamingSituation.moveActor", () {
-        final aren = Actor.initialized(42, testRandomIdGetter, "Aren",
-            currentRoomName: outsideName, isPlayer: true);
-        final initialSituation =
-            RoomRoamingSituation.initialized(1, outside, false);
-        final world = WorldState((b) => b
-          ..actors = ListBuilder<Actor>(<Actor>[aren])
-          ..situations = ListBuilder<Situation>(<Situation>[initialSituation])
-          ..statefulRandomState = 1337
-          ..time = DateTime.utc(1000));
+        final aren = Actor.initialized(
+          42,
+          testRandomIdGetter,
+          "Aren",
+          currentRoomName: outsideName,
+          isPlayer: true,
+        );
+        final initialSituation = RoomRoamingSituation.initialized(
+          1,
+          outside,
+          false,
+        );
+        final world = WorldState(
+          (b) => b
+            ..actors = ListBuilder<Actor>(<Actor>[aren])
+            ..situations = ListBuilder<Situation>(<Situation>[initialSituation])
+            ..statefulRandomState = 1337
+            ..time = DateTime.utc(1000),
+        );
 
         const sureSuccess = ReasonedSuccessChance.sureSuccess;
 
         test("uses default if no variant is applicable", () {
-          final actionContext = ActionContext(mockAction, aren, simulation,
-              world, world.toBuilder(), Storyline(), sureSuccess);
+          final actionContext = ActionContext(
+            mockAction,
+            aren,
+            simulation,
+            world,
+            world.toBuilder(),
+            Storyline(),
+            sureSuccess,
+          );
 
           initialSituation.moveActor(aren, actionContext, forgeName);
           final result = actionContext.outputWorld.build();
@@ -205,23 +324,41 @@ void main() {
         });
 
         test("uses variant if applicable", () {
-          final actionContext = ActionContext(mockAction, aren, simulation,
-              world, world.toBuilder(), Storyline(), sureSuccess);
+          final actionContext = ActionContext(
+            mockAction,
+            aren,
+            simulation,
+            world,
+            world.toBuilder(),
+            Storyline(),
+            sureSuccess,
+          );
           forgeIsAfterFire = true;
 
-          expect(world.visitHistory.getLatestOnly(aren)?.roomName,
-              isNot(forgeAfterFireName));
+          expect(
+            world.visitHistory.getLatestOnly(aren)?.roomName,
+            isNot(forgeAfterFireName),
+          );
 
           initialSituation.moveActor(aren, actionContext, forgeName);
           final result = actionContext.outputWorld.build();
 
-          expect(result.visitHistory.getLatestOnly(aren)!.roomName,
-              forgeAfterFireName);
+          expect(
+            result.visitHistory.getLatestOnly(aren)!.roomName,
+            forgeAfterFireName,
+          );
         });
 
         test("actor's currentRoom is always the parent", () {
-          final actionContext = ActionContext(mockAction, aren, simulation,
-              world, world.toBuilder(), Storyline(), sureSuccess);
+          final actionContext = ActionContext(
+            mockAction,
+            aren,
+            simulation,
+            world,
+            world.toBuilder(),
+            Storyline(),
+            sureSuccess,
+          );
           forgeIsAfterFire = true;
 
           initialSituation.moveActor(aren, actionContext, forgeName);

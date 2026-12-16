@@ -7,12 +7,18 @@ import 'package:edgehead/src/fight/slash/actions/finish_slash.dart';
 
 const String slashSituationName = "SlashSituation";
 
-Situation createSlashSituation(int id, Actor attacker, Actor target,
-    {SlashDirection? direction, BodyPartDesignation? designation}) {
+Situation createSlashSituation(
+  int id,
+  Actor attacker,
+  Actor target, {
+  SlashDirection? direction,
+  BodyPartDesignation? designation,
+}) {
   assert(
-      (direction != null && designation == null) ||
-          (direction == null && designation != null),
-      "You must define only one of direction or designation.");
+    (direction != null && designation == null) ||
+        (direction == null && designation != null),
+    "You must define only one of direction or designation.",
+  );
   return AttackerSituation.initialized(
     id,
     slashSituationName,
@@ -28,7 +34,9 @@ Situation createSlashSituation(int id, Actor attacker, Actor target,
 /// Converts a slash direction from the simple [SlashDirection] enum
 /// to the serializable [AttackDirection] value-class.
 AttackDirection _convert(
-    SlashDirection? direction, BodyPartDesignation? designation) {
+  SlashDirection? direction,
+  BodyPartDesignation? designation,
+) {
   if (direction != null) {
     return AttackDirection.fromSlashDirection(direction);
   }

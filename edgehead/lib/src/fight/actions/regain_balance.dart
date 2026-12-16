@@ -14,7 +14,8 @@ class RegainBalance extends Action<Nothing?> {
   static const String className = "RegainBalance";
 
   @override
-  final String helpMessage = "Most moves are easier and more effective when "
+  final String helpMessage =
+      "Most moves are easier and more effective when "
       "I am firmly in balance.";
 
   @override
@@ -39,7 +40,7 @@ class RegainBalance extends Action<Nothing?> {
   String get name => className;
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -49,21 +50,26 @@ class RegainBalance extends Action<Nothing?> {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     final balance = Entity(
-        name: "balance",
-        team: neutralTeam,
-        nameIsProperNoun: true,
-        firstOwnerId: a.id,
-        isCommon: true);
-    a.report(s, "<subject> regain<s> <object>",
-        object: balance, positive: true);
+      name: "balance",
+      team: neutralTeam,
+      nameIsProperNoun: true,
+      firstOwnerId: a.id,
+      isCommon: true,
+    );
+    a.report(
+      s,
+      "<subject> regain<s> <object>",
+      object: balance,
+      positive: true,
+    );
     if (a.isPlayer) {
       // Player doesn't need to do two stance improvements in a row.
       w.updateActorById(a.id, (b) => b.pose = a.poseMax);
     } else {
       w.updateActorById(
-          a.id,
-          (b) =>
-              b.pose = a.poseMax >= Pose.standing ? Pose.standing : a.poseMax);
+        a.id,
+        (b) => b.pose = a.poseMax >= Pose.standing ? Pose.standing : a.poseMax,
+      );
     }
     return "${a.name} regains balance";
   }
@@ -84,12 +90,20 @@ class RegainBalance extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, void _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, void _) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    void _,
+  ) =>
       // Only player is able to regain balance.
       // It's boring when others do it.
       a.isPlayer && a.pose == Pose.offBalance && !recentlyLostStance(a, world);

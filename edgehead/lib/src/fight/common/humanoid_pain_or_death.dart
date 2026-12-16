@@ -23,8 +23,12 @@ final Random _random = Random();
 /// For actors that are [Actor.isUndead], the reporting and effects of pain
 /// are much diminished (since the undead don't feel pain).
 void inflictPain(
-    ActionContext context, int actorId, int damage, BodyPart bodyPart,
-    {bool extremePain = false}) {
+  ActionContext context,
+  int actorId,
+  int damage,
+  BodyPart bodyPart, {
+  bool extremePain = false,
+}) {
   final s = context.outputStoryline;
   final actor = context.outputWorld.getActorById(actorId);
 
@@ -40,12 +44,15 @@ void inflictPain(
   }
 
   assert(
-      actor.isAnimated,
-      "All actors except invincible ones should call killHumanoid "
-      "(not reportPain) when they lose all hitpoints. "
-      "This actor didn't: $actor");
-  assert(actor.anatomy.isHumanoid,
-      "Pain is currently described in humanoid terms (yell, cover with hand).");
+    actor.isAnimated,
+    "All actors except invincible ones should call killHumanoid "
+    "(not reportPain) when they lose all hitpoints. "
+    "This actor didn't: $actor",
+  );
+  assert(
+    actor.anatomy.isHumanoid,
+    "Pain is currently described in humanoid terms (yell, cover with hand).",
+  );
 
   // Some effects of pain are only felt by non-player characters,
   // in the interest of fun.
@@ -61,15 +68,20 @@ void inflictPain(
     }
 
     // Non-player characters shouldn't immediately act after pain.
-    context.outputWorld.updateActorById(actor.id,
-        (b) => b..recoveringUntil = context.world.time.add(painShockDuration));
+    context.outputWorld.updateActorById(
+      actor.id,
+      (b) => b..recoveringUntil = context.world.time.add(painShockDuration),
+    );
   }
 
   if (actor.isUndead) {
     actor.report(s, "<subject> freeze<s> for a while");
     if (!actor.anatomy.isBlind && _canSeeOwnBodyPart(bodyPart)) {
-      actor.report(s, "<subject> briefly look<s> at the wound, studying it",
-          endSentence: true);
+      actor.report(
+        s,
+        "<subject> briefly look<s> at the wound, studying it",
+        endSentence: true,
+      );
     }
     return;
   }
@@ -82,10 +94,11 @@ void inflictPain(
       actor.anatomy.isHumanoid &&
       actor.anatomy.anyWeaponAppendageAvailable) {
     actor.report(
-        s,
-        "<subject> briefly {hold<s> <subject's> hand over the wound"
-        "|cover<s> the wound with <subject's> hand}",
-        negative: true);
+      s,
+      "<subject> briefly {hold<s> <subject's> hand over the wound"
+      "|cover<s> the wound with <subject's> hand}",
+      negative: true,
+    );
     actor.report(s, "<subject> growl<s>", negative: true);
   }
 }
@@ -103,23 +116,27 @@ void killHumanoid(ActionContext context, int actorId) {
   var groundMaterial = fight.groundMaterial;
   final actor = w.getActorById(actorId);
   assert(
-      !actor.isInvincible,
-      "Invincible actors cannot die. Never call killHumanoid "
-      "with them as actor.");
+    !actor.isInvincible,
+    "Invincible actors cannot die. Never call killHumanoid "
+    "with them as actor.",
+  );
 
   w.recordCustom(CustomEvent.actorDeath, actor: actor);
 
-  w.replaceSituationById(fight.id, fight.rebuild((b) {
-    if (actor.holdsSomeWeapon) {
-      // Drop weapon.
-      b.droppedItems.add(actor.currentWeapon!);
-    }
-    if (actor.currentShield != null) {
-      // Drop shield.
-      b.droppedItems.add(actor.currentShield!);
-    }
-    return b;
-  }));
+  w.replaceSituationById(
+    fight.id,
+    fight.rebuild((b) {
+      if (actor.holdsSomeWeapon) {
+        // Drop weapon.
+        b.droppedItems.add(actor.currentWeapon!);
+      }
+      if (actor.currentShield != null) {
+        // Drop shield.
+        b.droppedItems.add(actor.currentShield!);
+      }
+      return b;
+    }),
+  );
   w.updateActorById(actor.id, (a) {
     if (actor.holdsSomeWeapon) {
       a.inventory.remove(actor.currentWeapon!);
@@ -139,13 +156,21 @@ void killHumanoid(ActionContext context, int actorId) {
       final again = (actor.isUndead && actor.npc.followingActorId == playerId)
           ? ' (again)'
           : '';
-      actor.report(s, "<subject> collapse<s>, dead$again",
-          negative: true, endSentence: true);
+      actor.report(
+        s,
+        "<subject> collapse<s>, dead$again",
+        negative: true,
+        endSentence: true,
+      );
     case 1:
       actor.report(s, "<subject> fall<s> backward", negative: true);
       actor.report(s, "<subject> twist<s>", negative: true);
-      actor.report(s, "<subject> hit<s> the $groundMaterial face down",
-          negative: true, endSentence: true);
+      actor.report(
+        s,
+        "<subject> hit<s> the $groundMaterial face down",
+        negative: true,
+        endSentence: true,
+      );
     case 2:
       actor.report(s, "<subject> drop<s> to <subject's> knees", negative: true);
       actor.report(s, "<subject> keel<s> over", negative: true);

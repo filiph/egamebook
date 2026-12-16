@@ -19,10 +19,10 @@ final Item barbecuedBat = Item(
   adjective: 'bat',
   damageCapability: DamageCapability(WeaponType.harmless).toBuilder(),
   edibility: Edibility.food(
-          2,
-          'I have never eaten a bat so I approach it with disgust. '
-          'But the meal is nutritious and tastes fairly well.')
-      .toBuilder(),
+    2,
+    'I have never eaten a bat so I approach it with disgust. '
+    'But the meal is nutritious and tastes fairly well.',
+  ).toBuilder(),
 );
 
 final Item barbecuedSquirrel = Item(
@@ -31,10 +31,10 @@ final Item barbecuedSquirrel = Item(
   adjective: 'squirrel',
   damageCapability: DamageCapability(WeaponType.harmless).toBuilder(),
   edibility: Edibility.food(
-          2,
-          'The meat is dry and plain. '
-          'But the meal is nutritious nonetheless.')
-      .toBuilder(),
+    2,
+    'The meat is dry and plain. '
+    'But the meal is nutritious nonetheless.',
+  ).toBuilder(),
 );
 
 final Item cockroachCake = Item(
@@ -45,11 +45,7 @@ final Item cockroachCake = Item(
   edibility: Edibility.disgusting.toBuilder(),
 );
 
-final Item compass = Item(
-  compassId,
-  name: 'compass',
-  adjective: 'rock-like',
-);
+final Item compass = Item(compassId, name: 'compass', adjective: 'rock-like');
 
 final Item dragonEgg = Item.weapon(
   dragonEggId,
@@ -79,8 +75,10 @@ final Item jisadApple = Item(
   name: 'apple',
   adjective: 'green',
   damageCapability: DamageCapability(WeaponType.harmless).toBuilder(),
-  edibility:
-      Edibility.food(3, "The apple is crisp and invigorating.").toBuilder(),
+  edibility: Edibility.food(
+    3,
+    "The apple is crisp and invigorating.",
+  ).toBuilder(),
 );
 
 final Item katana = Item.weapon(
@@ -118,9 +116,10 @@ final Item oracleApple = Item(
   name: 'apple',
   adjective: 'red',
   damageCapability: DamageCapability(WeaponType.harmless).toBuilder(),
-  edibility:
-      Edibility.food(5, "The apple is the freshest thing I've ever eaten.")
-          .toBuilder(),
+  edibility: Edibility.food(
+    5,
+    "The apple is the freshest thing I've ever eaten.",
+  ).toBuilder(),
 );
 
 final Item rockFromMeadow = Item.weapon(
@@ -152,10 +151,10 @@ final Item staleBread = Item(
   adjective: 'stale',
   damageCapability: DamageCapability(WeaponType.rock).toBuilder(),
   edibility: Edibility.food(
-          2,
-          "The bread is extremely hard to bite and swallow, "
-          "but it does fill the belly nicely.")
-      .toBuilder(),
+    2,
+    "The bread is extremely hard to bite and swallow, "
+    "but it does fill the belly nicely.",
+  ).toBuilder(),
 );
 
 final Item startBranch = Item.weapon(
@@ -173,8 +172,4 @@ final Item tamarasDagger = Item.weapon(
   firstOwnerId: tamaraId,
 );
 
-final Item theNull = Item(
-  theNullId,
-  name: 'badge',
-  adjective: 'iron',
-);
+final Item theNull = Item(theNullId, name: 'badge', adjective: 'iron');

@@ -21,7 +21,8 @@ class KickItemOutOfReach extends OnGroundItemAction {
   final String verb = "kick out of reach";
 
   @override
-  String get helpMessage => "Denies anyone to pick up the weapon. "
+  String get helpMessage =>
+      "Denies anyone to pick up the weapon. "
       "When I'm worried that the item on the ground might spell trouble "
       "for me if it was picked up by the enemy, I can prevent it.";
 
@@ -49,10 +50,13 @@ class KickItemOutOfReach extends OnGroundItemAction {
     Storyline s = context.outputStoryline;
     final situation = w.currentSituation! as FightSituation;
     w.replaceSituationById(
-        situation.id,
-        situation.rebuild((FightSituationBuilder b) => b
+      situation.id,
+      situation.rebuild(
+        (FightSituationBuilder b) => b
           ..droppedItems.remove(item)
-          ..droppedItemsOutOfReach.add(item)));
+          ..droppedItemsOutOfReach.add(item),
+      ),
+    );
     a.report(s, "<subject> kick<s> <object> out of reach", object: item);
     return "${a.name} kicks ${item.name} out of reach";
   }
@@ -63,12 +67,20 @@ class KickItemOutOfReach extends OnGroundItemAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Item item) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Item item,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, Item item) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Item item,
+  ) {
     if (a.isOnGround) return false;
     if (a.anatomy.isBlind) return false;
     if (!a.anatomy.hasHealthyLegs) return false;

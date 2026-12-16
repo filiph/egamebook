@@ -51,17 +51,18 @@ Here are some additional "philosophical" pillars:
 ### Installation
 
 1. [Install Dart](https://www.dartlang.org/install)
-   * Use Dart 2 stable (which is the default as of August 2018).
+   * Use a current Dart SDK on the `stable` channel. This repository
+     uses FVM (configured at the repository root).
 2. Clone this repository (`git clone https://github.com/filiph/egamebook.git`)
    or download the 
    [zip file](https://github.com/filiph/egamebook/archive/master.zip) 
    containing it
 3. Go to the repository's directory (`cd egamebook`)
-4. Go to the `edgehead` sub-project (`cd edgehead`)
-5. Install Dart packages (`pub get`)
+4. Install Dart packages (`fvm dart pub get`)
+5. Go to the `edgehead` sub-project (`cd edgehead`)
 
-Now you can try running tests (`dart run test`) or play the game on the command
-line (`dart --enable-asserts bin/play.dart --log`).
+Now you can try running tests (`fvm dart test`) or play the game on the command
+line (`fvm dart --enable-asserts bin/play.dart --log`).
 
 ### Playtesting
 
@@ -87,7 +88,7 @@ To playtest the current version of the game, install it
 go to the `egamebook/edgehead` sub-directory, then run:
 
 ```bash
-dart --enable-asserts bin/play.dart --log
+fvm dart --enable-asserts bin/play.dart --log
 ```
 
 You will be able to choose from options by using the arrow keys and hitting
@@ -153,13 +154,13 @@ to Trello cards by dragging and dropping them.
 
 Run the following when developing:
 
-    dart run build_runner watch --delete-conflicting-outputs
+    fvm dart run build_runner watch
     
 This will make sure that generated files (`*.g.dart`) are regenerated when
 needed.
 
 Most writing is in text files in the `assets/text/` directory. 
-When the `dart run build_runner watch` watcher is running, it will, among other
+When the `fvm dart run build_runner watch` watcher is running, it will, among other
 things, watch for changes of the text files. It will compile the texts into the 
 `lib/writers_input.compiled.dart` file, which is then used by the game itself.
 
@@ -173,16 +174,16 @@ This is often caused by an earlier problem (for example, hitting save while
 your `egb.txt` files are in some in-between state), which makes the source
 generator build the files in the wrong order. The remedy is to run:
 
-    dart run build_runner clean
+    fvm dart run build_runner clean
 
-After this, run the `dart run build_runner watch` command again and all should
+After this, run the `fvm dart run build_runner watch` command again and all should
 be good. 
 
 Most behavior and game-related code is in the other files in `lib/`. You
 might want to start with `lib/edgehead_lib.dart`.  
 
-To test, run `dart run test`, and to include long-running fuzzy tests,
-run `dart run --enable-asserts test --run-skipped`.
+To test, run `fvm dart test`, and to include long-running fuzzy tests,
+run `fvm dart run --enable-asserts test --run-skipped`.
 
 #### Debug play-testing
 
@@ -190,7 +191,7 @@ If you use an IDE that lets you attach the debugger to a port, you might want
 to run the playtest in regular console and attach to it. To do that, execute
 this command:
 
-    dart --enable-asserts --enable-vm-service:5858 --disable-service-auth-codes bin/play.dart
+    fvm dart --enable-asserts --enable-vm-service:5858 --disable-service-auth-codes bin/play.dart
 
 The port number is up to you. I use `5858` as a convention. The
 `disable-service-auth-codes` flag makes your debug less safe (but way more
@@ -206,7 +207,7 @@ variables in the IDE.
 
 ### Testing
 
-Run `dart run test` or setup your IDE for continuous unit testing.
+Run `fvm dart test` or setup your IDE for continuous unit testing.
 
 Also included are long-running tests that are skipped by default. These
 tests are "fuzzy" -- meaning that they will try to play the game randomly until
@@ -214,7 +215,7 @@ completion or error.
 
 Run all the tests, including the long-running ones, using this command:
 
-    dart run --enable-asserts test --run-skipped
+    fvm dart run --enable-asserts test --run-skipped
     
 The `--enable-asserts` flag tells Dart to run assertions and generally be more 
 fail-fast. It also makes the code run a few percent slower.
@@ -225,7 +226,7 @@ If you're feeling especially paranoid (e.g. before a production release),
 you can run the fuzzy test in an infinite loop with the following Unix command:
 
 ```bash
-while dart run --enable-asserts test -t long-running --run-skipped; do :; done
+while fvm dart run --enable-asserts test -t long-running --run-skipped; do :; done
 ```
 
 The command will run forever unless a test fails or until you press `Ctrl-C`.
@@ -235,7 +236,7 @@ test suite several times in a row. Like this:
 
 ```bash
 for n in {1..10}; do echo "=== Run number ${n} ==="; \
-  dart run --enable-asserts test --run-skipped; done
+  fvm dart run --enable-asserts test --run-skipped; done
 ```
 
 #### Sharded testing
@@ -243,9 +244,9 @@ for n in {1..10}; do echo "=== Run number ${n} ==="; \
 To run tests in parallel, you can use sharding:
 
 ```bash
-$ dart run --enable-asserts test --total-shards 3 --shard-index 0 --run-skipped
-$ dart run --enable-asserts test --total-shards 3 --shard-index 1 --run-skipped
-$ dart run --enable-asserts test --total-shards 3 --shard-index 2 --run-skipped
+$ fvm dart run --enable-asserts test --total-shards 3 --shard-index 0 --run-skipped
+$ fvm dart run --enable-asserts test --total-shards 3 --shard-index 1 --run-skipped
+$ fvm dart run --enable-asserts test --total-shards 3 --shard-index 2 --run-skipped
 ```
 
 ### Playing on the command line
@@ -256,10 +257,10 @@ tools, etc.
 
 For a more hands-on approach, you can manually play on the command line.
 This is not meant to be pretty, but it's faster than in the browser.
-Run `dart bin/play.dart` if you just want to play. But consider using the
+Run `fvm dart bin/play.dart` if you just want to play. But consider using the
 following command to also log progress and catch more bugs through checked mode:
 
-    dart --enable-asserts bin/play.dart --log
+    fvm dart --enable-asserts bin/play.dart --log
 
 The log is in `edgehead.log`. Remove `--log` for better performance.
 
@@ -275,7 +276,7 @@ in `lib/src/fight/actions/`._
 
 When you are ready to play-test your new action, run this command:
 
-    dart --enable-asserts bin/play.dart --log --automated --action example
+    fvm dart --enable-asserts bin/play.dart --log --automated --action example
     
 This will play automatically (randomly) until the player character reaches
 a point in which he can choose an action which name includes `example`. Then,
@@ -309,20 +310,20 @@ We have a rough, end-to-end benchmark. Run the following command and wait
 for several minutes:
 
 ```sh
-dart benchmark/full.dart
+fvm dart benchmark/full.dart
 ```
 
 Alternatively, you can run the benchmark in AOT mode (closer to how it's going
 to perform on a mobile platform):
 
 ```sh
-dart2native benchmark/full.dart && ./benchmark/full.exe
+fvm dart compile exe benchmark/full.dart -o benchmark/full.exe && ./benchmark/full.exe
 ```
 
 Finally, if you want to hear a beep at the end, you can do:
 
 ``sh
-dart2native benchmark/full.dart && ./benchmark/full.exe; tput bel
+fvm dart compile exe benchmark/full.dart -o benchmark/full.exe && ./benchmark/full.exe; tput bel
 ``
 
 #### Results

@@ -32,11 +32,16 @@ final Room endOfRoam = Room(
 ///
 /// TODO: remove the dependency on [FightSituation] and [RoomRoamingSituation]
 ///       or pull out Room into RoomRoaming instead of having it here.
-typedef FightGenerator = FightSituation Function(ActionContext context,
-    RoomRoamingSituation roomRoamingSituation, List<Actor> party);
+typedef FightGenerator = FightSituation Function(
+  ActionContext context,
+  RoomRoamingSituation roomRoamingSituation,
+  List<Actor> party,
+);
 
 typedef ItemGenerator = Iterable<Item> Function(
-    Simulation sim, WorldState world);
+  Simulation sim,
+  WorldState world,
+);
 
 /// A function that should use [s] to report on what the player sees when
 /// entering the room.
@@ -216,17 +221,21 @@ class Room {
     this.hint,
     this.firstHint,
     this.fightIsOptional = false,
-  })  : assert(
-            describe != null || firstDescribe != null,
-            "You must provide at least one description of the room. "
-            "Ideally, you also provide both the first description and "
-            "the regular one."),
-        assert(
-            (positionX == null && positionY == null) ||
-                (positionX != null && positionY != null),
-            "Both dimensions of position must be given, or both must be null."),
-        assert((positionX == null && positionY == null) || (mapName != null),
-            "Room is on a map but it's missing mapName: $name.");
+  }) : assert(
+         describe != null || firstDescribe != null,
+         "You must provide at least one description of the room. "
+         "Ideally, you also provide both the first description and "
+         "the regular one.",
+       ),
+       assert(
+         (positionX == null && positionY == null) ||
+             (positionX != null && positionY != null),
+         "Both dimensions of position must be given, or both must be null.",
+       ),
+       assert(
+         (positionX == null && positionY == null) || (mapName != null),
+         "Room is on a map but it's missing mapName: $name.",
+       );
 
   @override
   int get hashCode => name.hashCode;

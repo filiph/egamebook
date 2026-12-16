@@ -72,7 +72,9 @@ String? getUndeadInsectName(ApplicabilityContext context) {
 
   final latestPuttingToRest = context.world.customHistory
       .query(
-          name: CustomEvent.actorPuttingInsectToRest, data: latestRaising.data)
+        name: CustomEvent.actorPuttingInsectToRest,
+        data: latestRaising.data,
+      )
       .latest;
 
   if (latestPuttingToRest == null) {
@@ -119,10 +121,11 @@ String raiseDead(ActionContext context) {
   if (decapitatedCorpse != null) {
     decapitatedCorpse.report(s, "<subject> twitch<es>");
     decapitatedCorpse.report(
-        s,
-        "But, ultimately, I am not good enough of a necromancer "
-        "to raise a {decapitated|beheaded} corpse.",
-        wholeSentence: true);
+      s,
+      "But, ultimately, I am not good enough of a necromancer "
+      "to raise a {decapitated|beheaded} corpse.",
+      wholeSentence: true,
+    );
     corpses.removeWhere(_isDecapitated);
   }
 
@@ -153,15 +156,11 @@ String raiseDead(ActionContext context) {
   // Heal vital body parts (torso, neck), so that the resulting creature
   // can function.
   final healedParts = <BodyPart>{};
-  deepReplaceBodyPart(
-    raisedCorpse,
-    (part) => part.isVital,
-    (b) {
-      if (b.hitpoints! > 0) return;
-      b.hitpoints = 1;
-      healedParts.add(b.build());
-    },
-  );
+  deepReplaceBodyPart(raisedCorpse, (part) => part.isVital, (b) {
+    if (b.hitpoints! > 0) return;
+    b.hitpoints = 1;
+    healedParts.add(b.build());
+  });
   if (healedParts.length > 1) {
     s.addEnumeration("", healedParts, "mend");
   } else if (healedParts.length == 1) {
@@ -174,15 +173,18 @@ String raiseDead(ActionContext context) {
   if (duringCombat) {
     final situation = context.world.currentSituation! as FightSituation;
     // Place undead in the correct team.
-    w.replaceSituationById<FightSituation>(situation.id, situation.rebuild((b) {
-      if (a.isPlayer) {
-        b.playerTeamIds.add(corpse.id);
-        b.enemyTeamIds.remove(corpse.id);
-      } else {
-        b.enemyTeamIds.add(corpse.id);
-        b.playerTeamIds.remove(corpse.id);
-      }
-    }));
+    w.replaceSituationById<FightSituation>(
+      situation.id,
+      situation.rebuild((b) {
+        if (a.isPlayer) {
+          b.playerTeamIds.add(corpse.id);
+          b.enemyTeamIds.remove(corpse.id);
+        } else {
+          b.enemyTeamIds.add(corpse.id);
+          b.playerTeamIds.remove(corpse.id);
+        }
+      }),
+    );
   }
 
   return "${a.name} turned ${corpse.name} undead";
@@ -197,14 +199,19 @@ void reportRaiseDead(Actor a, Storyline s, Actor corpse) {
   // We cannot use Actor.isBlind because that only works for animated actors,
   // not corpses. See Actor.isBlind for more info.
   final functioningEyesBeforeDeath = corpse.anatomy.allParts
-      .where((part) =>
-          part.function == BodyPartFunction.vision && part.isAnimatedAndActive)
+      .where(
+        (part) =>
+            part.function == BodyPartFunction.vision &&
+            part.isAnimatedAndActive,
+      )
       .length;
   if (functioningEyesBeforeDeath > 0) {
     final eyeOrEyes = functioningEyesBeforeDeath > 1 ? "eyes" : "eye";
     if (corpse.adjective != null) {
-      corpse.report(s,
-          "<subjectNounWithAdjective> open<s> <subjectPronoun's> $eyeOrEyes");
+      corpse.report(
+        s,
+        "<subjectNounWithAdjective> open<s> <subjectPronoun's> $eyeOrEyes",
+      );
     } else {
       // For example, Darg and lizardman don't have an adjective.
       corpse.report(s, "<subject> open<s> <subjectPronoun's> $eyeOrEyes");
@@ -222,8 +229,12 @@ void reportRaiseDead(Actor a, Storyline s, Actor corpse) {
   }
 }
 
-void reportRaiseInsect(Actor a, Storyline s, String insectName,
-    {required bool firstTime}) {
+void reportRaiseInsect(
+  Actor a,
+  Storyline s,
+  String insectName, {
+  required bool firstTime,
+}) {
   a.report(s, "<subject> perform<s> the necromantic incantation");
   a.report(s, "<subject> feel<s> it was successful");
   a.report(s, "<subject> look<s> around to see");
@@ -232,15 +243,16 @@ void reportRaiseInsect(Actor a, Storyline s, String insectName,
   if (firstTime && a.isPlayer) {
     // If this is the first time, we should explain what's happened.
     s.add(
-        "This happens when there are no bigger, suitable corpses "
-        "in the area, and my gift can therefore not attain "
-        "its full potential. Instead of raising a human-sized corpse, "
-        "the incantation raised an insect. There is always a dead insect "
-        "somewhere around. "
-        "It sometimes does pay to perform necromancy "
-        "in an area without obvious corpses, but this was not the time. "
-        "The $insectName will follow me around, but will not be useful.",
-        isRaw: true);
+      "This happens when there are no bigger, suitable corpses "
+      "in the area, and my gift can therefore not attain "
+      "its full potential. Instead of raising a human-sized corpse, "
+      "the incantation raised an insect. There is always a dead insect "
+      "somewhere around. "
+      "It sometimes does pay to perform necromancy "
+      "in an area without obvious corpses, but this was not the time. "
+      "The $insectName will follow me around, but will not be useful.",
+      isRaw: true,
+    );
   }
 }
 
@@ -248,11 +260,13 @@ List<Actor> _getFightSituationCorpses(ApplicabilityContext context) {
   final situation = context.world.currentSituation as FightSituation?;
 
   return context.world.actors
-      .where((Actor actor) =>
-          actor.isActive &&
-          !actor.isAnimated &&
-          (situation!.playerTeamIds.contains(actor.id) ||
-              situation.enemyTeamIds.contains(actor.id)))
+      .where(
+        (Actor actor) =>
+            actor.isActive &&
+            !actor.isAnimated &&
+            (situation!.playerTeamIds.contains(actor.id) ||
+                situation.enemyTeamIds.contains(actor.id)),
+      )
       .toList();
 }
 
@@ -263,14 +277,17 @@ List<Actor> _getRoomRoamingCorpses(ApplicabilityContext context) {
 
   assert(context.world.currentSituation is RoomRoamingSituation);
 
-  final currentRoom =
-      sim.getRoomParent(sim.getRoomByName(actor.currentRoomName!));
+  final currentRoom = sim.getRoomParent(
+    sim.getRoomByName(actor.currentRoomName!),
+  );
 
-  final corpses = w.actors.where((a) =>
-      a.id != actor.id &&
-      a.isActive &&
-      !a.isAnimated &&
-      sim.getRoomParent(sim.getRoomByName(a.currentRoomName!)) == currentRoom);
+  final corpses = w.actors.where(
+    (a) =>
+        a.id != actor.id &&
+        a.isActive &&
+        !a.isAnimated &&
+        sim.getRoomParent(sim.getRoomByName(a.currentRoomName!)) == currentRoom,
+  );
 
   return corpses.toList();
 }

@@ -1,4 +1,4 @@
-library edgehead_director;
+library;
 
 import 'package:edgehead/edgehead_global.dart';
 import 'package:edgehead/fractal_stories/actor.dart';
@@ -34,21 +34,28 @@ final Actor edgeheadDirector = Actor.initialized(
 
 final DateTime edgeheadStartingTime = DateTime.utc(1294, 5, 9, 10, 0);
 
-final _default = Rule(_id++, 0, false, (ApplicabilityContext c) {
-  return true;
-}, (ActionContext c) {
-  // Nothing here. Let's at least "log" this.
-  c.outputWorld.recordCustom(evDirectorNoRuleApplicable);
+final _default = Rule(
+  _id++,
+  0,
+  false,
+  (ApplicabilityContext c) {
+    return true;
+  },
+  (ActionContext c) {
+    // Nothing here. Let's at least "log" this.
+    c.outputWorld.recordCustom(evDirectorNoRuleApplicable);
 
-  if ((c.world.global! as EdgeheadGlobalState).isInTesterMode) {
-    // For now, also write out the time.
-    final debugTime = c.world.time.difference(edgeheadStartingTime);
-    c.outputStoryline.addParagraph();
-    c.outputStoryline.add(
+    if ((c.world.global! as EdgeheadGlobalState).isInTesterMode) {
+      // For now, also write out the time.
+      final debugTime = c.world.time.difference(edgeheadStartingTime);
+      c.outputStoryline.addParagraph();
+      c.outputStoryline.add(
         '(DEBUG: It is ~${debugTime.inMinutes} minutes after I arrived.)',
-        isRaw: true);
-  }
-});
+        isRaw: true,
+      );
+    }
+  },
+);
 
 int _id = 100000;
 

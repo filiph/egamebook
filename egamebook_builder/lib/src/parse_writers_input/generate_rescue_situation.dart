@@ -17,22 +17,24 @@ import 'types.dart';
 /// because we need the situation to filter actions (rescue action and
 /// continuation of failure action).
 Spec generateRescueSituation(
-    String className,
-    String writersName,
-    String? rescueCommand,
-    String rescueDescription,
-    String? rescuePrerequisites,
-    String? rescueEffect,
-    String? rescueHint,
-    String? continuationCommand,
-    String continuationDescription,
-    String? continuationEffect,
-    String? continuationHint,
-    String? successEffect) {
+  String className,
+  String writersName,
+  String? rescueCommand,
+  String rescueDescription,
+  String? rescuePrerequisites,
+  String? rescueEffect,
+  String? rescueHint,
+  String? continuationCommand,
+  String continuationDescription,
+  String? continuationEffect,
+  String? continuationHint,
+  String? successEffect,
+) {
   final situationClassType = TypeReference((b) => b..symbol = className);
   final situationBuilderClassName = '${className}Builder';
-  final situationBuilderClass =
-      TypeReference((b) => b..symbol = situationBuilderClassName);
+  final situationBuilderClass = TypeReference(
+    (b) => b..symbol = situationBuilderClassName,
+  );
 
   // Generate:
   //   abstract class AbcRescueSituation extends Situation implements
@@ -42,43 +44,55 @@ Spec generateRescueSituation(
     ..abstract = true
     ..extend = TypeReference((b) => b..symbol = 'Object')
     ..mixins.add(situationBaseBehaviorType)
-    ..implements.add(TypeReference((b) => b
-      ..symbol = 'Built'
-      ..types.addAll([
-        situationClassType,
-        situationBuilderClass,
-      ])));
+    ..implements.add(
+      TypeReference(
+        (b) => b
+          ..symbol = 'Built'
+          ..types.addAll([situationClassType, situationBuilderClass]),
+      ),
+    );
 
-  final generatedSituationClassType =
-      TypeReference((b) => b..symbol = "_\$$className");
+  final generatedSituationClassType = TypeReference(
+    (b) => b..symbol = "_\$$className",
+  );
 
   final camelCaseSituation = ReCase(className).camelCase;
   final generatedSerializerName = refer("_\$${camelCaseSituation}Serializer");
 
   // static Serializer<AbcRescueSituation> get serializer =>
   //     _$abcRescueSituationSerializer;
-  final serializerGetter = Method((b) => b
-    ..name = 'serializer'
-    ..type = MethodType.getter
-    ..static = true
-    ..returns = TypeReference((b) => b
-      ..symbol = 'Serializer'
-      ..types.add(situationClassType))
-    ..body = generatedSerializerName.code);
+  final serializerGetter = Method(
+    (b) => b
+      ..name = 'serializer'
+      ..type = MethodType.getter
+      ..static = true
+      ..returns = TypeReference(
+        (b) => b
+          ..symbol = 'Serializer'
+          ..types.add(situationClassType),
+      )
+      ..body = generatedSerializerName.code,
+  );
 
   situationClass.methods.add(serializerGetter);
 
   //  factory AbcRescueSituation([updates(AbcRescueSituationBuilder b)]) =
   //      _$AbcRescueSituation;
-  final updatesParameter = Parameter((b) => b
-    ..name = 'updates'
-    ..type = FunctionType((t) => t
-      ..returnType = TypeReference((r) => r..symbol = 'void')
-      ..requiredParameters.add(situationBuilderClass)));
-  final defaultConst = Constructor((b) => b
-    ..factory = true
-    ..optionalParameters.add(updatesParameter)
-    ..redirect = generatedSituationClassType);
+  final updatesParameter = Parameter(
+    (b) => b
+      ..name = 'updates'
+      ..type = FunctionType(
+        (t) => t
+          ..returnType = TypeReference((r) => r..symbol = 'void')
+          ..requiredParameters.add(situationBuilderClass),
+      ),
+  );
+  final defaultConst = Constructor(
+    (b) => b
+      ..factory = true
+      ..optionalParameters.add(updatesParameter)
+      ..redirect = generatedSituationClassType,
+  );
   situationClass.constructors.add(defaultConst);
 
   //    factory TakeOutGateGuardsRescueSituation.initialized(int id) =>
@@ -86,23 +100,36 @@ Spec generateRescueSituation(
   //      b.id = id;
   //      b.turn = 0;
   //    });
-  final initializedConstructor = Constructor((b) => b
-    ..name = 'initialized'
-    ..factory = true
-    ..requiredParameters.add(Parameter((p) => p
-      ..name = 'id'
-      ..type = intType))
-    ..body = refer(situationClass.name!)
-        .newInstance([
-          Method((m) => m
-            ..requiredParameters.add(Parameter((p) => p..name = 'b'))
-            ..body = Block((c) => c
-              ..addExpression(refer('b').property('id').assign(refer('id')))
-              ..addExpression(
-                  refer('b').property('turn').assign(literal(0))))).closure
-        ])
-        .returned
-        .statement);
+  final initializedConstructor = Constructor(
+    (b) => b
+      ..name = 'initialized'
+      ..factory = true
+      ..requiredParameters.add(
+        Parameter(
+          (p) => p
+            ..name = 'id'
+            ..type = intType,
+        ),
+      )
+      ..body = refer(situationClass.name!)
+          .newInstance([
+            Method(
+              (m) => m
+                ..requiredParameters.add(Parameter((p) => p..name = 'b'))
+                ..body = Block(
+                  (c) => c
+                    ..addExpression(
+                      refer('b').property('id').assign(refer('id')),
+                    )
+                    ..addExpression(
+                      refer('b').property('turn').assign(literal(0)),
+                    ),
+                ),
+            ).closure,
+          ])
+          .returned
+          .statement,
+  );
   situationClass.constructors.add(initializedConstructor);
 
   //    TakeOutGateGuardsRescueSituation._();
@@ -117,21 +144,32 @@ Spec generateRescueSituation(
   //  w.popSituation();
   //      return "blah done";
   //    }, null)];
-  var effect = "${rescueEffect ?? ''}\n"
+  var effect =
+      "${rescueEffect ?? ''}\n"
       "${successEffect ?? ''}";
   final actionsGetter = createGetter('actions', listOfActionType);
-  actionsGetter.block.statements.add(literalList([
-    generateSimpleAction("${writersName}_rescue", rescueCommand,
-        rescueDescription, rescuePrerequisites, effect, rescueHint, className),
-    generateSimpleAction(
+  actionsGetter.block.statements.add(
+    literalList([
+      generateSimpleAction(
+        "${writersName}_rescue",
+        rescueCommand,
+        rescueDescription,
+        rescuePrerequisites,
+        effect,
+        rescueHint,
+        className,
+      ),
+      generateSimpleAction(
         "${writersName}_continuation_of_failure",
         continuationCommand,
         continuationDescription,
         null,
         continuationEffect,
         continuationHint,
-        className)
-  ]).returned.statement);
+        className,
+      ),
+    ]).returned.statement,
+  );
   situationClass.methods.add(actionsGetter.bake());
 
   //    @override
@@ -152,16 +190,20 @@ Spec generateRescueSituation(
 
   //    @override
   //    Situation elapseTurn() => rebuild((b) => b..time += 1);
-  final elapseTime = Method((b) => b
-    ..name = 'elapseTurn'
-    ..returns = situationType
-    ..annotations.add(overrideAnnotation)
-    ..body = refer('rebuild').call([
-      Method((c) => c
-        ..requiredParameters.add(Parameter((p) => p..name = 'b'))
-        // TODO: rewrite below
-        ..body = Code('return b..turn = b.turn! + 1;')).closure
-    ]).code);
+  final elapseTime = Method(
+    (b) => b
+      ..name = 'elapseTurn'
+      ..returns = situationType
+      ..annotations.add(overrideAnnotation)
+      ..body = refer('rebuild').call([
+        Method(
+          (c) => c
+            ..requiredParameters.add(Parameter((p) => p..name = 'b'))
+            // TODO: rewrite below
+            ..body = Code('return b..turn = b.turn! + 1;'),
+        ).closure,
+      ]).code,
+  );
   situationClass.methods.add(elapseTime);
 
   //    @override
@@ -173,10 +215,7 @@ Spec generateRescueSituation(
     ..name = 'getNextTurn'
     ..returns = actorTurnType
     ..annotations.add(overrideAnnotation)
-    ..requiredParameters.addAll([
-      simulationParameter,
-      worldParameter,
-    ])
+    ..requiredParameters.addAll([simulationParameter, worldParameter])
     ..body = Block.of([
       // TODO: build this instead when
       //       https://github.com/dart-lang/code_builder/issues/223
@@ -184,15 +223,19 @@ Spec generateRescueSituation(
       Code('if (turn != 0) return ActorTurn.never;'),
 
       // w.actors.singleWhere((a) => a.isPlayer)
-      refer(worldParameter.name)
-          .property('actors')
-          .property('singleWhere')
-          .call([
-            Method((b) => b
-              ..requiredParameters.add(Parameter((p) => p..name = 'a'))
-              ..body = refer('a').property('isPlayer').code).closure
-          ])
-          .assignVar('player')
+      declareVar('player')
+          .assign(
+            refer(worldParameter.name)
+                .property('actors')
+                .property('singleWhere')
+                .call([
+                  Method(
+                    (b) => b
+                      ..requiredParameters.add(Parameter((p) => p..name = 'a'))
+                      ..body = refer('a').property('isPlayer').code,
+                  ).closure,
+                ]),
+          )
           .statement,
 
       // return ActorTurn(player, world.time);
@@ -210,30 +253,31 @@ Spec generateRescueSituation(
   //    Iterable<Actor> getActors(Simulation sim, WorldState world) {
   //    return [world.actors.singleWhere((a) => a.isPlayer)];
   //    }
-  final actorIterablesType = TypeReference((b) => b
-    ..symbol = 'Iterable'
-    ..types.add(actorType));
+  final actorIterablesType = TypeReference(
+    (b) => b
+      ..symbol = 'Iterable'
+      ..types.add(actorType),
+  );
   final getActorsMethod = MethodBuilder();
   getActorsMethod
     ..name = 'getActors'
     ..returns = actorIterablesType
     ..annotations.add(overrideAnnotation)
-    ..requiredParameters.addAll([
-      simulationParameter,
-      worldParameter,
-    ])
+    ..requiredParameters.addAll([simulationParameter, worldParameter])
     ..body = literalList([
       refer(worldParameter.name)
           .property('actors')
           .property('singleWhere')
           .call([
-        Method((b) => b
-          ..requiredParameters.add(actorParameter)
-          ..body = refer(actorParameter.name)
-              .property('isPlayer')
-              .returned
-              .statement).closure
-      ])
+            Method(
+              (b) => b
+                ..requiredParameters.add(actorParameter)
+                ..body = refer(actorParameter.name)
+                    .property('isPlayer')
+                    .returned
+                    .statement,
+            ).closure,
+          ]),
     ]).returned.statement;
   situationClass.methods.add(getActorsMethod.build());
 

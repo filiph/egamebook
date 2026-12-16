@@ -6,8 +6,12 @@ import 'package:edgehead/src/fight/common/attacker_situation.dart';
 
 const String biteSituationName = "BiteSituation";
 
-Situation createBiteSituation(int id, Actor attacker, Actor target,
-    {required BodyPartDesignation designation}) {
+Situation createBiteSituation(
+  int id,
+  Actor attacker,
+  Actor target, {
+  required BodyPartDesignation designation,
+}) {
   return AttackerSituation.initialized(
     id,
     biteSituationName,

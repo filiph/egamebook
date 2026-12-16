@@ -7,9 +7,8 @@ part of 'action_history.dart';
 // **************************************************************************
 
 Serializer<ActionHistory> _$actionHistorySerializer =
-    new _$ActionHistorySerializer();
-Serializer<ActionRecord> _$actionRecordSerializer =
-    new _$ActionRecordSerializer();
+    _$ActionHistorySerializer();
+Serializer<ActionRecord> _$actionRecordSerializer = _$ActionRecordSerializer();
 
 class _$ActionHistorySerializer implements StructuredSerializer<ActionHistory> {
   @override
@@ -18,25 +17,43 @@ class _$ActionHistorySerializer implements StructuredSerializer<ActionHistory> {
   final String wireName = 'ActionHistory';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, ActionHistory object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    ActionHistory object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'latestAggression',
-      serializers.serialize(object.latestAggression,
-          specifiedType: const FullType(
-              BuiltMap, const [const FullType(int), const FullType(DateTime)])),
+      serializers.serialize(
+        object.latestAggression,
+        specifiedType: const FullType(BuiltMap, const [
+          const FullType(int),
+          const FullType(DateTime),
+        ]),
+      ),
       'latestByActorId',
-      serializers.serialize(object.latestByActorId,
-          specifiedType: const FullType(
-              BuiltMap, const [const FullType(int), const FullType(DateTime)])),
+      serializers.serialize(
+        object.latestByActorId,
+        specifiedType: const FullType(BuiltMap, const [
+          const FullType(int),
+          const FullType(DateTime),
+        ]),
+      ),
       'latestProactiveByActorId',
-      serializers.serialize(object.latestProactiveByActorId,
-          specifiedType: const FullType(
-              BuiltMap, const [const FullType(int), const FullType(DateTime)])),
+      serializers.serialize(
+        object.latestProactiveByActorId,
+        specifiedType: const FullType(BuiltMap, const [
+          const FullType(int),
+          const FullType(DateTime),
+        ]),
+      ),
       'records',
-      serializers.serialize(object.records,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(ActionRecord)])),
+      serializers.serialize(
+        object.records,
+        specifiedType: const FullType(BuiltList, const [
+          const FullType(ActionRecord),
+        ]),
+      ),
     ];
 
     return result;
@@ -44,9 +61,11 @@ class _$ActionHistorySerializer implements StructuredSerializer<ActionHistory> {
 
   @override
   ActionHistory deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new ActionHistoryBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = ActionHistoryBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -55,25 +74,48 @@ class _$ActionHistorySerializer implements StructuredSerializer<ActionHistory> {
       final Object? value = iterator.current;
       switch (key) {
         case 'latestAggression':
-          result.latestAggression.replace(serializers.deserialize(value,
-              specifiedType: const FullType(BuiltMap,
-                  const [const FullType(int), const FullType(DateTime)]))!);
+          result.latestAggression.replace(
+            serializers.deserialize(
+              value,
+              specifiedType: const FullType(BuiltMap, const [
+                const FullType(int),
+                const FullType(DateTime),
+              ]),
+            )!,
+          );
           break;
         case 'latestByActorId':
-          result.latestByActorId.replace(serializers.deserialize(value,
-              specifiedType: const FullType(BuiltMap,
-                  const [const FullType(int), const FullType(DateTime)]))!);
+          result.latestByActorId.replace(
+            serializers.deserialize(
+              value,
+              specifiedType: const FullType(BuiltMap, const [
+                const FullType(int),
+                const FullType(DateTime),
+              ]),
+            )!,
+          );
           break;
         case 'latestProactiveByActorId':
-          result.latestProactiveByActorId.replace(serializers.deserialize(value,
-              specifiedType: const FullType(BuiltMap,
-                  const [const FullType(int), const FullType(DateTime)]))!);
+          result.latestProactiveByActorId.replace(
+            serializers.deserialize(
+              value,
+              specifiedType: const FullType(BuiltMap, const [
+                const FullType(int),
+                const FullType(DateTime),
+              ]),
+            )!,
+          );
           break;
         case 'records':
-          result.records.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(
-                      BuiltList, const [const FullType(ActionRecord)]))!
-              as BuiltList<Object?>);
+          result.records.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(ActionRecord),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
       }
     }
@@ -89,41 +131,61 @@ class _$ActionRecordSerializer implements StructuredSerializer<ActionRecord> {
   final String wireName = 'ActionRecord';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, ActionRecord object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    ActionRecord object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'actionName',
-      serializers.serialize(object.actionName,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.actionName,
+        specifiedType: const FullType(String),
+      ),
       'description',
-      serializers.serialize(object.description,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.description,
+        specifiedType: const FullType(String),
+      ),
       'sufferers',
-      serializers.serialize(object.sufferers,
-          specifiedType: const FullType(BuiltSet, const [const FullType(int)])),
+      serializers.serialize(
+        object.sufferers,
+        specifiedType: const FullType(BuiltSet, const [const FullType(int)]),
+      ),
       'time',
-      serializers.serialize(object.time,
-          specifiedType: const FullType(DateTime)),
+      serializers.serialize(
+        object.time,
+        specifiedType: const FullType(DateTime),
+      ),
       'wasAggressive',
-      serializers.serialize(object.wasAggressive,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.wasAggressive,
+        specifiedType: const FullType(bool),
+      ),
       'wasFailure',
-      serializers.serialize(object.wasFailure,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.wasFailure,
+        specifiedType: const FullType(bool),
+      ),
       'wasProactive',
-      serializers.serialize(object.wasProactive,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.wasProactive,
+        specifiedType: const FullType(bool),
+      ),
       'wasSuccess',
-      serializers.serialize(object.wasSuccess,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.wasSuccess,
+        specifiedType: const FullType(bool),
+      ),
     ];
     Object? value;
     value = object.dataString;
     if (value != null) {
       result
         ..add('dataString')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.protagonist;
     if (value != null) {
@@ -136,9 +198,11 @@ class _$ActionRecordSerializer implements StructuredSerializer<ActionRecord> {
 
   @override
   ActionRecord deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new ActionRecordBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = ActionRecordBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -147,46 +211,83 @@ class _$ActionRecordSerializer implements StructuredSerializer<ActionRecord> {
       final Object? value = iterator.current;
       switch (key) {
         case 'actionName':
-          result.actionName = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.actionName =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'dataString':
-          result.dataString = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
+          result.dataString = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'description':
-          result.description = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.description =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'protagonist':
-          result.protagonist = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int?;
+          result.protagonist = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int?;
           break;
         case 'sufferers':
-          result.sufferers.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltSet, const [const FullType(int)]))!
-              as BuiltSet<Object?>);
+          result.sufferers.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltSet, const [
+                    const FullType(int),
+                  ]),
+                )!
+                as BuiltSet<Object?>,
+          );
           break;
         case 'time':
-          result.time = serializers.deserialize(value,
-              specifiedType: const FullType(DateTime))! as DateTime;
+          result.time =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(DateTime),
+                  )!
+                  as DateTime;
           break;
         case 'wasAggressive':
-          result.wasAggressive = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.wasAggressive =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'wasFailure':
-          result.wasFailure = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.wasFailure =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'wasProactive':
-          result.wasProactive = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.wasProactive =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'wasSuccess':
-          result.wasSuccess = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.wasSuccess =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
       }
     }
@@ -206,29 +307,20 @@ class _$ActionHistory extends ActionHistory {
   final BuiltList<ActionRecord> records;
 
   factory _$ActionHistory([void Function(ActionHistoryBuilder)? updates]) =>
-      (new ActionHistoryBuilder()..update(updates))._build();
+      (ActionHistoryBuilder()..update(updates))._build();
 
-  _$ActionHistory._(
-      {required this.latestAggression,
-      required this.latestByActorId,
-      required this.latestProactiveByActorId,
-      required this.records})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        latestAggression, r'ActionHistory', 'latestAggression');
-    BuiltValueNullFieldError.checkNotNull(
-        latestByActorId, r'ActionHistory', 'latestByActorId');
-    BuiltValueNullFieldError.checkNotNull(
-        latestProactiveByActorId, r'ActionHistory', 'latestProactiveByActorId');
-    BuiltValueNullFieldError.checkNotNull(records, r'ActionHistory', 'records');
-  }
-
+  _$ActionHistory._({
+    required this.latestAggression,
+    required this.latestByActorId,
+    required this.latestProactiveByActorId,
+    required this.records,
+  }) : super._();
   @override
   ActionHistory rebuild(void Function(ActionHistoryBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  ActionHistoryBuilder toBuilder() => new ActionHistoryBuilder()..replace(this);
+  ActionHistoryBuilder toBuilder() => ActionHistoryBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -268,26 +360,26 @@ class ActionHistoryBuilder
 
   MapBuilder<int, DateTime>? _latestAggression;
   MapBuilder<int, DateTime> get latestAggression =>
-      _$this._latestAggression ??= new MapBuilder<int, DateTime>();
+      _$this._latestAggression ??= MapBuilder<int, DateTime>();
   set latestAggression(MapBuilder<int, DateTime>? latestAggression) =>
       _$this._latestAggression = latestAggression;
 
   MapBuilder<int, DateTime>? _latestByActorId;
   MapBuilder<int, DateTime> get latestByActorId =>
-      _$this._latestByActorId ??= new MapBuilder<int, DateTime>();
+      _$this._latestByActorId ??= MapBuilder<int, DateTime>();
   set latestByActorId(MapBuilder<int, DateTime>? latestByActorId) =>
       _$this._latestByActorId = latestByActorId;
 
   MapBuilder<int, DateTime>? _latestProactiveByActorId;
   MapBuilder<int, DateTime> get latestProactiveByActorId =>
-      _$this._latestProactiveByActorId ??= new MapBuilder<int, DateTime>();
+      _$this._latestProactiveByActorId ??= MapBuilder<int, DateTime>();
   set latestProactiveByActorId(
-          MapBuilder<int, DateTime>? latestProactiveByActorId) =>
-      _$this._latestProactiveByActorId = latestProactiveByActorId;
+    MapBuilder<int, DateTime>? latestProactiveByActorId,
+  ) => _$this._latestProactiveByActorId = latestProactiveByActorId;
 
   ListBuilder<ActionRecord>? _records;
   ListBuilder<ActionRecord> get records =>
-      _$this._records ??= new ListBuilder<ActionRecord>();
+      _$this._records ??= ListBuilder<ActionRecord>();
   set records(ListBuilder<ActionRecord>? records) => _$this._records = records;
 
   ActionHistoryBuilder();
@@ -306,7 +398,6 @@ class ActionHistoryBuilder
 
   @override
   void replace(ActionHistory other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$ActionHistory;
   }
 
@@ -321,12 +412,14 @@ class ActionHistoryBuilder
   _$ActionHistory _build() {
     _$ActionHistory _$result;
     try {
-      _$result = _$v ??
-          new _$ActionHistory._(
-              latestAggression: latestAggression.build(),
-              latestByActorId: latestByActorId.build(),
-              latestProactiveByActorId: latestProactiveByActorId.build(),
-              records: records.build());
+      _$result =
+          _$v ??
+          _$ActionHistory._(
+            latestAggression: latestAggression.build(),
+            latestByActorId: latestByActorId.build(),
+            latestProactiveByActorId: latestProactiveByActorId.build(),
+            records: records.build(),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -339,8 +432,11 @@ class ActionHistoryBuilder
         _$failedField = 'records';
         records.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'ActionHistory', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'ActionHistory',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }
@@ -372,43 +468,26 @@ class _$ActionRecord extends ActionRecord {
   final bool wasSuccess;
 
   factory _$ActionRecord([void Function(ActionRecordBuilder)? updates]) =>
-      (new ActionRecordBuilder()..update(updates))._build();
+      (ActionRecordBuilder()..update(updates))._build();
 
-  _$ActionRecord._(
-      {required this.actionName,
-      this.dataString,
-      required this.description,
-      this.protagonist,
-      required this.sufferers,
-      required this.time,
-      required this.wasAggressive,
-      required this.wasFailure,
-      required this.wasProactive,
-      required this.wasSuccess})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        actionName, r'ActionRecord', 'actionName');
-    BuiltValueNullFieldError.checkNotNull(
-        description, r'ActionRecord', 'description');
-    BuiltValueNullFieldError.checkNotNull(
-        sufferers, r'ActionRecord', 'sufferers');
-    BuiltValueNullFieldError.checkNotNull(time, r'ActionRecord', 'time');
-    BuiltValueNullFieldError.checkNotNull(
-        wasAggressive, r'ActionRecord', 'wasAggressive');
-    BuiltValueNullFieldError.checkNotNull(
-        wasFailure, r'ActionRecord', 'wasFailure');
-    BuiltValueNullFieldError.checkNotNull(
-        wasProactive, r'ActionRecord', 'wasProactive');
-    BuiltValueNullFieldError.checkNotNull(
-        wasSuccess, r'ActionRecord', 'wasSuccess');
-  }
-
+  _$ActionRecord._({
+    required this.actionName,
+    this.dataString,
+    required this.description,
+    this.protagonist,
+    required this.sufferers,
+    required this.time,
+    required this.wasAggressive,
+    required this.wasFailure,
+    required this.wasProactive,
+    required this.wasSuccess,
+  }) : super._();
   @override
   ActionRecord rebuild(void Function(ActionRecordBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  ActionRecordBuilder toBuilder() => new ActionRecordBuilder()..replace(this);
+  ActionRecordBuilder toBuilder() => ActionRecordBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -465,7 +544,7 @@ class ActionRecordBuilder
   set protagonist(int? protagonist) => _$this._protagonist = protagonist;
 
   SetBuilder<int>? _sufferers;
-  SetBuilder<int> get sufferers => _$this._sufferers ??= new SetBuilder<int>();
+  SetBuilder<int> get sufferers => _$this._sufferers ??= SetBuilder<int>();
   set sufferers(SetBuilder<int>? sufferers) => _$this._sufferers = sufferers;
 
   DateTime? _time;
@@ -511,7 +590,6 @@ class ActionRecordBuilder
 
   @override
   void replace(ActionRecord other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$ActionRecord;
   }
 
@@ -526,33 +604,59 @@ class ActionRecordBuilder
   _$ActionRecord _build() {
     _$ActionRecord _$result;
     try {
-      _$result = _$v ??
-          new _$ActionRecord._(
-              actionName: BuiltValueNullFieldError.checkNotNull(
-                  actionName, r'ActionRecord', 'actionName'),
-              dataString: dataString,
-              description: BuiltValueNullFieldError.checkNotNull(
-                  description, r'ActionRecord', 'description'),
-              protagonist: protagonist,
-              sufferers: sufferers.build(),
-              time: BuiltValueNullFieldError.checkNotNull(
-                  time, r'ActionRecord', 'time'),
-              wasAggressive: BuiltValueNullFieldError.checkNotNull(
-                  wasAggressive, r'ActionRecord', 'wasAggressive'),
-              wasFailure: BuiltValueNullFieldError.checkNotNull(
-                  wasFailure, r'ActionRecord', 'wasFailure'),
-              wasProactive: BuiltValueNullFieldError.checkNotNull(
-                  wasProactive, r'ActionRecord', 'wasProactive'),
-              wasSuccess: BuiltValueNullFieldError.checkNotNull(
-                  wasSuccess, r'ActionRecord', 'wasSuccess'));
+      _$result =
+          _$v ??
+          _$ActionRecord._(
+            actionName: BuiltValueNullFieldError.checkNotNull(
+              actionName,
+              r'ActionRecord',
+              'actionName',
+            ),
+            dataString: dataString,
+            description: BuiltValueNullFieldError.checkNotNull(
+              description,
+              r'ActionRecord',
+              'description',
+            ),
+            protagonist: protagonist,
+            sufferers: sufferers.build(),
+            time: BuiltValueNullFieldError.checkNotNull(
+              time,
+              r'ActionRecord',
+              'time',
+            ),
+            wasAggressive: BuiltValueNullFieldError.checkNotNull(
+              wasAggressive,
+              r'ActionRecord',
+              'wasAggressive',
+            ),
+            wasFailure: BuiltValueNullFieldError.checkNotNull(
+              wasFailure,
+              r'ActionRecord',
+              'wasFailure',
+            ),
+            wasProactive: BuiltValueNullFieldError.checkNotNull(
+              wasProactive,
+              r'ActionRecord',
+              'wasProactive',
+            ),
+            wasSuccess: BuiltValueNullFieldError.checkNotNull(
+              wasSuccess,
+              r'ActionRecord',
+              'wasSuccess',
+            ),
+          );
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'sufferers';
         sufferers.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'ActionRecord', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'ActionRecord',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

@@ -10,7 +10,11 @@ import 'package:edgehead/src/fight/common/conflict_chance.dart';
 import 'package:edgehead/src/fight/common/defense_situation.dart';
 
 ReasonedSuccessChance computeJumpBackBite(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.9, w.statefulRandomState, [
     const Modifier(90, CombatReason.dexterity),
     const Modifier(10, CombatReason.balance),
@@ -58,11 +62,12 @@ class JumpBackFromBite extends OtherActorAction {
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, biteSituationName);
     a.report(
-        s,
-        "<subject> {jump<s>|leap<s>} {back|backward} "
-        "but <subject> <is> {not fast enough|too slow}.",
-        wholeSentence: true,
-        actionThread: thread);
+      s,
+      "<subject> {jump<s>|leap<s>} {back|backward} "
+      "but <subject> <is> {not fast enough|too slow}.",
+      wholeSentence: true,
+      actionThread: thread,
+    );
 
     w.popSituation(context);
     return "${a.name} fails to jump back from ${enemy.name}";
@@ -73,15 +78,22 @@ class JumpBackFromBite extends OtherActorAction {
     Actor a = context.actor;
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
-    final situation =
-        w.getSituationByName<AttackerSituation>(biteSituationName);
+    final situation = w.getSituationByName<AttackerSituation>(
+      biteSituationName,
+    );
     final thread = situation.id;
-    a.report(s, "<subject> {leap<s>|jump<s>} {back|backwards|out of reach}",
-        positive: true, actionThread: thread);
-    s.add("<owner's> <subject> {snap<s> at|bite<s>} empty air",
-        subject: enemy.currentWeaponOrBodyPart,
-        owner: enemy,
-        actionThread: thread);
+    a.report(
+      s,
+      "<subject> {leap<s>|jump<s>} {back|backwards|out of reach}",
+      positive: true,
+      actionThread: thread,
+    );
+    s.add(
+      "<owner's> <subject> {snap<s> at|bite<s>} empty air",
+      subject: enemy.currentWeaponOrBodyPart,
+      owner: enemy,
+      actionThread: thread,
+    );
 
     w.popSituationsUntil("FightSituation", context);
     return "${a.name} jumps back from ${enemy.name}'s attack";
@@ -89,14 +101,22 @@ class JumpBackFromBite extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeJumpBackBite(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeJumpBackBite(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind && a.holdsNoWeapon && !a.isOnGround;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind && a.holdsNoWeapon && !a.isOnGround;
 }

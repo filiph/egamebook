@@ -6,17 +6,17 @@ import 'package:edgehead/src/predetermined_result.dart';
 
 const String sweepFeetDefenseSituationName = "SweepFeetDefenseSituation";
 
-DefenseSituation createSweepFeetDefenseSituation(int id, Actor attacker,
-        Actor target, Predetermination predetermination) =>
-    DefenseSituation.initialized(
-      id,
-      sweepFeetDefenseSituationName,
-      [
-        AvoidSweepFeet.singleton,
-        CounterSweepFeet.singleton,
-      ],
-      [],
-      attacker,
-      target,
-      predetermination,
-    );
+DefenseSituation createSweepFeetDefenseSituation(
+  int id,
+  Actor attacker,
+  Actor target,
+  Predetermination predetermination,
+) => DefenseSituation.initialized(
+  id,
+  sweepFeetDefenseSituationName,
+  [AvoidSweepFeet.singleton, CounterSweepFeet.singleton],
+  [],
+  attacker,
+  target,
+  predetermination,
+);

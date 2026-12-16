@@ -4,7 +4,9 @@ import 'package:code_builder/code_builder.dart';
 import 'describer.dart';
 import 'generated_game_object.dart';
 import 'method_builders.dart';
+
 import 'package:collection/collection.dart' show IterableExtension;
+
 import 'parse_code_blocks.dart';
 import 'recase.dart';
 import 'types.dart';
@@ -35,7 +37,7 @@ class GeneratedRoom extends GeneratedGameObject {
     'WHERE',
     'GROUND_MATERIAL',
     'FIRST_DESCRIPTION',
-    'DESCRIPTION'
+    'DESCRIPTION',
   ];
 
   final Map<String, String?> _map;
@@ -43,8 +45,8 @@ class GeneratedRoom extends GeneratedGameObject {
   List<String>? _reachableRooms;
 
   GeneratedRoom(Map<String, String?> map, String path)
-      : _map = map,
-        super(map['ROOM']!, reCase(map['ROOM']!).camelCase, roomType, path);
+    : _map = map,
+      super(map['ROOM']!, reCase(map['ROOM']!).camelCase, roomType, path);
 
   bool get isVariant => _map.containsKey('VARIANT_OF');
 
@@ -65,13 +67,17 @@ class GeneratedRoom extends GeneratedGameObject {
 
     if (isVariant) {
       if (!_map.containsKey('RULE')) {
-        throw FormatException("Room $writersName has VARIANT_OF "
-            "but no RULE");
+        throw FormatException(
+          "Room $writersName has VARIANT_OF "
+          "but no RULE",
+        );
       }
 
       namedArguments["parent"] = literal(
-          GeneratedGameObject.validateAndRemoveDollarSign(
-              _map['VARIANT_OF']!.trim()));
+        GeneratedGameObject.validateAndRemoveDollarSign(
+          _map['VARIANT_OF']!.trim(),
+        ),
+      );
 
       final roomNameHash = writersName.hashCode;
       final specificity = getSpecificity(_map['RULE']!);
@@ -81,16 +87,19 @@ class GeneratedRoom extends GeneratedGameObject {
         literal(roomNameHash),
         literal(specificity),
         literal(true) /* TODO: allow onlyOnce rooms/variants */,
-        isApplicable.bakeAsClosure()
+        isApplicable.bakeAsClosure(),
       ]);
       namedArguments["prerequisite"] = prerequisite;
 
       if (_map.containsKey('VARIANT_UPDATE_DESCRIPTION')) {
-        namedArguments['variantUpdateDescribe'] =
-            createDescriber(_map['VARIANT_UPDATE_DESCRIPTION']!);
+        namedArguments['variantUpdateDescribe'] = createDescriber(
+          _map['VARIANT_UPDATE_DESCRIPTION']!,
+        );
       } else if (_map.containsKey('FIRST_DESCRIPTION')) {
-        log.warning('Variant $writersName includes FIRST_DESCRIPTION '
-            'but no VARIANT_UPDATE_DESCRIPTION.');
+        log.warning(
+          'Variant $writersName includes FIRST_DESCRIPTION '
+          'but no VARIANT_UPDATE_DESCRIPTION.',
+        );
       }
     }
 
@@ -106,20 +115,25 @@ class GeneratedRoom extends GeneratedGameObject {
             break;
           default:
             throw ArgumentError(
-                'Unknown flag "$flag" in $writersName ($path).');
+              'Unknown flag "$flag" in $writersName ($path).',
+            );
         }
       }
     }
 
     if (_map.containsKey('POS')) {
       final posStrings = _map['POS']!.split(',').map((s) => s.trim()).toList();
-      assert(posStrings.length == 2,
-          'Position of a room must be given as "X, Y" (e.g. POS: 5, 7).');
+      assert(
+        posStrings.length == 2,
+        'Position of a room must be given as "X, Y" (e.g. POS: 5, 7).',
+      );
       namedArguments['positionX'] = literalNum(int.parse(posStrings[0]));
       namedArguments['positionY'] = literalNum(int.parse(posStrings[1]));
     } else if (isVariant) {
-      log.warning('Variant $name has no position. Please specify POS even '
-          'if it\'s the same as the parent room\s.');
+      log.warning(
+        'Variant $name has no position. Please specify POS even '
+        'if it\'s the same as the parent room\s.',
+      );
     }
 
     if (_map.containsKey('MAP_NAME')) {
@@ -147,8 +161,9 @@ class GeneratedRoom extends GeneratedGameObject {
     }
 
     if (_map.containsKey('AFTER_MONSTERS_CLEARED')) {
-      namedArguments['afterMonstersCleared'] =
-          createDescriber(_map['AFTER_MONSTERS_CLEARED']!);
+      namedArguments['afterMonstersCleared'] = createDescriber(
+        _map['AFTER_MONSTERS_CLEARED']!,
+      );
     }
 
     if (_map.containsKey('WHERE')) {
@@ -166,8 +181,11 @@ class GeneratedRoom extends GeneratedGameObject {
       fightGenerator,
       literal(null) /* TODO: add item generator */,
     ], namedArguments);
-    // TODO: investigate if okay to use assignFinal (or even const)
-    var assignment = newInstance.assignFinal(instanceName, roomType);
+    // TODO: investigate if okay to use final (or even const)
+    var assignment = declareFinal(
+      instanceName,
+      type: roomType,
+    ).assign(newInstance);
     yield assignment.statement;
   }
 
@@ -177,14 +195,18 @@ class GeneratedRoom extends GeneratedGameObject {
   void maybeInheritFromParent(List<GeneratedRoom> rooms) {
     if (!isVariant) return;
 
-    final parentName =
-        GeneratedGameObject.validateAndRemoveDollarSign(_map['VARIANT_OF']!);
-    final parent = rooms
-        .singleWhereOrNull((candidate) => candidate.writersName == parentName);
+    final parentName = GeneratedGameObject.validateAndRemoveDollarSign(
+      _map['VARIANT_OF']!,
+    );
+    final parent = rooms.singleWhereOrNull(
+      (candidate) => candidate.writersName == parentName,
+    );
 
     if (parent == null) {
-      log.severe('Room $name is defining a parent ($parentName) but '
-          'this is not in the rooms: $rooms.');
+      log.severe(
+        'Room $name is defining a parent ($parentName) but '
+        'this is not in the rooms: $rooms.',
+      );
       return;
     }
 

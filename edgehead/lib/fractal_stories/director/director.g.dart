@@ -7,7 +7,7 @@ part of 'director.dart';
 // **************************************************************************
 
 Serializer<DirectorCapability> _$directorCapabilitySerializer =
-    new _$DirectorCapabilitySerializer();
+    _$DirectorCapabilitySerializer();
 
 class _$DirectorCapabilitySerializer
     implements StructuredSerializer<DirectorCapability> {
@@ -18,12 +18,16 @@ class _$DirectorCapabilitySerializer
 
   @override
   Iterable<Object?> serialize(
-      Serializers serializers, DirectorCapability object,
-      {FullType specifiedType = FullType.unspecified}) {
+    Serializers serializers,
+    DirectorCapability object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'isActive',
-      serializers.serialize(object.isActive,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isActive,
+        specifiedType: const FullType(bool),
+      ),
     ];
 
     return result;
@@ -31,9 +35,11 @@ class _$DirectorCapabilitySerializer
 
   @override
   DirectorCapability deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new DirectorCapabilityBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = DirectorCapabilityBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -42,8 +48,12 @@ class _$DirectorCapabilitySerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'isActive':
-          result.isActive = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isActive =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
       }
     }
@@ -56,23 +66,19 @@ class _$DirectorCapability extends DirectorCapability {
   @override
   final bool isActive;
 
-  factory _$DirectorCapability(
-          [void Function(DirectorCapabilityBuilder)? updates]) =>
-      (new DirectorCapabilityBuilder()..update(updates))._build();
+  factory _$DirectorCapability([
+    void Function(DirectorCapabilityBuilder)? updates,
+  ]) => (DirectorCapabilityBuilder()..update(updates))._build();
 
-  _$DirectorCapability._({required this.isActive}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        isActive, r'DirectorCapability', 'isActive');
-  }
-
+  _$DirectorCapability._({required this.isActive}) : super._();
   @override
   DirectorCapability rebuild(
-          void Function(DirectorCapabilityBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(DirectorCapabilityBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   DirectorCapabilityBuilder toBuilder() =>
-      new DirectorCapabilityBuilder()..replace(this);
+      DirectorCapabilityBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -90,9 +96,9 @@ class _$DirectorCapability extends DirectorCapability {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'DirectorCapability')
-          ..add('isActive', isActive))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'DirectorCapability',
+    )..add('isActive', isActive)).toString();
   }
 }
 
@@ -117,7 +123,6 @@ class DirectorCapabilityBuilder
 
   @override
   void replace(DirectorCapability other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$DirectorCapability;
   }
 
@@ -130,10 +135,15 @@ class DirectorCapabilityBuilder
   DirectorCapability build() => _build();
 
   _$DirectorCapability _build() {
-    final _$result = _$v ??
-        new _$DirectorCapability._(
-            isActive: BuiltValueNullFieldError.checkNotNull(
-                isActive, r'DirectorCapability', 'isActive'));
+    final _$result =
+        _$v ??
+        _$DirectorCapability._(
+          isActive: BuiltValueNullFieldError.checkNotNull(
+            isActive,
+            r'DirectorCapability',
+            'isActive',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

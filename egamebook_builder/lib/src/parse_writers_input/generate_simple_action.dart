@@ -7,13 +7,14 @@ import 'method_builders.dart';
 import 'types.dart';
 
 Expression generateSimpleAction(
-    String actionName,
-    String? command,
-    String description,
-    String? prerequisites,
-    String? effect,
-    String? hint,
-    String className) {
+  String actionName,
+  String? command,
+  String description,
+  String? prerequisites,
+  String? effect,
+  String? hint,
+  String className,
+) {
   if (command == null) {
     print('Command in $className is null');
     // ignore: parameter_assignments
@@ -21,19 +22,25 @@ Expression generateSimpleAction(
   }
 
   final successClosure = createActionContextSelfClosure();
-  successClosure.block.addExpression(refer('s')
-      .property('add')
-      .call([literal(escapeWritersText(description))], {'isRaw': literalTrue}));
-  successClosure.block
-      .addExpression(refer('w').property('popSituation').call([refer('c')]));
+  successClosure.block.addExpression(
+    refer('s')
+        .property('add')
+        .call(
+          [literal(escapeWritersText(description))],
+          {'isRaw': literalTrue},
+        ),
+  );
+  successClosure.block.addExpression(
+    refer('w').property('popSituation').call([refer('c')]),
+  );
 
   if (effect != null) {
     addStatements(effect, successClosure.block);
   }
 
   successClosure.block.addExpression(
-      literal("$className resolved with rescue/continuation ($command)")
-          .returned);
+    literal("$className resolved with rescue/continuation ($command)").returned,
+  );
 
   final namedArguments = <String, Expression>{};
   if (prerequisites != null) {
@@ -46,7 +53,7 @@ Expression generateSimpleAction(
     literal(actionName),
     literal(command),
     successClosure.bakeAsClosure(),
-    literal(hint)
+    literal(hint),
   ], namedArguments);
 }
 
@@ -58,7 +65,7 @@ MethodAndBlock _createContextActorSimWorldSelfClosure() {
       actorParameter,
       simulationParameter,
       worldParameter,
-      Parameter((b) => b..name = 'self')
+      Parameter((b) => b..name = 'self'),
     ]);
   return MethodAndBlock(method);
 }
@@ -67,8 +74,10 @@ MethodAndBlock _createContextActorSimWorldSelfClosure() {
 MethodAndBlock createActionContextSelfClosure() {
   final method = MethodBuilder()
     ..returns = stringType
-    ..requiredParameters
-        .addAll([actionContextParameter, Parameter((b) => b..name = 'self')]);
+    ..requiredParameters.addAll([
+      actionContextParameter,
+      Parameter((b) => b..name = 'self'),
+    ]);
   final result = MethodAndBlock(method);
   addActionContextConvenienceAccessors(result);
   return result;

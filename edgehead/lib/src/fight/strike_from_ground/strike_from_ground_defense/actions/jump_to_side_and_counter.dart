@@ -10,7 +10,11 @@ import 'package:edgehead/src/fight/counter_attack/counter_attack_situation.dart'
 import 'package:edgehead/src/fight/strike_from_ground/strike_from_ground_situation.dart';
 
 ReasonedSuccessChance computeJumpToSide(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.4, w.statefulRandomState, [
     const Modifier(60, CombatReason.dexterity),
     const Bonus(30, CombatReason.targetHasOneLegDisabled),
@@ -70,12 +74,20 @@ class JumpToSideFromStrikeFromGround extends OtherActorAction {
     Simulation sim = context.simulation;
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, strikeFromGroundSituationName);
-    a.report(s, "<subject> jump<s> to the side",
-        but: true, positive: true, actionThread: thread);
+    a.report(
+      s,
+      "<subject> jump<s> to the side",
+      but: true,
+      positive: true,
+      actionThread: thread,
+    );
     w.popSituationsUntil("FightSituation", context);
 
-    var counterAttackSituation =
-        CounterAttackSituation.initialized(w.randomInt(), a, enemy);
+    var counterAttackSituation = CounterAttackSituation.initialized(
+      w.randomInt(),
+      a,
+      enemy,
+    );
     w.pushSituation(counterAttackSituation);
 
     return "${a.name} jumps away from ${enemy.name}";
@@ -83,14 +95,21 @@ class JumpToSideFromStrikeFromGround extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeJumpToSide(a, sim, w, enemy));
+    return situation.predeterminedChance ?? computeJumpToSide(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
-      a.anatomy.hasHealthyLegs;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) => a.anatomy.hasHealthyLegs;
 }

@@ -23,8 +23,8 @@ import 'package:meta/meta.dart';
 /// * Make sure that the new class `MySituation` implements
 ///   `BuiltValue<MySituation, MySituationBuilder>` as required by built_value.
 ///     * Look at other situations for how that works.
-/// * Make sure `pub run build_runner watch` is running. Alternately,
-///   run `pub run build_runner build` for a one-time build.
+/// * Make sure `fvm dart run build_runner watch` is running. Alternately,
+///   run `fvm dart run build_runner build` for a one-time build.
 /// * Follow instruction in the newly generated `*.g.dart` file, if any.
 @immutable
 abstract class Situation {
@@ -92,7 +92,10 @@ abstract class Situation {
   /// This should NOT modify the world. This is only for adding to the
   /// [outputStoryline].
   void onBeforeAction(
-      Simulation sim, WorldState world, Storyline outputStoryline);
+    Simulation sim,
+    WorldState world,
+    Storyline outputStoryline,
+  );
 
   /// Called when this situation is about to be popped from the
   /// [Simulation.situations] stack, either manually (by using
@@ -131,7 +134,10 @@ mixin SituationBaseBehavior implements Situation {
 
   @override
   void onBeforeAction(
-      Simulation sim, WorldState world, Storyline outputStoryline) {
+    Simulation sim,
+    WorldState world,
+    Storyline outputStoryline,
+  ) {
     // No-op by default.
   }
 

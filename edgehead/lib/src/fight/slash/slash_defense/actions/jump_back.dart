@@ -8,7 +8,11 @@ import 'package:edgehead/src/fight/common/conflict_chance.dart';
 import 'package:edgehead/src/fight/common/defense_situation.dart';
 
 ReasonedSuccessChance computeJumpBackSlash(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.9, w.statefulRandomState, [
     const Modifier(90, CombatReason.dexterity),
     const Modifier(10, CombatReason.balance),
@@ -54,10 +58,11 @@ class JumpBackFromSlash extends OtherActorAction {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     a.report(
-        s,
-        "<subject> {jump<s>|leap<s>} {back|backward} "
-        "but <subject> <is> {not fast enough|too slow}.",
-        wholeSentence: true);
+      s,
+      "<subject> {jump<s>|leap<s>} {back|backward} "
+      "but <subject> <is> {not fast enough|too slow}.",
+      wholeSentence: true,
+    );
     w.popSituation(context);
     return "${a.name} fails to jump back from ${enemy.name}";
   }
@@ -67,24 +72,38 @@ class JumpBackFromSlash extends OtherActorAction {
     Actor a = context.actor;
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
-    a.report(s, "<subject> {leap<s>|jump<s>} {back|backwards|out of reach}",
-        positive: true);
-    s.add("<owner's> <subject> {slash<es>|cut<s>} empty air",
-        subject: enemy.currentWeaponOrBodyPart, owner: enemy);
+    a.report(
+      s,
+      "<subject> {leap<s>|jump<s>} {back|backwards|out of reach}",
+      positive: true,
+    );
+    s.add(
+      "<owner's> <subject> {slash<es>|cut<s>} empty air",
+      subject: enemy.currentWeaponOrBodyPart,
+      owner: enemy,
+    );
     w.popSituationsUntil("FightSituation", context);
     return "${a.name} jumps back from ${enemy.name}'s attack";
   }
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeJumpBackSlash(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeJumpBackSlash(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.isOnGround && !a.anatomy.isBlind;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.isOnGround && !a.anatomy.isBlind;
 }

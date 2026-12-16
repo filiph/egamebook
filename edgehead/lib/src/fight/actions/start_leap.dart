@@ -16,7 +16,11 @@ const String startLeapHelpMessage =
     "a quick way to bring them down on the ground.";
 
 ReasonedSuccessChance computeStartLeap(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.2, w.statefulRandomState, [
     const Modifier(70, CombatReason.balance),
     const Modifier(50, CombatReason.height),
@@ -25,37 +29,47 @@ ReasonedSuccessChance computeStartLeap(
 }
 
 EnemyTargetAction startLeapBuilder() => StartDefensibleAction(
-    name: "StartLeap",
-    combatCommandType: CombatCommandType.stance,
-    commandPathTail: "leap",
-    helpMessage: startLeapHelpMessage,
-    applyStart: startLeapReportStart,
-    isApplicable: (a, sim, w, enemy) =>
-        !a.anatomy.isBlind &&
-        !a.currentDamageCapability.isInvalid &&
-        !a.anatomy.hasCrippledLegs &&
-        !recentlyForcedToGround(a, w),
-    mainSituationBuilder: (a, sim, w, enemy) =>
-        createLeapSituation(w.randomInt(), a, enemy),
-    defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
-        createLeapDefenseSituation(w.randomInt(), a, enemy, predetermination),
-    successChanceGetter: computeStartLeap,
-    rerollable: true,
-    rerollResource: Resource.stamina,
-    rollReasonTemplate: "will <subject> tackle <objectPronoun>?");
+  name: "StartLeap",
+  combatCommandType: CombatCommandType.stance,
+  commandPathTail: "leap",
+  helpMessage: startLeapHelpMessage,
+  applyStart: startLeapReportStart,
+  isApplicable: (a, sim, w, enemy) =>
+      !a.anatomy.isBlind &&
+      !a.currentDamageCapability.isInvalid &&
+      !a.anatomy.hasCrippledLegs &&
+      !recentlyForcedToGround(a, w),
+  mainSituationBuilder: (a, sim, w, enemy) =>
+      createLeapSituation(w.randomInt(), a, enemy),
+  defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
+      createLeapDefenseSituation(w.randomInt(), a, enemy, predetermination),
+  successChanceGetter: computeStartLeap,
+  rerollable: true,
+  rerollResource: Resource.stamina,
+  rollReasonTemplate: "will <subject> tackle <objectPronoun>?",
+);
 
-void startLeapReportStart(Actor a, Simulation sim, WorldStateBuilder w,
-    Storyline s, Actor enemy, Situation mainSituation) {
+void startLeapReportStart(
+  Actor a,
+  Simulation sim,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor enemy,
+  Situation mainSituation,
+) {
   if (a.isOnGround) {
     a.report(s, "<subject> roll<s>", actionThread: mainSituation.id);
     a.report(
-        s, "<subject> put<s> <subject's> feet under <subjectPronounAccusative>",
-        actionThread: mainSituation.id);
+      s,
+      "<subject> put<s> <subject's> feet under <subjectPronounAccusative>",
+      actionThread: mainSituation.id,
+    );
   }
   a.report(
-      s,
-      "<subject> {leap<s>|jump<s>|spring<s>|launch<es> <subjectPronounSelf>|"
-      "lunge<s>} at <object>",
-      object: enemy,
-      actionThread: mainSituation.id);
+    s,
+    "<subject> {leap<s>|jump<s>|spring<s>|launch<es> <subjectPronounSelf>|"
+    "lunge<s>} at <object>",
+    object: enemy,
+    actionThread: mainSituation.id,
+  );
 }

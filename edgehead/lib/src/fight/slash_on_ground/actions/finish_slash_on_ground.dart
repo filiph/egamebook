@@ -65,7 +65,7 @@ class FinishSlashOnGround extends OtherActorAction {
           BodyPartDesignation.secondaryArm,
         if (enemy.anatomy.hasHealthyLegs) ...[
           BodyPartDesignation.leftLeg,
-          BodyPartDesignation.rightLeg
+          BodyPartDesignation.rightLeg,
         ],
       ]),
       savegameGetter: () => serializeWorldState(context.world),
@@ -79,11 +79,18 @@ class FinishSlashOnGround extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      a.currentDamageCapability.isSlashing;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => a.currentDamageCapability.isSlashing;
 }

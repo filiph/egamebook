@@ -38,10 +38,13 @@ extension ActionContextHelpers on ActionContext {
       staminaUpdate = EdgeheadGame.staminaSetting.maxValue - player.stamina;
     }
 
-    outputStoryline
-        .addCustomElement(StatUpdate.stamina(player.stamina, staminaUpdate));
+    outputStoryline.addCustomElement(
+      StatUpdate.stamina(player.stamina, staminaUpdate),
+    );
     outputWorld.updateActorById(
-        playerId, (b) => b.stamina = b.stamina! + staminaUpdate);
+      playerId,
+      (b) => b.stamina = b.stamina! + staminaUpdate,
+    );
   }
 
   void giveSanityToPlayer(int amount) {
@@ -55,10 +58,13 @@ extension ActionContextHelpers on ActionContext {
       sanityUpdate = EdgeheadGame.sanitySetting.maxValue - player.sanity;
     }
 
-    outputStoryline
-        .addCustomElement(StatUpdate.sanity(player.sanity, sanityUpdate));
+    outputStoryline.addCustomElement(
+      StatUpdate.sanity(player.sanity, sanityUpdate),
+    );
     outputWorld.updateActorById(
-        playerId, (b) => b.sanity = b.sanity! + sanityUpdate);
+      playerId,
+      (b) => b.sanity = b.sanity! + sanityUpdate,
+    );
   }
 
   void giveNewItemToPlayer(Item item) {
@@ -66,8 +72,9 @@ extension ActionContextHelpers on ActionContext {
   }
 
   void removeItemFromPlayer(int itemId) {
-    final item =
-        player.inventory.items.singleWhere((item) => item.id == itemId);
+    final item = player.inventory.items.singleWhere(
+      (item) => item.id == itemId,
+    );
     outputWorld.updateActorById(playerId, (b) => b..inventory.remove(item));
   }
 
@@ -95,9 +102,10 @@ extension ActionContextHelpers on ActionContext {
     outputWorld.recordCustom(customEventName, actor: player);
 
     outputStoryline.add(
-        'Being around people lifts a weight from my mind, '
-        'and my sanity increases.',
-        isRaw: true);
+      'Being around people lifts a weight from my mind, '
+      'and my sanity increases.',
+      isRaw: true,
+    );
   }
 
   /// The default is female. This is the name of the custom event that sets
@@ -105,9 +113,6 @@ extension ActionContextHelpers on ActionContext {
   static const String _playerIsMale = "player_is_male";
 
   static const String _playerHairColor = "player_hair_color";
-
-  @Deprecated('use playerHasBurntFace')
-  static const String _playerHasDebt = "player_has_debt";
 
   static const String _playerHasBurntFace = "player_has_burnt_face";
 
@@ -149,20 +154,26 @@ extension ActionContextHelpers on ActionContext {
 
   static const String _describedWorthinessEvent = "described_worthiness";
 
-  void describeWorthiness(
-      {required Entity who,
-      required List<int> what,
-      List<int> especially = const [],
-      String how = 'approvingly'}) {
+  void describeWorthiness({
+    required Entity who,
+    required List<int> what,
+    List<int> especially = const [],
+    String how = 'approvingly',
+  }) {
     // Player's items that...
     final items = player.inventory.items
         // ... are impressing the [who] actor ...
         .where((item) => what.contains(item.id))
         // ... and haven't been mentioned by them.
-        .where((item) => !world.customHistory
-            .query(
-                name: _describedWorthinessEvent, actorId: who.id, data: item.id)
-            .hasHappened)
+        .where(
+          (item) => !world.customHistory
+              .query(
+                name: _describedWorthinessEvent,
+                actorId: who.id,
+                data: item.id,
+              )
+              .hasHappened,
+        )
         .toList(growable: false);
 
     if (items.isEmpty) {
@@ -193,24 +204,37 @@ extension ActionContextHelpers on ActionContext {
     }
 
     for (final item in items) {
-      outputWorld.recordCustom(_describedWorthinessEvent,
-          data: item.id, actor: who);
+      outputWorld.recordCustom(
+        _describedWorthinessEvent,
+        data: item.id,
+        actor: who,
+      );
     }
   }
 
   /// Starts a fight, assuming the current room's fight is optional
   /// and the monsters are still alive.
   void startOptionalFight() {
-    assert(outputWorld
-        .getSituationByName<RoomRoamingSituation>(
-            RoomRoamingSituation.className)
-        .monstersAlive);
-    assert(simulation
-        .getRoomParent(simulation.getRoomByName(outputWorld
-            .getSituationByName<RoomRoamingSituation>(
-                RoomRoamingSituation.className)
-            .currentRoomName))
-        .fightIsOptional);
+    assert(
+      outputWorld
+          .getSituationByName<RoomRoamingSituation>(
+            RoomRoamingSituation.className,
+          )
+          .monstersAlive,
+    );
+    assert(
+      simulation
+          .getRoomParent(
+            simulation.getRoomByName(
+              outputWorld
+                  .getSituationByName<RoomRoamingSituation>(
+                    RoomRoamingSituation.className,
+                  )
+                  .currentRoomName,
+            ),
+          )
+          .fightIsOptional,
+    );
     AutoSlayMonstersAction.pushFightSituation(this);
   }
 }
@@ -237,14 +261,16 @@ extension ApplicabilityContextHelpers on ApplicabilityContext {
   }
 
   bool get playerIsMale {
-    final query =
-        world.customHistory.query(name: ActionContextHelpers._playerIsMale);
+    final query = world.customHistory.query(
+      name: ActionContextHelpers._playerIsMale,
+    );
     return query.hasHappened;
   }
 
   String get playerHairColor {
-    final query =
-        world.customHistory.query(name: ActionContextHelpers._playerHairColor);
+    final query = world.customHistory.query(
+      name: ActionContextHelpers._playerHairColor,
+    );
     return query.latest!.data! as String;
   }
 
@@ -254,34 +280,31 @@ extension ApplicabilityContextHelpers on ApplicabilityContext {
 
   bool get playerHasBlackHair => playerHairColor == "black";
 
-  @Deprecated('use playerHasBurntFace')
-  bool get playerHasDebt {
-    final query =
-        world.customHistory.query(name: ActionContextHelpers._playerHasDebt);
-    return query.hasHappened;
-  }
-
   bool get playerHasBurntFace {
-    final query = world.customHistory
-        .query(name: ActionContextHelpers._playerHasBurntFace);
+    final query = world.customHistory.query(
+      name: ActionContextHelpers._playerHasBurntFace,
+    );
     return query.hasHappened;
   }
 
   bool get playerHasWoodenFoot {
-    final query = world.customHistory
-        .query(name: ActionContextHelpers._playerHasWoodenFoot);
+    final query = world.customHistory.query(
+      name: ActionContextHelpers._playerHasWoodenFoot,
+    );
     return query.hasHappened;
   }
 
   bool get playerHasAsthma {
-    final query =
-        world.customHistory.query(name: ActionContextHelpers._playerHasAsthma);
+    final query = world.customHistory.query(
+      name: ActionContextHelpers._playerHasAsthma,
+    );
     return query.hasHappened;
   }
 
   int get playerWorthiness {
-    final query = world.customHistory
-        .query(name: ActionContextHelpers._describedWorthinessEvent);
+    final query = world.customHistory.query(
+      name: ActionContextHelpers._describedWorthinessEvent,
+    );
     final count = query.count;
     return min(count, 3);
   }
@@ -326,7 +349,8 @@ extension ApplicabilityContextHelpers on ApplicabilityContext {
 
   RoomRoamingSituation getRoomRoaming() {
     return world.getSituationByName<RoomRoamingSituation>(
-        RoomRoamingSituation.className);
+      RoomRoamingSituation.className,
+    );
   }
 
   bool hasHappened(String eventId, {int? actorId}) {
@@ -391,25 +415,35 @@ extension ApplicabilityContextHelpers on ApplicabilityContext {
   double playerDistanceTo(String roomName) {
     final otherRoom = simulation.getRoomByName(roomName);
     assert(
-        otherRoom.isOnMap,
-        'Trying to learn player distance to $roomName, '
-        'which doesn\'t have position.');
+      otherRoom.isOnMap,
+      'Trying to learn player distance to $roomName, '
+      'which doesn\'t have position.',
+    );
     final room = playerParentRoom;
     if (!room.isOnMap) {
       // Fail silently. The player is in a room with no position.
       return double.infinity;
     }
-    return sqrt(pow(otherRoom.positionX! - room.positionX!, 2) +
-        pow(otherRoom.positionY! - room.positionY!, 2));
+    return sqrt(
+      pow(otherRoom.positionX! - room.positionX!, 2) +
+          pow(otherRoom.positionY! - room.positionY!, 2),
+    );
   }
 
   /// Returns `true` if player has ever visited [roomName].
-  bool playerHasVisited(String roomName,
-      {bool includeVariants = false, String? from}) {
+  bool playerHasVisited(
+    String roomName, {
+    bool includeVariants = false,
+    String? from,
+  }) {
     final room = simulation.getRoomByName(roomName);
     return world.visitHistory
-        .query(player, room,
-            includeVariants: includeVariants, fromRoomName: from)
+        .query(
+          player,
+          room,
+          includeVariants: includeVariants,
+          fromRoomName: from,
+        )
         .hasHappened;
   }
 }

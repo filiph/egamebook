@@ -3,7 +3,7 @@
 /// You can use the following spreadsheet to populate the enums below:
 /// https://docs.google.com/spreadsheets/d/1GWP7k0ckd8KdFgKwdY8sNQeevFi9DbPXUZ_9qYgDI6o/edit?pli=1#gid=1086577226
 
-library edgehead_facts_enums;
+library;
 
 enum ArtifactStarFacts {
   lairOfGodTempleTakenByOrcs,
@@ -11,82 +11,32 @@ enum ArtifactStarFacts {
   artifactStarSeen,
 }
 
-enum BigOFacts {
-  someoneCalledBigO,
-  isWizard,
-  unseen,
-}
+enum BigOFacts { someoneCalledBigO, isWizard, unseen }
 
-enum ConetFacts {
-  quakeHappened,
-  quakesOften,
-  quakesFromTop,
-  sawConet,
-}
+enum ConetFacts { quakeHappened, quakesOften, quakesFromTop, sawConet }
 
-enum DeathlessFacts {
-  somethingCalledDeathless,
-  location,
-  sawDeathless,
-}
+enum DeathlessFacts { somethingCalledDeathless, location, sawDeathless }
 
-enum DelvingFacts {
-  infoHelps,
-  knowledge,
-}
+enum DelvingFacts { infoHelps, knowledge }
 
-enum DogheadFacts {
-  somethingCalledDoghead,
-  dogheadMyth,
-}
+enum DogheadFacts { somethingCalledDoghead, dogheadMyth }
 
-enum DragonEggFacts {
-  anAncientWeapon,
-  deathlessHaveIt,
-}
+enum DragonEggFacts { anAncientWeapon, deathlessHaveIt }
 
-enum JisadFacts {
-  blindPerson,
-  name,
-}
+enum JisadFacts { blindPerson, name }
 
-enum KeepGateFacts {
-  oracleWorkedInKeep,
-  keepGateUnlock,
-}
+enum KeepGateFacts { oracleWorkedInKeep, keepGateUnlock }
 
-enum KnightsFacts {
-  knightsAreLeaving,
-  powerVacuum,
-}
+enum KnightsFacts { knightsAreLeaving, powerVacuum }
 
-enum LadyHopeFacts {
-  ladyInKeep,
-  ladyHopeName,
-}
+enum LadyHopeFacts { ladyInKeep, ladyHopeName }
 
-enum OracleFacts {
-  someoneCalledOracle,
-  location,
-  personally,
-}
+enum OracleFacts { someoneCalledOracle, location, personally }
 
-enum OrcsFacts {
-  inPyramid,
-}
+enum OrcsFacts { inPyramid }
 
-enum SarnFacts {
-  wasHere,
-  wasCaptured,
-  seenPersonally,
-}
+enum SarnFacts { wasHere, wasCaptured, seenPersonally }
 
-enum SixtyFiversFacts {
-  numberSeen,
-  significance,
-}
+enum SixtyFiversFacts { numberSeen, significance }
 
-enum TheNullFacts {
-  somethingRoundCalledNull,
-  orcLeaderHasIt,
-}
+enum TheNullFacts { somethingRoundCalledNull, orcLeaderHasIt }

@@ -25,11 +25,11 @@ Pose _$valueOf(String name) {
     case 'onGround':
       return _$onGround;
     default:
-      throw new ArgumentError(name);
+      throw ArgumentError(name);
   }
 }
 
-final BuiltSet<Pose> _$values = new BuiltSet<Pose>(const <Pose>[
+final BuiltSet<Pose> _$values = BuiltSet<Pose>(const <Pose>[
   _$combat,
   _$standing,
   _$extended,
@@ -37,7 +37,7 @@ final BuiltSet<Pose> _$values = new BuiltSet<Pose>(const <Pose>[
   _$onGround,
 ]);
 
-Serializer<Pose> _$poseSerializer = new _$PoseSerializer();
+Serializer<Pose> _$poseSerializer = _$PoseSerializer();
 
 class _$PoseSerializer implements PrimitiveSerializer<Pose> {
   @override
@@ -46,14 +46,18 @@ class _$PoseSerializer implements PrimitiveSerializer<Pose> {
   final String wireName = 'Pose';
 
   @override
-  Object serialize(Serializers serializers, Pose object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      object.name;
+  Object serialize(
+    Serializers serializers,
+    Pose object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => object.name;
 
   @override
-  Pose deserialize(Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      Pose.valueOf(serialized as String);
+  Pose deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => Pose.valueOf(serialized as String);
 }
 
 // ignore_for_file: deprecated_member_use_from_same_package,type=lint

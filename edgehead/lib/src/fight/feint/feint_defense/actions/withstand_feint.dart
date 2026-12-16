@@ -14,7 +14,8 @@ class WithstandFeint extends OtherActorAction {
   static const String className = "WithstandFeint";
 
   @override
-  final String helpMessage = "The weak attack is clearly meant to throw me "
+  final String helpMessage =
+      "The weak attack is clearly meant to throw me "
       "off balance, and isn't actually a threat. By playing along with "
       "the bluff, it's easier to keep my stance.";
 
@@ -56,25 +57,34 @@ class WithstandFeint extends OtherActorAction {
     final thread = getThreadId(sim, w, feintSituationName);
     a.report(s, "<subject> <isn't> fooled", actionThread: thread);
     a.report(
-        s,
-        "<subject> {retain<s>|keep<s>} "
-        "<subject's> {stance|footing}",
-        positive: true,
-        actionThread: thread);
+      s,
+      "<subject> {retain<s>|keep<s>} "
+      "<subject's> {stance|footing}",
+      positive: true,
+      actionThread: thread,
+    );
     w.popSituationsUntil("FightSituation", context);
     return "${a.name} withstands a feint from ${enemy.name}";
   }
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeStartFeint(enemy, sim, w, a).inverted());
+    return situation.predeterminedChance ??
+        computeStartFeint(enemy, sim, w, a).inverted();
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind;
 }

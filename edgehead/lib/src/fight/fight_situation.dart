@@ -1,4 +1,4 @@
-library stranded.fight.fight_situation;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -85,87 +85,90 @@ abstract class FightSituation extends Object
       _$FightSituation;
 
   factory FightSituation.initialized(
-      int id,
-      List<Actor> playerTeam,
-      List<Actor> enemyTeam,
-      String groundMaterial,
-      RoomRoamingSituation roomRoamingSituation,
-      Map<int, EventCallback> events,
-      {List<Item> items = const []}) {
+    int id,
+    List<Actor> playerTeam,
+    List<Actor> enemyTeam,
+    String groundMaterial,
+    RoomRoamingSituation roomRoamingSituation,
+    Map<int, EventCallback> events, {
+    List<Item> items = const [],
+  }) {
     assert(_ensureUniqueIds(playerTeam.followedBy(enemyTeam), items));
 
-    return FightSituation((b) => b
-      ..id = id
-      ..turn = 0
-      ..playerTeamIds.replace(playerTeam.map<int>((a) => a.id))
-      ..enemyTeamIds.replace(enemyTeam.map<int>((a) => a.id))
-      ..groundMaterial = groundMaterial
-      ..droppedItems = ListBuilder<Item>(items)
-      ..droppedItemsOutOfReach = ListBuilder<Item>()
-      ..roomRoamingSituationId = roomRoamingSituation.id
-      ..events = MapBuilder<int, EventCallback>(events));
+    return FightSituation(
+      (b) => b
+        ..id = id
+        ..turn = 0
+        ..playerTeamIds.replace(playerTeam.map<int>((a) => a.id))
+        ..enemyTeamIds.replace(enemyTeam.map<int>((a) => a.id))
+        ..groundMaterial = groundMaterial
+        ..droppedItems = ListBuilder<Item>(items)
+        ..droppedItemsOutOfReach = ListBuilder<Item>()
+        ..roomRoamingSituationId = roomRoamingSituation.id
+        ..events = MapBuilder<int, EventCallback>(events),
+    );
   }
 
   FightSituation._();
 
   @override
   List<Action<dynamic>> get actions => <Action<dynamic>>[
-        StartClash.singleton,
-        Confuse.singleton,
-        DisarmKick.singleton,
-        EquipWeapon.singleton,
-        FeintJab.singleton,
-        FeintSlash.singleton,
-        PullDown.singleton,
-        PunchOnGround.singleton,
-        SmackWithHarmlessItem.singleton,
-        SweepFeet.singleton,
-        startBiteAtBodyPartGenerator(BodyPartDesignation.leftLeg),
-        startBiteAtBodyPartGenerator(BodyPartDesignation.rightLeg),
-        startBiteAtBodyPartGenerator(BodyPartDesignation.primaryArm),
-        startBiteAtBodyPartGenerator(BodyPartDesignation.secondaryArm),
-        startBiteAtBodyPartGenerator(BodyPartDesignation.neck),
-        startBiteAtBodyPartGenerator(BodyPartDesignation.torso),
-        startBluntSwingAtHead(),
-        startBreakNeckOnGroundBuilder(),
-        startCrackSkullOnGroundBuilder(),
-        startLeapBuilder(),
-        startPunchBuilder(),
-        startPunchOnGroundBuilder(),
-        StartSlashAtArm.singleton,
-        StartSlashAtRemainingArm.singleton,
-        startSlashAtBodyPartGenerator(BodyPartDesignation.neck),
-        StartSlashAtLeg.singleton,
-        StartSlashAtRemainingLeg.singleton,
-        startSlashOnGroundBuilder(),
-        startStrikeDownBuilder(),
-        startThrowHarmless(),
-        startThrowRock(),
-        StartThrustAtEye.singleton,
-        StartThrustAtRemainingEye.singleton,
-        startThrustAtBodyPartGenerator(BodyPartDesignation.torso),
-        startThrustDownBuilder(),
-        startThrustOnGroundBuilder(),
-        TakeDroppedShield.singleton,
-        TakeDroppedWeapon.singleton,
-        startThrowThrustingWeapon(),
-        // simple ones
-        AssumeStance.singleton,
-        Cower.singleton,
-        DropCurrentWeapon.singleton,
-        KickItemOutOfReach.singleton,
-        RegainBalance.singleton,
-        StandUp.singleton,
-        Scramble.singleton,
-        RaiseDead.singleton,
-        ThrashAroundBlind.singleton,
-        ThrowGrenade.singleton,
-        Unconfuse.singleton,
-        Wait.singleton,
-        WrestleWeaponOnGround.singleton,
-        // Debug & testing
-        DebugKillEnemies.singleton,
-      ];
+    StartClash.singleton,
+    Confuse.singleton,
+    DisarmKick.singleton,
+    EquipWeapon.singleton,
+    FeintJab.singleton,
+    FeintSlash.singleton,
+    PullDown.singleton,
+    PunchOnGround.singleton,
+    SmackWithHarmlessItem.singleton,
+    SweepFeet.singleton,
+    startBiteAtBodyPartGenerator(BodyPartDesignation.leftLeg),
+    startBiteAtBodyPartGenerator(BodyPartDesignation.rightLeg),
+    startBiteAtBodyPartGenerator(BodyPartDesignation.primaryArm),
+    startBiteAtBodyPartGenerator(BodyPartDesignation.secondaryArm),
+    startBiteAtBodyPartGenerator(BodyPartDesignation.neck),
+    startBiteAtBodyPartGenerator(BodyPartDesignation.torso),
+    startBluntSwingAtHead(),
+    startBreakNeckOnGroundBuilder(),
+    startCrackSkullOnGroundBuilder(),
+    startLeapBuilder(),
+    startPunchBuilder(),
+    startPunchOnGroundBuilder(),
+    StartSlashAtArm.singleton,
+    StartSlashAtRemainingArm.singleton,
+    startSlashAtBodyPartGenerator(BodyPartDesignation.neck),
+    StartSlashAtLeg.singleton,
+    StartSlashAtRemainingLeg.singleton,
+    startSlashOnGroundBuilder(),
+    startStrikeDownBuilder(),
+    startThrowHarmless(),
+    startThrowRock(),
+    StartThrustAtEye.singleton,
+    StartThrustAtRemainingEye.singleton,
+    startThrustAtBodyPartGenerator(BodyPartDesignation.torso),
+    startThrustDownBuilder(),
+    startThrustOnGroundBuilder(),
+    TakeDroppedShield.singleton,
+    TakeDroppedWeapon.singleton,
+    startThrowThrustingWeapon(),
+    // simple ones
+    AssumeStance.singleton,
+    Cower.singleton,
+    DropCurrentWeapon.singleton,
+    KickItemOutOfReach.singleton,
+    RegainBalance.singleton,
+    StandUp.singleton,
+    Scramble.singleton,
+    RaiseDead.singleton,
+    ThrashAroundBlind.singleton,
+    ThrowGrenade.singleton,
+    Unconfuse.singleton,
+    Wait.singleton,
+    WrestleWeaponOnGround.singleton,
+    // Debug & testing
+    DebugKillEnemies.singleton,
+  ];
 
   /// The items dropped by combatants, or lying around from the beginning of
   /// the fight.
@@ -207,16 +210,20 @@ abstract class FightSituation extends Object
   /// Returns `true` if any actor among [teamIds] can still fight
   /// (and is active).
   bool canFight(
-          Simulation sim, WorldStateBuilder world, Iterable<int> teamIds) =>
-      teamIds.any((id) => world.getActorById(id).isAnimatedAndActive);
+    Simulation sim,
+    WorldStateBuilder world,
+    Iterable<int> teamIds,
+  ) => teamIds.any((id) => world.getActorById(id).isAnimatedAndActive);
 
   @override
   FightSituation elapseTurn() => rebuild((b) => b.turn = b.turn! + 1);
 
   @override
-  Iterable<Actor> getActors(_, WorldState w) => w.actors.where((Actor actor) =>
-      actor.isAnimatedAndActive &&
-      (playerTeamIds.contains(actor.id) || enemyTeamIds.contains(actor.id)));
+  Iterable<Actor> getActors(_, WorldState w) => w.actors.where(
+    (Actor actor) =>
+        actor.isAnimatedAndActive &&
+        (playerTeamIds.contains(actor.id) || enemyTeamIds.contains(actor.id)),
+  );
 
   @override
   ActorTurn getNextTurn(Simulation sim, WorldState world) {
@@ -252,12 +259,20 @@ abstract class FightSituation extends Object
     // created other (child) situations.
     if (events.containsKey(turn)) {
       final callback = events[turn]!;
-      callback.run(context, context.simulation, context.outputWorld,
-          context.outputStoryline);
+      callback.run(
+        context,
+        context.simulation,
+        context.outputWorld,
+        context.outputStoryline,
+      );
     }
 
-    assert(_ensureUniqueIds(context.outputWorld.actors.build(),
-        droppedItems.followedBy(droppedItemsOutOfReach)));
+    assert(
+      _ensureUniqueIds(
+        context.outputWorld.actors.build(),
+        droppedItems.followedBy(droppedItemsOutOfReach),
+      ),
+    );
   }
 
   @override
@@ -268,10 +283,13 @@ abstract class FightSituation extends Object
         canFight(sim, world, playerTeamIds)) {
       // We should update the underlying roomRoamingSituation with the fact
       // that all monsters have been slain.
-      final situation = world.getSituationById(roomRoamingSituationId)!
-          as RoomRoamingSituation;
+      final situation =
+          world.getSituationById(roomRoamingSituationId)!
+              as RoomRoamingSituation;
       world.replaceSituationById(
-          situation.id, situation.rebuild((b) => b..monstersAlive = false));
+        situation.id,
+        situation.rebuild((b) => b..monstersAlive = false),
+      );
 
       // We should also record this slaying so that the next time the player
       // visits, the monsters don't reappear.
@@ -289,20 +307,24 @@ abstract class FightSituation extends Object
       }
 
       // Allow player to take and distribute loot.
-      world.pushSituation(LootSituation.initialized(
+      world.pushSituation(
+        LootSituation.initialized(
           world.randomInt(),
           playerTeamIds,
           groundMaterial,
-          droppedItems.toList()..addAll(droppedItemsOutOfReach)));
+          droppedItems.toList()..addAll(droppedItemsOutOfReach),
+        ),
+      );
     } else if (!canFight(sim, world, playerTeamIds)) {
       // Nothing to do here. The player's team is all dead.
     } else {
       assert(
-          true,
-          "$name is being popped but there are still players alive "
-          "and we have no code path for that (for example, actors don't stand "
-          "up). If this is a 'run away', you should probably implement a "
-          "situation on top of $name");
+        true,
+        "$name is being popped but there are still players alive "
+        "and we have no code path for that (for example, actors don't stand "
+        "up). If this is a 'run away', you should probably implement a "
+        "situation on top of $name",
+      );
     }
   }
 
@@ -323,7 +345,9 @@ abstract class FightSituation extends Object
   /// with lots of entities, it's especially important to check that duplicate
   /// ids can never happen.
   static bool _ensureUniqueIds(
-      Iterable<Actor> actors, Iterable<Item?> locationItems) {
+    Iterable<Actor> actors,
+    Iterable<Item?> locationItems,
+  ) {
     final ids = <int>{};
     final duplicates = <int>{};
     final map = <int, Entity>{};
@@ -336,16 +360,19 @@ abstract class FightSituation extends Object
 
       if (ids.contains(id)) {
         duplicates.add(id);
-        _log.warning('Entities have duplicate id ($entity): '
-            '$entity vs ${map[id]}.  Previous one was in ${locations[id]}, '
-            'this one is in $location');
+        _log.warning(
+          'Entities have duplicate id ($entity): '
+          '$entity vs ${map[id]}.  Previous one was in ${locations[id]}, '
+          'this one is in $location',
+        );
         assert(
-            false,
-            'Entities have duplicate id ($entity): '
-            '$entity vs ${map[id]}. Previous one was in ${locations[id]}, '
-            'this one is in $location. Possible copy-paste error when '
-            'making a new actor or new item and leaving the same '
-            'id.');
+          false,
+          'Entities have duplicate id ($entity): '
+          '$entity vs ${map[id]}. Previous one was in ${locations[id]}, '
+          'this one is in $location. Possible copy-paste error when '
+          'making a new actor or new item and leaving the same '
+          'id.',
+        );
       }
       ids.add(id);
       map[id] = entity;

@@ -28,7 +28,8 @@ class DisarmKick extends EnemyTargetAction with CombatCommandPath {
   final bool isProactive = true;
 
   @override
-  final String helpMessage = "When enemies are on the ground, I can try to "
+  final String helpMessage =
+      "When enemies are on the ground, I can try to "
       "kick their weapon out of their hand to disarm them.";
 
   @override
@@ -38,21 +39,28 @@ class DisarmKick extends EnemyTargetAction with CombatCommandPath {
   String get name => className;
 
   @override
-  String get rollReasonTemplate => "will <subject> kick "
+  String get rollReasonTemplate =>
+      "will <subject> kick "
       "the weapon out of <object's> hand?";
 
   @override
   String applyFailure(ActionContext context, Actor enemy) {
     Actor a = context.actor;
     Storyline s = context.outputStoryline;
-    Randomly.run(() {
-      a.report(s, "<subject> kick<s> {at|towards} <object's> weapon",
-          object: enemy);
-      a.report(s, "<subject> mi<sses>", but: true);
-    }, () {
-      a.report(s, "<subject> kick<s> <object's> weapon", object: enemy);
-      enemy.report(s, "<subject> hold<s> onto it", but: true);
-    });
+    Randomly.run(
+      () {
+        a.report(
+          s,
+          "<subject> kick<s> {at|towards} <object's> weapon",
+          object: enemy,
+        );
+        a.report(s, "<subject> mi<sses>", but: true);
+      },
+      () {
+        a.report(s, "<subject> kick<s> <object's> weapon", object: enemy);
+        enemy.report(s, "<subject> hold<s> onto it", but: true);
+      },
+    );
     return "${a.name} fails to kick ${enemy.name}'s weapon off";
   }
 
@@ -61,21 +69,32 @@ class DisarmKick extends EnemyTargetAction with CombatCommandPath {
     Actor a = context.actor;
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
-    Randomly.run(() {
-      a.report(
+    Randomly.run(
+      () {
+        a.report(
           s,
           "<subject> kick<s> <objectOwner's> <object> out of "
           "<objectOwner's> hand",
           objectOwner: enemy,
           object: enemy.currentWeapon,
           positive: true,
-          endSentence: true);
-    }, () {
-      a.report(s, "<subject> kick<s> <object's> {right|} hand",
-          object: enemy, positive: true);
-      s.add("<owner's> <subject> fl<ies> away",
-          subject: enemy.currentWeapon, owner: enemy);
-    });
+          endSentence: true,
+        );
+      },
+      () {
+        a.report(
+          s,
+          "<subject> kick<s> <object's> {right|} hand",
+          object: enemy,
+          positive: true,
+        );
+        s.add(
+          "<owner's> <subject> fl<ies> away",
+          subject: enemy.currentWeapon,
+          owner: enemy,
+        );
+      },
+    );
     dropCurrentWeapon(w, enemy.id, forced: true);
     return "${a.name} kicks ${enemy.name}'s weapon off";
   }
@@ -86,7 +105,11 @@ class DisarmKick extends EnemyTargetAction with CombatCommandPath {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState world, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) {
     return getCombatMoveChance(a, enemy, 0.6, world.statefulRandomState, [
       const Modifier(50, CombatReason.dexterity),
       const Modifier(30, CombatReason.balance),
@@ -95,8 +118,13 @@ class DisarmKick extends EnemyTargetAction with CombatCommandPath {
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) =>
       (a.pose > Pose.onGround) &&
       !a.anatomy.isBlind &&
       a.anatomy.hasHealthyLegs &&

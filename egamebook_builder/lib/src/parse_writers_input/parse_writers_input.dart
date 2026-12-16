@@ -1,6 +1,4 @@
-library parse_writers_input;
-
-import 'package:build/src/asset/id.dart';
+import 'package:build/build.dart';
 import 'package:code_builder/code_builder.dart';
 import 'package:logging/logging.dart';
 
@@ -19,56 +17,67 @@ Logger log = Logger('WritersInputParser');
 
 Spec generateAllActionInstances(List<GeneratedGameObject> objects) {
   var list = literalList(
-      objects
-          .where((o) => o.type == actionType)
-          .map((o) => refer(o.name).property('singleton')),
-      actionType);
-  return list.assignFinal('allActions').statement;
+    objects
+        .where((o) => o.type == actionType)
+        .map((o) => refer(o.name).property('singleton')),
+    actionType,
+  );
+  return declareFinal('allActions').assign(list).statement;
 }
 
 Spec generateAllApproaches(List<GeneratedGameObject> objects) {
   var listLiteral = literalList(
-      objects.where((o) => o.type == approachType).map((o) => refer(o.name)),
-      approachType);
-  return listLiteral.assignFinal('allApproaches').statement;
+    objects.where((o) => o.type == approachType).map((o) => refer(o.name)),
+    approachType,
+  );
+  return declareFinal('allApproaches').assign(listLiteral).statement;
 }
 
 Spec generateAllInksMap(List<GeneratedGameObject> objects) {
   var map = literalMap(
-    Map.fromEntries(objects
-        .where((o) => o.type == inkAstType)
-        .map((o) => MapEntry(literalString(o.writersName), refer(o.name)))),
+    Map.fromEntries(
+      objects
+          .where((o) => o.type == inkAstType)
+          .map((o) => MapEntry(literalString(o.writersName), refer(o.name))),
+    ),
     stringType,
     inkAstType,
   );
-  return map.assignFinal('allInks').statement;
+  return declareFinal('allInks').assign(map).statement;
 }
 
 Spec generateAllRooms(List<GeneratedGameObject> objects) {
   var list = literalList(
-      objects.where((o) => o.type == roomType).map((o) => refer(o.name)),
-      roomType);
-  return list.assignFinal('allRooms').statement;
+    objects.where((o) => o.type == roomType).map((o) => refer(o.name)),
+    roomType,
+  );
+  return declareFinal('allRooms').assign(list).statement;
 }
 
 /// Parses a file and returns all objects specified in that file as a raw
 /// map of keys and values.
 Iterable<Map<String, String>> parseWritersOutput(
-    List<String> contents, AssetId id) sync* {
+  List<String> contents,
+  AssetId id,
+) sync* {
   var result = Map<String, String>();
   String? currentKey;
   var currentValue = StringBuffer();
 
   void addValue() {
     if (currentKey == null) {
-      throw StateError('Trying to addValue() when currentKey is null. '
-          'Value: "$currentValue"');
+      throw StateError(
+        'Trying to addValue() when currentKey is null. '
+        'Value: "$currentValue"',
+      );
     }
     var string = currentValue.toString().trim();
     if (string.isNotEmpty) {
       if (result.containsKey(currentKey)) {
-        log.severe("'$currentKey' defined with new value '$string' although it "
-            "is already defined once in $id: $result");
+        log.severe(
+          "'$currentKey' defined with new value '$string' although it "
+          "is already defined once in $id: $result",
+        );
         return;
       }
       result[currentKey] = string;
@@ -79,7 +88,7 @@ Iterable<Map<String, String>> parseWritersOutput(
     if (commentPattern.hasMatch(line)) continue;
     var keyMatch = keyPattern.firstMatch(line);
     if (keyMatch == null ||
-        keyMatch.group(1) == "TODO" /* for lines starting with "TODO:" */) {
+        keyMatch.group(1) == "TODO" /* for lines starting with "TODO:" */ ) {
       if (currentKey != null) {
         currentValue.writeln(line);
       }

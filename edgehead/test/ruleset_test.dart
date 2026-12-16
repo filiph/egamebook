@@ -17,7 +17,13 @@ void main() {
   final aren = Actor.initialized(2, testRandomIdGetter, "Aren", isPlayer: true);
   final mockAction = SimpleAction('', '', (c, a) => 'mockAction applied', '');
   final mockSimulation = Simulation(
-      const [], const [], const {}, const Ruleset.empty(), const {}, const {});
+    const [],
+    const [],
+    const {},
+    const Ruleset.empty(),
+    const {},
+    const {},
+  );
   const sureSuccess = ReasonedSuccessChance.sureSuccess;
 
   final mockOutputWorldState = WorldStateBuilder()..time = DateTime(200);
@@ -29,8 +35,15 @@ void main() {
     final ruleset = Ruleset(
       Rule(42, 1, false, (c) => c.actor.isPlayer, (_) => triggered = true),
     );
-    final context = ActionContext(mockAction, aren, mockSimulation,
-        mockWorldState, mockOutputWorldState, mockStoryline, sureSuccess);
+    final context = ActionContext(
+      mockAction,
+      aren,
+      mockSimulation,
+      mockWorldState,
+      mockOutputWorldState,
+      mockStoryline,
+      sureSuccess,
+    );
     ruleset.apply(context);
     expect(triggered, isTrue);
   });
@@ -39,26 +52,54 @@ void main() {
     final ruleset = Ruleset(
       Rule(42, 1, false, (c) => c.actor.isPlayer, (_) {}),
     );
-    final context = ActionContext(mockAction, orc, mockSimulation,
-        mockWorldState, mockOutputWorldState, mockStoryline, sureSuccess);
-    expect(() => ruleset.apply(context),
-        throwsA(const TypeMatcher<NoRuleApplicableException>()));
+    final context = ActionContext(
+      mockAction,
+      orc,
+      mockSimulation,
+      mockWorldState,
+      mockOutputWorldState,
+      mockStoryline,
+      sureSuccess,
+    );
+    expect(
+      () => ruleset.apply(context),
+      throwsA(const TypeMatcher<NoRuleApplicableException>()),
+    );
   });
 
   test("ruleset with 3 rules applies the most specific one", () {
     var outcome = 0;
     final ruleset = Ruleset.unordered([
       Rule(42, 1, false, (c) => c.actor.isPlayer, (_) => outcome = 42),
-      Rule(43, 2, false, (c) => c.actor.isPlayer && c.actor.name == "Aren",
-          (_) => outcome = 43),
+      Rule(
+        43,
+        2,
+        false,
+        (c) => c.actor.isPlayer && c.actor.name == "Aren",
+        (_) => outcome = 43,
+      ),
       Rule(44, 0, false, (_) => true, (_) => outcome = 44),
     ]);
-    final orcContext = ActionContext(mockAction, orc, mockSimulation,
-        mockWorldState, mockOutputWorldState, mockStoryline, sureSuccess);
+    final orcContext = ActionContext(
+      mockAction,
+      orc,
+      mockSimulation,
+      mockWorldState,
+      mockOutputWorldState,
+      mockStoryline,
+      sureSuccess,
+    );
     ruleset.apply(orcContext);
     expect(outcome, 44);
-    final arenContext = ActionContext(mockAction, aren, mockSimulation,
-        mockWorldState, mockOutputWorldState, mockStoryline, sureSuccess);
+    final arenContext = ActionContext(
+      mockAction,
+      aren,
+      mockSimulation,
+      mockWorldState,
+      mockOutputWorldState,
+      mockStoryline,
+      sureSuccess,
+    );
     ruleset.apply(arenContext);
     expect(outcome, 43);
   });
@@ -73,8 +114,15 @@ void main() {
       ..situations = ListBuilder<Situation>(<Situation>[])
       ..statefulRandomState = 1337
       ..time = DateTime.utc(1000);
-    final context = ActionContext(mockAction, aren, mockSimulation,
-        world.build(), world, mockStoryline, sureSuccess);
+    final context = ActionContext(
+      mockAction,
+      aren,
+      mockSimulation,
+      world.build(),
+      world,
+      mockStoryline,
+      sureSuccess,
+    );
     expect(world.build().ruleHistory.query(ruleId).hasHappened, isFalse);
     ruleset.apply(context);
     expect(world.build().ruleHistory.query(ruleId).hasHappened, isTrue);
@@ -91,13 +139,27 @@ void main() {
       ..situations = ListBuilder<Situation>(<Situation>[])
       ..statefulRandomState = 1337
       ..time = DateTime.utc(1000);
-    final context = ActionContext(mockAction, aren, mockSimulation,
-        world.build(), world, mockStoryline, sureSuccess);
+    final context = ActionContext(
+      mockAction,
+      aren,
+      mockSimulation,
+      world.build(),
+      world,
+      mockStoryline,
+      sureSuccess,
+    );
     ruleset.apply(context);
     expect(state, 1);
     final nextWorld = context.outputWorld;
-    final nextContext = ActionContext(mockAction, aren, mockSimulation,
-        nextWorld.build(), nextWorld, mockStoryline, sureSuccess);
+    final nextContext = ActionContext(
+      mockAction,
+      aren,
+      mockSimulation,
+      nextWorld.build(),
+      nextWorld,
+      mockStoryline,
+      sureSuccess,
+    );
     ruleset.apply(nextContext);
     expect(state, 2);
   });

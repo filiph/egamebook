@@ -7,16 +7,20 @@ import 'package:edgehead/src/predetermined_result.dart';
 const String strikeFromGroundDefenseSituationName =
     "StrikeFromGroundDefenseSituation";
 
-DefenseSituation createStrikeFromGroundDefenseSituation(int id, Actor attacker,
-        Actor target, Predetermination predetermination) =>
-    DefenseSituation.initialized(
-        id,
-        strikeFromGroundDefenseSituationName,
-        [
-          StepBackFromStrikeFromGround.singleton,
-          JumpToSideFromStrikeFromGround.singleton,
-        ],
-        [],
-        attacker,
-        target,
-        predetermination);
+DefenseSituation createStrikeFromGroundDefenseSituation(
+  int id,
+  Actor attacker,
+  Actor target,
+  Predetermination predetermination,
+) => DefenseSituation.initialized(
+  id,
+  strikeFromGroundDefenseSituationName,
+  [
+    StepBackFromStrikeFromGround.singleton,
+    JumpToSideFromStrikeFromGround.singleton,
+  ],
+  [],
+  attacker,
+  target,
+  predetermination,
+);

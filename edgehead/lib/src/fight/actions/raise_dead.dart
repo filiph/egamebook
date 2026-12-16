@@ -15,7 +15,8 @@ class RaiseDead extends Action<Nothing?> {
   List<String> get commandPathTemplate => ["Skills", "Necromancy"];
 
   @override
-  String get helpMessage => "Raising the dead will make them fight for me. "
+  String get helpMessage =>
+      "Raising the dead will make them fight for me. "
       "I do not know in advance which corpse will rise. "
       "I cannot do this if I am already followed by an undead. "
       "My powers are not strong enough to hold two unliving minds. "
@@ -52,16 +53,18 @@ class RaiseDead extends Action<Nothing?> {
       a.report(s, "<subject's> sanity is already gone");
     } else if (isFollowedByUndeadActor(c, a) || isFollowedByUndeadInsect(c)) {
       a.report(
-          s,
-          "<subject's> powers are not strong enough "
-          "to hold two unliving minds");
+        s,
+        "<subject's> powers are not strong enough "
+        "to hold two unliving minds",
+      );
       a.report(s, "<subject> already <has> an undead follower");
     } else {
       assert(
-          false,
-          "Necromancy shouldn't fail for other reasons "
-          "than the above. Check if applyFailure and getSuccessChance "
-          "are in sync.");
+        false,
+        "Necromancy shouldn't fail for other reasons "
+        "than the above. Check if applyFailure and getSuccessChance "
+        "are in sync.",
+      );
     }
 
     s.add("nothing happens");
@@ -82,7 +85,11 @@ class RaiseDead extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, void _) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) {
     final c = ApplicabilityContext(a, sim, w);
     if (a.sanity < 1 ||
         isFollowedByUndeadActor(c, a) ||
@@ -93,7 +100,11 @@ class RaiseDead extends Action<Nothing?> {
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, void _) =>
-      a.isPlayer;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => a.isPlayer;
 }

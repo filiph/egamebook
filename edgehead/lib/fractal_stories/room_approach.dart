@@ -29,9 +29,13 @@ class Approach {
   /// is always applicable.
   final bool Function(ApplicabilityContext)? isApplicable;
 
-  const Approach(this.from, this.to, this.command, this.description,
-      {this.isApplicable})
-      : isImplicit = command == r'$IMPLICIT';
+  const Approach(
+    this.from,
+    this.to,
+    this.command,
+    this.description, {
+    this.isApplicable,
+  }) : isImplicit = command == r'$IMPLICIT';
 
   @override
   String toString() => "Approach<$from->$to,$command>";

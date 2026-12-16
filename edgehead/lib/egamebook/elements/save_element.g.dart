@@ -6,7 +6,7 @@ part of 'save_element.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<SaveGame> _$saveGameSerializer = new _$SaveGameSerializer();
+Serializer<SaveGame> _$saveGameSerializer = _$SaveGameSerializer();
 
 class _$SaveGameSerializer implements StructuredSerializer<SaveGame> {
   @override
@@ -15,21 +15,29 @@ class _$SaveGameSerializer implements StructuredSerializer<SaveGame> {
   final String wireName = 'SaveGame';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, SaveGame object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    SaveGame object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'saveGameSerialized',
-      serializers.serialize(object.saveGameSerialized,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.saveGameSerialized,
+        specifiedType: const FullType(String),
+      ),
     ];
 
     return result;
   }
 
   @override
-  SaveGame deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new SaveGameBuilder();
+  SaveGame deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = SaveGameBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -38,8 +46,12 @@ class _$SaveGameSerializer implements StructuredSerializer<SaveGame> {
       final Object? value = iterator.current;
       switch (key) {
         case 'saveGameSerialized':
-          result.saveGameSerialized = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.saveGameSerialized =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
       }
     }
@@ -53,19 +65,15 @@ class _$SaveGame extends SaveGame {
   final String saveGameSerialized;
 
   factory _$SaveGame([void Function(SaveGameBuilder)? updates]) =>
-      (new SaveGameBuilder()..update(updates))._build();
+      (SaveGameBuilder()..update(updates))._build();
 
-  _$SaveGame._({required this.saveGameSerialized}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        saveGameSerialized, r'SaveGame', 'saveGameSerialized');
-  }
-
+  _$SaveGame._({required this.saveGameSerialized}) : super._();
   @override
   SaveGame rebuild(void Function(SaveGameBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  SaveGameBuilder toBuilder() => new SaveGameBuilder()..replace(this);
+  SaveGameBuilder toBuilder() => SaveGameBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -83,9 +91,9 @@ class _$SaveGame extends SaveGame {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'SaveGame')
-          ..add('saveGameSerialized', saveGameSerialized))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'SaveGame',
+    )..add('saveGameSerialized', saveGameSerialized)).toString();
   }
 }
 
@@ -110,7 +118,6 @@ class SaveGameBuilder implements Builder<SaveGame, SaveGameBuilder> {
 
   @override
   void replace(SaveGame other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$SaveGame;
   }
 
@@ -123,10 +130,15 @@ class SaveGameBuilder implements Builder<SaveGame, SaveGameBuilder> {
   SaveGame build() => _build();
 
   _$SaveGame _build() {
-    final _$result = _$v ??
-        new _$SaveGame._(
-            saveGameSerialized: BuiltValueNullFieldError.checkNotNull(
-                saveGameSerialized, r'SaveGame', 'saveGameSerialized'));
+    final _$result =
+        _$v ??
+        _$SaveGame._(
+          saveGameSerialized: BuiltValueNullFieldError.checkNotNull(
+            saveGameSerialized,
+            r'SaveGame',
+            'saveGameSerialized',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

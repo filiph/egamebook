@@ -6,7 +6,7 @@ part of 'team.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<Team> _$teamSerializer = new _$TeamSerializer();
+Serializer<Team> _$teamSerializer = _$TeamSerializer();
 
 class _$TeamSerializer implements StructuredSerializer<Team> {
   @override
@@ -15,8 +15,11 @@ class _$TeamSerializer implements StructuredSerializer<Team> {
   final String wireName = 'Team';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, Team object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    Team object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
@@ -26,9 +29,12 @@ class _$TeamSerializer implements StructuredSerializer<Team> {
   }
 
   @override
-  Team deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new TeamBuilder();
+  Team deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = TeamBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -37,8 +43,12 @@ class _$TeamSerializer implements StructuredSerializer<Team> {
       final Object? value = iterator.current;
       switch (key) {
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -52,18 +62,15 @@ class _$Team extends Team {
   final int id;
 
   factory _$Team([void Function(TeamBuilder)? updates]) =>
-      (new TeamBuilder()..update(updates))._build();
+      (TeamBuilder()..update(updates))._build();
 
-  _$Team._({required this.id}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(id, r'Team', 'id');
-  }
-
+  _$Team._({required this.id}) : super._();
   @override
   Team rebuild(void Function(TeamBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  TeamBuilder toBuilder() => new TeamBuilder()..replace(this);
+  TeamBuilder toBuilder() => TeamBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -105,7 +112,6 @@ class TeamBuilder implements Builder<Team, TeamBuilder> {
 
   @override
   void replace(Team other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$Team;
   }
 
@@ -118,9 +124,9 @@ class TeamBuilder implements Builder<Team, TeamBuilder> {
   Team build() => _build();
 
   _$Team _build() {
-    final _$result = _$v ??
-        new _$Team._(
-            id: BuiltValueNullFieldError.checkNotNull(id, r'Team', 'id'));
+    final _$result =
+        _$v ??
+        _$Team._(id: BuiltValueNullFieldError.checkNotNull(id, r'Team', 'id'));
     replace(_$result);
     return _$result;
   }

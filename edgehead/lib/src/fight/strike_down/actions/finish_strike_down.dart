@@ -40,7 +40,7 @@ class FinishSlashGroundedEnemy extends OtherActorAction {
   String get rollReasonTemplate => "(WARNING should not be user-visible)";
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -56,11 +56,18 @@ class FinishSlashGroundedEnemy extends OtherActorAction {
     final updatedEnemy = w.getActorById(enemy.id);
     // TODO: actually decide which body part to hit
     var bodyPart = enemy.isInvincible ? 'side' : '{throat|neck|side}';
-    s.add("<subject> {cut<s>|slash<es>|slit<s>} <object's> $bodyPart",
-        subject: a.currentWeaponOrBodyPart, object: updatedEnemy);
+    s.add(
+      "<subject> {cut<s>|slash<es>|slit<s>} <object's> $bodyPart",
+      subject: a.currentWeaponOrBodyPart,
+      object: updatedEnemy,
+    );
     if (enemy.isInvincible) {
-      inflictPain(context, enemy.id, damage,
-          enemy.anatomy.findByDesignation(BodyPartDesignation.neck)!);
+      inflictPain(
+        context,
+        enemy.id,
+        damage,
+        enemy.anatomy.findByDesignation(BodyPartDesignation.neck)!,
+      );
     } else {
       killHumanoid(context, enemy.id);
     }
@@ -70,11 +77,18 @@ class FinishSlashGroundedEnemy extends OtherActorAction {
   /// All action takes place in the OnGroundDefenseSituation.
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
-      enemy.isOnGround && a.currentDamageCapability.isSlashing;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) => enemy.isOnGround && a.currentDamageCapability.isSlashing;
 }

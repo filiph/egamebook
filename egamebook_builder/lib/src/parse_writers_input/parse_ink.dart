@@ -67,12 +67,15 @@ String parseInk(String name, String text) {
       // This applies even for code paragraphs that follow a normal paragraph.
       if (!previousParagraphHadGlue && previousWasParagraph) {
         assert(
-            !paragraph.hasStartingGlue,
-            "Previous paragraph didn't have glue "
-            "but this one does: $fullParagraph");
+          !paragraph.hasStartingGlue,
+          "Previous paragraph didn't have glue "
+          "but this one does: $fullParagraph",
+        );
         // Add newlines between paragraphs.
-        buf.writeln('InkParagraphNode((c) => '
-            'c.outputStoryline.addParagraph()), ');
+        buf.writeln(
+          'InkParagraphNode((c) => '
+          'c.outputStoryline.addParagraph()), ',
+        );
       }
 
       final describer = createDescriber(paragraph.line);
@@ -228,7 +231,7 @@ class _ParagraphText {
   final String line;
 
   _ParagraphText(String raw)
-      : hasStartingGlue = _startingGlue.hasMatch(raw),
-        hasEndingGlue = _endingGlue.hasMatch(raw),
-        line = raw.replaceAll(_startingGlue, '').replaceAll(_endingGlue, '');
+    : hasStartingGlue = _startingGlue.hasMatch(raw),
+      hasEndingGlue = _endingGlue.hasMatch(raw),
+      line = raw.replaceAll(_startingGlue, '').replaceAll(_endingGlue, '');
 }

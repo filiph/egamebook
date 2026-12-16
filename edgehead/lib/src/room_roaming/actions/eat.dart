@@ -64,8 +64,11 @@ class Eat extends InventoryItemAction {
 
     if (item.edibility == Edibility.disgusting) {
       item.report(s, '<subject> <is> disgusting');
-      a.report(s, '<subject> force<s> <subjectPronounSelf> to eat <object>',
-          object: item);
+      a.report(
+        s,
+        '<subject> force<s> <subjectPronounSelf> to eat <object>',
+        object: item,
+      );
       a.report(s, '<subject> get<s> sick', negative: true);
       a.report(s, '<subject> retch<es> violently', negative: true);
     }
@@ -94,9 +97,11 @@ class Eat extends InventoryItemAction {
   @override
   Iterable<Item> generateObjects(ApplicabilityContext context) {
     // Takes all weapons from inventory...
-    return context.actor.inventory.items.where((w) =>
-        // ... and take those that are edible.
-        w.edibility.canBeEatenBy(context.actor));
+    return context.actor.inventory.items.where(
+      (w) =>
+          // ... and take those that are edible.
+          w.edibility.canBeEatenBy(context.actor),
+    );
   }
 
   @override
@@ -106,13 +111,22 @@ class Eat extends InventoryItemAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Item item) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Item item,
+  ) {
     return ReasonedSuccessChance.sureSuccess;
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, Item item) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Item item,
+  ) {
     final situation = w.currentSituation! as RoomRoamingSituation;
     final room = sim.getRoomByName(situation.currentRoomName);
 

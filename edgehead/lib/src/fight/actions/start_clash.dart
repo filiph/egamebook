@@ -15,7 +15,11 @@ import 'package:edgehead/src/fight/common/start_defensible_action.dart';
 import 'package:edgehead/src/predetermined_result.dart';
 
 ReasonedSuccessChance computeStartClash(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.8, w.statefulRandomState, [
     const Modifier(95, CombatReason.dexterity),
     const Modifier(30, CombatReason.balance),
@@ -49,36 +53,59 @@ class StartClash extends StartDefensibleActionBase {
   Resource? get rerollResource => null;
 
   @override
-  String get rollReasonTemplate => "will <subject> force "
+  String get rollReasonTemplate =>
+      "will <subject> force "
       "<object> off balance?";
 
   @override
   bool get shouldShortCircuitWhenFailed => false;
 
   @override
-  void applyShortCircuit(Actor actor, Simulation sim, WorldStateBuilder world,
-      Storyline storyline, Actor enemy, Situation mainSituation) {
+  void applyShortCircuit(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
     throw StateError("This action doesn't short-circuit on failure.");
   }
 
   @override
-  void applyStart(Actor actor, Simulation sim, WorldStateBuilder world,
-      Storyline storyline, Actor enemy, Situation mainSituation) {
+  void applyStart(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
     actor.report(
-        storyline,
-        "<subject> {fiercely|violently} "
-        "{strike<s>|hammer<s>|batter<s>} "
-        "on <objectOwner's> "
-        "<object>",
-        objectOwner: enemy,
-        object: enemy.currentWeaponOrBodyPart);
+      storyline,
+      "<subject> {fiercely|violently} "
+      "{strike<s>|hammer<s>|batter<s>} "
+      "on <objectOwner's> "
+      "<object>",
+      objectOwner: enemy,
+      object: enemy.currentWeaponOrBodyPart,
+    );
   }
 
   @override
-  DefenseSituation defenseSituationBuilder(Actor actor, Simulation sim,
-      WorldStateBuilder world, Actor enemy, Predetermination predetermination) {
+  DefenseSituation defenseSituationBuilder(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Actor enemy,
+    Predetermination predetermination,
+  ) {
     return createClashDefenseSituation(
-        world.randomInt(), actor, enemy, predetermination);
+      world.randomInt(),
+      actor,
+      enemy,
+      predetermination,
+    );
   }
 
   @override
@@ -86,8 +113,13 @@ class StartClash extends StartDefensibleActionBase {
       "clash";
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) =>
       !a.isOnGround &&
       !a.anatomy.isBlind &&
       (a.currentDamageCapability.isSlashing ||
@@ -101,13 +133,21 @@ class StartClash extends StartDefensibleActionBase {
 
   @override
   Situation mainSituationBuilder(
-      Actor actor, Simulation sim, WorldStateBuilder world, Actor enemy) {
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Actor enemy,
+  ) {
     return createClashSituation(world.randomInt(), actor, enemy);
   }
 
   @override
   ReasonedSuccessChance successChanceGetter(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     return computeStartClash(a, sim, w, enemy);
   }
 }

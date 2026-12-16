@@ -1,4 +1,4 @@
-library egamebook.command.resolve_slot_machine;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -53,8 +53,10 @@ class SlotResult extends EnumClass {
       case criticalFailure:
         return slot.Result.criticalFailure;
       default:
-        throw UnimplementedError('Result $this does not correspond '
-            "to any of slot.Result's values: ${slot.Result.values}");
+        throw UnimplementedError(
+          'Result $this does not correspond '
+          "to any of slot.Result's values: ${slot.Result.values}",
+        );
     }
   }
 
@@ -68,9 +70,6 @@ class SlotResult extends EnumClass {
         return criticalSuccess;
       case slot.Result.criticalFailure:
         return criticalFailure;
-      default:
-        throw UnimplementedError('Result $result does not correspond '
-            "to any of SlotResult's values: ${SlotResult.values}");
     }
   }
 

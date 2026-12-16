@@ -33,7 +33,7 @@ class Cower extends Action<Nothing?> {
   String get name => className;
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -57,11 +57,18 @@ class Cower extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, void _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, void _) =>
-      a.currentDamageCapability.isInvalid;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    void _,
+  ) => a.currentDamageCapability.isInvalid;
 }

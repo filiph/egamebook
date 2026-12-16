@@ -1,4 +1,4 @@
-library stranded.history.slay;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -30,22 +30,26 @@ abstract class SlayHistory implements Built<SlayHistory, SlayHistoryBuilder> {
   /// visited it, set [includeVariants] to `true`.
   ///
   /// This doesn't care which actor finished the fight ([SlayRecord.actorId]).
-  SerialQueryResult<SlayRecord> query(Room room,
-      {bool includeVariants = false}) {
+  SerialQueryResult<SlayRecord> query(
+    Room room, {
+    bool includeVariants = false,
+  }) {
     final key = getKey(room);
-    return SerialQueryResult(records[key].where((rec) {
-      if (rec.roomName == room.name) return true;
-      if (includeVariants) {
-        if (rec.parentRoomName != null) {
-          if (rec.parentRoomName == room.name) return true;
-          if (rec.parentRoomName == room.parent) return true;
+    return SerialQueryResult(
+      records[key].where((rec) {
+        if (rec.roomName == room.name) return true;
+        if (includeVariants) {
+          if (rec.parentRoomName != null) {
+            if (rec.parentRoomName == room.name) return true;
+            if (rec.parentRoomName == room.parent) return true;
+          }
+          if (room.parent != null) {
+            if (rec.roomName == room.parent) return true;
+          }
         }
-        if (room.parent != null) {
-          if (rec.roomName == room.parent) return true;
-        }
-      }
-      return false;
-    }));
+        return false;
+      }),
+    );
   }
 
   /// Slayings are grouped by rooms. More specifically, they are grouped by
@@ -61,11 +65,12 @@ abstract class SlayRecord
     implements Record, Built<SlayRecord, SlayRecordBuilder> {
   static Serializer<SlayRecord> get serializer => _$slayRecordSerializer;
 
-  factory SlayRecord(
-      {required DateTime time,
-      required int actorId,
-      required String roomName,
-      String? parentRoomName}) = _$SlayRecord._;
+  factory SlayRecord({
+    required DateTime time,
+    required int actorId,
+    required String roomName,
+    String? parentRoomName,
+  }) = _$SlayRecord._;
 
   SlayRecord._();
 

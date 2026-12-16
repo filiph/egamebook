@@ -24,13 +24,17 @@ void main() {
           command: 'Search the surroundings',
           consequence: [
             // #1 #1 #0
-            InkParagraphNode(_write('Nope. The surroundings are devoid '
-                'of anything interesting.')),
+            InkParagraphNode(
+              _write(
+                'Nope. The surroundings are devoid '
+                'of anything interesting.',
+              ),
+            ),
           ],
         ),
       ]),
       // #2
-      InkParagraphNode(_write('I shrug and leave.'))
+      InkParagraphNode(_write('I shrug and leave.')),
     ]);
 
     test("walking straight sequence works", () {

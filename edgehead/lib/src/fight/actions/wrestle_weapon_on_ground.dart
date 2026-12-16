@@ -30,7 +30,8 @@ class WrestleWeaponOnGround extends EnemyTargetAction with CombatCommandPath {
   final bool isProactive = true;
 
   @override
-  final String helpMessage = "When enemies are on the ground, I can try to "
+  final String helpMessage =
+      "When enemies are on the ground, I can try to "
       "wrestle their weapon from them. "
       "This is harder if I already have a weapon in hand.";
 
@@ -41,13 +42,21 @@ class WrestleWeaponOnGround extends EnemyTargetAction with CombatCommandPath {
   String get name => className;
 
   @override
-  String get rollReasonTemplate => "will <subject> wrestle "
+  String get rollReasonTemplate =>
+      "will <subject> wrestle "
       "the weapon from <object>?";
 
   void _leapAtProneEnemy(
-      WorldStateBuilder w, Storyline s, Actor a, Actor enemy) {
-    a.report(s, "<subject> {lunge<s>|leap<s>|spring<s>} at <object>",
-        object: enemy);
+    WorldStateBuilder w,
+    Storyline s,
+    Actor a,
+    Actor enemy,
+  ) {
+    a.report(
+      s,
+      "<subject> {lunge<s>|leap<s>|spring<s>} at <object>",
+      object: enemy,
+    );
     w.updateActorById(a.id, (b) => b..pose = Pose.onGround);
   }
 
@@ -61,12 +70,19 @@ class WrestleWeaponOnGround extends EnemyTargetAction with CombatCommandPath {
       _leapAtProneEnemy(w, s, a, enemy);
     }
 
-    a.report(s,
-        "<subject> tr<ies> to grab <objectOwner> by <objectOwner's> <object>",
-        objectOwner: enemy, object: enemy.anatomy.weaponAppendage);
+    a.report(
+      s,
+      "<subject> tr<ies> to grab <objectOwner> by <objectOwner's> <object>",
+      objectOwner: enemy,
+      object: enemy.anatomy.weaponAppendage,
+    );
 
-    enemy.report(s, "<subject> {slip<s> away|break<s> free}",
-        but: true, positive: true);
+    enemy.report(
+      s,
+      "<subject> {slip<s> away|break<s> free}",
+      but: true,
+      positive: true,
+    );
 
     return "${a.name} fails to wrestle ${enemy.name}'s weapon off them";
   }
@@ -83,20 +99,36 @@ class WrestleWeaponOnGround extends EnemyTargetAction with CombatCommandPath {
       _leapAtProneEnemy(w, s, a, enemy);
     }
 
-    a.report(s, "<subject> grab<s> <object> by <object's> <object2>",
-        object: enemy, object2: enemy.anatomy.weaponAppendage, positive: true);
+    a.report(
+      s,
+      "<subject> grab<s> <object> by <object's> <object2>",
+      object: enemy,
+      object2: enemy.anatomy.weaponAppendage,
+      positive: true,
+    );
 
-    a.report(s, "<subject> ram<s> <object> to the $groundMaterial",
-        object: enemy.anatomy.weaponAppendage, positive: true);
+    a.report(
+      s,
+      "<subject> ram<s> <object> to the $groundMaterial",
+      object: enemy.anatomy.weaponAppendage,
+      positive: true,
+    );
 
-    enemy.report(s, "<subject> drop<s> <object>",
-        object: enemy.currentWeapon, negative: true);
+    enemy.report(
+      s,
+      "<subject> drop<s> <object>",
+      object: enemy.currentWeapon,
+      negative: true,
+    );
 
     final weapon = disarmActor(w, enemy, forced: true);
 
     a.report(
-        s, "<subject> {take<s>|seize<s>|snatch<es>|take<s> hold of} <object>",
-        object: weapon, positive: true);
+      s,
+      "<subject> {take<s>|seize<s>|snatch<es>|take<s> hold of} <object>",
+      object: weapon,
+      positive: true,
+    );
 
     w.updateActorById(a.id, (b) {
       var result = b.inventory.equip(weapon, a.anatomy);
@@ -112,17 +144,31 @@ class WrestleWeaponOnGround extends EnemyTargetAction with CombatCommandPath {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState world, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) {
     return getCombatMoveChance(
-        a, enemy, a.holdsSomeWeapon ? 0.2 : 0.4, world.statefulRandomState, [
-      const Modifier(50, CombatReason.dexterity),
-      const Bonus(90, CombatReason.targetHasAllEyesDisabled),
-    ]);
+      a,
+      enemy,
+      a.holdsSomeWeapon ? 0.2 : 0.4,
+      world.statefulRandomState,
+      [
+        const Modifier(50, CombatReason.dexterity),
+        const Bonus(90, CombatReason.targetHasAllEyesDisabled),
+      ],
+    );
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) =>
       a.anatomy.anyWeaponAppendageAvailable &&
       // Don't allow switching weapons ad infinitum.
       !recentlyDisarmed(a, world) &&

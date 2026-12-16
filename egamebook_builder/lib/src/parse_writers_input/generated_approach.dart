@@ -20,11 +20,15 @@ class GeneratedApproach extends GeneratedGameObject {
   final String? _prerequisites;
 
   GeneratedApproach(Map<String, String> map, String path)
-      : _map = map,
-        _tuple = _parseFromTo(map['APPROACH']!),
-        _prerequisites = map['PREREQUISITES']?.trim(),
-        super(_parseFromTo(map['APPROACH']!).asWritersName,
-            _parseFromTo(map['APPROACH']!).bothCamelCased, approachType, path);
+    : _map = map,
+      _tuple = _parseFromTo(map['APPROACH']!),
+      _prerequisites = map['PREREQUISITES']?.trim(),
+      super(
+        _parseFromTo(map['APPROACH']!).asWritersName,
+        _parseFromTo(map['APPROACH']!).bothCamelCased,
+        approachType,
+        path,
+      );
 
   @override
   Iterable<Spec> finalizeAst() sync* {
@@ -34,23 +38,21 @@ class GeneratedApproach extends GeneratedGameObject {
     final namedArguments = <String, Expression>{};
     if (_prerequisites != null) {
       final isApplicableClosure = createApplicabilityContextMethod();
-      final conditional = Code(_prerequisites!);
-      isApplicableClosure.block
-          .addExpression(CodeExpression(conditional).returned);
+      final conditional = Code(_prerequisites);
+      isApplicableClosure.block.addExpression(
+        CodeExpression(conditional).returned,
+      );
       namedArguments['isApplicable'] = isApplicableClosure.bakeAsClosure();
     }
 
-    var newInstance = approachType.newInstance(
-      [
-        literal(_tuple.from.snakeCase),
-        literal(_tuple.to.snakeCase),
-        // Output r'$IMPLICIT' if this is an implicit approach.
-        isImplicit ? literalString(command, raw: true) : literal(command),
-        createDescriber(_map['DESCRIPTION'] ?? ''),
-      ],
-      namedArguments,
-    );
-    var assignment = newInstance.assignFinal(name, approachType);
+    var newInstance = approachType.newInstance([
+      literal(_tuple.from.snakeCase),
+      literal(_tuple.to.snakeCase),
+      // Output r'$IMPLICIT' if this is an implicit approach.
+      isImplicit ? literalString(command, raw: true) : literal(command),
+      createDescriber(_map['DESCRIPTION'] ?? ''),
+    ], namedArguments);
+    var assignment = declareFinal(name, type: approachType).assign(newInstance);
     yield assignment.statement;
   }
 

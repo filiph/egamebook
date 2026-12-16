@@ -3,7 +3,6 @@ import 'package:edgehead/fractal_stories/actor_score.dart';
 import 'package:edgehead/fractal_stories/storyline/storyline.dart';
 import 'package:edgehead/fractal_stories/world_state.dart';
 import 'package:meta/meta.dart';
-import 'package:quiver/core.dart';
 
 /// A container for statistics for a [PlanConsequence].
 @immutable
@@ -14,7 +13,8 @@ class ConsequenceStats {
   const ConsequenceStats(this.score, this.cumulativeProbability, this.order);
 
   @override
-  String toString() => "ConsequenceStats<order=$order, "
+  String toString() =>
+      "ConsequenceStats<order=$order, "
       "cumProb=${cumulativeProbability.toStringAsFixed(3)}, "
       "score=$score>";
 }
@@ -70,89 +70,93 @@ class PlanConsequence {
   /// the associated [storyline], and the [probability] with which
   /// the previous world turns into this world.
   PlanConsequence(
-      WorldState world,
-      PlanConsequence? previous,
-      Performance<dynamic>? action,
-      Storyline storyline,
-      double probability,
-      int choiceCount,
-      {bool isInitial = false,
-      bool isFailure = false,
-      bool isSuccess = false})
-      : this._(
-            world,
-            action,
-            storyline,
-            probability,
-            previous == null ? 1 : previous.cumulativeProbability,
-            choiceCount,
-            isInitial,
-            isFailure,
-            isSuccess,
-            previous == null ? 0 : previous.order + 1);
+    WorldState world,
+    PlanConsequence? previous,
+    Performance<dynamic>? action,
+    Storyline storyline,
+    double probability,
+    int choiceCount, {
+    bool isInitial = false,
+    bool isFailure = false,
+    bool isSuccess = false,
+  }) : this._(
+         world,
+         action,
+         storyline,
+         probability,
+         previous == null ? 1 : previous.cumulativeProbability,
+         choiceCount,
+         isInitial,
+         isFailure,
+         isSuccess,
+         previous == null ? 0 : previous.order + 1,
+       );
 
   /// Create the first consequence (the start of planning). It's a consequence
   /// of nothing, with no previous state.
   PlanConsequence.initial(WorldState world)
-      : this(
-          world,
-          null,
-          null,
-          Storyline(
-              referredEntities:
-                  world.actors.where((actor) => !actor.isDirector)),
-          1.0,
-          1,
-          isInitial: true,
-        );
+    : this(
+        world,
+        null,
+        null,
+        Storyline(
+          referredEntities: world.actors.where((actor) => !actor.isDirector),
+        ),
+        1.0,
+        1,
+        isInitial: true,
+      );
 
   /// Returns a copy of the [consequence] with updated [PlanConsequence.world].
   ///
   /// This is useful when correcting the consequence's world after the action
   /// has been applied.
   factory PlanConsequence.withUpdatedWorld(
-      PlanConsequence consequence, WorldState world) {
+    PlanConsequence consequence,
+    WorldState world,
+  ) {
     return PlanConsequence._(
-        world,
-        consequence.performance,
-        Storyline(referredEntities: consequence.storyline.allEntities.values)
-          ..concatenate(consequence.storyline),
-        consequence.probability,
-        consequence.previousCumulativeProbability,
-        consequence.choiceCount,
-        consequence.isInitial,
-        consequence.isFailure,
-        consequence.isSuccess,
-        consequence.order);
+      world,
+      consequence.performance,
+      Storyline(referredEntities: consequence.storyline.allEntities.values)
+        ..concatenate(consequence.storyline),
+      consequence.probability,
+      consequence.previousCumulativeProbability,
+      consequence.choiceCount,
+      consequence.isInitial,
+      consequence.isFailure,
+      consequence.isSuccess,
+      consequence.order,
+    );
   }
 
   PlanConsequence._(
-      this.world,
-      this.performance,
-      this.storyline,
-      this.probability,
-      this.previousCumulativeProbability,
-      this.choiceCount,
-      this.isInitial,
-      this.isFailure,
-      this.isSuccess,
-      this.order)
-      : assert(choiceCount > 0) {
+    this.world,
+    this.performance,
+    this.storyline,
+    this.probability,
+    this.previousCumulativeProbability,
+    this.choiceCount,
+    this.isInitial,
+    this.isFailure,
+    this.isSuccess,
+    this.order,
+  ) : assert(choiceCount > 0) {
     storyline.time = world.time.millisecondsSinceEpoch ~/ 1000;
   }
 
   @override
-  int get hashCode => hashObjects(<Object?>[
-        world,
-        performance,
-        probability,
-        previousCumulativeProbability,
-        choiceCount,
-        isInitial,
-        isFailure,
-        isSuccess,
-        order,
-      ]);
+  int get hashCode => Object.hashAll(<Object?>[
+    world,
+    performance,
+    probability,
+    previousCumulativeProbability,
+    choiceCount,
+    isInitial,
+    isFailure,
+    isSuccess,
+    order,
+  ]);
 
   String get successOrFailure => isSuccess
       ? 'success'

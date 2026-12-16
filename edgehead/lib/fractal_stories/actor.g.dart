@@ -6,7 +6,7 @@ part of 'actor.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<Actor> _$actorSerializer = new _$ActorSerializer();
+Serializer<Actor> _$actorSerializer = _$ActorSerializer();
 
 class _$ActorSerializer implements StructuredSerializer<Actor> {
   @override
@@ -15,71 +15,110 @@ class _$ActorSerializer implements StructuredSerializer<Actor> {
   final String wireName = 'Actor';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, Actor object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    Actor object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'anatomy',
-      serializers.serialize(object.anatomy,
-          specifiedType: const FullType(Anatomy)),
+      serializers.serialize(
+        object.anatomy,
+        specifiedType: const FullType(Anatomy),
+      ),
       'constitution',
-      serializers.serialize(object.constitution,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.constitution,
+        specifiedType: const FullType(int),
+      ),
       'dexterity',
-      serializers.serialize(object.dexterity,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.dexterity,
+        specifiedType: const FullType(int),
+      ),
       'foldFunctionHandle',
-      serializers.serialize(object.foldFunctionHandle,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.foldFunctionHandle,
+        specifiedType: const FullType(String),
+      ),
       'gold',
       serializers.serialize(object.gold, specifiedType: const FullType(int)),
       'hitpoints',
-      serializers.serialize(object.hitpoints,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.hitpoints,
+        specifiedType: const FullType(int),
+      ),
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
       'initiative',
-      serializers.serialize(object.initiative,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.initiative,
+        specifiedType: const FullType(int),
+      ),
       'inventory',
-      serializers.serialize(object.inventory,
-          specifiedType: const FullType(Inventory)),
+      serializers.serialize(
+        object.inventory,
+        specifiedType: const FullType(Inventory),
+      ),
       'isActive',
-      serializers.serialize(object.isActive,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isActive,
+        specifiedType: const FullType(bool),
+      ),
       'isConfused',
-      serializers.serialize(object.isConfused,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isConfused,
+        specifiedType: const FullType(bool),
+      ),
       'isInvincible',
-      serializers.serialize(object.isInvincible,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isInvincible,
+        specifiedType: const FullType(bool),
+      ),
       'isPlayer',
-      serializers.serialize(object.isPlayer,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isPlayer,
+        specifiedType: const FullType(bool),
+      ),
       'isSurvivor',
-      serializers.serialize(object.isSurvivor,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isSurvivor,
+        specifiedType: const FullType(bool),
+      ),
       'maxHitpoints',
-      serializers.serialize(object.maxHitpoints,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.maxHitpoints,
+        specifiedType: const FullType(int),
+      ),
       'name',
       serializers.serialize(object.name, specifiedType: const FullType(String)),
       'nameIsProperNoun',
-      serializers.serialize(object.nameIsProperNoun,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.nameIsProperNoun,
+        specifiedType: const FullType(bool),
+      ),
       'npc',
-      serializers.serialize(object.npc,
-          specifiedType: const FullType(NpcCapability)),
+      serializers.serialize(
+        object.npc,
+        specifiedType: const FullType(NpcCapability),
+      ),
       'pose',
       serializers.serialize(object.pose, specifiedType: const FullType(Pose)),
       'poseMax',
-      serializers.serialize(object.poseMax,
-          specifiedType: const FullType(Pose)),
+      serializers.serialize(
+        object.poseMax,
+        specifiedType: const FullType(Pose),
+      ),
       'pronoun',
-      serializers.serialize(object.pronoun,
-          specifiedType: const FullType(Pronoun)),
+      serializers.serialize(
+        object.pronoun,
+        specifiedType: const FullType(Pronoun),
+      ),
       'recoveringUntil',
-      serializers.serialize(object.recoveringUntil,
-          specifiedType: const FullType(DateTime)),
+      serializers.serialize(
+        object.recoveringUntil,
+        specifiedType: const FullType(DateTime),
+      ),
       'sanity',
       serializers.serialize(object.sanity, specifiedType: const FullType(int)),
       'stamina',
@@ -92,30 +131,39 @@ class _$ActorSerializer implements StructuredSerializer<Actor> {
     if (value != null) {
       result
         ..add('adjective')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.currentRoomName;
     if (value != null) {
       result
         ..add('currentRoomName')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.director;
     if (value != null) {
       result
         ..add('director')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(DirectorCapability)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(DirectorCapability),
+          ),
+        );
     }
     return result;
   }
 
   @override
-  Actor deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new ActorBuilder();
+  Actor deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = ActorBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -124,117 +172,227 @@ class _$ActorSerializer implements StructuredSerializer<Actor> {
       final Object? value = iterator.current;
       switch (key) {
         case 'adjective':
-          result.adjective = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
+          result.adjective = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'anatomy':
-          result.anatomy.replace(serializers.deserialize(value,
-              specifiedType: const FullType(Anatomy))! as Anatomy);
+          result.anatomy.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(Anatomy),
+                )!
+                as Anatomy,
+          );
           break;
         case 'constitution':
-          result.constitution = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.constitution =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'currentRoomName':
-          result.currentRoomName = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
+          result.currentRoomName = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'dexterity':
-          result.dexterity = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.dexterity =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'director':
-          result.director.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(DirectorCapability))!
-              as DirectorCapability);
+          result.director.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(DirectorCapability),
+                )!
+                as DirectorCapability,
+          );
           break;
         case 'foldFunctionHandle':
-          result.foldFunctionHandle = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.foldFunctionHandle =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'gold':
-          result.gold = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.gold =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'hitpoints':
-          result.hitpoints = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.hitpoints =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'initiative':
-          result.initiative = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.initiative =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'inventory':
-          result.inventory.replace(serializers.deserialize(value,
-              specifiedType: const FullType(Inventory))! as Inventory);
+          result.inventory.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(Inventory),
+                )!
+                as Inventory,
+          );
           break;
         case 'isActive':
-          result.isActive = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isActive =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'isConfused':
-          result.isConfused = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isConfused =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'isInvincible':
-          result.isInvincible = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isInvincible =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'isPlayer':
-          result.isPlayer = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isPlayer =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'isSurvivor':
-          result.isSurvivor = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isSurvivor =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'maxHitpoints':
-          result.maxHitpoints = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.maxHitpoints =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'name':
-          result.name = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.name =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'nameIsProperNoun':
-          result.nameIsProperNoun = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.nameIsProperNoun =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'npc':
-          result.npc.replace(serializers.deserialize(value,
-              specifiedType: const FullType(NpcCapability))! as NpcCapability);
+          result.npc.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(NpcCapability),
+                )!
+                as NpcCapability,
+          );
           break;
         case 'pose':
-          result.pose = serializers.deserialize(value,
-              specifiedType: const FullType(Pose))! as Pose;
+          result.pose =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(Pose),
+                  )!
+                  as Pose;
           break;
         case 'poseMax':
-          result.poseMax = serializers.deserialize(value,
-              specifiedType: const FullType(Pose))! as Pose;
+          result.poseMax =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(Pose),
+                  )!
+                  as Pose;
           break;
         case 'pronoun':
-          result.pronoun.replace(serializers.deserialize(value,
-              specifiedType: const FullType(Pronoun))! as Pronoun);
+          result.pronoun.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(Pronoun),
+                )!
+                as Pronoun,
+          );
           break;
         case 'recoveringUntil':
-          result.recoveringUntil = serializers.deserialize(value,
-              specifiedType: const FullType(DateTime))! as DateTime;
+          result.recoveringUntil =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(DateTime),
+                  )!
+                  as DateTime;
           break;
         case 'sanity':
-          result.sanity = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.sanity =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'stamina':
-          result.stamina = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.stamina =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'team':
-          result.team.replace(serializers.deserialize(value,
-              specifiedType: const FullType(Team))! as Team);
+          result.team.replace(
+            serializers.deserialize(value, specifiedType: const FullType(Team))!
+                as Team,
+          );
           break;
       }
     }
@@ -302,77 +460,44 @@ class _$Actor extends Actor {
   final Team team;
 
   factory _$Actor([void Function(ActorBuilder)? updates]) =>
-      (new ActorBuilder()..update(updates))._build();
+      (ActorBuilder()..update(updates))._build();
 
-  _$Actor._(
-      {this.adjective,
-      required this.anatomy,
-      required this.constitution,
-      this.currentRoomName,
-      required this.dexterity,
-      this.director,
-      required this.foldFunctionHandle,
-      required this.gold,
-      required this.hitpoints,
-      required this.id,
-      required this.initiative,
-      required this.inventory,
-      required this.isActive,
-      required this.isConfused,
-      required this.isInvincible,
-      required this.isPlayer,
-      required this.isSurvivor,
-      required this.maxHitpoints,
-      required this.name,
-      required this.nameIsProperNoun,
-      required this.npc,
-      required this.pose,
-      required this.poseMax,
-      required this.pronoun,
-      required this.recoveringUntil,
-      required this.sanity,
-      required this.stamina,
-      required this.team})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(anatomy, r'Actor', 'anatomy');
-    BuiltValueNullFieldError.checkNotNull(
-        constitution, r'Actor', 'constitution');
-    BuiltValueNullFieldError.checkNotNull(dexterity, r'Actor', 'dexterity');
-    BuiltValueNullFieldError.checkNotNull(
-        foldFunctionHandle, r'Actor', 'foldFunctionHandle');
-    BuiltValueNullFieldError.checkNotNull(gold, r'Actor', 'gold');
-    BuiltValueNullFieldError.checkNotNull(hitpoints, r'Actor', 'hitpoints');
-    BuiltValueNullFieldError.checkNotNull(id, r'Actor', 'id');
-    BuiltValueNullFieldError.checkNotNull(initiative, r'Actor', 'initiative');
-    BuiltValueNullFieldError.checkNotNull(inventory, r'Actor', 'inventory');
-    BuiltValueNullFieldError.checkNotNull(isActive, r'Actor', 'isActive');
-    BuiltValueNullFieldError.checkNotNull(isConfused, r'Actor', 'isConfused');
-    BuiltValueNullFieldError.checkNotNull(
-        isInvincible, r'Actor', 'isInvincible');
-    BuiltValueNullFieldError.checkNotNull(isPlayer, r'Actor', 'isPlayer');
-    BuiltValueNullFieldError.checkNotNull(isSurvivor, r'Actor', 'isSurvivor');
-    BuiltValueNullFieldError.checkNotNull(
-        maxHitpoints, r'Actor', 'maxHitpoints');
-    BuiltValueNullFieldError.checkNotNull(name, r'Actor', 'name');
-    BuiltValueNullFieldError.checkNotNull(
-        nameIsProperNoun, r'Actor', 'nameIsProperNoun');
-    BuiltValueNullFieldError.checkNotNull(npc, r'Actor', 'npc');
-    BuiltValueNullFieldError.checkNotNull(pose, r'Actor', 'pose');
-    BuiltValueNullFieldError.checkNotNull(poseMax, r'Actor', 'poseMax');
-    BuiltValueNullFieldError.checkNotNull(pronoun, r'Actor', 'pronoun');
-    BuiltValueNullFieldError.checkNotNull(
-        recoveringUntil, r'Actor', 'recoveringUntil');
-    BuiltValueNullFieldError.checkNotNull(sanity, r'Actor', 'sanity');
-    BuiltValueNullFieldError.checkNotNull(stamina, r'Actor', 'stamina');
-    BuiltValueNullFieldError.checkNotNull(team, r'Actor', 'team');
-  }
-
+  _$Actor._({
+    this.adjective,
+    required this.anatomy,
+    required this.constitution,
+    this.currentRoomName,
+    required this.dexterity,
+    this.director,
+    required this.foldFunctionHandle,
+    required this.gold,
+    required this.hitpoints,
+    required this.id,
+    required this.initiative,
+    required this.inventory,
+    required this.isActive,
+    required this.isConfused,
+    required this.isInvincible,
+    required this.isPlayer,
+    required this.isSurvivor,
+    required this.maxHitpoints,
+    required this.name,
+    required this.nameIsProperNoun,
+    required this.npc,
+    required this.pose,
+    required this.poseMax,
+    required this.pronoun,
+    required this.recoveringUntil,
+    required this.sanity,
+    required this.stamina,
+    required this.team,
+  }) : super._();
   @override
   Actor rebuild(void Function(ActorBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  ActorBuilder toBuilder() => new ActorBuilder()..replace(this);
+  ActorBuilder toBuilder() => ActorBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -452,7 +577,7 @@ class ActorBuilder implements Builder<Actor, ActorBuilder> {
   set adjective(String? adjective) => _$this._adjective = adjective;
 
   AnatomyBuilder? _anatomy;
-  AnatomyBuilder get anatomy => _$this._anatomy ??= new AnatomyBuilder();
+  AnatomyBuilder get anatomy => _$this._anatomy ??= AnatomyBuilder();
   set anatomy(AnatomyBuilder? anatomy) => _$this._anatomy = anatomy;
 
   int? _constitution;
@@ -470,7 +595,7 @@ class ActorBuilder implements Builder<Actor, ActorBuilder> {
 
   DirectorCapabilityBuilder? _director;
   DirectorCapabilityBuilder get director =>
-      _$this._director ??= new DirectorCapabilityBuilder();
+      _$this._director ??= DirectorCapabilityBuilder();
   set director(DirectorCapabilityBuilder? director) =>
       _$this._director = director;
 
@@ -496,8 +621,7 @@ class ActorBuilder implements Builder<Actor, ActorBuilder> {
   set initiative(int? initiative) => _$this._initiative = initiative;
 
   InventoryBuilder? _inventory;
-  InventoryBuilder get inventory =>
-      _$this._inventory ??= new InventoryBuilder();
+  InventoryBuilder get inventory => _$this._inventory ??= InventoryBuilder();
   set inventory(InventoryBuilder? inventory) => _$this._inventory = inventory;
 
   bool? _isActive;
@@ -534,7 +658,7 @@ class ActorBuilder implements Builder<Actor, ActorBuilder> {
       _$this._nameIsProperNoun = nameIsProperNoun;
 
   NpcCapabilityBuilder? _npc;
-  NpcCapabilityBuilder get npc => _$this._npc ??= new NpcCapabilityBuilder();
+  NpcCapabilityBuilder get npc => _$this._npc ??= NpcCapabilityBuilder();
   set npc(NpcCapabilityBuilder? npc) => _$this._npc = npc;
 
   Pose? _pose;
@@ -546,7 +670,7 @@ class ActorBuilder implements Builder<Actor, ActorBuilder> {
   set poseMax(Pose? poseMax) => _$this._poseMax = poseMax;
 
   PronounBuilder? _pronoun;
-  PronounBuilder get pronoun => _$this._pronoun ??= new PronounBuilder();
+  PronounBuilder get pronoun => _$this._pronoun ??= PronounBuilder();
   set pronoun(PronounBuilder? pronoun) => _$this._pronoun = pronoun;
 
   DateTime? _recoveringUntil;
@@ -563,7 +687,7 @@ class ActorBuilder implements Builder<Actor, ActorBuilder> {
   set stamina(int? stamina) => _$this._stamina = stamina;
 
   TeamBuilder? _team;
-  TeamBuilder get team => _$this._team ??= new TeamBuilder();
+  TeamBuilder get team => _$this._team ??= TeamBuilder();
   set team(TeamBuilder? team) => _$this._team = team;
 
   ActorBuilder();
@@ -606,7 +730,6 @@ class ActorBuilder implements Builder<Actor, ActorBuilder> {
 
   @override
   void replace(Actor other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$Actor;
   }
 
@@ -621,46 +744,102 @@ class ActorBuilder implements Builder<Actor, ActorBuilder> {
   _$Actor _build() {
     _$Actor _$result;
     try {
-      _$result = _$v ??
-          new _$Actor._(
-              adjective: adjective,
-              anatomy: anatomy.build(),
-              constitution: BuiltValueNullFieldError.checkNotNull(
-                  constitution, r'Actor', 'constitution'),
-              currentRoomName: currentRoomName,
-              dexterity: BuiltValueNullFieldError.checkNotNull(
-                  dexterity, r'Actor', 'dexterity'),
-              director: _director?.build(),
-              foldFunctionHandle: BuiltValueNullFieldError.checkNotNull(
-                  foldFunctionHandle, r'Actor', 'foldFunctionHandle'),
-              gold:
-                  BuiltValueNullFieldError.checkNotNull(gold, r'Actor', 'gold'),
-              hitpoints: BuiltValueNullFieldError.checkNotNull(
-                  hitpoints, r'Actor', 'hitpoints'),
-              id: BuiltValueNullFieldError.checkNotNull(id, r'Actor', 'id'),
-              initiative: BuiltValueNullFieldError.checkNotNull(
-                  initiative, r'Actor', 'initiative'),
-              inventory: inventory.build(),
-              isActive: BuiltValueNullFieldError.checkNotNull(
-                  isActive, r'Actor', 'isActive'),
-              isConfused: BuiltValueNullFieldError.checkNotNull(
-                  isConfused, r'Actor', 'isConfused'),
-              isInvincible: BuiltValueNullFieldError.checkNotNull(
-                  isInvincible, r'Actor', 'isInvincible'),
-              isPlayer:
-                  BuiltValueNullFieldError.checkNotNull(isPlayer, r'Actor', 'isPlayer'),
-              isSurvivor: BuiltValueNullFieldError.checkNotNull(isSurvivor, r'Actor', 'isSurvivor'),
-              maxHitpoints: BuiltValueNullFieldError.checkNotNull(maxHitpoints, r'Actor', 'maxHitpoints'),
-              name: BuiltValueNullFieldError.checkNotNull(name, r'Actor', 'name'),
-              nameIsProperNoun: BuiltValueNullFieldError.checkNotNull(nameIsProperNoun, r'Actor', 'nameIsProperNoun'),
-              npc: npc.build(),
-              pose: BuiltValueNullFieldError.checkNotNull(pose, r'Actor', 'pose'),
-              poseMax: BuiltValueNullFieldError.checkNotNull(poseMax, r'Actor', 'poseMax'),
-              pronoun: pronoun.build(),
-              recoveringUntil: BuiltValueNullFieldError.checkNotNull(recoveringUntil, r'Actor', 'recoveringUntil'),
-              sanity: BuiltValueNullFieldError.checkNotNull(sanity, r'Actor', 'sanity'),
-              stamina: BuiltValueNullFieldError.checkNotNull(stamina, r'Actor', 'stamina'),
-              team: team.build());
+      _$result =
+          _$v ??
+          _$Actor._(
+            adjective: adjective,
+            anatomy: anatomy.build(),
+            constitution: BuiltValueNullFieldError.checkNotNull(
+              constitution,
+              r'Actor',
+              'constitution',
+            ),
+            currentRoomName: currentRoomName,
+            dexterity: BuiltValueNullFieldError.checkNotNull(
+              dexterity,
+              r'Actor',
+              'dexterity',
+            ),
+            director: _director?.build(),
+            foldFunctionHandle: BuiltValueNullFieldError.checkNotNull(
+              foldFunctionHandle,
+              r'Actor',
+              'foldFunctionHandle',
+            ),
+            gold: BuiltValueNullFieldError.checkNotNull(gold, r'Actor', 'gold'),
+            hitpoints: BuiltValueNullFieldError.checkNotNull(
+              hitpoints,
+              r'Actor',
+              'hitpoints',
+            ),
+            id: BuiltValueNullFieldError.checkNotNull(id, r'Actor', 'id'),
+            initiative: BuiltValueNullFieldError.checkNotNull(
+              initiative,
+              r'Actor',
+              'initiative',
+            ),
+            inventory: inventory.build(),
+            isActive: BuiltValueNullFieldError.checkNotNull(
+              isActive,
+              r'Actor',
+              'isActive',
+            ),
+            isConfused: BuiltValueNullFieldError.checkNotNull(
+              isConfused,
+              r'Actor',
+              'isConfused',
+            ),
+            isInvincible: BuiltValueNullFieldError.checkNotNull(
+              isInvincible,
+              r'Actor',
+              'isInvincible',
+            ),
+            isPlayer: BuiltValueNullFieldError.checkNotNull(
+              isPlayer,
+              r'Actor',
+              'isPlayer',
+            ),
+            isSurvivor: BuiltValueNullFieldError.checkNotNull(
+              isSurvivor,
+              r'Actor',
+              'isSurvivor',
+            ),
+            maxHitpoints: BuiltValueNullFieldError.checkNotNull(
+              maxHitpoints,
+              r'Actor',
+              'maxHitpoints',
+            ),
+            name: BuiltValueNullFieldError.checkNotNull(name, r'Actor', 'name'),
+            nameIsProperNoun: BuiltValueNullFieldError.checkNotNull(
+              nameIsProperNoun,
+              r'Actor',
+              'nameIsProperNoun',
+            ),
+            npc: npc.build(),
+            pose: BuiltValueNullFieldError.checkNotNull(pose, r'Actor', 'pose'),
+            poseMax: BuiltValueNullFieldError.checkNotNull(
+              poseMax,
+              r'Actor',
+              'poseMax',
+            ),
+            pronoun: pronoun.build(),
+            recoveringUntil: BuiltValueNullFieldError.checkNotNull(
+              recoveringUntil,
+              r'Actor',
+              'recoveringUntil',
+            ),
+            sanity: BuiltValueNullFieldError.checkNotNull(
+              sanity,
+              r'Actor',
+              'sanity',
+            ),
+            stamina: BuiltValueNullFieldError.checkNotNull(
+              stamina,
+              r'Actor',
+              'stamina',
+            ),
+            team: team.build(),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -682,8 +861,7 @@ class ActorBuilder implements Builder<Actor, ActorBuilder> {
         _$failedField = 'team';
         team.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'Actor', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(r'Actor', _$failedField, e.toString());
       }
       rethrow;
     }

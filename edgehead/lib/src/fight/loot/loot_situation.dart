@@ -1,4 +1,4 @@
-library stranded.fight.loot_situation;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -29,13 +29,14 @@ abstract class LootSituation extends Object
     Iterable<int> playerTeamIds,
     String groundMaterial,
     Iterable<Item> droppedItems,
-  ) =>
-      LootSituation((b) => b
-        ..id = id
-        ..turn = 0
-        ..groundMaterial = groundMaterial
-        ..playerTeamIds = ListBuilder<int>(playerTeamIds)
-        ..droppedItems = ListBuilder<Item>(droppedItems));
+  ) => LootSituation(
+    (b) => b
+      ..id = id
+      ..turn = 0
+      ..groundMaterial = groundMaterial
+      ..playerTeamIds = ListBuilder<int>(playerTeamIds)
+      ..droppedItems = ListBuilder<Item>(droppedItems),
+  );
 
   LootSituation._();
 

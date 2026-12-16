@@ -6,7 +6,7 @@ part of 'anatomy.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<Anatomy> _$anatomySerializer = new _$AnatomySerializer();
+Serializer<Anatomy> _$anatomySerializer = _$AnatomySerializer();
 
 class _$AnatomySerializer implements StructuredSerializer<Anatomy> {
   @override
@@ -15,24 +15,34 @@ class _$AnatomySerializer implements StructuredSerializer<Anatomy> {
   final String wireName = 'Anatomy';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, Anatomy object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    Anatomy object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'isUndead',
-      serializers.serialize(object.isUndead,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isUndead,
+        specifiedType: const FullType(bool),
+      ),
       'torso',
-      serializers.serialize(object.torso,
-          specifiedType: const FullType(BodyPart)),
+      serializers.serialize(
+        object.torso,
+        specifiedType: const FullType(BodyPart),
+      ),
     ];
 
     return result;
   }
 
   @override
-  Anatomy deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new AnatomyBuilder();
+  Anatomy deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = AnatomyBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -41,12 +51,21 @@ class _$AnatomySerializer implements StructuredSerializer<Anatomy> {
       final Object? value = iterator.current;
       switch (key) {
         case 'isUndead':
-          result.isUndead = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isUndead =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'torso':
-          result.torso.replace(serializers.deserialize(value,
-              specifiedType: const FullType(BodyPart))! as BodyPart);
+          result.torso.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BodyPart),
+                )!
+                as BodyPart,
+          );
           break;
       }
     }
@@ -72,13 +91,9 @@ class _$Anatomy extends Anatomy {
   bool ___secondaryWeaponAppendage = false;
 
   factory _$Anatomy([void Function(AnatomyBuilder)? updates]) =>
-      (new AnatomyBuilder()..update(updates))._build();
+      (AnatomyBuilder()..update(updates))._build();
 
-  _$Anatomy._({required this.isUndead, required this.torso}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(isUndead, r'Anatomy', 'isUndead');
-    BuiltValueNullFieldError.checkNotNull(torso, r'Anatomy', 'torso');
-  }
-
+  _$Anatomy._({required this.isUndead, required this.torso}) : super._();
   @override
   List<BodyPart> get allParts => __allParts ??= super.allParts;
 
@@ -123,7 +138,7 @@ class _$Anatomy extends Anatomy {
       (toBuilder()..update(updates)).build();
 
   @override
-  AnatomyBuilder toBuilder() => new AnatomyBuilder()..replace(this);
+  AnatomyBuilder toBuilder() => AnatomyBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -159,7 +174,7 @@ class AnatomyBuilder implements Builder<Anatomy, AnatomyBuilder> {
   set isUndead(bool? isUndead) => _$this._isUndead = isUndead;
 
   BodyPartBuilder? _torso;
-  BodyPartBuilder get torso => _$this._torso ??= new BodyPartBuilder();
+  BodyPartBuilder get torso => _$this._torso ??= BodyPartBuilder();
   set torso(BodyPartBuilder? torso) => _$this._torso = torso;
 
   AnatomyBuilder();
@@ -176,7 +191,6 @@ class AnatomyBuilder implements Builder<Anatomy, AnatomyBuilder> {
 
   @override
   void replace(Anatomy other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$Anatomy;
   }
 
@@ -191,19 +205,27 @@ class AnatomyBuilder implements Builder<Anatomy, AnatomyBuilder> {
   _$Anatomy _build() {
     _$Anatomy _$result;
     try {
-      _$result = _$v ??
-          new _$Anatomy._(
-              isUndead: BuiltValueNullFieldError.checkNotNull(
-                  isUndead, r'Anatomy', 'isUndead'),
-              torso: torso.build());
+      _$result =
+          _$v ??
+          _$Anatomy._(
+            isUndead: BuiltValueNullFieldError.checkNotNull(
+              isUndead,
+              r'Anatomy',
+              'isUndead',
+            ),
+            torso: torso.build(),
+          );
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'torso';
         torso.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'Anatomy', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'Anatomy',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

@@ -43,15 +43,18 @@ class ActorPlanner {
   final Map<Performance, ActorScoreChange> _firstActionScores = {};
 
   ActorPlanner(Actor actor, this.simulation, WorldState initialWorld)
-      : actorId = actor.id,
-        _initial = PlanConsequence.initial(initialWorld),
-        assert(actor.isAnimated);
+    : actorId = actor.id,
+      _initial = PlanConsequence.initial(initialWorld),
+      assert(actor.isAnimated);
 
   /// Computes the combined score for a bunch of consequences.
   ///
   /// This keeps the multi-dimensionality of [ActorScore].
   ActorScoreChange combineScores(
-      Iterable<ConsequenceStats> stats, ActorScore initialScore, int maxOrder) {
+    Iterable<ConsequenceStats> stats,
+    ActorScore initialScore,
+    int maxOrder,
+  ) {
     log.finest("...");
     log.finest("combining scores");
 
@@ -65,7 +68,8 @@ class ActorPlanner {
     var uplifts = <ActorScoreChange>[];
     for (final consequence in stats) {
       log.finest(() => "  - consequence: $consequence");
-      ActorScoreChange uplift = (consequence.score - initialScore) *
+      ActorScoreChange uplift =
+          (consequence.score - initialScore) *
           consequence.cumulativeProbability;
       log.finest(() => "    - uplift = $uplift");
       uplifts.add(uplift);
@@ -87,8 +91,10 @@ class ActorPlanner {
   PlannerRecommendation getRecommendations() {
     assert(_resultsReady);
     if (_firstActionScores.isEmpty) {
-      log.warning("There are no actions available for "
-          "actorId=$actorId.");
+      log.warning(
+        "There are no actions available for "
+        "actorId=$actorId.",
+      );
       log.fine(() => "Actions not available for $actorId and $_initial.");
     }
     return PlannerRecommendation(_firstActionScores);
@@ -101,44 +107,70 @@ class ActorPlanner {
     var initialScore = currentActor.scoreWorld(_initial.world, simulation);
 
     log.fine(
-        () => "Planning for ${currentActor.name}, initialScore=$initialScore");
+      () => "Planning for ${currentActor.name}, initialScore=$initialScore",
+    );
 
-    final context =
-        ApplicabilityContext(currentActor, simulation, _initial.world);
+    final context = ApplicabilityContext(
+      currentActor,
+      simulation,
+      _initial.world,
+    );
 
     for (final performance in simulation.generateAllPerformances(context)) {
       assert(
-          performance.action.isApplicable(context, currentActor, simulation,
-              _initial.world, performance.object),
-          "We got an unapplicable action '${performance.commandPath}' from "
-          "Simulation.generateAllPerformances.");
+        performance.action.isApplicable(
+          context,
+          currentActor,
+          simulation,
+          _initial.world,
+          performance.object,
+        ),
+        "We got an unapplicable action '${performance.commandPath}' from "
+        "Simulation.generateAllPerformances.",
+      );
 
-      log.finer(() => "Evaluating action '${performance.commandPath}' "
-          "for ${currentActor.name}");
+      log.finer(
+        () =>
+            "Evaluating action '${performance.commandPath}' "
+            "for ${currentActor.name}",
+      );
 
       var consequenceStats = _getConsequenceStats(
-              _initial, initialScore, performance, maxOrder, maxConsequences)
-          .toList();
+        _initial,
+        initialScore,
+        performance,
+        maxOrder,
+        maxConsequences,
+      ).toList();
 
       if (consequenceStats.isEmpty) {
-        log.finer(() => "- action '${performance.commandPath}' is possible "
-            "but we couldn't get to any outcomes while planning. "
-            "Scoring with negative infinity.");
+        log.finer(
+          () =>
+              "- action '${performance.commandPath}' is possible "
+              "but we couldn't get to any outcomes while planning. "
+              "Scoring with negative infinity.",
+        );
         // For example, at the very end of a book, it is possible to have
         // 'no future'.
         _firstActionScores[performance] = const ActorScoreChange.undefined();
         continue;
       }
 
-      log.finer(() => "- action '${performance.commandPath}' leads "
-          "to ${consequenceStats.length} "
-          "different ConsequenceStats, initialScore=$initialScore");
+      log.finer(
+        () =>
+            "- action '${performance.commandPath}' leads "
+            "to ${consequenceStats.length} "
+            "different ConsequenceStats, initialScore=$initialScore",
+      );
       var score = combineScores(consequenceStats, initialScore, maxOrder);
 
       _firstActionScores[performance] = score;
 
-      log.finer(() => "- action '${performance.commandPath}' "
-          "was scored $score");
+      log.finer(
+        () =>
+            "- action '${performance.commandPath}' "
+            "was scored $score",
+      );
     }
 
     _resultsReady = true;
@@ -151,46 +183,71 @@ class ActorPlanner {
   /// actions are consequences -- actions taken by the different actors
   /// after the main actor ([actorId]) chooses this path.
   Iterable<ConsequenceStats> _getConsequenceStats(
-      PlanConsequence initial,
-      ActorScore initialScore,
-      Performance<dynamic> firstPerformance,
-      int maxOrder,
-      int maxConsequences) sync* {
+    PlanConsequence initial,
+    ActorScore initialScore,
+    Performance<dynamic> firstPerformance,
+    int maxOrder,
+    int maxConsequences,
+  ) sync* {
     // Actor object changes during planning, so we need to look up via id.
     var initialActor = initial.world.getActorById(actorId);
     var startTurn = ActorTurn(initialActor, initial.world.time);
     var context = ApplicabilityContext(initialActor, simulation, initial.world);
 
     log.finer("=====");
-    log.finer(() => "_getConsequenceStats for firstAction "
-        "'${firstPerformance.commandPath}' of ${initialActor.name}");
+    log.finer(
+      () =>
+          "_getConsequenceStats for firstAction "
+          "'${firstPerformance.commandPath}' of ${initialActor.name}",
+    );
     log.finer(() => "- firstAction == $firstPerformance");
 
-    if (!firstPerformance.action.isApplicable(context, initialActor, simulation,
-        initial.world, firstPerformance.object)) {
+    if (!firstPerformance.action.isApplicable(
+      context,
+      initialActor,
+      simulation,
+      initial.world,
+      firstPerformance.object,
+    )) {
       log.finer("- firstAction not applicable");
       return;
     }
 
-    ActorScore initialScore =
-        initialActor.scoreWorld(initial.world, simulation);
+    ActorScore initialScore = initialActor.scoreWorld(
+      initial.world,
+      simulation,
+    );
 
-    log.finer(() => "- current: initialScore=$initialScore, "
-        "cumProb=${initial.cumulativeProbability} "
-        "(prob=${initial.probability}, "
-        "ord=${initial.order})");
-    log.finer(() => "- initial action: "
-        "${' ' * initial.order}- ${initial.performance}");
+    log.finer(
+      () =>
+          "- current: initialScore=$initialScore, "
+          "cumProb=${initial.cumulativeProbability} "
+          "(prob=${initial.probability}, "
+          "ord=${initial.order})",
+    );
+    log.finer(
+      () =>
+          "- initial action: "
+          "${' ' * initial.order}- ${initial.performance}",
+    );
 
     Queue<PlanConsequence> open = Queue<PlanConsequence>();
     final Set<WorldState> closed = <WorldState>{};
 
     var initialWorldHash = initial.world.hashCode;
-    for (final firstConsequence in firstPerformance.apply(startTurn, 1, initial,
-        simulation, initial.world, firstPerformance.object)) {
+    for (final firstConsequence in firstPerformance.apply(
+      startTurn,
+      1,
+      initial,
+      simulation,
+      initial.world,
+      firstPerformance.object,
+    )) {
       if (initial.world.hashCode != initialWorldHash) {
-        throw StateError("Action $firstPerformance modified world state when "
-            "producing $firstConsequence.");
+        throw StateError(
+          "Action $firstPerformance modified world state when "
+          "producing $firstConsequence.",
+        );
       }
       open.add(firstConsequence);
     }
@@ -203,15 +260,24 @@ class ActorPlanner {
       var current = open.removeFirst();
 
       log.finest("----");
-      log.finest(() => "evaluating a PlanConsequence "
-          "of '${current.performance!.commandPath}'");
-      log.finest(() => "- situation: "
-          "${current.world.currentSituation.runtimeType}");
+      log.finest(
+        () =>
+            "evaluating a PlanConsequence "
+            "of '${current.performance!.commandPath}'",
+      );
+      log.finest(
+        () =>
+            "- situation: "
+            "${current.world.currentSituation.runtimeType}",
+      );
 
       if (current.order > maxOrder || consequences > maxConsequences) {
-        log.finest(() => "- order (${current.order}) higher than "
-            "maximum ($maxOrder), "
-            "or consequences ($consequences) higher than maximum");
+        log.finest(
+          () =>
+              "- order (${current.order}) higher than "
+              "maximum ($maxOrder), "
+              "or consequences ($consequences) higher than maximum",
+        );
         log.finest(() {
           String path = current.world.actionHistory.describe();
           return "- how we got here: $path";
@@ -228,78 +294,123 @@ class ActorPlanner {
         var score = initialActor.scoreWorld(current.world, simulation);
 
         var stats = ConsequenceStats(
-            score, current.cumulativeProbability, current.order);
+          score,
+          current.cumulativeProbability,
+          current.order,
+        );
 
         log.finest(() => "- $stats");
-        log.finest(() => formatAiConsequence(initialActor, initial,
-            firstPerformance, current, score, score - initialScore));
+        log.finest(
+          () => formatAiConsequence(
+            initialActor,
+            initial,
+            firstPerformance,
+            current,
+            score,
+            score - initialScore,
+          ),
+        );
 
         yield stats;
         continue;
       }
 
-      var currentActorTurn = current.world.currentSituation!
-          .getNextTurn(simulation, current.world);
+      var currentActorTurn = current.world.currentSituation!.getNextTurn(
+        simulation,
+        current.world,
+      );
       assert(
-          !currentActorTurn.isNever,
-          "Situation ${current.world.currentSituation} "
-          "returned never for getCurrentActor");
+        !currentActorTurn.isNever,
+        "Situation ${current.world.currentSituation} "
+        "returned never for getCurrentActor",
+      );
       var currentActor = currentActorTurn.actor!;
 
       // This actor is the one we originally started planning for.
       Actor? mainActor;
-      var mainActorDuplicates =
-          current.world.actors.where((a) => a.id == actorId).length;
+      var mainActorDuplicates = current.world.actors
+          .where((a) => a.id == actorId)
+          .length;
       if (mainActorDuplicates > 1) {
-        throw StateError("World has several duplicates of mainActor: "
-            "${current.world}");
+        throw StateError(
+          "World has several duplicates of mainActor: "
+          "${current.world}",
+        );
       } else if (mainActorDuplicates == 0) {
-        log.info(() => "mainActor $actorId dies and is removed in world - "
-            "will use defaultScoreWhenDead");
+        log.info(
+          () =>
+              "mainActor $actorId dies and is removed in world - "
+              "will use defaultScoreWhenDead",
+        );
       } else {
         mainActor = current.world.actors.singleWhere((a) => a.id == actorId);
       }
       bool currentActorIsMain = currentActor == mainActor;
 
       log.finest(
-          () => "- actor: ${currentActor.name} (isMain==$currentActorIsMain)");
+        () => "- actor: ${currentActor.name} (isMain==$currentActorIsMain)",
+      );
       log.finest(() => "- mainActor: ${mainActor?.name}");
 
-      var score = mainActor?.scoreWorld(current.world, simulation) ??
+      var score =
+          mainActor?.scoreWorld(current.world, simulation) ??
           Actor.defaultScoreWhenDead;
-      var stats =
-          ConsequenceStats(score, current.cumulativeProbability, current.order);
+      var stats = ConsequenceStats(
+        score,
+        current.cumulativeProbability,
+        current.order,
+      );
 
       log.finest(() => "- mainActor's score == $stats (initial=$initialScore)");
       log.finest(() {
         String path = current.world.actionHistory.describe();
         return "- how we got here: $path";
       });
-      log.finest(() => formatAiConsequence(mainActor, initial, firstPerformance,
-          current, score, score - initialScore));
+      log.finest(
+        () => formatAiConsequence(
+          mainActor,
+          initial,
+          firstPerformance,
+          current,
+          score,
+          score - initialScore,
+        ),
+      );
 
       yield stats;
 
       log.finest(() => "- generating all actions for ${currentActor.name}");
       var originalCount = open.length;
 
-      final context =
-          ApplicabilityContext(currentActor, simulation, current.world);
+      final context = ApplicabilityContext(
+        currentActor,
+        simulation,
+        current.world,
+      );
 
-      final performances =
-          simulation.generateAllPerformances(context).toList(growable: false);
+      final performances = simulation
+          .generateAllPerformances(context)
+          .toList(growable: false);
 
       for (final performance in performances) {
-        assert(performance.action.isApplicable(context, currentActor,
-            simulation, current.world, performance.object));
-
-        var consequences = performance.apply(
-            currentActorTurn,
-            performances.length,
-            current,
+        assert(
+          performance.action.isApplicable(
+            context,
+            currentActor,
             simulation,
             current.world,
-            performance.object);
+            performance.object,
+          ),
+        );
+
+        var consequences = performance.apply(
+          currentActorTurn,
+          performances.length,
+          current,
+          simulation,
+          current.world,
+          performance.object,
+        );
 
         for (final next in consequences) {
           planConsequencesComputed++;
@@ -321,7 +432,8 @@ class ActorPlanner {
       }
 
       log.finest(
-          () => "- added ${open.length - originalCount} new PlanConsequences");
+        () => "- added ${open.length - originalCount} new PlanConsequences",
+      );
 
       closed.add(current.world);
     }

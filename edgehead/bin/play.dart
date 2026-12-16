@@ -17,26 +17,38 @@ import 'default_savegames.dart' as savegames;
 
 Future<void> main(List<String> args) async {
   var parser = ArgParser()
-    ..addFlag('automated',
-        defaultsTo: false,
-        negatable: false,
-        help: 'Autoselect options for the player.')
-    ..addFlag('forever',
-        defaultsTo: false,
-        negatable: false,
-        help: "Play the game in an infinite loop. Handy if you're trying to "
-            'find a bug. Assumes --automated.')
-    ..addFlag('log',
-        defaultsTo: false,
-        negatable: false,
-        help: 'Log to edgehead.log in current directory.')
-    ..addOption('action',
-        help: 'Turn off automated mode after encountering an action '
-            'that matches the specified name. Useful for playtesting '
-            'a specific Action.')
-    ..addOption('load',
-        allowed: savegames.defaultSavegames.keys,
-        help: 'Load one of the default savegames.')
+    ..addFlag(
+      'automated',
+      defaultsTo: false,
+      negatable: false,
+      help: 'Autoselect options for the player.',
+    )
+    ..addFlag(
+      'forever',
+      defaultsTo: false,
+      negatable: false,
+      help:
+          "Play the game in an infinite loop. Handy if you're trying to "
+          'find a bug. Assumes --automated.',
+    )
+    ..addFlag(
+      'log',
+      defaultsTo: false,
+      negatable: false,
+      help: 'Log to edgehead.log in current directory.',
+    )
+    ..addOption(
+      'action',
+      help:
+          'Turn off automated mode after encountering an action '
+          'that matches the specified name. Useful for playtesting '
+          'a specific Action.',
+    )
+    ..addOption(
+      'load',
+      allowed: savegames.defaultSavegames.keys,
+      help: 'Load one of the default savegames.',
+    )
     ..addFlag('help', abbr: 'h', negatable: false, help: 'Show this help.');
 
   void showUsage() {
@@ -78,13 +90,20 @@ Future<void> main(List<String> args) async {
   }
 
   Future<void> play() async {
-    final runner = CliRunner(automated, automated, logged ? file : null,
-        logLevel: Level.FINE, actionPattern: actionPattern);
-    await runner.initialize(EdgeheadGame(
+    final runner = CliRunner(
+      automated,
+      automated,
+      logged ? file : null,
+      logLevel: Level.FINE,
       actionPattern: actionPattern,
-      saveGameSerialized: savegame,
-      randomizeAfterPlayerChoice: false,
-    ));
+    );
+    await runner.initialize(
+      EdgeheadGame(
+        actionPattern: actionPattern,
+        saveGameSerialized: savegame,
+        randomizeAfterPlayerChoice: false,
+      ),
+    );
     try {
       runner.startBook();
       await runner.bookEnd.first;
@@ -167,20 +186,21 @@ class CliRunner extends Presenter<EdgeheadGame> {
     Random? random,
     this.maxAutomatedChoicesTaken = 0xFFFFFF,
     this.maxTimeAutomated = const Duration(days: 365),
-  })  : _silent = silent,
-        _logFile = logFile,
-        _random = random ?? Random(),
-        _timeStarted = DateTime.now() {
+  }) : _silent = silent,
+       _logFile = logFile,
+       _random = random ?? Random(),
+       _timeStarted = DateTime.now() {
     if (_logFile != null) {
       Logger.root.level = logLevel;
       _loggerSubscription = Logger.root.onRecord.listen((record) {
-        _logFile!.writeAsStringSync(
-            '${record.time.toIso8601String()} - '
-            '[${record.loggerName}] - '
-            '[${record.level.name}] - '
-            '${record.message}\n',
-            mode: FileMode.append,
-            flush: true);
+        _logFile.writeAsStringSync(
+          '${record.time.toIso8601String()} - '
+          '[${record.loggerName}] - '
+          '[${record.level.name}] - '
+          '${record.message}\n',
+          mode: FileMode.append,
+          flush: true,
+        );
       });
     }
   }
@@ -199,21 +219,33 @@ class CliRunner extends Presenter<EdgeheadGame> {
     }
 
     if (automated && _automatedChoicesTaken >= maxAutomatedChoicesTaken) {
-      _log.info('We have reached the limit of automated choices: '
-          '$_automatedChoicesTaken');
-      add(LoseGame(
-          (b) => b.markdownText = 'Automated run reached limit of choices: '
-              '$_automatedChoicesTaken'));
+      _log.info(
+        'We have reached the limit of automated choices: '
+        '$_automatedChoicesTaken',
+      );
+      add(
+        LoseGame(
+          (b) => b.markdownText =
+              'Automated run reached limit of choices: '
+              '$_automatedChoicesTaken',
+        ),
+      );
       return;
     }
 
     if (automated &&
         DateTime.now().difference(_timeStarted) > maxTimeAutomated) {
-      _log.info('We have reached the time limit of automated running: '
-          '$maxTimeAutomated');
-      add(LoseGame(
-          (b) => b.markdownText = 'Automated run reached maxTimeAutomated: '
-              '$maxTimeAutomated'));
+      _log.info(
+        'We have reached the time limit of automated running: '
+        '$maxTimeAutomated',
+      );
+      add(
+        LoseGame(
+          (b) => b.markdownText =
+              'Automated run reached maxTimeAutomated: '
+              '$maxTimeAutomated',
+        ),
+      );
       return;
     }
 
@@ -229,14 +261,18 @@ class CliRunner extends Presenter<EdgeheadGame> {
       _automatedChoicesTaken += 1;
     } else {
       assert(
-          !element.choices.any((ch) => ch.isImplicit),
-          "Cannot have an implicit choice "
-          "when there is more than one of them.");
-      String describeChoice(Choice ch) => '${ch.commandPath.join(' >> ')} '
+        !element.choices.any((ch) => ch.isImplicit),
+        "Cannot have an implicit choice "
+        "when there is more than one of them.",
+      );
+      String describeChoice(Choice ch) =>
+          '${ch.commandPath.join(' >> ')} '
           '(${(ch.successChance * 100).round()}%) '
           '(${ch.helpMessage})';
-      final menu = Menu(element.choices.map(describeChoice),
-          modifierKeys: ["s" /* force success */, "f" /* force failure */]);
+      final menu = Menu(
+        element.choices.map(describeChoice),
+        modifierKeys: ["s" /* force success */, "f" /* force failure */],
+      );
       print("");
       final choice = menu.choose();
       option = choice.index;
@@ -256,13 +292,17 @@ class CliRunner extends Presenter<EdgeheadGame> {
   @override
   void addCustomElement(ElementBase element) {
     if (element is StatInitialization) {
-      _hijackedPrint("=== Stat(${element.name}) initialized "
-          "to ${element.initialValue} ===");
+      _hijackedPrint(
+        "=== Stat(${element.name}) initialized "
+        "to ${element.initialValue} ===",
+      );
       return;
     }
     if (element is StatUpdate) {
-      _hijackedPrint("=== Stat(${element.name}) updated "
-          "to ${element.newValue} ===");
+      _hijackedPrint(
+        "=== Stat(${element.name}) updated "
+        "to ${element.newValue} ===",
+      );
       return;
     }
     super.addCustomElement(element);
@@ -273,8 +313,10 @@ class CliRunner extends Presenter<EdgeheadGame> {
     _log.severe(error.message);
     _log.severe(error.stackTrace);
     _log.severe('latestSavegame: $latestSaveGame');
-    throw StateError("Egamebook error: ${error.message}\n"
-        "Stacktrace: ${error.stackTrace}");
+    throw StateError(
+      "Egamebook error: ${error.message}\n"
+      "Stacktrace: ${error.stackTrace}",
+    );
   }
 
   @override
@@ -300,20 +342,31 @@ class CliRunner extends Presenter<EdgeheadGame> {
           ? slot.Result.success
           : slot.Result.failure;
 
-      book!.accept(ResolveSlotMachine((b) => b
-        ..result = SlotResult.from(result)
-        ..wasRerolled = false));
+      book!.accept(
+        ResolveSlotMachine(
+          (b) => b
+            ..result = SlotResult.from(result)
+            ..wasRerolled = false,
+        ),
+      );
       _forceSuccessOnNextSlotMachine = false;
       _forceFailureOnNextSlotMachine = false;
       return;
     }
-    final result = _showSlotMachine(element.probability, element.rollReason,
-        rerollable: element.rerollable,
-        rerollEffectDescription: element.rerollEffectDescription);
+    final result = _showSlotMachine(
+      element.probability,
+      element.rollReason,
+      rerollable: element.rerollable,
+      rerollEffectDescription: element.rerollEffectDescription,
+    );
     result.then((sessionResult) {
-      book!.accept(ResolveSlotMachine((b) => b
-        ..result = SlotResult.from(sessionResult.result)
-        ..wasRerolled = sessionResult.wasRerolled));
+      book!.accept(
+        ResolveSlotMachine(
+          (b) => b
+            ..result = SlotResult.from(sessionResult.result)
+            ..wasRerolled = sessionResult.wasRerolled,
+        ),
+      );
     });
   }
 
@@ -346,9 +399,13 @@ class CliRunner extends Presenter<EdgeheadGame> {
   }
 
   Future<slot.SessionResult> _showSlotMachine(
-      double probability, String rollReason,
-      {required bool rerollable, String? rerollEffectDescription}) async {
-    var msg = "[[ SLOT MACHINE '$rollReason' "
+    double probability,
+    String rollReason, {
+    required bool rerollable,
+    String? rerollEffectDescription,
+  }) async {
+    var msg =
+        "[[ SLOT MACHINE '$rollReason' "
         "${probability.toStringAsPrecision(2)} "
         "$rerollEffectDescription "
         "(enabled: ${rerollable ? 'on' : 'off'}) ]]";
@@ -359,7 +416,9 @@ class CliRunner extends Presenter<EdgeheadGame> {
 
     var success = Randomly.saveAgainst(probability, random: _random);
     var initialResult = slot.SessionResult(
-        success ? slot.Result.success : slot.Result.failure, false);
+      success ? slot.Result.success : slot.Result.failure,
+      false,
+    );
     _log.info('result = $initialResult');
 
     if (success) {
@@ -386,8 +445,10 @@ class CliRunner extends Presenter<EdgeheadGame> {
           return initialResult;
         }
 
-        var rerollSuccess =
-            Randomly.saveAgainst(1 - pow(1 - probability, 2), random: _random);
+        var rerollSuccess = Randomly.saveAgainst(
+          1 - pow(1 - probability, 2),
+          random: _random,
+        );
         if (rerollSuccess) {
           print("Reroll success!");
           return const slot.SessionResult(slot.Result.success, true);

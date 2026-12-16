@@ -49,19 +49,29 @@ class HireNpcAction extends OtherActorActionBase {
     final s = context.outputStoryline;
 
     npc.report(s, "<subject> nod<s>");
-    npc.report(s, "in a few moments, <subject> stand<s> next to <object>",
-        object: a, endSentence: true);
+    npc.report(
+      s,
+      "in a few moments, <subject> stand<s> next to <object>",
+      object: a,
+      endSentence: true,
+    );
 
     if (npc.isBarehanded) {
       npc.report(s, "<subject> <is> unarmed");
     } else {
       // He has his sword.
-      npc.report(s, "<subject> <has> <subjectPronoun's> <object>",
-          object: npc.currentWeapon);
+      npc.report(
+        s,
+        "<subject> <has> <subjectPronoun's> <object>",
+        object: npc.currentWeapon,
+      );
       if (npc.currentShield != null) {
         // ... and his shield.
-        npc.report(s, "<subject> <has> <subjectPronoun's> <object>",
-            object: npc.currentShield);
+        npc.report(
+          s,
+          "<subject> <has> <subjectPronoun's> <object>",
+          object: npc.currentShield,
+        );
       }
     }
 
@@ -79,17 +89,21 @@ class HireNpcAction extends OtherActorActionBase {
 
     final currentRoomName = context.world
         .getSituationByName<RoomRoamingSituation>(
-            RoomRoamingSituation.className)
+          RoomRoamingSituation.className,
+        )
         .currentRoomName;
-    final currentParentRoom =
-        sim.getRoomParent(sim.getRoomByName(currentRoomName));
+    final currentParentRoom = sim.getRoomParent(
+      sim.getRoomByName(currentRoomName),
+    );
     final currentParty = getPartyOf(context.actor, sim, w);
 
-    return w.actors.where((a) =>
-        a.isAnimatedAndActive &&
-        a.currentRoomName == currentParentRoom.name &&
-        a.npc.isHireable &&
-        !currentParty.contains(a));
+    return w.actors.where(
+      (a) =>
+          a.isAnimatedAndActive &&
+          a.currentRoomName == currentParentRoom.name &&
+          a.npc.isHireable &&
+          !currentParty.contains(a),
+    );
   }
 
   @override
@@ -98,12 +112,20 @@ class HireNpcAction extends OtherActorActionBase {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor npc) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor npc,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, Actor npc) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor npc,
+  ) {
     return true;
   }
 }

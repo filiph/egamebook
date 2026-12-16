@@ -46,9 +46,11 @@ class TakeDroppedShield extends OnGroundItemAction {
     Storyline s = context.outputStoryline;
     final situation = w.currentSituation! as FightSituation;
     w.replaceSituationById(
-        situation.id,
-        situation.rebuild(
-            (FightSituationBuilder b) => b..droppedItems.remove(item)));
+      situation.id,
+      situation.rebuild(
+        (FightSituationBuilder b) => b..droppedItems.remove(item),
+      ),
+    );
     w.updateActorById(a.id, (b) => b..inventory.equipShield(item, a.anatomy));
     if (a.isOnGround) {
       a.report(s, "<subject> grab<s> <object>", object: item);
@@ -64,12 +66,20 @@ class TakeDroppedShield extends OnGroundItemAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Item _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Item _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, Item item) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Item item,
+  ) {
     if (!item.isShield) return false;
     if (!a.anatomy.secondaryWeaponAppendageAvailable) return false;
     if (a.currentShield != null) return false;

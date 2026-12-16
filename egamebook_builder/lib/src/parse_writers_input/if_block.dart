@@ -6,8 +6,9 @@ class IfBlock {
 
   static final RegExp _ifBlockStart = RegExp(r"\[\[IF (.+)\]\]");
 
-  static final RegExp _ifBlock =
-      RegExp(r"\[\[IF (.+?)\]\](.+?)(\[\[ELSE\]\](.+?))?\[\[ENDIF\]\]");
+  static final RegExp _ifBlock = RegExp(
+    r"\[\[IF (.+?)\]\](.+?)(\[\[ELSE\]\](.+?))?\[\[ENDIF\]\]",
+  );
 
   final String fullString;
 
@@ -26,8 +27,10 @@ class IfBlock {
   int get _id => condition.hashCode + 31 * body.hashCode;
 
   static Iterable<IfBlock> parse(String text) sync* {
-    assert(!text.contains(_ifBlockStart) || text.contains(_ifBlockEnd),
-        "Text contains start of [[IF]] but not end: '$text'");
+    assert(
+      !text.contains(_ifBlockStart) || text.contains(_ifBlockEnd),
+      "Text contains start of [[IF]] but not end: '$text'",
+    );
     final Set<String?> foundBlocks = Set<String>();
     for (final match in _ifBlock.allMatches(text)) {
       final elseBlock = match.group(4) ?? '';

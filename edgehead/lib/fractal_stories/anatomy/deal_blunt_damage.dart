@@ -20,7 +20,10 @@ const bodyPartsVulnerableToBluntHits = [
 ];
 
 WeaponAssaultResult executeBluntHit(
-    Actor target, Item weapon, BodyPartDesignation designation) {
+  Actor target,
+  Item weapon,
+  BodyPartDesignation designation,
+) {
   assert(target.hitpoints > 0);
   assert(weapon.damageCapability.isBlunt);
 
@@ -35,11 +38,15 @@ WeaponAssaultResult executeBluntHit(
 }
 
 WeaponAssaultResult _addMajorBluntWound(
-    Actor target, BodyPart designated, Item weapon) {
+  Actor target,
+  BodyPart designated,
+  Item weapon,
+) {
   assert(designated.hitpoints >= 0);
 
-  final vulnerableBodyPart =
-      bodyPartsVulnerableToBluntHits.contains(designated.designation);
+  final vulnerableBodyPart = bodyPartsVulnerableToBluntHits.contains(
+    designated.designation,
+  );
 
   if (vulnerableBodyPart && designated.hitpoints == 1 && !target.isInvincible) {
     return _disableByBluntHit(target, designated, weapon);
@@ -57,16 +64,12 @@ WeaponAssaultResult _addMajorBluntWound(
   }
 
   // Add a major blunt hit to the body part that was hit.
-  deepReplaceBodyPart(
-    victim,
-    (part) => part.id == designated.id,
-    (b) {
-      b.bluntHitsCount = b.bluntHitsCount! + 1;
-      if (vulnerableBodyPart && b.hitpoints! > 0 && !target.isInvincible) {
-        b.hitpoints = b.hitpoints! - 1;
-      }
-    },
-  );
+  deepReplaceBodyPart(victim, (part) => part.id == designated.id, (b) {
+    b.bluntHitsCount = b.bluntHitsCount! + 1;
+    if (vulnerableBodyPart && b.hitpoints! > 0 && !target.isInvincible) {
+      b.hitpoints = b.hitpoints! - 1;
+    }
+  });
 
   return WeaponAssaultResult(
     victim.build(),
@@ -83,7 +86,10 @@ WeaponAssaultResult _addMajorBluntWound(
 
 /// A copy of `_disableBySlash`.
 WeaponAssaultResult _disableByBluntHit(
-    Actor target, BodyPart bodyPart, Item weapon) {
+  Actor target,
+  BodyPart bodyPart,
+  Item weapon,
+) {
   final ActorBuilder victim = target.toBuilder();
 
   if (bodyPart.isVital || bodyPart.hasVitalDescendants) {
@@ -92,14 +98,10 @@ WeaponAssaultResult _disableByBluntHit(
 
   bool startedBlind = target.anatomy.isBlind;
 
-  deepReplaceBodyPart(
-    victim,
-    (part) => part.id == bodyPart.id,
-    (b) {
-      b.bluntHitsCount = b.bluntHitsCount! + 1;
-      b.hitpoints = 0;
-    },
-  );
+  deepReplaceBodyPart(victim, (part) => part.id == bodyPart.id, (b) {
+    b.bluntHitsCount = b.bluntHitsCount! + 1;
+    b.hitpoints = 0;
+  });
 
   bool victimWillFall = false;
   if (target.pose != Pose.onGround &&
@@ -109,9 +111,9 @@ WeaponAssaultResult _disableByBluntHit(
       // The only realistic exception would be the torso (to which _everything_
       // is recursively attached). But that doesn't matter because if we
       // disable the torso, the target dies and falls anyway.
-      bodyPart
-          .getDescendantParts()
-          .any((part) => part.function == BodyPartFunction.mobile)) {
+      bodyPart.getDescendantParts().any(
+        (part) => part.function == BodyPartFunction.mobile,
+      )) {
     victimWillFall = true;
   }
 
@@ -122,11 +124,15 @@ WeaponAssaultResult _disableByBluntHit(
     bodyPart,
     willFall: victimWillFall,
     disabled: true,
-    willDropCurrentWeapon:
-        isWeaponHeld(target.currentWeapon, bodyPart, target.inventory),
+    willDropCurrentWeapon: isWeaponHeld(
+      target.currentWeapon,
+      bodyPart,
+      target.inventory,
+    ),
     severedPart: null,
     slashSuccessLevel: null,
-    wasBlinding: builtVictim.isAnimatedAndActive &&
+    wasBlinding:
+        builtVictim.isAnimatedAndActive &&
         !startedBlind &&
         builtVictim.anatomy.isBlind,
   );

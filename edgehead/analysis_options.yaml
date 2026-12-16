@@ -4,12 +4,20 @@ analyzer:
   exclude:
     - lib/*.g.dart
     - lib/**/*.g.dart
-  strong-mode:
-    implicit-casts: false
-    implicit-dynamic: false
+    - lib/*.compiled.dart
+    - lib/**/*.compiled.dart
+    - lib/*.gathered.dart
+    - lib/**/*.gathered.dart
+  language:
+    strict-casts: true
+    strict-inference: true
 
 linter:
   rules:
+    # New in lint 2.14 / Dart 3.14; migrating all constructors to primary
+    # constructors is out of scope for now.
+    use_primary_constructors: false
+    unnecessary_type_name_in_constructor: false
     avoid_print: false  # Agree in theory, should get rid of those print() calls
     avoid_escaping_inner_quotes: false
     avoid_positional_boolean_parameters: false  # Agree in theory

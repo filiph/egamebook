@@ -38,24 +38,23 @@ abstract class InkSituation extends Object
   factory InkSituation([void Function(InkSituationBuilder) updates]) =
       _$InkSituation;
 
-  factory InkSituation.initialized(
-    int id,
-    String inkAstName,
-  ) {
-    return InkSituation((b) => b
-      ..id = id
-      ..inkAstName = inkAstName
-      ..currentPath = ListBuilder<int>(<int>[0])
-      ..turn = 0);
+  factory InkSituation.initialized(int id, String inkAstName) {
+    return InkSituation(
+      (b) => b
+        ..id = id
+        ..inkAstName = inkAstName
+        ..currentPath = ListBuilder<int>(<int>[0])
+        ..turn = 0,
+    );
   }
 
   InkSituation._();
 
   @override
   List<Action<dynamic>> get actions => const [
-        InkChoose.singleton,
-        InkImplicitWalk.singleton,
-      ];
+    InkChoose.singleton,
+    InkImplicitWalk.singleton,
+  ];
 
   /// This is a pointer in the [InkAst].
   ///

@@ -57,10 +57,11 @@ class HealAction extends Action<Actor> {
     assert(count > 0);
     final woundOrWounds = count > 1 ? 'wounds' : 'wound';
     a.report(
-        s,
-        "<subject> put<s> <subject's> hand on "
-        "<object's> $woundOrWounds",
-        object: patient);
+      s,
+      "<subject> put<s> <subject's> hand on "
+      "<object's> $woundOrWounds",
+      object: patient,
+    );
 
     final patientBuilder = patient.toBuilder();
     deepReplaceBodyPart(
@@ -88,12 +89,20 @@ class HealAction extends Action<Actor> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor object) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor object,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, Actor patient) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor patient,
+  ) {
     final situation = w.currentSituation! as RoomRoamingSituation;
     final room = sim.getRoomByName(situation.currentRoomName);
 

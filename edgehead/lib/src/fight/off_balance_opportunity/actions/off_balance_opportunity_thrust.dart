@@ -10,7 +10,11 @@ import 'package:edgehead/src/fight/common/conflict_chance.dart';
 import 'package:edgehead/src/fight/common/humanoid_pain_or_death.dart';
 
 ReasonedSuccessChance computeOpportunityThrust(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.4, w.statefulRandomState, [
     const Modifier(20, CombatReason.dexterity),
     const Penalty(20, CombatReason.targetHasShield),
@@ -26,7 +30,8 @@ class OffBalanceOpportunityThrust extends EnemyTargetAction {
       OffBalanceOpportunityThrust();
 
   @override
-  final String helpMessage = "When an opponent is out of balance they are the "
+  final String helpMessage =
+      "When an opponent is out of balance they are the "
       "most vulnerable.";
 
   @override
@@ -73,19 +78,27 @@ class OffBalanceOpportunityThrust extends EnemyTargetAction {
     if (!killed) {
       // TODO: actually decide which body part to hit
       a.report(
-          s,
-          "<subject> thrust<s> <object2> "
-          "deep into <object's> {shoulder|hip|thigh}",
-          object: updatedEnemy,
-          object2: a.currentWeaponOrBodyPart,
-          positive: true);
-      inflictPain(context, enemy.id, damage,
-          enemy.anatomy.findByDesignation(BodyPartDesignation.torso)!);
+        s,
+        "<subject> thrust<s> <object2> "
+        "deep into <object's> {shoulder|hip|thigh}",
+        object: updatedEnemy,
+        object2: a.currentWeaponOrBodyPart,
+        positive: true,
+      );
+      inflictPain(
+        context,
+        enemy.id,
+        damage,
+        enemy.anatomy.findByDesignation(BodyPartDesignation.torso)!,
+      );
     } else {
-      a.report(s, "<subject> run<s> <object2> through <object>",
-          object: updatedEnemy,
-          object2: a.currentWeaponOrBodyPart,
-          positive: true);
+      a.report(
+        s,
+        "<subject> run<s> <object2> through <object>",
+        object: updatedEnemy,
+        object2: a.currentWeaponOrBodyPart,
+        positive: true,
+      );
       killHumanoid(context, enemy.id);
     }
     return "${a.name} stabs ${enemy.name}";
@@ -93,13 +106,22 @@ class OffBalanceOpportunityThrust extends EnemyTargetAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     return computeOpportunityThrust(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor? enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor? enemy,
+  ) =>
       !a.anatomy.isBlind &&
       a.currentDamageCapability.isThrusting &&
       a.pose >= Pose.standing &&

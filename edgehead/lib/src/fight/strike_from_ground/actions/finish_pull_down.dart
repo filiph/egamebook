@@ -41,7 +41,7 @@ class FinishPullDown extends OtherActorAction {
   String get rollReasonTemplate => "(WARNING should not be user-visible)";
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -54,24 +54,38 @@ class FinishPullDown extends OtherActorAction {
 
     final groundMaterial = getGroundMaterial(w);
     final thread = getThreadId(sim, w, strikeFromGroundSituationName);
-    a.report(s, '<subject> grab<s> <object> by the legs',
-        object: enemy, positive: true, actionThread: thread);
     a.report(
-        s, '<subject> pull<s> <object> down to the {ground|$groundMaterial}',
-        object: enemy, positive: true, actionThread: thread);
+      s,
+      '<subject> grab<s> <object> by the legs',
+      object: enemy,
+      positive: true,
+      actionThread: thread,
+    );
+    a.report(
+      s,
+      '<subject> pull<s> <object> down to the {ground|$groundMaterial}',
+      object: enemy,
+      positive: true,
+      actionThread: thread,
+    );
 
     // Thread replacement.
-    a.report(s, '<subject> crawl<s> over to <object>',
-        object: enemy,
-        positive: true,
-        actionThread: thread,
-        replacesThread: true);
     a.report(
-        s, '<subject> pull<s> <object> down to the {ground|$groundMaterial}',
-        object: enemy,
-        positive: true,
-        actionThread: thread,
-        replacesThread: true);
+      s,
+      '<subject> crawl<s> over to <object>',
+      object: enemy,
+      positive: true,
+      actionThread: thread,
+      replacesThread: true,
+    );
+    a.report(
+      s,
+      '<subject> pull<s> <object> down to the {ground|$groundMaterial}',
+      object: enemy,
+      positive: true,
+      actionThread: thread,
+      replacesThread: true,
+    );
 
     w.updateActorById(enemy.id, (b) => b..pose = Pose.onGround);
 
@@ -80,11 +94,18 @@ class FinishPullDown extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
-      enemy.pose > Pose.onGround;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) => enemy.pose > Pose.onGround;
 }

@@ -2,6 +2,6 @@ tags:
   long-running:
     skip: >
       Some tests are extremely long-running. We only run them manually
-      by using `pub run test --run-skipped`.
+      by using `fvm dart run --enable-asserts test --run-skipped`.
     timeout: 3x
   strict:

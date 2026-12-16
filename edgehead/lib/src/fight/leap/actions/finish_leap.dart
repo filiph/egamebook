@@ -58,25 +58,41 @@ class FinishLeap extends OtherActorAction {
     final thread = getThreadId(sim, w, "LeapSituation");
     final ground = getGroundMaterial(w);
     if (enemy.pose > Pose.onGround) {
-      a.report(s, "<subject> {ram<s>|smash<es>} into <object>",
-          object: enemy, positive: true, actionThread: thread);
+      a.report(
+        s,
+        "<subject> {ram<s>|smash<es>} into <object>",
+        object: enemy,
+        positive: true,
+        actionThread: thread,
+      );
       s.add(
-          "both ${a.isPlayer || enemy.isPlayer ? 'of us' : ''} "
-          "{land on|fall to} the $ground",
-          actionThread: thread);
+        "both ${a.isPlayer || enemy.isPlayer ? 'of us' : ''} "
+        "{land on|fall to} the $ground",
+        actionThread: thread,
+      );
     } else {
-      a.report(s, "<subject> smash<es> down on <object>",
-          object: enemy, positive: true, actionThread: thread);
+      a.report(
+        s,
+        "<subject> smash<es> down on <object>",
+        object: enemy,
+        positive: true,
+        actionThread: thread,
+      );
     }
     if (enemy.hitpoints > 1) {
       s.add(
-          "the impact almost "
-          "{knocks <object> unconscious|knocks <object> out}",
-          object: enemy,
-          actionThread: thread);
+        "the impact almost "
+        "{knocks <object> unconscious|knocks <object> out}",
+        object: enemy,
+        actionThread: thread,
+      );
       const damage = 1;
-      inflictPain(context, enemy.id, damage,
-          enemy.anatomy.findByDesignation(BodyPartDesignation.torso)!);
+      inflictPain(
+        context,
+        enemy.id,
+        damage,
+        enemy.anatomy.findByDesignation(BodyPartDesignation.torso)!,
+      );
       w.updateActorById(enemy.id, (b) => b..hitpoints = b.hitpoints! - damage);
     }
     return "${a.name} finishes leap at ${enemy.name}";
@@ -84,11 +100,18 @@ class FinishLeap extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      true;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => true;
 }

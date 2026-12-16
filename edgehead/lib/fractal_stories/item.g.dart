@@ -6,7 +6,7 @@ part of 'item.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<Item> _$itemSerializer = new _$ItemSerializer();
+Serializer<Item> _$itemSerializer = _$ItemSerializer();
 
 class _$ItemSerializer implements StructuredSerializer<Item> {
   @override
@@ -15,37 +15,48 @@ class _$ItemSerializer implements StructuredSerializer<Item> {
   final String wireName = 'Item';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, Item object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    Item object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'damageCapability',
-      serializers.serialize(object.damageCapability,
-          specifiedType: const FullType(DamageCapability)),
+      serializers.serialize(
+        object.damageCapability,
+        specifiedType: const FullType(DamageCapability),
+      ),
       'edibility',
-      serializers.serialize(object.edibility,
-          specifiedType: const FullType(Edibility)),
+      serializers.serialize(
+        object.edibility,
+        specifiedType: const FullType(Edibility),
+      ),
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
       'name',
       serializers.serialize(object.name, specifiedType: const FullType(String)),
       'nameIsProperNoun',
-      serializers.serialize(object.nameIsProperNoun,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.nameIsProperNoun,
+        specifiedType: const FullType(bool),
+      ),
     ];
     Object? value;
     value = object.adjective;
     if (value != null) {
       result
         ..add('adjective')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.bodyPart;
     if (value != null) {
       result
         ..add('bodyPart')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(BodyPart)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(BodyPart)),
+        );
     }
     value = object.firstOwnerId;
     if (value != null) {
@@ -57,9 +68,12 @@ class _$ItemSerializer implements StructuredSerializer<Item> {
   }
 
   @override
-  Item deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new ItemBuilder();
+  Item deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = ItemBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -68,37 +82,67 @@ class _$ItemSerializer implements StructuredSerializer<Item> {
       final Object? value = iterator.current;
       switch (key) {
         case 'adjective':
-          result.adjective = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
+          result.adjective = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'bodyPart':
-          result.bodyPart.replace(serializers.deserialize(value,
-              specifiedType: const FullType(BodyPart))! as BodyPart);
+          result.bodyPart.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BodyPart),
+                )!
+                as BodyPart,
+          );
           break;
         case 'damageCapability':
-          result.damageCapability.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(DamageCapability))!
-              as DamageCapability);
+          result.damageCapability.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(DamageCapability),
+                )!
+                as DamageCapability,
+          );
           break;
         case 'edibility':
-          result.edibility.replace(serializers.deserialize(value,
-              specifiedType: const FullType(Edibility))! as Edibility);
+          result.edibility.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(Edibility),
+                )!
+                as Edibility,
+          );
           break;
         case 'firstOwnerId':
-          result.firstOwnerId = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int?;
+          result.firstOwnerId = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int?;
           break;
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'name':
-          result.name = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.name =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'nameIsProperNoun':
-          result.nameIsProperNoun = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.nameIsProperNoun =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
       }
     }
@@ -126,33 +170,24 @@ class _$Item extends Item {
   final bool nameIsProperNoun;
 
   factory _$Item([void Function(ItemBuilder)? updates]) =>
-      (new ItemBuilder()..update(updates))._build();
+      (ItemBuilder()..update(updates))._build();
 
-  _$Item._(
-      {this.adjective,
-      this.bodyPart,
-      required this.damageCapability,
-      required this.edibility,
-      this.firstOwnerId,
-      required this.id,
-      required this.name,
-      required this.nameIsProperNoun})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        damageCapability, r'Item', 'damageCapability');
-    BuiltValueNullFieldError.checkNotNull(edibility, r'Item', 'edibility');
-    BuiltValueNullFieldError.checkNotNull(id, r'Item', 'id');
-    BuiltValueNullFieldError.checkNotNull(name, r'Item', 'name');
-    BuiltValueNullFieldError.checkNotNull(
-        nameIsProperNoun, r'Item', 'nameIsProperNoun');
-  }
-
+  _$Item._({
+    this.adjective,
+    this.bodyPart,
+    required this.damageCapability,
+    required this.edibility,
+    this.firstOwnerId,
+    required this.id,
+    required this.name,
+    required this.nameIsProperNoun,
+  }) : super._();
   @override
   Item rebuild(void Function(ItemBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  ItemBuilder toBuilder() => new ItemBuilder()..replace(this);
+  ItemBuilder toBuilder() => ItemBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -192,18 +227,17 @@ class ItemBuilder implements Builder<Item, ItemBuilder> {
   set adjective(String? adjective) => _$this._adjective = adjective;
 
   BodyPartBuilder? _bodyPart;
-  BodyPartBuilder get bodyPart => _$this._bodyPart ??= new BodyPartBuilder();
+  BodyPartBuilder get bodyPart => _$this._bodyPart ??= BodyPartBuilder();
   set bodyPart(BodyPartBuilder? bodyPart) => _$this._bodyPart = bodyPart;
 
   DamageCapabilityBuilder? _damageCapability;
   DamageCapabilityBuilder get damageCapability =>
-      _$this._damageCapability ??= new DamageCapabilityBuilder();
+      _$this._damageCapability ??= DamageCapabilityBuilder();
   set damageCapability(DamageCapabilityBuilder? damageCapability) =>
       _$this._damageCapability = damageCapability;
 
   EdibilityBuilder? _edibility;
-  EdibilityBuilder get edibility =>
-      _$this._edibility ??= new EdibilityBuilder();
+  EdibilityBuilder get edibility => _$this._edibility ??= EdibilityBuilder();
   set edibility(EdibilityBuilder? edibility) => _$this._edibility = edibility;
 
   int? _firstOwnerId;
@@ -243,7 +277,6 @@ class ItemBuilder implements Builder<Item, ItemBuilder> {
 
   @override
   void replace(Item other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$Item;
   }
 
@@ -258,18 +291,22 @@ class ItemBuilder implements Builder<Item, ItemBuilder> {
   _$Item _build() {
     _$Item _$result;
     try {
-      _$result = _$v ??
-          new _$Item._(
-              adjective: adjective,
-              bodyPart: _bodyPart?.build(),
-              damageCapability: damageCapability.build(),
-              edibility: edibility.build(),
-              firstOwnerId: firstOwnerId,
-              id: BuiltValueNullFieldError.checkNotNull(id, r'Item', 'id'),
-              name:
-                  BuiltValueNullFieldError.checkNotNull(name, r'Item', 'name'),
-              nameIsProperNoun: BuiltValueNullFieldError.checkNotNull(
-                  nameIsProperNoun, r'Item', 'nameIsProperNoun'));
+      _$result =
+          _$v ??
+          _$Item._(
+            adjective: adjective,
+            bodyPart: _bodyPart?.build(),
+            damageCapability: damageCapability.build(),
+            edibility: edibility.build(),
+            firstOwnerId: firstOwnerId,
+            id: BuiltValueNullFieldError.checkNotNull(id, r'Item', 'id'),
+            name: BuiltValueNullFieldError.checkNotNull(name, r'Item', 'name'),
+            nameIsProperNoun: BuiltValueNullFieldError.checkNotNull(
+              nameIsProperNoun,
+              r'Item',
+              'nameIsProperNoun',
+            ),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -280,8 +317,7 @@ class ItemBuilder implements Builder<Item, ItemBuilder> {
         _$failedField = 'edibility';
         edibility.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'Item', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(r'Item', _$failedField, e.toString());
       }
       rethrow;
     }

@@ -6,8 +6,8 @@ part of 'slay_history.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<SlayHistory> _$slayHistorySerializer = new _$SlayHistorySerializer();
-Serializer<SlayRecord> _$slayRecordSerializer = new _$SlayRecordSerializer();
+Serializer<SlayHistory> _$slayHistorySerializer = _$SlayHistorySerializer();
+Serializer<SlayRecord> _$slayRecordSerializer = _$SlayRecordSerializer();
 
 class _$SlayHistorySerializer implements StructuredSerializer<SlayHistory> {
   @override
@@ -16,22 +16,32 @@ class _$SlayHistorySerializer implements StructuredSerializer<SlayHistory> {
   final String wireName = 'SlayHistory';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, SlayHistory object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    SlayHistory object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'records',
-      serializers.serialize(object.records,
-          specifiedType: const FullType(BuiltListMultimap,
-              const [const FullType(String), const FullType(SlayRecord)])),
+      serializers.serialize(
+        object.records,
+        specifiedType: const FullType(BuiltListMultimap, const [
+          const FullType(String),
+          const FullType(SlayRecord),
+        ]),
+      ),
     ];
 
     return result;
   }
 
   @override
-  SlayHistory deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new SlayHistoryBuilder();
+  SlayHistory deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = SlayHistoryBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -40,11 +50,15 @@ class _$SlayHistorySerializer implements StructuredSerializer<SlayHistory> {
       final Object? value = iterator.current;
       switch (key) {
         case 'records':
-          result.records.replace(serializers.deserialize(value,
+          result.records.replace(
+            serializers.deserialize(
+              value,
               specifiedType: const FullType(BuiltListMultimap, const [
                 const FullType(String),
-                const FullType(SlayRecord)
-              ]))!);
+                const FullType(SlayRecord),
+              ]),
+            )!,
+          );
           break;
       }
     }
@@ -60,33 +74,44 @@ class _$SlayRecordSerializer implements StructuredSerializer<SlayRecord> {
   final String wireName = 'SlayRecord';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, SlayRecord object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    SlayRecord object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'actorId',
       serializers.serialize(object.actorId, specifiedType: const FullType(int)),
       'roomName',
-      serializers.serialize(object.roomName,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.roomName,
+        specifiedType: const FullType(String),
+      ),
       'time',
-      serializers.serialize(object.time,
-          specifiedType: const FullType(DateTime)),
+      serializers.serialize(
+        object.time,
+        specifiedType: const FullType(DateTime),
+      ),
     ];
     Object? value;
     value = object.parentRoomName;
     if (value != null) {
       result
         ..add('parentRoomName')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     return result;
   }
 
   @override
-  SlayRecord deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new SlayRecordBuilder();
+  SlayRecord deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = SlayRecordBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -95,20 +120,34 @@ class _$SlayRecordSerializer implements StructuredSerializer<SlayRecord> {
       final Object? value = iterator.current;
       switch (key) {
         case 'actorId':
-          result.actorId = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.actorId =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'parentRoomName':
-          result.parentRoomName = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
+          result.parentRoomName = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'roomName':
-          result.roomName = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.roomName =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'time':
-          result.time = serializers.deserialize(value,
-              specifiedType: const FullType(DateTime))! as DateTime;
+          result.time =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(DateTime),
+                  )!
+                  as DateTime;
           break;
       }
     }
@@ -122,18 +161,15 @@ class _$SlayHistory extends SlayHistory {
   final BuiltListMultimap<String, SlayRecord> records;
 
   factory _$SlayHistory([void Function(SlayHistoryBuilder)? updates]) =>
-      (new SlayHistoryBuilder()..update(updates))._build();
+      (SlayHistoryBuilder()..update(updates))._build();
 
-  _$SlayHistory._({required this.records}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(records, r'SlayHistory', 'records');
-  }
-
+  _$SlayHistory._({required this.records}) : super._();
   @override
   SlayHistory rebuild(void Function(SlayHistoryBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  SlayHistoryBuilder toBuilder() => new SlayHistoryBuilder()..replace(this);
+  SlayHistoryBuilder toBuilder() => SlayHistoryBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -151,9 +187,9 @@ class _$SlayHistory extends SlayHistory {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'SlayHistory')
-          ..add('records', records))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'SlayHistory',
+    )..add('records', records)).toString();
   }
 }
 
@@ -162,7 +198,7 @@ class SlayHistoryBuilder implements Builder<SlayHistory, SlayHistoryBuilder> {
 
   ListMultimapBuilder<String, SlayRecord>? _records;
   ListMultimapBuilder<String, SlayRecord> get records =>
-      _$this._records ??= new ListMultimapBuilder<String, SlayRecord>();
+      _$this._records ??= ListMultimapBuilder<String, SlayRecord>();
   set records(ListMultimapBuilder<String, SlayRecord>? records) =>
       _$this._records = records;
 
@@ -179,7 +215,6 @@ class SlayHistoryBuilder implements Builder<SlayHistory, SlayHistoryBuilder> {
 
   @override
   void replace(SlayHistory other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$SlayHistory;
   }
 
@@ -194,15 +229,18 @@ class SlayHistoryBuilder implements Builder<SlayHistory, SlayHistoryBuilder> {
   _$SlayHistory _build() {
     _$SlayHistory _$result;
     try {
-      _$result = _$v ?? new _$SlayHistory._(records: records.build());
+      _$result = _$v ?? _$SlayHistory._(records: records.build());
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'records';
         records.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'SlayHistory', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'SlayHistory',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }
@@ -222,25 +260,20 @@ class _$SlayRecord extends SlayRecord {
   final DateTime time;
 
   factory _$SlayRecord([void Function(SlayRecordBuilder)? updates]) =>
-      (new SlayRecordBuilder()..update(updates))._build();
+      (SlayRecordBuilder()..update(updates))._build();
 
-  _$SlayRecord._(
-      {required this.actorId,
-      this.parentRoomName,
-      required this.roomName,
-      required this.time})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(actorId, r'SlayRecord', 'actorId');
-    BuiltValueNullFieldError.checkNotNull(roomName, r'SlayRecord', 'roomName');
-    BuiltValueNullFieldError.checkNotNull(time, r'SlayRecord', 'time');
-  }
-
+  _$SlayRecord._({
+    required this.actorId,
+    this.parentRoomName,
+    required this.roomName,
+    required this.time,
+  }) : super._();
   @override
   SlayRecord rebuild(void Function(SlayRecordBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  SlayRecordBuilder toBuilder() => new SlayRecordBuilder()..replace(this);
+  SlayRecordBuilder toBuilder() => SlayRecordBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -310,7 +343,6 @@ class SlayRecordBuilder implements Builder<SlayRecord, SlayRecordBuilder> {
 
   @override
   void replace(SlayRecord other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$SlayRecord;
   }
 
@@ -323,15 +355,26 @@ class SlayRecordBuilder implements Builder<SlayRecord, SlayRecordBuilder> {
   SlayRecord build() => _build();
 
   _$SlayRecord _build() {
-    final _$result = _$v ??
-        new _$SlayRecord._(
-            actorId: BuiltValueNullFieldError.checkNotNull(
-                actorId, r'SlayRecord', 'actorId'),
-            parentRoomName: parentRoomName,
-            roomName: BuiltValueNullFieldError.checkNotNull(
-                roomName, r'SlayRecord', 'roomName'),
-            time: BuiltValueNullFieldError.checkNotNull(
-                time, r'SlayRecord', 'time'));
+    final _$result =
+        _$v ??
+        _$SlayRecord._(
+          actorId: BuiltValueNullFieldError.checkNotNull(
+            actorId,
+            r'SlayRecord',
+            'actorId',
+          ),
+          parentRoomName: parentRoomName,
+          roomName: BuiltValueNullFieldError.checkNotNull(
+            roomName,
+            r'SlayRecord',
+            'roomName',
+          ),
+          time: BuiltValueNullFieldError.checkNotNull(
+            time,
+            r'SlayRecord',
+            'time',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

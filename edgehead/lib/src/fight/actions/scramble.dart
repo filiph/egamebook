@@ -33,7 +33,7 @@ class Scramble extends Action<Nothing?> {
   String get name => className;
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -42,13 +42,16 @@ class Scramble extends Action<Nothing?> {
     Actor a = context.actor;
     Storyline s = context.outputStoryline;
     if (a.isUndead) {
-      a.report(s,
-          "<subject> <is> {trying|attempting} to {stand up|rise|get up|arise}");
+      a.report(
+        s,
+        "<subject> <is> {trying|attempting} to {stand up|rise|get up|arise}",
+      );
     } else {
       a.report(
-          s,
-          "<subject> tr<ies> to {scramble|crawl} "
-          "out of {reach|harm's way}");
+        s,
+        "<subject> tr<ies> to {scramble|crawl} "
+        "out of {reach|harm's way}",
+      );
     }
     return "${a.name} scrambles on ground";
   }
@@ -62,12 +65,20 @@ class Scramble extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, void _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState world, void _) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    void _,
+  ) {
     if (!a.isOnGround) return false;
     // Actor must have just fallen.
     if (recentlyForcedToGround(a, world)) return true;

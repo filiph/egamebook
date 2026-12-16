@@ -1,6 +1,6 @@
 /// This is the only file we ended up using from `package:slot_machine`.
 /// In order to remove the dependency, we just copy it here.
-library slot_machine.result;
+library;
 
 /// A single result of a slot machine roll.
 enum Result {
@@ -14,7 +14,7 @@ enum Result {
   criticalSuccess,
 
   /// Major failure.
-  criticalFailure
+  criticalFailure,
 }
 
 /// The final result of a slot machine session.

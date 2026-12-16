@@ -6,7 +6,7 @@ part of 'win_element.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<WinGame> _$winGameSerializer = new _$WinGameSerializer();
+Serializer<WinGame> _$winGameSerializer = _$WinGameSerializer();
 
 class _$WinGameSerializer implements StructuredSerializer<WinGame> {
   @override
@@ -15,21 +15,29 @@ class _$WinGameSerializer implements StructuredSerializer<WinGame> {
   final String wireName = 'WinGame';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, WinGame object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    WinGame object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'markdownText',
-      serializers.serialize(object.markdownText,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.markdownText,
+        specifiedType: const FullType(String),
+      ),
     ];
 
     return result;
   }
 
   @override
-  WinGame deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new WinGameBuilder();
+  WinGame deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = WinGameBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -38,8 +46,12 @@ class _$WinGameSerializer implements StructuredSerializer<WinGame> {
       final Object? value = iterator.current;
       switch (key) {
         case 'markdownText':
-          result.markdownText = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.markdownText =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
       }
     }
@@ -53,19 +65,15 @@ class _$WinGame extends WinGame {
   final String markdownText;
 
   factory _$WinGame([void Function(WinGameBuilder)? updates]) =>
-      (new WinGameBuilder()..update(updates))._build();
+      (WinGameBuilder()..update(updates))._build();
 
-  _$WinGame._({required this.markdownText}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        markdownText, r'WinGame', 'markdownText');
-  }
-
+  _$WinGame._({required this.markdownText}) : super._();
   @override
   WinGame rebuild(void Function(WinGameBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  WinGameBuilder toBuilder() => new WinGameBuilder()..replace(this);
+  WinGameBuilder toBuilder() => WinGameBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -83,9 +91,9 @@ class _$WinGame extends WinGame {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'WinGame')
-          ..add('markdownText', markdownText))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'WinGame',
+    )..add('markdownText', markdownText)).toString();
   }
 }
 
@@ -109,7 +117,6 @@ class WinGameBuilder implements Builder<WinGame, WinGameBuilder> {
 
   @override
   void replace(WinGame other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$WinGame;
   }
 
@@ -122,10 +129,15 @@ class WinGameBuilder implements Builder<WinGame, WinGameBuilder> {
   WinGame build() => _build();
 
   _$WinGame _build() {
-    final _$result = _$v ??
-        new _$WinGame._(
-            markdownText: BuiltValueNullFieldError.checkNotNull(
-                markdownText, r'WinGame', 'markdownText'));
+    final _$result =
+        _$v ??
+        _$WinGame._(
+          markdownText: BuiltValueNullFieldError.checkNotNull(
+            markdownText,
+            r'WinGame',
+            'markdownText',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

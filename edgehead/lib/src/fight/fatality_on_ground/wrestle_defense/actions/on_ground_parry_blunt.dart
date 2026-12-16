@@ -10,7 +10,11 @@ import 'package:edgehead/src/fight/common/conflict_chance.dart';
 import 'package:edgehead/src/fight/common/defense_situation.dart';
 
 ReasonedSuccessChance computeOnGroundParryBlunt(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.5, w.statefulRandomState, [
     const Modifier(70, CombatReason.dexterity),
     const Bonus(50, CombatReason.targetHasOneEyeDisabled),
@@ -36,7 +40,8 @@ class OnGroundParryBlunt extends OtherActorAction {
   final Resource rerollResource = Resource.stamina;
 
   @override
-  final String helpMessage = "Why move? I'll just put my weapon up and stop "
+  final String helpMessage =
+      "Why move? I'll just put my weapon up and stop "
       "the threat mid-swing. That will leave my enemy exposed.";
 
   @override
@@ -54,13 +59,19 @@ class OnGroundParryBlunt extends OtherActorAction {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     a.report(
-        s,
-        "<subject> tr<ies> to {parry|deflect it|"
-        "stop it}");
+      s,
+      "<subject> tr<ies> to {parry|deflect it|"
+      "stop it}",
+    );
     Randomly.run(
-        () => a.report(s, "<subject> {fail<s>|<does>n't succeed}", but: true),
-        () => enemy.report(s, "<subject> <is> too quick for <object>",
-            object: a, but: true));
+      () => a.report(s, "<subject> {fail<s>|<does>n't succeed}", but: true),
+      () => enemy.report(
+        s,
+        "<subject> <is> too quick for <object>",
+        object: a,
+        but: true,
+      ),
+    );
     w.popSituation(context);
     return "${a.name} fails to parry ${enemy.name}";
   }
@@ -72,8 +83,12 @@ class OnGroundParryBlunt extends OtherActorAction {
     Storyline s = context.outputStoryline;
     Randomly.run(
       () => a.report(s, "<subject> parr<ies> it", positive: true),
-      () => a.report(s, "<subject> stop<s> it with <object2>",
-          object2: a.currentWeaponOrBodyPart, positive: true),
+      () => a.report(
+        s,
+        "<subject> stop<s> it with <object2>",
+        object2: a.currentWeaponOrBodyPart,
+        positive: true,
+      ),
     );
 
     if (enemy.pose > Pose.extended) {
@@ -87,15 +102,24 @@ class OnGroundParryBlunt extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeOnGroundParryBlunt(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeOnGroundParryBlunt(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) =>
       !a.anatomy.isBlind &&
       enemy.currentDamageCapability.isBlunt &&
       enemy.currentDamageCapability.length >= 2 &&

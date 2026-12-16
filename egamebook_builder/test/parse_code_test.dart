@@ -35,13 +35,14 @@ void main() {
     expect(result.first.type, BlockType.text);
     expect(result[1].type, BlockType.code);
     expect(
-        result[1].content.trim(),
-        r"""
+      result[1].content.trim(),
+      r"""
     if (true) {
       print(1);
     }
     """
-            .trim());
+          .trim(),
+    );
     expect(result.last.type, BlockType.text);
   });
 

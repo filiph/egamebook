@@ -8,18 +8,22 @@ import 'package:edgehead/src/predetermined_result.dart';
 
 const String biteDefenseSituationName = "BiteDefenseSituation";
 
-DefenseSituation createBiteDefenseSituation(int id, Actor attacker,
-        Actor target, Predetermination predetermination) =>
-    DefenseSituation.initialized(
-        id,
-        biteDefenseSituationName,
-        [
-          DodgeBite.singleton,
-          ImpaleBiter.singleton,
-          JumpBackFromBite.singleton,
-          ShieldBlockBite.singleton,
-        ],
-        [],
-        attacker,
-        target,
-        predetermination);
+DefenseSituation createBiteDefenseSituation(
+  int id,
+  Actor attacker,
+  Actor target,
+  Predetermination predetermination,
+) => DefenseSituation.initialized(
+  id,
+  biteDefenseSituationName,
+  [
+    DodgeBite.singleton,
+    ImpaleBiter.singleton,
+    JumpBackFromBite.singleton,
+    ShieldBlockBite.singleton,
+  ],
+  [],
+  attacker,
+  target,
+  predetermination,
+);

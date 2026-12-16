@@ -7,10 +7,8 @@ abstract class NpcCapability
     implements Built<NpcCapability, NpcCapabilityBuilder> {
   static Serializer<NpcCapability> get serializer => _$npcCapabilitySerializer;
 
-  factory NpcCapability({
-    required bool isHireable,
-    int? followingActorId,
-  }) = _$NpcCapability._;
+  factory NpcCapability({required bool isHireable, int? followingActorId}) =
+      _$NpcCapability._;
 
   NpcCapability._();
 

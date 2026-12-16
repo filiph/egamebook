@@ -17,10 +17,11 @@ Item disarmActor(WorldStateBuilder w, Actor actor, {required bool forced}) {
   assert(actor.currentWeapon != null);
   final weapon = actor.currentWeapon!;
   w.updateActorById(
-      actor.id,
-      (b) => b.inventory
-        ..remove(weapon)
-        ..goBarehanded(actor.anatomy));
+    actor.id,
+    (b) => b.inventory
+      ..remove(weapon)
+      ..goBarehanded(actor.anatomy),
+  );
   w.recordCustom(disarmedCustomEventName, actor: actor);
   return weapon;
 }
@@ -42,16 +43,20 @@ Item disarmActor(WorldStateBuilder w, Actor actor, {required bool forced}) {
 /// Otherwise, this is considered a voluntary dropping.
 ///
 /// Calls [disarmActor] under the hood.
-Item dropCurrentWeapon(WorldStateBuilder w, int actorId,
-    {required bool forced}) {
-  final situation =
-      w.getSituationByName<FightSituation>(FightSituation.className);
+Item dropCurrentWeapon(
+  WorldStateBuilder w,
+  int actorId, {
+  required bool forced,
+}) {
+  final situation = w.getSituationByName<FightSituation>(
+    FightSituation.className,
+  );
   final actor = w.getActorById(actorId);
   final weapon = actor.currentWeapon!;
   w.replaceSituationById(
-      situation.id,
-      situation
-          .rebuild((FightSituationBuilder b) => b..droppedItems.add(weapon)));
+    situation.id,
+    situation.rebuild((FightSituationBuilder b) => b..droppedItems.add(weapon)),
+  );
   final disarmedWeapon = disarmActor(w, actor, forced: forced);
   assert(disarmedWeapon == weapon);
   return weapon;

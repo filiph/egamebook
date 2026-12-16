@@ -15,7 +15,11 @@ import 'package:edgehead/src/fight/strike_from_ground/strike_from_ground_situati
 import 'package:edgehead/src/predetermined_result.dart';
 
 ReasonedSuccessChance computeStartPullDown(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.05, w.statefulRandomState, [
     const Modifier(20, CombatReason.dexterity),
     const Modifier(10, CombatReason.balance),
@@ -60,25 +64,55 @@ class PullDown extends StartDefensibleActionBase {
   bool get shouldShortCircuitWhenFailed => false;
 
   @override
-  void applyShortCircuit(Actor actor, Simulation sim, WorldStateBuilder world,
-      Storyline storyline, Actor enemy, Situation mainSituation) {
+  void applyShortCircuit(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
     throw StateError("This action doesn't short-circuit on failure.");
   }
 
   @override
-  void applyStart(Actor actor, Simulation sim, WorldStateBuilder world,
-      Storyline storyline, Actor enemy, Situation mainSituation) {
-    actor.report(storyline, "<subject> crawl<s> toward <object>",
-        object: enemy, actionThread: mainSituation.id, startsThread: true);
-    actor.report(storyline, "<subject> tr<ies> to bring <object> down",
-        object: enemy, actionThread: mainSituation.id);
+  void applyStart(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
+    actor.report(
+      storyline,
+      "<subject> crawl<s> toward <object>",
+      object: enemy,
+      actionThread: mainSituation.id,
+      startsThread: true,
+    );
+    actor.report(
+      storyline,
+      "<subject> tr<ies> to bring <object> down",
+      object: enemy,
+      actionThread: mainSituation.id,
+    );
   }
 
   @override
-  DefenseSituation defenseSituationBuilder(Actor actor, Simulation sim,
-      WorldStateBuilder world, Actor enemy, Predetermination predetermination) {
+  DefenseSituation defenseSituationBuilder(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Actor enemy,
+    Predetermination predetermination,
+  ) {
     return createStrikeFromGroundDefenseSituation(
-        world.randomInt(), actor, enemy, predetermination);
+      world.randomInt(),
+      actor,
+      enemy,
+      predetermination,
+    );
   }
 
   @override
@@ -86,19 +120,31 @@ class PullDown extends StartDefensibleActionBase {
       "pull down";
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
-      a.pose == Pose.onGround && !enemy.isOnGround && !a.anatomy.isBlind;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) => a.pose == Pose.onGround && !enemy.isOnGround && !a.anatomy.isBlind;
 
   @override
   Situation mainSituationBuilder(
-      Actor actor, Simulation sim, WorldStateBuilder world, Actor enemy) {
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Actor enemy,
+  ) {
     return createStrikeFromGroundSituation(world.randomInt(), actor, enemy);
   }
 
   @override
   ReasonedSuccessChance successChanceGetter(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     return computeStartPullDown(a, sim, w, enemy);
   }
 }

@@ -7,7 +7,7 @@ part of 'fight_situation.dart';
 // **************************************************************************
 
 Serializer<FightSituation> _$fightSituationSerializer =
-    new _$FightSituationSerializer();
+    _$FightSituationSerializer();
 
 class _$FightSituationSerializer
     implements StructuredSerializer<FightSituation> {
@@ -17,35 +17,52 @@ class _$FightSituationSerializer
   final String wireName = 'FightSituation';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, FightSituation object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    FightSituation object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'droppedItems',
-      serializers.serialize(object.droppedItems,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(Item)])),
+      serializers.serialize(
+        object.droppedItems,
+        specifiedType: const FullType(BuiltList, const [const FullType(Item)]),
+      ),
       'droppedItemsOutOfReach',
-      serializers.serialize(object.droppedItemsOutOfReach,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(Item)])),
+      serializers.serialize(
+        object.droppedItemsOutOfReach,
+        specifiedType: const FullType(BuiltList, const [const FullType(Item)]),
+      ),
       'enemyTeamIds',
-      serializers.serialize(object.enemyTeamIds,
-          specifiedType: const FullType(BuiltSet, const [const FullType(int)])),
+      serializers.serialize(
+        object.enemyTeamIds,
+        specifiedType: const FullType(BuiltSet, const [const FullType(int)]),
+      ),
       'events',
-      serializers.serialize(object.events,
-          specifiedType: const FullType(BuiltMap,
-              const [const FullType(int), const FullType(EventCallback)])),
+      serializers.serialize(
+        object.events,
+        specifiedType: const FullType(BuiltMap, const [
+          const FullType(int),
+          const FullType(EventCallback),
+        ]),
+      ),
       'groundMaterial',
-      serializers.serialize(object.groundMaterial,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.groundMaterial,
+        specifiedType: const FullType(String),
+      ),
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
       'playerTeamIds',
-      serializers.serialize(object.playerTeamIds,
-          specifiedType: const FullType(BuiltSet, const [const FullType(int)])),
+      serializers.serialize(
+        object.playerTeamIds,
+        specifiedType: const FullType(BuiltSet, const [const FullType(int)]),
+      ),
       'roomRoamingSituationId',
-      serializers.serialize(object.roomRoamingSituationId,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.roomRoamingSituationId,
+        specifiedType: const FullType(int),
+      ),
       'turn',
       serializers.serialize(object.turn, specifiedType: const FullType(int)),
     ];
@@ -55,9 +72,11 @@ class _$FightSituationSerializer
 
   @override
   FightSituation deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new FightSituationBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = FightSituationBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -66,51 +85,91 @@ class _$FightSituationSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'droppedItems':
-          result.droppedItems.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltList, const [const FullType(Item)]))!
-              as BuiltList<Object?>);
+          result.droppedItems.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(Item),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'droppedItemsOutOfReach':
-          result.droppedItemsOutOfReach.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltList, const [const FullType(Item)]))!
-              as BuiltList<Object?>);
+          result.droppedItemsOutOfReach.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(Item),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'enemyTeamIds':
-          result.enemyTeamIds.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltSet, const [const FullType(int)]))!
-              as BuiltSet<Object?>);
+          result.enemyTeamIds.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltSet, const [
+                    const FullType(int),
+                  ]),
+                )!
+                as BuiltSet<Object?>,
+          );
           break;
         case 'events':
-          result.events.replace(serializers.deserialize(value,
+          result.events.replace(
+            serializers.deserialize(
+              value,
               specifiedType: const FullType(BuiltMap, const [
                 const FullType(int),
-                const FullType(EventCallback)
-              ]))!);
+                const FullType(EventCallback),
+              ]),
+            )!,
+          );
           break;
         case 'groundMaterial':
-          result.groundMaterial = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.groundMaterial =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'playerTeamIds':
-          result.playerTeamIds.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltSet, const [const FullType(int)]))!
-              as BuiltSet<Object?>);
+          result.playerTeamIds.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltSet, const [
+                    const FullType(int),
+                  ]),
+                )!
+                as BuiltSet<Object?>,
+          );
           break;
         case 'roomRoamingSituationId':
-          result.roomRoamingSituationId = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.roomRoamingSituationId =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'turn':
-          result.turn = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.turn =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -140,43 +199,25 @@ class _$FightSituation extends FightSituation {
   final int turn;
 
   factory _$FightSituation([void Function(FightSituationBuilder)? updates]) =>
-      (new FightSituationBuilder()..update(updates))._build();
+      (FightSituationBuilder()..update(updates))._build();
 
-  _$FightSituation._(
-      {required this.droppedItems,
-      required this.droppedItemsOutOfReach,
-      required this.enemyTeamIds,
-      required this.events,
-      required this.groundMaterial,
-      required this.id,
-      required this.playerTeamIds,
-      required this.roomRoamingSituationId,
-      required this.turn})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        droppedItems, r'FightSituation', 'droppedItems');
-    BuiltValueNullFieldError.checkNotNull(
-        droppedItemsOutOfReach, r'FightSituation', 'droppedItemsOutOfReach');
-    BuiltValueNullFieldError.checkNotNull(
-        enemyTeamIds, r'FightSituation', 'enemyTeamIds');
-    BuiltValueNullFieldError.checkNotNull(events, r'FightSituation', 'events');
-    BuiltValueNullFieldError.checkNotNull(
-        groundMaterial, r'FightSituation', 'groundMaterial');
-    BuiltValueNullFieldError.checkNotNull(id, r'FightSituation', 'id');
-    BuiltValueNullFieldError.checkNotNull(
-        playerTeamIds, r'FightSituation', 'playerTeamIds');
-    BuiltValueNullFieldError.checkNotNull(
-        roomRoamingSituationId, r'FightSituation', 'roomRoamingSituationId');
-    BuiltValueNullFieldError.checkNotNull(turn, r'FightSituation', 'turn');
-  }
-
+  _$FightSituation._({
+    required this.droppedItems,
+    required this.droppedItemsOutOfReach,
+    required this.enemyTeamIds,
+    required this.events,
+    required this.groundMaterial,
+    required this.id,
+    required this.playerTeamIds,
+    required this.roomRoamingSituationId,
+    required this.turn,
+  }) : super._();
   @override
   FightSituation rebuild(void Function(FightSituationBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  FightSituationBuilder toBuilder() =>
-      new FightSituationBuilder()..replace(this);
+  FightSituationBuilder toBuilder() => FightSituationBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -231,25 +272,25 @@ class FightSituationBuilder
 
   ListBuilder<Item>? _droppedItems;
   ListBuilder<Item> get droppedItems =>
-      _$this._droppedItems ??= new ListBuilder<Item>();
+      _$this._droppedItems ??= ListBuilder<Item>();
   set droppedItems(ListBuilder<Item>? droppedItems) =>
       _$this._droppedItems = droppedItems;
 
   ListBuilder<Item>? _droppedItemsOutOfReach;
   ListBuilder<Item> get droppedItemsOutOfReach =>
-      _$this._droppedItemsOutOfReach ??= new ListBuilder<Item>();
+      _$this._droppedItemsOutOfReach ??= ListBuilder<Item>();
   set droppedItemsOutOfReach(ListBuilder<Item>? droppedItemsOutOfReach) =>
       _$this._droppedItemsOutOfReach = droppedItemsOutOfReach;
 
   SetBuilder<int>? _enemyTeamIds;
   SetBuilder<int> get enemyTeamIds =>
-      _$this._enemyTeamIds ??= new SetBuilder<int>();
+      _$this._enemyTeamIds ??= SetBuilder<int>();
   set enemyTeamIds(SetBuilder<int>? enemyTeamIds) =>
       _$this._enemyTeamIds = enemyTeamIds;
 
   MapBuilder<int, EventCallback>? _events;
   MapBuilder<int, EventCallback> get events =>
-      _$this._events ??= new MapBuilder<int, EventCallback>();
+      _$this._events ??= MapBuilder<int, EventCallback>();
   set events(MapBuilder<int, EventCallback>? events) => _$this._events = events;
 
   String? _groundMaterial;
@@ -263,7 +304,7 @@ class FightSituationBuilder
 
   SetBuilder<int>? _playerTeamIds;
   SetBuilder<int> get playerTeamIds =>
-      _$this._playerTeamIds ??= new SetBuilder<int>();
+      _$this._playerTeamIds ??= SetBuilder<int>();
   set playerTeamIds(SetBuilder<int>? playerTeamIds) =>
       _$this._playerTeamIds = playerTeamIds;
 
@@ -297,7 +338,6 @@ class FightSituationBuilder
 
   @override
   void replace(FightSituation other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$FightSituation;
   }
 
@@ -312,23 +352,35 @@ class FightSituationBuilder
   _$FightSituation _build() {
     _$FightSituation _$result;
     try {
-      _$result = _$v ??
-          new _$FightSituation._(
-              droppedItems: droppedItems.build(),
-              droppedItemsOutOfReach: droppedItemsOutOfReach.build(),
-              enemyTeamIds: enemyTeamIds.build(),
-              events: events.build(),
-              groundMaterial: BuiltValueNullFieldError.checkNotNull(
-                  groundMaterial, r'FightSituation', 'groundMaterial'),
-              id: BuiltValueNullFieldError.checkNotNull(
-                  id, r'FightSituation', 'id'),
-              playerTeamIds: playerTeamIds.build(),
-              roomRoamingSituationId: BuiltValueNullFieldError.checkNotNull(
-                  roomRoamingSituationId,
-                  r'FightSituation',
-                  'roomRoamingSituationId'),
-              turn: BuiltValueNullFieldError.checkNotNull(
-                  turn, r'FightSituation', 'turn'));
+      _$result =
+          _$v ??
+          _$FightSituation._(
+            droppedItems: droppedItems.build(),
+            droppedItemsOutOfReach: droppedItemsOutOfReach.build(),
+            enemyTeamIds: enemyTeamIds.build(),
+            events: events.build(),
+            groundMaterial: BuiltValueNullFieldError.checkNotNull(
+              groundMaterial,
+              r'FightSituation',
+              'groundMaterial',
+            ),
+            id: BuiltValueNullFieldError.checkNotNull(
+              id,
+              r'FightSituation',
+              'id',
+            ),
+            playerTeamIds: playerTeamIds.build(),
+            roomRoamingSituationId: BuiltValueNullFieldError.checkNotNull(
+              roomRoamingSituationId,
+              r'FightSituation',
+              'roomRoamingSituationId',
+            ),
+            turn: BuiltValueNullFieldError.checkNotNull(
+              turn,
+              r'FightSituation',
+              'turn',
+            ),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -344,8 +396,11 @@ class FightSituationBuilder
         _$failedField = 'playerTeamIds';
         playerTeamIds.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'FightSituation', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'FightSituation',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

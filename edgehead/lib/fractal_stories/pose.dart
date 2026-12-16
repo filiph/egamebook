@@ -1,4 +1,4 @@
-library fractal_stories.pose;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -37,12 +37,12 @@ class Pose extends EnumClass implements Comparable<Pose> {
 
   /// A sequence of poses from worst to best.
   static List<Pose> get _sequence => const [
-        onGround,
-        offBalance,
-        extended,
-        standing,
-        combat,
-      ];
+    onGround,
+    offBalance,
+    extended,
+    standing,
+    combat,
+  ];
 
   const Pose._(super.name);
 

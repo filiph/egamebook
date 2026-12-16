@@ -14,7 +14,8 @@ void addTodoToBlock(MethodAndBlock method, String message) {
   var escapedMessage = escapeWritersText(message);
   method.block.statements.add(Code('/* $escapedMessage */'));
   method.block.statements.add(
-      Code('assert(DEV_MODE, "TODO exists and not running in DEV_MODE");'));
+    Code('assert(DEV_MODE, "TODO exists and not running in DEV_MODE");'),
+  );
 }
 
 /// An object consisting of a [method] definition (including parameters,
@@ -31,14 +32,15 @@ class MethodAndBlock {
   final BlockBuilder block;
 
   MethodAndBlock(this.method, [BlockBuilder? block])
-      : this.block = block ?? BlockBuilder();
+    : this.block = block ?? BlockBuilder();
 
   /// Add the [block] contents to the [method] and bake it.
   Method bake() {
     assert(
-        method.body == null,
-        "When using MethodAndBlock, put all the code "
-        "into the block. Code in method.body will be ignored and rewritten.");
+      method.body == null,
+      "When using MethodAndBlock, put all the code "
+      "into the block. Code in method.body will be ignored and rewritten.",
+    );
     final body = block.build();
     // Empty blocks mean that we're trying to build an abstract method.
     method.body = body.statements.isEmpty ? null : body;
@@ -51,8 +53,12 @@ class MethodAndBlock {
 
 /// Convenience function for building getters. It creates a getter
 /// annotated with `@override` by default.
-MethodAndBlock createGetter(String name, TypeReference returnType,
-    {bool isStatic = false, bool isOverride = true}) {
+MethodAndBlock createGetter(
+  String name,
+  TypeReference returnType, {
+  bool isStatic = false,
+  bool isOverride = true,
+}) {
   final methodBuilder = MethodBuilder()
     ..type = MethodType.getter
     ..name = name
@@ -76,12 +82,16 @@ MethodAndBlock createActionContextMethod() {
 /// 2 positional arguments: an [ActionContext] and an object (which is
 /// ignored, so here it's defined as `void _`).
 MethodAndBlock createActionContextVoidMethod(
-    String methodName, TypeReference returnType) {
+  String methodName,
+  TypeReference returnType,
+) {
   final method = MethodBuilder()
     ..name = methodName
     ..returns = returnType
-    ..requiredParameters =
-        ListBuilder<Parameter>([actionContextParameter, voidParameter])
+    ..requiredParameters = ListBuilder<Parameter>([
+      actionContextParameter,
+      voidParameter,
+    ])
     ..annotations = ListBuilder<Expression>([overrideAnnotation]);
   final result = MethodAndBlock(method);
   addActionContextConvenienceAccessors(result);
@@ -89,18 +99,26 @@ MethodAndBlock createActionContextVoidMethod(
 }
 
 MethodAndBlock createActorSimWorldVoidMethod(
-    String methodName, TypeReference returnType) {
+  String methodName,
+  TypeReference returnType,
+) {
   final method = MethodBuilder()
     ..name = methodName
     ..returns = returnType
-    ..requiredParameters = ListBuilder<Parameter>(
-        [actorParameter, simulationParameter, worldParameter, voidParameter])
+    ..requiredParameters = ListBuilder<Parameter>([
+      actorParameter,
+      simulationParameter,
+      worldParameter,
+      voidParameter,
+    ])
     ..annotations = ListBuilder<Expression>([overrideAnnotation]);
   return MethodAndBlock(method);
 }
 
 MethodAndBlock createContextActorSimWorldVoidMethod(
-    String methodName, TypeReference returnType) {
+  String methodName,
+  TypeReference returnType,
+) {
   final method = MethodBuilder()
     ..name = methodName
     ..returns = returnType
@@ -109,7 +127,7 @@ MethodAndBlock createContextActorSimWorldVoidMethod(
       actorParameter,
       simulationParameter,
       worldParameter,
-      voidParameter
+      voidParameter,
     ])
     ..annotations = ListBuilder<Expression>([overrideAnnotation]);
   return MethodAndBlock(method);
@@ -117,7 +135,9 @@ MethodAndBlock createContextActorSimWorldVoidMethod(
 
 /// Things like `Action.getCommand(void _)`.
 MethodAndBlock createVoidObjectMethod(
-    String methodName, TypeReference returnType) {
+  String methodName,
+  TypeReference returnType,
+) {
   final method = MethodBuilder()
     ..name = methodName
     ..returns = returnType
@@ -129,8 +149,9 @@ MethodAndBlock createVoidObjectMethod(
 /// Same as [createActionContextMethod], but for `ApplicabilityContext`.
 MethodAndBlock createApplicabilityContextMethod() {
   final method = MethodBuilder()
-    ..requiredParameters =
-        ListBuilder<Parameter>([applicabilityContextParameter]);
+    ..requiredParameters = ListBuilder<Parameter>([
+      applicabilityContextParameter,
+    ]);
   final result = MethodAndBlock(method);
   _addApplicabilityContextConvenienceAccessors(result);
   return result;
@@ -147,17 +168,33 @@ Code stateErrorThrow(String message) => Code('throw StateError("$message");');
 ///     Storyline s = c.outputStoryline;
 void addActionContextConvenienceAccessors(MethodAndBlock method) {
   method.block
-    ..addExpression(refer("c")
-        .property("world")
-        .assignFinal("originalWorld", worldStateType))
     ..addExpression(
-        refer("c").property("simulation").assignFinal("sim", simulationType))
-    ..addExpression(refer("c").property("actor").assignFinal("a", actorType))
-    ..addExpression(refer("c")
-        .property("outputWorld")
-        .assignFinal("w", worldStateBuilderType))
+      declareFinal(
+        "originalWorld",
+        type: worldStateType,
+      ).assign(refer("c").property("world")),
+    )
     ..addExpression(
-        refer("c").property("outputStoryline").assignFinal("s", storylineType));
+      declareFinal(
+        "sim",
+        type: simulationType,
+      ).assign(refer("c").property("simulation")),
+    )
+    ..addExpression(
+      declareFinal("a", type: actorType).assign(refer("c").property("actor")),
+    )
+    ..addExpression(
+      declareFinal(
+        "w",
+        type: worldStateBuilderType,
+      ).assign(refer("c").property("outputWorld")),
+    )
+    ..addExpression(
+      declareFinal(
+        "s",
+        type: storylineType,
+      ).assign(refer("c").property("outputStoryline")),
+    );
 }
 
 /// Add convenience assignments at the top of a method:
@@ -168,8 +205,18 @@ void addActionContextConvenienceAccessors(MethodAndBlock method) {
 void _addApplicabilityContextConvenienceAccessors(MethodAndBlock method) {
   method.block
     ..addExpression(
-        refer("c").property("world").assignFinal("w", worldStateType))
+      declareFinal(
+        "w",
+        type: worldStateType,
+      ).assign(refer("c").property("world")),
+    )
     ..addExpression(
-        refer("c").property("simulation").assignFinal("sim", simulationType))
-    ..addExpression(refer("c").property("actor").assignFinal("a", actorType));
+      declareFinal(
+        "sim",
+        type: simulationType,
+      ).assign(refer("c").property("simulation")),
+    )
+    ..addExpression(
+      declareFinal("a", type: actorType).assign(refer("c").property("actor")),
+    );
 }

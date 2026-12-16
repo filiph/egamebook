@@ -16,7 +16,11 @@ const String startPunchOnGroundHelpMessage =
     "On the other hand, it makes me vulnerable to a counter-attack.";
 
 ReasonedSuccessChance computeStartPunchOnGround(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.7, w.statefulRandomState, [
     const Modifier(75, CombatReason.dexterity),
     ...disabledModifiers,
@@ -24,40 +28,51 @@ ReasonedSuccessChance computeStartPunchOnGround(
 }
 
 EnemyTargetAction startPunchOnGroundBuilder() => StartDefensibleAction(
-      name: "StartPunchOnGround",
-      combatCommandType: CombatCommandType.body,
-      commandPathTail: "punch",
-      helpMessage: startPunchOnGroundHelpMessage,
-      applyStart: startPunchOnGroundReportStart,
-      isApplicable: (a, sim, w, enemy) =>
-          // Only available to the player. Otherwise, NPCs overuse it,
-          // and then the prose is like "I punch the goblin.
-          // Tamara punches the goblin." And so on.
-          a.isPlayer &&
-          !a.anatomy.isBlind &&
-          !a.isUndead &&
-          a.isOnGround &&
-          enemy.isOnGround &&
-          (a.isBarehanded || a.anatomy.secondaryWeaponAppendageAvailable),
-      mainSituationBuilder: (a, sim, w, enemy) =>
-          createPunchOnGroundSituation(w.randomInt(), a, enemy),
-      defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
-          createPunchOnGroundDefenseSituation(
-              w.randomInt(), a, enemy, predetermination),
-      successChanceGetter: computeStartPunchOnGround,
-      rerollable: true,
-      rerollResource: Resource.stamina,
-      rollReasonTemplate: "will <subject> hit <objectPronoun>?",
-    );
+  name: "StartPunchOnGround",
+  combatCommandType: CombatCommandType.body,
+  commandPathTail: "punch",
+  helpMessage: startPunchOnGroundHelpMessage,
+  applyStart: startPunchOnGroundReportStart,
+  isApplicable: (a, sim, w, enemy) =>
+      // Only available to the player. Otherwise, NPCs overuse it,
+      // and then the prose is like "I punch the goblin.
+      // Tamara punches the goblin." And so on.
+      a.isPlayer &&
+      !a.anatomy.isBlind &&
+      !a.isUndead &&
+      a.isOnGround &&
+      enemy.isOnGround &&
+      (a.isBarehanded || a.anatomy.secondaryWeaponAppendageAvailable),
+  mainSituationBuilder: (a, sim, w, enemy) =>
+      createPunchOnGroundSituation(w.randomInt(), a, enemy),
+  defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
+      createPunchOnGroundDefenseSituation(
+        w.randomInt(),
+        a,
+        enemy,
+        predetermination,
+      ),
+  successChanceGetter: computeStartPunchOnGround,
+  rerollable: true,
+  rerollResource: Resource.stamina,
+  rollReasonTemplate: "will <subject> hit <objectPronoun>?",
+);
 
-void startPunchOnGroundReportStart(Actor a, Simulation sim, WorldStateBuilder w,
-    Storyline s, Actor enemy, Situation mainSituation) {
+void startPunchOnGroundReportStart(
+  Actor a,
+  Simulation sim,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor enemy,
+  Situation mainSituation,
+) {
   var offHand = a.anatomy.primaryWeaponAppendageAvailable ? "" : "off hand ";
   s.add(
-      "<subject> {thrust<s>|swing<s>} "
-      "<subject's> ${offHand}fist at <object>",
-      subject: a,
-      object: enemy,
-      actionThread: mainSituation.id,
-      startsThread: true);
+    "<subject> {thrust<s>|swing<s>} "
+    "<subject's> ${offHand}fist at <object>",
+    subject: a,
+    object: enemy,
+    actionThread: mainSituation.id,
+    startsThread: true,
+  );
 }

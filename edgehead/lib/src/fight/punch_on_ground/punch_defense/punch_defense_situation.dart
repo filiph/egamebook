@@ -6,16 +6,20 @@ import 'package:edgehead/src/predetermined_result.dart';
 const String punchOnGroundDefenseSituationName =
     "PunchOnGroundDefenseSituation";
 
-DefenseSituation createPunchOnGroundDefenseSituation(int id, Actor attacker,
-        Actor target, Predetermination predetermination) =>
-    DefenseSituation.initialized(
-        id,
-        punchOnGroundDefenseSituationName,
-        [
-          DodgePunchOnGround.singleton,
-          // TODO: CutOffArm.builder,
-        ],
-        [],
-        attacker,
-        target,
-        predetermination);
+DefenseSituation createPunchOnGroundDefenseSituation(
+  int id,
+  Actor attacker,
+  Actor target,
+  Predetermination predetermination,
+) => DefenseSituation.initialized(
+  id,
+  punchOnGroundDefenseSituationName,
+  [
+    DodgePunchOnGround.singleton,
+    // TODO: CutOffArm.builder,
+  ],
+  [],
+  attacker,
+  target,
+  predetermination,
+);

@@ -6,9 +6,8 @@ part of 'visit_history.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<VisitHistory> _$visitHistorySerializer =
-    new _$VisitHistorySerializer();
-Serializer<VisitRecord> _$visitRecordSerializer = new _$VisitRecordSerializer();
+Serializer<VisitHistory> _$visitHistorySerializer = _$VisitHistorySerializer();
+Serializer<VisitRecord> _$visitRecordSerializer = _$VisitRecordSerializer();
 
 class _$VisitHistorySerializer implements StructuredSerializer<VisitHistory> {
   @override
@@ -17,13 +16,20 @@ class _$VisitHistorySerializer implements StructuredSerializer<VisitHistory> {
   final String wireName = 'VisitHistory';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, VisitHistory object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    VisitHistory object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'records',
-      serializers.serialize(object.records,
-          specifiedType: const FullType(BuiltListMultimap,
-              const [const FullType(String), const FullType(VisitRecord)])),
+      serializers.serialize(
+        object.records,
+        specifiedType: const FullType(BuiltListMultimap, const [
+          const FullType(String),
+          const FullType(VisitRecord),
+        ]),
+      ),
     ];
 
     return result;
@@ -31,9 +37,11 @@ class _$VisitHistorySerializer implements StructuredSerializer<VisitHistory> {
 
   @override
   VisitHistory deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new VisitHistoryBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = VisitHistoryBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -42,11 +50,15 @@ class _$VisitHistorySerializer implements StructuredSerializer<VisitHistory> {
       final Object? value = iterator.current;
       switch (key) {
         case 'records':
-          result.records.replace(serializers.deserialize(value,
+          result.records.replace(
+            serializers.deserialize(
+              value,
               specifiedType: const FullType(BuiltListMultimap, const [
                 const FullType(String),
-                const FullType(VisitRecord)
-              ]))!);
+                const FullType(VisitRecord),
+              ]),
+            )!,
+          );
           break;
       }
     }
@@ -62,36 +74,49 @@ class _$VisitRecordSerializer implements StructuredSerializer<VisitRecord> {
   final String wireName = 'VisitRecord';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, VisitRecord object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    VisitRecord object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'actorId',
       serializers.serialize(object.actorId, specifiedType: const FullType(int)),
       'fromRoomName',
-      serializers.serialize(object.fromRoomName,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.fromRoomName,
+        specifiedType: const FullType(String),
+      ),
       'roomName',
-      serializers.serialize(object.roomName,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.roomName,
+        specifiedType: const FullType(String),
+      ),
       'time',
-      serializers.serialize(object.time,
-          specifiedType: const FullType(DateTime)),
+      serializers.serialize(
+        object.time,
+        specifiedType: const FullType(DateTime),
+      ),
     ];
     Object? value;
     value = object.parentRoomName;
     if (value != null) {
       result
         ..add('parentRoomName')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     return result;
   }
 
   @override
-  VisitRecord deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new VisitRecordBuilder();
+  VisitRecord deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = VisitRecordBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -100,24 +125,42 @@ class _$VisitRecordSerializer implements StructuredSerializer<VisitRecord> {
       final Object? value = iterator.current;
       switch (key) {
         case 'actorId':
-          result.actorId = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.actorId =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'fromRoomName':
-          result.fromRoomName = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.fromRoomName =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'parentRoomName':
-          result.parentRoomName = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
+          result.parentRoomName = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'roomName':
-          result.roomName = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.roomName =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'time':
-          result.time = serializers.deserialize(value,
-              specifiedType: const FullType(DateTime))! as DateTime;
+          result.time =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(DateTime),
+                  )!
+                  as DateTime;
           break;
       }
     }
@@ -131,18 +174,15 @@ class _$VisitHistory extends VisitHistory {
   final BuiltListMultimap<String, VisitRecord> records;
 
   factory _$VisitHistory([void Function(VisitHistoryBuilder)? updates]) =>
-      (new VisitHistoryBuilder()..update(updates))._build();
+      (VisitHistoryBuilder()..update(updates))._build();
 
-  _$VisitHistory._({required this.records}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(records, r'VisitHistory', 'records');
-  }
-
+  _$VisitHistory._({required this.records}) : super._();
   @override
   VisitHistory rebuild(void Function(VisitHistoryBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  VisitHistoryBuilder toBuilder() => new VisitHistoryBuilder()..replace(this);
+  VisitHistoryBuilder toBuilder() => VisitHistoryBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -160,9 +200,9 @@ class _$VisitHistory extends VisitHistory {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'VisitHistory')
-          ..add('records', records))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'VisitHistory',
+    )..add('records', records)).toString();
   }
 }
 
@@ -172,7 +212,7 @@ class VisitHistoryBuilder
 
   ListMultimapBuilder<String, VisitRecord>? _records;
   ListMultimapBuilder<String, VisitRecord> get records =>
-      _$this._records ??= new ListMultimapBuilder<String, VisitRecord>();
+      _$this._records ??= ListMultimapBuilder<String, VisitRecord>();
   set records(ListMultimapBuilder<String, VisitRecord>? records) =>
       _$this._records = records;
 
@@ -189,7 +229,6 @@ class VisitHistoryBuilder
 
   @override
   void replace(VisitHistory other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$VisitHistory;
   }
 
@@ -204,15 +243,18 @@ class VisitHistoryBuilder
   _$VisitHistory _build() {
     _$VisitHistory _$result;
     try {
-      _$result = _$v ?? new _$VisitHistory._(records: records.build());
+      _$result = _$v ?? _$VisitHistory._(records: records.build());
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'records';
         records.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'VisitHistory', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'VisitHistory',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }
@@ -234,28 +276,21 @@ class _$VisitRecord extends VisitRecord {
   final DateTime time;
 
   factory _$VisitRecord([void Function(VisitRecordBuilder)? updates]) =>
-      (new VisitRecordBuilder()..update(updates))._build();
+      (VisitRecordBuilder()..update(updates))._build();
 
-  _$VisitRecord._(
-      {required this.actorId,
-      required this.fromRoomName,
-      this.parentRoomName,
-      required this.roomName,
-      required this.time})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(actorId, r'VisitRecord', 'actorId');
-    BuiltValueNullFieldError.checkNotNull(
-        fromRoomName, r'VisitRecord', 'fromRoomName');
-    BuiltValueNullFieldError.checkNotNull(roomName, r'VisitRecord', 'roomName');
-    BuiltValueNullFieldError.checkNotNull(time, r'VisitRecord', 'time');
-  }
-
+  _$VisitRecord._({
+    required this.actorId,
+    required this.fromRoomName,
+    this.parentRoomName,
+    required this.roomName,
+    required this.time,
+  }) : super._();
   @override
   VisitRecord rebuild(void Function(VisitRecordBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  VisitRecordBuilder toBuilder() => new VisitRecordBuilder()..replace(this);
+  VisitRecordBuilder toBuilder() => VisitRecordBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -333,7 +368,6 @@ class VisitRecordBuilder implements Builder<VisitRecord, VisitRecordBuilder> {
 
   @override
   void replace(VisitRecord other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$VisitRecord;
   }
 
@@ -346,17 +380,31 @@ class VisitRecordBuilder implements Builder<VisitRecord, VisitRecordBuilder> {
   VisitRecord build() => _build();
 
   _$VisitRecord _build() {
-    final _$result = _$v ??
-        new _$VisitRecord._(
-            actorId: BuiltValueNullFieldError.checkNotNull(
-                actorId, r'VisitRecord', 'actorId'),
-            fromRoomName: BuiltValueNullFieldError.checkNotNull(
-                fromRoomName, r'VisitRecord', 'fromRoomName'),
-            parentRoomName: parentRoomName,
-            roomName: BuiltValueNullFieldError.checkNotNull(
-                roomName, r'VisitRecord', 'roomName'),
-            time: BuiltValueNullFieldError.checkNotNull(
-                time, r'VisitRecord', 'time'));
+    final _$result =
+        _$v ??
+        _$VisitRecord._(
+          actorId: BuiltValueNullFieldError.checkNotNull(
+            actorId,
+            r'VisitRecord',
+            'actorId',
+          ),
+          fromRoomName: BuiltValueNullFieldError.checkNotNull(
+            fromRoomName,
+            r'VisitRecord',
+            'fromRoomName',
+          ),
+          parentRoomName: parentRoomName,
+          roomName: BuiltValueNullFieldError.checkNotNull(
+            roomName,
+            r'VisitRecord',
+            'roomName',
+          ),
+          time: BuiltValueNullFieldError.checkNotNull(
+            time,
+            r'VisitRecord',
+            'time',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

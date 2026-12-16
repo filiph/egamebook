@@ -14,7 +14,8 @@ class StandUp extends Action<Nothing?> {
   static const String className = "StandUp";
 
   @override
-  final String helpMessage = "Being on the ground is very bad in a fight. "
+  final String helpMessage =
+      "Being on the ground is very bad in a fight. "
       "A prone warrior is easier to hit, easier to disarm, and has a harder "
       "time reaching anything.";
 
@@ -34,14 +35,16 @@ class StandUp extends Action<Nothing?> {
   final Resource rerollResource = Resource.stamina;
 
   @override
-  List<String> get commandPathTemplate =>
-      const ["self", "get up from the ground"];
+  List<String> get commandPathTemplate => const [
+    "self",
+    "get up from the ground",
+  ];
 
   @override
   String get name => className;
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -51,13 +54,17 @@ class StandUp extends Action<Nothing?> {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     a.report(
-        s,
-        "<subject> {rise<s>|stand<s> up|get<s> to <subject's> feet|"
-        "get<s> up|pick<s> <subjectPronounSelf> up}");
+      s,
+      "<subject> {rise<s>|stand<s> up|get<s> to <subject's> feet|"
+      "get<s> up|pick<s> <subjectPronounSelf> up}",
+    );
     Randomly.run(
-        () => a.report(
-            s, "<subject> {stagger<s>|sway<s>} back before finding balance"),
-        () => a.report(s, "<subject> stead<ies> <subjectPronounSelf>"));
+      () => a.report(
+        s,
+        "<subject> {stagger<s>|sway<s>} back before finding balance",
+      ),
+      () => a.report(s, "<subject> stead<ies> <subjectPronounSelf>"),
+    );
     if (a.isPlayer) {
       // Don't force the player to stand in two moves.
       w.updateActorById(a.id, (b) => b.pose = a.poseMax);
@@ -83,12 +90,20 @@ class StandUp extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, void _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, void _) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    void _,
+  ) =>
       a.isOnGround &&
       !a.anatomy.hasCrippledLegs &&
       // If this actor just fell, do not let him stand up.

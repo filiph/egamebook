@@ -1,4 +1,4 @@
-library stranded.room_roaming.room_roaming_situation;
+library;
 
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -41,31 +41,35 @@ abstract class RoomRoamingSituation extends Object
       _$RoomRoamingSituation;
 
   factory RoomRoamingSituation.initialized(
-          int id, Room currentRoom, bool monstersAlive) =>
-      RoomRoamingSituation((b) => b
-        ..id = id
-        ..turn = 0
-        ..currentRoomName = currentRoom.name
-        ..monstersAlive = monstersAlive);
+    int id,
+    Room currentRoom,
+    bool monstersAlive,
+  ) => RoomRoamingSituation(
+    (b) => b
+      ..id = id
+      ..turn = 0
+      ..currentRoomName = currentRoom.name
+      ..monstersAlive = monstersAlive,
+  );
 
   RoomRoamingSituation._();
 
   /// All actions that player can do while exploring.
   @override
   List<Action> get actions => [
-        DirectAction.singleton,
-        Eat.singleton,
-        PutToRest.singleton,
-        PutInsectToRest.singleton,
-        AutoSlayMonstersAction.singleton,
-        TakeApproachAction.singleton,
-        TakeImplicitApproachAction.singleton,
-        HireNpcAction.singleton,
-        HealAction.singleton,
-        ...writers_input.allActions,
-        // Debug
-        WaitWhileRoamingAction.singleton,
-      ];
+    DirectAction.singleton,
+    Eat.singleton,
+    PutToRest.singleton,
+    PutInsectToRest.singleton,
+    AutoSlayMonstersAction.singleton,
+    TakeApproachAction.singleton,
+    TakeImplicitApproachAction.singleton,
+    HireNpcAction.singleton,
+    HealAction.singleton,
+    ...writers_input.allActions,
+    // Debug
+    WaitWhileRoamingAction.singleton,
+  ];
 
   String get currentRoomName;
 
@@ -113,7 +117,10 @@ abstract class RoomRoamingSituation extends Object
   /// This will also print out the description of the room (or the short version
   /// as appropriate).
   void moveActor(
-      Actor actor, ActionContext context, String destinationRoomName) {
+    Actor actor,
+    ActionContext context,
+    String destinationRoomName,
+  ) {
     final WorldState originalWorld = context.world;
     final Simulation sim = context.simulation;
     final WorldStateBuilder w = context.outputWorld;
@@ -125,29 +132,36 @@ abstract class RoomRoamingSituation extends Object
     // Find if monsters were slain by seeing if there was slaying
     // performed by the actor in the room.
     assert(
-        actor.isPlayer,
-        "Currently, we assume slaying only by the player. "
-        "Otherwise, we'd have to figure out if _any_ actor slayed "
-        "in the room. Actor given: $actor");
-    bool monstersAlive = room.fightGenerator != null &&
+      actor.isPlayer,
+      "Currently, we assume slaying only by the player. "
+      "Otherwise, we'd have to figure out if _any_ actor slayed "
+      "in the room. Actor given: $actor",
+    );
+    bool monstersAlive =
+        room.fightGenerator != null &&
         !originalWorld.slayHistory.query(room).hasHappened;
     if (room.fightGenerator != null && !monstersAlive) {
       // Monsters are _still_ alive (in other words, this room has the ability
       // to have monsters (fightGenerator) and they haven't been slain.
       assert(
-          originalWorld.slayHistory.query(room).count == 1,
-          "Currently, we assume only one slaying per room, ever. "
-          "If this assumption doesn't hold, we need to somehow track "
-          "'monster re-population events' and check them here.");
+        originalWorld.slayHistory.query(room).count == 1,
+        "Currently, we assume only one slaying per room, ever. "
+        "If this assumption doesn't hold, we need to somehow track "
+        "'monster re-population events' and check them here.",
+      );
     }
 
-    var nextRoomSituation =
-        RoomRoamingSituation.initialized(w.randomInt(), room, monstersAlive);
+    var nextRoomSituation = RoomRoamingSituation.initialized(
+      w.randomInt(),
+      room,
+      monstersAlive,
+    );
 
     w.replaceSituationById(id, nextRoomSituation);
 
-    final hasVisitedThisVariant =
-        originalWorld.visitHistory.query(actor, room).hasHappened;
+    final hasVisitedThisVariant = originalWorld.visitHistory
+        .query(actor, room)
+        .hasHappened;
     final hasVisitedAnyVariant = originalWorld.visitHistory
         .query(actor, room, includeVariants: true)
         .hasHappened;
@@ -169,15 +183,18 @@ abstract class RoomRoamingSituation extends Object
       if (room.firstDescribe == null) {
         // Show short description if there is no long description.
         assert(
-            room.describe != null,
-            "$room visited for the second time but "
-            "no regular description available.");
+          room.describe != null,
+          "$room visited for the second time but "
+          "no regular description available.",
+        );
         if (room.describe != null) {
           // ignore: prefer_null_aware_method_calls
           room.describe!(afterMoveContext);
         } else {
-          _log.warning("Room ${room.name} has no firstDescribe or describe. "
-              "We're here for the first time.");
+          _log.warning(
+            "Room ${room.name} has no firstDescribe or describe. "
+            "We're here for the first time.",
+          );
         }
       } else {
         // Otherwise, show long description.
@@ -190,15 +207,18 @@ abstract class RoomRoamingSituation extends Object
       if (room.variantUpdateDescribe == null) {
         // Show short description if there is no long description.
         assert(
-            room.describe != null,
-            "$room (variant) visited for the second time but "
-            "no regular description available.");
+          room.describe != null,
+          "$room (variant) visited for the second time but "
+          "no regular description available.",
+        );
         if (room.describe != null) {
           // ignore: prefer_null_aware_method_calls
           room.describe!(afterMoveContext);
         } else {
-          _log.warning("Room ${room.name} has no firstDescribe or describe. "
-              "We've been here, but not this variant of the room.");
+          _log.warning(
+            "Room ${room.name} has no firstDescribe or describe. "
+            "We've been here, but not this variant of the room.",
+          );
         }
       } else {
         // Otherwise, show long variant description.
@@ -209,15 +229,18 @@ abstract class RoomRoamingSituation extends Object
     } else {
       // The player has been here, even in the current variant of the room.
       assert(
-          room.describe != null,
-          "$room visited for the second time but "
-          "no regular description available.");
+        room.describe != null,
+        "$room visited for the second time but "
+        "no regular description available.",
+      );
       if (room.describe != null) {
         // ignore: prefer_null_aware_method_calls
         room.describe!(afterMoveContext);
       } else {
-        _log.warning("Room ${room.name} has no firstDescribe or describe. "
-            "We've been in this variant before.");
+        _log.warning(
+          "Room ${room.name} has no firstDescribe or describe. "
+          "We've been in this variant before.",
+        );
       }
     }
 
@@ -237,8 +260,12 @@ abstract class RoomRoamingSituation extends Object
       localNpcs.removeWhere((element) => overridden.contains(element));
 
       if (localNpcs.isNotEmpty) {
-        s.addEnumeration("<subject> <also> see", localNpcs, "here",
-            subject: _getPlayer(originalWorld));
+        s.addEnumeration(
+          "<subject> <also> see",
+          localNpcs,
+          "here",
+          subject: _getPlayer(originalWorld),
+        );
       }
 
       final localCorpses = _getCorpses(w.build())
@@ -246,8 +273,11 @@ abstract class RoomRoamingSituation extends Object
           .toList();
       if (localCorpses.isNotEmpty) {
         s.addEnumeration(
-            "<subject> can <also> see the remains of", localCorpses, "here",
-            subject: _getPlayer(originalWorld));
+          "<subject> can <also> see the remains of",
+          localCorpses,
+          "here",
+          subject: _getPlayer(originalWorld),
+        );
       }
     }
 
@@ -272,15 +302,19 @@ abstract class RoomRoamingSituation extends Object
     final corpses = _getCorpses(world);
     for (final corpse in corpses) {
       assert(
-          corpse.currentRoomName != null,
-          "Corpse of ${corpse.name} has "
-          "currentRoomName null.\n"
-          "How we got here: ${world.actionHistory.describe()}");
-      var parent =
-          sim.getRoomParent(sim.getRoomByName(corpse.currentRoomName!));
+        corpse.currentRoomName != null,
+        "Corpse of ${corpse.name} has "
+        "currentRoomName null.\n"
+        "How we got here: ${world.actionHistory.describe()}",
+      );
+      var parent = sim.getRoomParent(
+        sim.getRoomByName(corpse.currentRoomName!),
+      );
       if (parent.name != corpse.currentRoomName) {
-        context.outputWorld
-            .updateActorById(corpse.id, (b) => b.currentRoomName = parent.name);
+        context.outputWorld.updateActorById(
+          corpse.id,
+          (b) => b.currentRoomName = parent.name,
+        );
       }
     }
   }
@@ -295,9 +329,10 @@ abstract class RoomRoamingSituation extends Object
     for (final actor in world.actors) {
       if (actor.isInvincible && !actor.isAnimated) {
         assert(
-            false,
-            "Actor ${actor.name} is invincible but not alive. "
-            "This happened: ${world.actionHistory.describe()}");
+          false,
+          "Actor ${actor.name} is invincible but not alive. "
+          "This happened: ${world.actionHistory.describe()}",
+        );
         return false;
       }
     }
@@ -310,10 +345,11 @@ abstract class RoomRoamingSituation extends Object
       final room = sim.getRoomByName(actor.currentRoomName!);
       if (room.parent != null) {
         assert(
-            false,
-            "Actors should be placed into parent rooms, never into a variant. "
-            "Actor ${actor.name} is in ${actor.currentRoomName}, "
-            "which has a parent (${room.parent})");
+          false,
+          "Actors should be placed into parent rooms, never into a variant. "
+          "Actor ${actor.name} is in ${actor.currentRoomName}, "
+          "which has a parent (${room.parent})",
+        );
         return false;
       }
     }
@@ -336,22 +372,25 @@ abstract class RoomRoamingSituation extends Object
     final room = context.simulation.getRoomByName(currentRoomName);
     if (room.prerequisite != null) {
       final newContext = ApplicabilityContext(
-          context.outputWorld.getActorById(context.actor.id),
-          context.simulation,
-          context.outputWorld.build());
+        context.outputWorld.getActorById(context.actor.id),
+        context.simulation,
+        context.outputWorld.build(),
+      );
       final stillSatisfied = room.prerequisite!.isSatisfiedBy(newContext);
 
       if (!stillSatisfied) {
         _log.warning(
-            "The current room variant ($currentRoomName) ceased to be valid "
-            "after ${context.currentAction.name} by ${context.actor.name}.");
+          "The current room variant ($currentRoomName) ceased to be valid "
+          "after ${context.currentAction.name} by ${context.actor.name}.",
+        );
         if (context.actor.isDirector) {
           assert(
-              false,
-              "The director changed the room from under the player. "
-              "The current room variant ($currentRoomName) ceased to be valid "
-              "after a director move. How we got here: "
-              "${context.outputWorld.build().actionHistory.describe()}");
+            false,
+            "The director changed the room from under the player. "
+            "The current room variant ($currentRoomName) ceased to be valid "
+            "after a director move. How we got here: "
+            "${context.outputWorld.build().actionHistory.describe()}",
+          );
         }
       }
     }

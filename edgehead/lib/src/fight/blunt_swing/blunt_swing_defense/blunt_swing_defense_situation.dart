@@ -10,20 +10,24 @@ import 'package:edgehead/src/predetermined_result.dart';
 
 const String bluntSwingDefenseSituationName = "BluntSwingDefenseSituation";
 
-DefenseSituation createBluntSwingDefenseSituation(int id, Actor attacker,
-        Actor target, Predetermination predetermination) =>
-    DefenseSituation.initialized(
-        id,
-        bluntSwingDefenseSituationName,
-        [
-          DefensiveParryBluntSwing.singleton,
-          DodgeBluntSwing.singleton,
-          JumpBackFromBluntSwing.singleton,
-          ParryBluntSwing.singleton,
-          RollAwayFromBluntSwing.singleton,
-          ShieldBlockBluntSwing.singleton,
-        ],
-        [],
-        attacker,
-        target,
-        predetermination);
+DefenseSituation createBluntSwingDefenseSituation(
+  int id,
+  Actor attacker,
+  Actor target,
+  Predetermination predetermination,
+) => DefenseSituation.initialized(
+  id,
+  bluntSwingDefenseSituationName,
+  [
+    DefensiveParryBluntSwing.singleton,
+    DodgeBluntSwing.singleton,
+    JumpBackFromBluntSwing.singleton,
+    ParryBluntSwing.singleton,
+    RollAwayFromBluntSwing.singleton,
+    ShieldBlockBluntSwing.singleton,
+  ],
+  [],
+  attacker,
+  target,
+  predetermination,
+);

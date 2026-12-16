@@ -22,13 +22,20 @@ const String startBiteHelpMessage = "Hmm, a body part. Delicious!";
 ///
 /// This is almost identical to [computeStartSlashAtBodyPartGenerator].
 ReasonedSuccessChance computeStartBiteAtBodyPartGenerator(
-    BodyPart bodyPart, Actor a, Simulation sim, WorldState w, Actor enemy) {
+  BodyPart bodyPart,
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   assert(a.isPlayer);
 
   const minBase = 0.2;
   const maxBase = 0.5;
   final relativeBiteSurface = math.min(
-      math.max(bodyPart.swingSurfaceLeft, bodyPart.swingSurfaceRight) / 10, 1);
+    math.max(bodyPart.swingSurfaceLeft, bodyPart.swingSurfaceRight) / 10,
+    1,
+  );
   final base = minBase + maxBase * relativeBiteSurface;
 
   return getCombatMoveChance(a, enemy, base, w.statefulRandomState, [
@@ -42,7 +49,8 @@ ReasonedSuccessChance computeStartBiteAtBodyPartGenerator(
 /// Higher order function that generates an [ActionBuilder] depending on
 /// the provided [BodyPartDesignation].
 EnemyTargetAction startBiteAtBodyPartGenerator(
-    BodyPartDesignation designation) {
+  BodyPartDesignation designation,
+) {
   return StartDefensibleAction(
     name: "StartBiteAt$designation",
     combatCommandType: _startBiteCombatCommandType(designation),
@@ -61,7 +69,8 @@ EnemyTargetAction startBiteAtBodyPartGenerator(
     },
     rerollable: true,
     rerollResource: Resource.stamina,
-    rollReasonTemplate: "will <subject's> teeth dig into "
+    rollReasonTemplate:
+        "will <subject's> teeth dig into "
         "<objectPronoun's> ${designation.toHumanString()}?",
   );
 }
@@ -69,26 +78,38 @@ EnemyTargetAction startBiteAtBodyPartGenerator(
 /// Creates the [StartDefensibleAction.applyStart] function for given
 /// [designation].
 PartialApplyFunction startBiteReportStart(BodyPartDesignation designation) =>
-    (Actor a, Simulation sim, WorldStateBuilder w, Storyline s, Actor enemy,
-        Situation mainSituation) {
+    (
+      Actor a,
+      Simulation sim,
+      WorldStateBuilder w,
+      Storyline s,
+      Actor enemy,
+      Situation mainSituation,
+    ) {
       final goesDown = enemy.isOnGround && !a.isOnGround;
       w.updateActorById(a.id, (b) => b.pose == Pose.onGround);
       final down = goesDown ? 'down ' : ' ';
       a.report(
-          s,
-          "<subject> {lunge<s>|spring<s>|launch<es> <subjectPronounSelf>} "
-          "${down}at <objectOwner's> <object>, "
-          "{teeth bared|jaws open|"
-          "ready to {bite|gnaw|sink <subject's> teeth into <object>}}",
-          endSentence: true,
-          object: enemy.anatomy.findByDesignation(designation),
-          objectOwner: enemy,
-          actionThread: mainSituation.id,
-          startsThread: true);
+        s,
+        "<subject> {lunge<s>|spring<s>|launch<es> <subjectPronounSelf>} "
+        "${down}at <objectOwner's> <object>, "
+        "{teeth bared|jaws open|"
+        "ready to {bite|gnaw|sink <subject's> teeth into <object>}}",
+        endSentence: true,
+        object: enemy.anatomy.findByDesignation(designation),
+        objectOwner: enemy,
+        actionThread: mainSituation.id,
+        startsThread: true,
+      );
     };
 
-bool _resolveIsApplicable(Actor a, Simulation sim, WorldState w, Actor enemy,
-    BodyPartDesignation designation) {
+bool _resolveIsApplicable(
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+  BodyPartDesignation designation,
+) {
   if (a.anatomy.isBlind) return false;
   if (!a.currentDamageCapability.isTearing) return false;
   if (a.isOnGround && !designation.isLeg) return false;
@@ -113,7 +134,8 @@ bool _resolveIsApplicable(Actor a, Simulation sim, WorldState w, Actor enemy,
 }
 
 CombatCommandType _startBiteCombatCommandType(BodyPartDesignation designation) {
-  bool body = designation == BodyPartDesignation.head ||
+  bool body =
+      designation == BodyPartDesignation.head ||
       designation == BodyPartDesignation.neck ||
       designation == BodyPartDesignation.torso;
   return body ? CombatCommandType.body : CombatCommandType.limbs;

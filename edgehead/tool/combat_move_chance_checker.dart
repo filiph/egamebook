@@ -83,11 +83,17 @@ Actor _createActor({
     actorId,
     _testRandomIdGetter,
     name,
-    currentWeapon:
-        Item.weapon(name.hashCode + 1, WeaponType.sword, firstOwnerId: actorId),
+    currentWeapon: Item.weapon(
+      name.hashCode + 1,
+      WeaponType.sword,
+      firstOwnerId: actorId,
+    ),
     currentShield: hasShield
-        ? Item.weapon(name.hashCode + 2, WeaponType.shield,
-            firstOwnerId: actorId)
+        ? Item.weapon(
+            name.hashCode + 2,
+            WeaponType.shield,
+            firstOwnerId: actorId,
+          )
         : null,
     dexterity: dexterity,
   ).rebuild((b) => b..pose = pose);
@@ -97,38 +103,38 @@ Actor _createActor({
 
 void _runConfiguration(_Configuration config, SuccessChanceGetter getter) {
   final mockSimulation = Simulation(
-      const [], const [], const {}, const Ruleset.empty(), const {}, const {});
+    const [],
+    const [],
+    const {},
+    const Ruleset.empty(),
+    const {},
+    const {},
+  );
   final mockOutputWorldState = WorldStateBuilder()..time = DateTime(200);
   final mockWorldState = mockOutputWorldState.build();
 
   final playerAttacking = getter(
-    _createActor(
-      name: "player",
-      dexterity: 150,
-      pose: config.actorPose,
-    ),
+    _createActor(name: "player", dexterity: 150, pose: config.actorPose),
     mockSimulation,
     mockWorldState,
-    _createActor(
-        name: "goblin",
-        dexterity: 100,
-        hasShield: config.targetHasShield,
-        pose: config.targetPose),
-  ) as ReasonedSuccessChance<CombatReason>;
-
-  final goblinAttacking = getter(
     _createActor(
       name: "goblin",
       dexterity: 100,
-      pose: config.actorPose,
+      hasShield: config.targetHasShield,
+      pose: config.targetPose,
     ),
+  ) as ReasonedSuccessChance<CombatReason>;
+
+  final goblinAttacking = getter(
+    _createActor(name: "goblin", dexterity: 100, pose: config.actorPose),
     mockSimulation,
     mockWorldState,
     _createActor(
-        name: "player",
-        dexterity: 150,
-        hasShield: config.targetHasShield,
-        pose: config.targetPose),
+      name: "player",
+      dexterity: 150,
+      hasShield: config.targetHasShield,
+      pose: config.targetPose,
+    ),
   ) as ReasonedSuccessChance<CombatReason>;
 
   String humanize(ReasonedSuccessChance<CombatReason> chance) {
@@ -137,8 +143,10 @@ void _runConfiguration(_Configuration config, SuccessChanceGetter getter) {
     return string;
   }
 
-  print("    player ${humanize(playerAttacking)} "
-      "| goblin ${humanize(goblinAttacking)}");
+  print(
+    "    player ${humanize(playerAttacking)} "
+    "| goblin ${humanize(goblinAttacking)}",
+  );
 }
 
 int _testRandomIdGetter() => _random.nextInt(0xFFFFFF);

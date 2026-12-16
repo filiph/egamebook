@@ -7,31 +7,37 @@ part of 'room_roaming_situation.dart';
 // **************************************************************************
 
 Serializer<RoomRoamingSituation> _$roomRoamingSituationSerializer =
-    new _$RoomRoamingSituationSerializer();
+    _$RoomRoamingSituationSerializer();
 
 class _$RoomRoamingSituationSerializer
     implements StructuredSerializer<RoomRoamingSituation> {
   @override
   final Iterable<Type> types = const [
     RoomRoamingSituation,
-    _$RoomRoamingSituation
+    _$RoomRoamingSituation,
   ];
   @override
   final String wireName = 'RoomRoamingSituation';
 
   @override
   Iterable<Object?> serialize(
-      Serializers serializers, RoomRoamingSituation object,
-      {FullType specifiedType = FullType.unspecified}) {
+    Serializers serializers,
+    RoomRoamingSituation object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'currentRoomName',
-      serializers.serialize(object.currentRoomName,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.currentRoomName,
+        specifiedType: const FullType(String),
+      ),
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
       'monstersAlive',
-      serializers.serialize(object.monstersAlive,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.monstersAlive,
+        specifiedType: const FullType(bool),
+      ),
       'turn',
       serializers.serialize(object.turn, specifiedType: const FullType(int)),
     ];
@@ -41,9 +47,11 @@ class _$RoomRoamingSituationSerializer
 
   @override
   RoomRoamingSituation deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new RoomRoamingSituationBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = RoomRoamingSituationBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -52,20 +60,36 @@ class _$RoomRoamingSituationSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'currentRoomName':
-          result.currentRoomName = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.currentRoomName =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'monstersAlive':
-          result.monstersAlive = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.monstersAlive =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'turn':
-          result.turn = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.turn =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -84,33 +108,24 @@ class _$RoomRoamingSituation extends RoomRoamingSituation {
   @override
   final int turn;
 
-  factory _$RoomRoamingSituation(
-          [void Function(RoomRoamingSituationBuilder)? updates]) =>
-      (new RoomRoamingSituationBuilder()..update(updates))._build();
+  factory _$RoomRoamingSituation([
+    void Function(RoomRoamingSituationBuilder)? updates,
+  ]) => (RoomRoamingSituationBuilder()..update(updates))._build();
 
-  _$RoomRoamingSituation._(
-      {required this.currentRoomName,
-      required this.id,
-      required this.monstersAlive,
-      required this.turn})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        currentRoomName, r'RoomRoamingSituation', 'currentRoomName');
-    BuiltValueNullFieldError.checkNotNull(id, r'RoomRoamingSituation', 'id');
-    BuiltValueNullFieldError.checkNotNull(
-        monstersAlive, r'RoomRoamingSituation', 'monstersAlive');
-    BuiltValueNullFieldError.checkNotNull(
-        turn, r'RoomRoamingSituation', 'turn');
-  }
-
+  _$RoomRoamingSituation._({
+    required this.currentRoomName,
+    required this.id,
+    required this.monstersAlive,
+    required this.turn,
+  }) : super._();
   @override
   RoomRoamingSituation rebuild(
-          void Function(RoomRoamingSituationBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(RoomRoamingSituationBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   RoomRoamingSituationBuilder toBuilder() =>
-      new RoomRoamingSituationBuilder()..replace(this);
+      RoomRoamingSituationBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -182,7 +197,6 @@ class RoomRoamingSituationBuilder
 
   @override
   void replace(RoomRoamingSituation other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$RoomRoamingSituation;
   }
 
@@ -195,16 +209,30 @@ class RoomRoamingSituationBuilder
   RoomRoamingSituation build() => _build();
 
   _$RoomRoamingSituation _build() {
-    final _$result = _$v ??
-        new _$RoomRoamingSituation._(
-            currentRoomName: BuiltValueNullFieldError.checkNotNull(
-                currentRoomName, r'RoomRoamingSituation', 'currentRoomName'),
-            id: BuiltValueNullFieldError.checkNotNull(
-                id, r'RoomRoamingSituation', 'id'),
-            monstersAlive: BuiltValueNullFieldError.checkNotNull(
-                monstersAlive, r'RoomRoamingSituation', 'monstersAlive'),
-            turn: BuiltValueNullFieldError.checkNotNull(
-                turn, r'RoomRoamingSituation', 'turn'));
+    final _$result =
+        _$v ??
+        _$RoomRoamingSituation._(
+          currentRoomName: BuiltValueNullFieldError.checkNotNull(
+            currentRoomName,
+            r'RoomRoamingSituation',
+            'currentRoomName',
+          ),
+          id: BuiltValueNullFieldError.checkNotNull(
+            id,
+            r'RoomRoamingSituation',
+            'id',
+          ),
+          monstersAlive: BuiltValueNullFieldError.checkNotNull(
+            monstersAlive,
+            r'RoomRoamingSituation',
+            'monstersAlive',
+          ),
+          turn: BuiltValueNullFieldError.checkNotNull(
+            turn,
+            r'RoomRoamingSituation',
+            'turn',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

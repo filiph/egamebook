@@ -11,7 +11,11 @@ import 'package:edgehead/src/fight/common/conflict_chance.dart';
 import 'package:edgehead/src/fight/sweep_feet/sweep_feet_situation.dart';
 
 ReasonedSuccessChance computeCounterSweepFeet(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.3, w.statefulRandomState, const [
     Modifier(30, CombatReason.dexterity),
     Modifier(20, CombatReason.balance),
@@ -25,7 +29,8 @@ class CounterSweepFeet extends OtherActorAction {
   static const String className = "CounterSweepFeet";
 
   @override
-  final String helpMessage = "That's an extended leg down there. I can try "
+  final String helpMessage =
+      "That's an extended leg down there. I can try "
       "attacking. I should beware, though: this move is a bit more complicated"
       " than just staying away.";
 
@@ -48,7 +53,8 @@ class CounterSweepFeet extends OtherActorAction {
   String get name => className;
 
   @override
-  String get rollReasonTemplate => "will <subject> hit the leg "
+  String get rollReasonTemplate =>
+      "will <subject> hit the leg "
       "and keep <subject's> stance?";
 
   @override
@@ -58,10 +64,20 @@ class CounterSweepFeet extends OtherActorAction {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, sweepFeetSituationName);
-    a.report(s, "<subject> attempt<s> to counter <object's> foot sweep",
-        object: enemy, actionThread: thread);
-    a.report(s, "<subject> fail<s> to slash <object's> leg",
-        object: enemy, but: true, negative: true, actionThread: thread);
+    a.report(
+      s,
+      "<subject> attempt<s> to counter <object's> foot sweep",
+      object: enemy,
+      actionThread: thread,
+    );
+    a.report(
+      s,
+      "<subject> fail<s> to slash <object's> leg",
+      object: enemy,
+      but: true,
+      negative: true,
+      actionThread: thread,
+    );
     w.popSituation(context);
     return "${a.name} fails to counter sweep feet from ${enemy.name}";
   }
@@ -73,31 +89,45 @@ class CounterSweepFeet extends OtherActorAction {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, sweepFeetSituationName);
-    a.report(s, "<subject> step<s> around the foot sweep",
-        actionThread: thread);
+    a.report(
+      s,
+      "<subject> step<s> around the foot sweep",
+      actionThread: thread,
+    );
 
     assert(
-        enemy.anatomy.isHumanoid,
-        "This part assumes that the enemy has legs "
-        "and that those are the only 'mobile' bodyparts.");
+      enemy.anatomy.isHumanoid,
+      "This part assumes that the enemy has legs "
+      "and that those are the only 'mobile' bodyparts.",
+    );
     var leg = enemy.anatomy.allParts
-        .where((part) =>
-            part.function == BodyPartFunction.mobile &&
-            part.isAnimatedAndActive)
+        .where(
+          (part) =>
+              part.function == BodyPartFunction.mobile &&
+              part.isAnimatedAndActive,
+        )
         .first;
 
     var result = decideSlashingHit(
-        enemy, a.currentWeaponOrBodyPart!, w.randomInt,
-        bodyPart: leg);
+      enemy,
+      a.currentWeaponOrBodyPart!,
+      w.randomInt,
+      bodyPart: leg,
+    );
 
     assert(
-        result.victim.isAnimated,
-        "This assumes the enemy doesn't immediately die from "
-        "the leg wound. Which is a safe bet unless they have some really "
-        "weird anatomy.");
+      result.victim.isAnimated,
+      "This assumes the enemy doesn't immediately die from "
+      "the leg wound. Which is a safe bet unless they have some really "
+      "weird anatomy.",
+    );
 
-    applySlash(result, context, enemy,
-        null /* we don't want to replace the above with the slash */);
+    applySlash(
+      result,
+      context,
+      enemy,
+      null /* we don't want to replace the above with the slash */,
+    );
 
     w.popSituationsUntil("FightSituation", context);
 
@@ -107,13 +137,22 @@ class CounterSweepFeet extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     return computeCounterSweepFeet(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) =>
       !a.anatomy.isBlind &&
       a.currentDamageCapability.isSlashing &&
       // Never do this to the player, that would just suck.

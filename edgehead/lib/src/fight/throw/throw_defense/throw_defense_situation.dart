@@ -7,17 +7,17 @@ import 'package:edgehead/src/predetermined_result.dart';
 
 const String throwDefenseSituationName = "ThrowDefenseSituation";
 
-DefenseSituation createThrowDefenseSituation(int id, Actor attacker,
-        Actor target, Predetermination predetermination) =>
-    DefenseSituation.initialized(
-        id,
-        throwDefenseSituationName,
-        [
-          DodgeThrow.singleton,
-          ShieldBlockThrow.singleton,
-          CatchProjectile.singleton,
-        ],
-        [],
-        attacker,
-        target,
-        predetermination);
+DefenseSituation createThrowDefenseSituation(
+  int id,
+  Actor attacker,
+  Actor target,
+  Predetermination predetermination,
+) => DefenseSituation.initialized(
+  id,
+  throwDefenseSituationName,
+  [DodgeThrow.singleton, ShieldBlockThrow.singleton, CatchProjectile.singleton],
+  [],
+  attacker,
+  target,
+  predetermination,
+);

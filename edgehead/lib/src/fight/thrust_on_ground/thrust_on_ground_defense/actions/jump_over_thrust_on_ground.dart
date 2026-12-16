@@ -11,7 +11,11 @@ import 'package:edgehead/src/fight/common/defense_situation.dart';
 import 'package:edgehead/src/fight/counter_attack/counter_attack_situation.dart';
 
 ReasonedSuccessChance computeJumpOverThrustOnGround(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.9, w.statefulRandomState, [
     const Modifier(30, CombatReason.dexterity),
     const Bonus(50, CombatReason.targetHasOneEyeDisabled),
@@ -26,7 +30,8 @@ class JumpOverThrustOnGround extends OtherActorAction {
   static const String className = "JumpOverThrustOnGround";
 
   @override
-  final String helpMessage = "A thrust by someone lying on the ground "
+  final String helpMessage =
+      "A thrust by someone lying on the ground "
       "is relatively easy to avoid by just jumping over it.";
 
   @override
@@ -57,10 +62,15 @@ class JumpOverThrustOnGround extends OtherActorAction {
     Storyline s = context.outputStoryline;
     a.report(s, "<subject> tr<ies> to jump out of the way");
     Randomly.run(
-        () => a.report(s, "<subject> {can't|fail<s>|<does>n't succeed}",
-            but: true),
-        () => enemy.report(s, "<subject> <is> too quick for <object>",
-            object: a, but: true));
+      () =>
+          a.report(s, "<subject> {can't|fail<s>|<does>n't succeed}", but: true),
+      () => enemy.report(
+        s,
+        "<subject> <is> too quick for <object>",
+        object: a,
+        but: true,
+      ),
+    );
     w.popSituation(context);
     return "${a.name} fails to jump over ${enemy.name}'s thrust on ground";
   }
@@ -81,22 +91,33 @@ class JumpOverThrustOnGround extends OtherActorAction {
       s.add("this opens an opportunity for a counter attack");
     }
 
-    var counterAttackSituation =
-        CounterAttackSituation.initialized(w.randomInt(), a, enemy);
+    var counterAttackSituation = CounterAttackSituation.initialized(
+      w.randomInt(),
+      a,
+      enemy,
+    );
     w.pushSituation(counterAttackSituation);
     return "${a.name} jumps over ${enemy.name}'s thrust on ground";
   }
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeJumpOverThrustOnGround(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeJumpOverThrustOnGround(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      enemy.isOnGround && !a.isOnGround && !a.anatomy.isBlind;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => enemy.isOnGround && !a.isOnGround && !a.anatomy.isBlind;
 }

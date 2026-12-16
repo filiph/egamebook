@@ -16,35 +16,40 @@ const String startThrustDownHelpMessage =
     "vulnerable.";
 
 EnemyTargetAction startThrustDownBuilder() => StartDefensibleAction(
-      name: "StartThrustDown",
-      combatCommandType: CombatCommandType.body,
-      commandPathTail: "thrust at <objectPronoun> from above",
-      helpMessage: startThrustDownHelpMessage,
-      applyStart: startThrustDownReportStart,
-      isApplicable: (a, sim, w, enemy) =>
-          enemy.isOnGround &&
-          !a.isOnGround &&
-          !a.anatomy.isBlind &&
-          // For weapons that are as long as a dagger or longer.
-          (a.currentWeapon?.damageCapability.length ?? 0) >=
-              WeaponType.dagger.defaultLength &&
-          (a.currentWeapon?.damageCapability.isThrusting ?? false),
-      mainSituationBuilder: (a, sim, w, enemy) =>
-          createStrikeThrustDownSituation(w.randomInt(), a, enemy),
-      defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
-          createOnGroundDefenseSituation(
-              w.randomInt(), a, enemy, predetermination),
-      successChanceGetter: computeStartStrikeDownPlayer,
-      rerollable: true,
-      rerollResource: Resource.stamina,
-      rollReasonTemplate: "will <subject> hit?",
-    );
+  name: "StartThrustDown",
+  combatCommandType: CombatCommandType.body,
+  commandPathTail: "thrust at <objectPronoun> from above",
+  helpMessage: startThrustDownHelpMessage,
+  applyStart: startThrustDownReportStart,
+  isApplicable: (a, sim, w, enemy) =>
+      enemy.isOnGround &&
+      !a.isOnGround &&
+      !a.anatomy.isBlind &&
+      // For weapons that are as long as a dagger or longer.
+      (a.currentWeapon?.damageCapability.length ?? 0) >=
+          WeaponType.dagger.defaultLength &&
+      (a.currentWeapon?.damageCapability.isThrusting ?? false),
+  mainSituationBuilder: (a, sim, w, enemy) =>
+      createStrikeThrustDownSituation(w.randomInt(), a, enemy),
+  defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
+      createOnGroundDefenseSituation(w.randomInt(), a, enemy, predetermination),
+  successChanceGetter: computeStartStrikeDownPlayer,
+  rerollable: true,
+  rerollResource: Resource.stamina,
+  rollReasonTemplate: "will <subject> hit?",
+);
 
-void startThrustDownReportStart(Actor a, Simulation sim, WorldStateBuilder w,
-        Storyline s, Actor enemy, Situation situation) =>
-    a.report(
-        s,
-        "<subject> thrust<s> down "
-        "with <object2> at <object>",
-        object: enemy,
-        object2: a.currentWeaponOrBodyPart);
+void startThrustDownReportStart(
+  Actor a,
+  Simulation sim,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor enemy,
+  Situation situation,
+) => a.report(
+  s,
+  "<subject> thrust<s> down "
+  "with <object2> at <object>",
+  object: enemy,
+  object2: a.currentWeaponOrBodyPart,
+);

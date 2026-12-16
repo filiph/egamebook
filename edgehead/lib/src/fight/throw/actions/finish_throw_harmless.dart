@@ -53,20 +53,24 @@ class FinishThrowHarmless extends OtherActorAction {
     assert(projectile.damageCapability.isHarmless);
     final groundMaterial = getGroundMaterial(w);
 
-    final bodyPart =
-        enemy.anatomy.pickRandomBodyPartFromFront(w.randomInt, false);
+    final bodyPart = enemy.anatomy.pickRandomBodyPartFromFront(
+      w.randomInt,
+      false,
+    );
     projectile.report(
-        s,
-        "<subject> {hit<s>|land<s> on} "
-        "<objectOwner's> <object>",
-        owner: a,
-        objectOwner: enemy,
-        object: bodyPart,
-        positive: true);
+      s,
+      "<subject> {hit<s>|land<s> on} "
+      "<objectOwner's> <object>",
+      owner: a,
+      objectOwner: enemy,
+      object: bodyPart,
+      positive: true,
+    );
     projectile.report(
-        s,
-        '<subject> {fall<s>|drop<s>} to the {ground|$groundMaterial} '
-        'uselessly');
+      s,
+      '<subject> {fall<s>|drop<s>} to the {ground|$groundMaterial} '
+      'uselessly',
+    );
 
     moveProjectileToGround(w, a, projectile, false);
     return "${a.name} hits ${enemy.name} with a harmless projectile";
@@ -74,11 +78,18 @@ class FinishThrowHarmless extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      a.currentWeapon!.damageCapability.isHarmless;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => a.currentWeapon!.damageCapability.isHarmless;
 }

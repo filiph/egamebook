@@ -12,7 +12,8 @@ class Pass extends Action<Nothing?> {
   static const String className = "Pass";
 
   @override
-  final String helpMessage = "Sometimes, patience pays off. Especially when "
+  final String helpMessage =
+      "Sometimes, patience pays off. Especially when "
       "the other option is potentially dangerous.";
 
   @override
@@ -38,7 +39,7 @@ class Pass extends Action<Nothing?> {
   String get name => className;
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -62,12 +63,20 @@ class Pass extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, void _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, void _) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    void _,
+  ) =>
       // For blind actors, we have [PassWhileBlind].
       !a.anatomy.isBlind;
 }

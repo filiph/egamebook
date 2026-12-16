@@ -1,4 +1,4 @@
-library stranded.history.action;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -70,12 +70,13 @@ abstract class ActionHistory
 
   /// Returns the record for the particular set of parameters, in **reverse**
   /// chronological order.
-  SerialQueryResult<ActionRecord> query(
-      {String? actionName,
-      Actor? actor,
-      Actor? sufferer,
-      bool? wasSuccess,
-      bool? wasAggressive}) {
+  SerialQueryResult<ActionRecord> query({
+    String? actionName,
+    Actor? actor,
+    Actor? sufferer,
+    bool? wasSuccess,
+    bool? wasAggressive,
+  }) {
     /// Filter the actions
     Iterable<ActionRecord> filtered = records.reversed.where((record) {
       if (actionName != null && record.actionName != actionName) return false;
@@ -94,19 +95,20 @@ abstract class ActionHistory
   }
 
   /// Returns `true` if the action has ever happened.
-  bool hasHappened(
-      {String? actionName,
-      Actor? actor,
-      Actor? sufferer,
-      bool? wasSuccess,
-      bool? wasAggressive}) {
+  bool hasHappened({
+    String? actionName,
+    Actor? actor,
+    Actor? sufferer,
+    bool? wasSuccess,
+    bool? wasAggressive,
+  }) {
     return query(
-            actionName: actionName,
-            actor: actor,
-            sufferer: sufferer,
-            wasSuccess: wasSuccess,
-            wasAggressive: wasAggressive)
-        .hasHappened;
+      actionName: actionName,
+      actor: actor,
+      sufferer: sufferer,
+      wasSuccess: wasSuccess,
+      wasAggressive: wasAggressive,
+    ).hasHappened;
   }
 }
 

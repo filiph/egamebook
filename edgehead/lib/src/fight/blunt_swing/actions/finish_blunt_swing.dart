@@ -64,35 +64,54 @@ class FinishBluntSwing extends OtherActorAction {
     assert(situation.name == bluntSwingSituationName);
 
     final result = _executeAtDesignation(
-        situation, situation.attackDirection, a, enemy, w.randomInt);
+      situation,
+      situation.attackDirection,
+      a,
+      enemy,
+      w.randomInt,
+    );
 
     w.updateActorById(enemy.id, (b) => b.replace(result.victim));
     final thread = getThreadId(sim, w, bluntSwingSituationName);
     bool killed = !result.victim.isAnimated && !result.victim.isInvincible;
     if (!killed) {
       a.report(
-          s,
-          "<subject> hit<s> <object's> "
-          "${result.touchedPart.randomDesignation}",
-          object: result.victim,
-          positive: true,
-          actionThread: thread);
+        s,
+        "<subject> hit<s> <object's> "
+        "${result.touchedPart.randomDesignation}",
+        object: result.victim,
+        positive: true,
+        actionThread: thread,
+      );
       if (result.disabled &&
           (result.touchedPart.function == BodyPartFunction.damageDealing ||
               result.touchedPart.function == BodyPartFunction.mobile ||
               result.touchedPart.function == BodyPartFunction.wielding)) {
         assert(result.touchedPart.designation != BodyPartDesignation.teeth);
-        result.touchedPart.report(s, "<subject> go<es> limp",
-            negative: true, actionThread: thread);
+        result.touchedPart.report(
+          s,
+          "<subject> go<es> limp",
+          negative: true,
+          actionThread: thread,
+        );
       }
       if (result.willDropCurrentWeapon) {
         final weapon = dropCurrentWeapon(w, result.victim.id, forced: true);
-        result.victim.report(s, "<subject> drop<s> <object>",
-            object: weapon, negative: true, actionThread: thread);
+        result.victim.report(
+          s,
+          "<subject> drop<s> <object>",
+          object: weapon,
+          negative: true,
+          actionThread: thread,
+        );
       }
       if (result.willFall) {
-        result.victim.report(s, "<subject> fall<s>{| down| to the ground}",
-            negative: true, actionThread: thread);
+        result.victim.report(
+          s,
+          "<subject> fall<s>{| down| to the ground}",
+          negative: true,
+          actionThread: thread,
+        );
         makeActorFall(context.world, w, s, result.victim);
       }
       inflictPain(context, result.victim.id, damage, result.touchedPart);
@@ -101,13 +120,14 @@ class FinishBluntSwing extends OtherActorAction {
       }
     } else {
       a.report(
-          s,
-          "<subject> {hit<s>|land<s> <subject's> swing at} "
-          "<objectOwner's> <object>",
-          objectOwner: result.victim,
-          object: result.touchedPart,
-          positive: true,
-          actionThread: thread);
+        s,
+        "<subject> {hit<s>|land<s> <subject's> swing at} "
+        "<objectOwner's> <object>",
+        objectOwner: result.victim,
+        object: result.touchedPart,
+        positive: true,
+        actionThread: thread,
+      );
       s.add('something cracks');
       killHumanoid(context, result.victim.id);
     }
@@ -117,23 +137,34 @@ class FinishBluntSwing extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      a.currentDamageCapability.isBlunt;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => a.currentDamageCapability.isBlunt;
 
   WeaponAssaultResult _executeAtDesignation(
-      AttackerSituation situation,
-      AttackDirection direction,
-      Actor attacker,
-      Actor enemy,
-      RandomIntGetter randomGetter) {
+    AttackerSituation situation,
+    AttackDirection direction,
+    Actor attacker,
+    Actor enemy,
+    RandomIntGetter randomGetter,
+  ) {
     final designation = direction.toBodyPartDesignation();
     assert(attacker.currentWeaponOrBodyPart != null);
     return executeBluntHit(
-        enemy, attacker.currentWeaponOrBodyPart!, designation);
+      enemy,
+      attacker.currentWeaponOrBodyPart!,
+      designation,
+    );
   }
 }

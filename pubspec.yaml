@@ -1,0 +1,9 @@
+name: egamebook
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - edgehead
+  - egamebook_builder

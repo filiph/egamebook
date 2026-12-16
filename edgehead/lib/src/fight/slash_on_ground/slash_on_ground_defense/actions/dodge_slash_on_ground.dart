@@ -11,7 +11,11 @@ import 'package:edgehead/src/fight/common/defense_situation.dart';
 import 'package:edgehead/src/fight/counter_attack/counter_attack_situation.dart';
 
 ReasonedSuccessChance computeDodgeSlashOnGround(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.8, w.statefulRandomState, [
     const Modifier(30, CombatReason.dexterity),
     const Bonus(50, CombatReason.targetHasOneEyeDisabled),
@@ -25,7 +29,8 @@ class DodgeSlashOnGround extends OtherActorAction {
   static const String className = "DodgeSlashOnGround";
 
   @override
-  final String helpMessage = "Dodging means moving my body out of harm's "
+  final String helpMessage =
+      "Dodging means moving my body out of harm's "
       "way. When done correctly, it will give me an opportunity for "
       "a counter attack. When botched, it could get me killed.";
 
@@ -57,10 +62,15 @@ class DodgeSlashOnGround extends OtherActorAction {
     Storyline s = context.outputStoryline;
     a.report(s, "<subject> tr<ies> to move <subject's> body out of the way");
     Randomly.run(
-        () => a.report(s, "<subject> {can't|fail<s>|<does>n't succeed}",
-            but: true),
-        () => enemy.report(s, "<subject> <is> too quick for <object>",
-            object: a, but: true));
+      () =>
+          a.report(s, "<subject> {can't|fail<s>|<does>n't succeed}", but: true),
+      () => enemy.report(
+        s,
+        "<subject> <is> too quick for <object>",
+        object: a,
+        but: true,
+      ),
+    );
     w.popSituation(context);
     return "${a.name} fails to dodge ${enemy.name}'s slash on ground";
   }
@@ -81,22 +91,33 @@ class DodgeSlashOnGround extends OtherActorAction {
       s.add("this opens an opportunity for a counter attack");
     }
     // TODO: counter attack on ground situation
-    var counterAttackSituation =
-        CounterAttackSituation.initialized(w.randomInt(), a, enemy);
+    var counterAttackSituation = CounterAttackSituation.initialized(
+      w.randomInt(),
+      a,
+      enemy,
+    );
     w.pushSituation(counterAttackSituation);
     return "${a.name} dodges ${enemy.name}'s slash on ground";
   }
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeDodgeSlashOnGround(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeDodgeSlashOnGround(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind && a.isOnGround;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind && a.isOnGround;
 }

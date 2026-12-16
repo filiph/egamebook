@@ -6,8 +6,12 @@ import 'package:edgehead/src/fight/common/attacker_situation.dart';
 
 const String bluntSwingSituationName = "BluntSwingSituation";
 
-Situation createBluntSwingSituation(int id, Actor attacker, Actor target,
-    {required BodyPartDesignation designation}) {
+Situation createBluntSwingSituation(
+  int id,
+  Actor attacker,
+  Actor target, {
+  required BodyPartDesignation designation,
+}) {
   return AttackerSituation.initialized(
     id,
     bluntSwingSituationName,

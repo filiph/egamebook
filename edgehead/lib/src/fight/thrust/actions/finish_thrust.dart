@@ -52,12 +52,17 @@ class FinishThrust extends OtherActorAction {
     WorldStateBuilder w = context.outputWorld;
     final situation = context.world.currentSituation! as AttackerSituation;
     assert(situation.name == thrustSituationName);
-    assert(situation.attackDirection != AttackDirection.fromLeft &&
-        situation.attackDirection != AttackDirection.fromRight);
+    assert(
+      situation.attackDirection != AttackDirection.fromLeft &&
+          situation.attackDirection != AttackDirection.fromRight,
+    );
     assert(a.currentWeaponOrBodyPart != null);
 
-    final result = executeThrustingHit(enemy, a.currentWeaponOrBodyPart!,
-        situation.attackDirection.toBodyPartDesignation());
+    final result = executeThrustingHit(
+      enemy,
+      a.currentWeaponOrBodyPart!,
+      situation.attackDirection.toBodyPartDesignation(),
+    );
 
     final thread = getThreadId(sim, w, thrustSituationName);
     applyThrust(result, context, enemy, thread);
@@ -67,11 +72,18 @@ class FinishThrust extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      a.currentDamageCapability.isThrusting;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => a.currentDamageCapability.isThrusting;
 }

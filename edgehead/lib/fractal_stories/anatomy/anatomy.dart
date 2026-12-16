@@ -1,4 +1,4 @@
-library fractal_stories.anatomy;
+library;
 
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -68,7 +68,8 @@ abstract class Anatomy implements Built<Anatomy, AnatomyBuilder> {
         }
         // Other humanoids don't use teeth.
         candidates.removeWhere(
-            (part) => part.designation == BodyPartDesignation.teeth);
+          (part) => part.designation == BodyPartDesignation.teeth,
+        );
         if (candidates.isEmpty) return null;
       } else {
         // Solve for non-humanoid teethed creatures.
@@ -113,11 +114,12 @@ abstract class Anatomy implements Built<Anatomy, AnatomyBuilder> {
   @memoized
   bool get isBlind {
     assert(
-        torso.isAnimatedAndActive,
-        "Finding out if an actor is blind when they're dead. This won't work "
-        "with _hasPartWithFunction, because that one will assume every body "
-        "part beneath a dead body part is also dead. For example, a humanoid "
-        "with a dead neck is also blind.");
+      torso.isAnimatedAndActive,
+      "Finding out if an actor is blind when they're dead. This won't work "
+      "with _hasPartWithFunction, because that one will assume every body "
+      "part beneath a dead body part is also dead. For example, a humanoid "
+      "with a dead neck is also blind.",
+    );
     return !_hasPartWithFunction(torso, BodyPartFunction.vision);
   }
 
@@ -142,7 +144,8 @@ abstract class Anatomy implements Built<Anatomy, AnatomyBuilder> {
   BodyPart? get primaryWeaponAppendage {
     assert(isHumanoid, "This function is currently assuming humanoid anatomy.");
     return allParts.singleWhereOrNull(
-        (part) => part.designation == BodyPartDesignation.primaryHand);
+      (part) => part.designation == BodyPartDesignation.primaryHand,
+    );
   }
 
   bool get primaryWeaponAppendageAvailable =>
@@ -159,7 +162,8 @@ abstract class Anatomy implements Built<Anatomy, AnatomyBuilder> {
   BodyPart? get secondaryWeaponAppendage {
     assert(isHumanoid, "This function is currently assuming humanoid anatomy.");
     return allParts.singleWhereOrNull(
-        (part) => part.designation == BodyPartDesignation.secondaryHand);
+      (part) => part.designation == BodyPartDesignation.secondaryHand,
+    );
   }
 
   bool get secondaryWeaponAppendageAvailable =>
@@ -177,8 +181,10 @@ abstract class Anatomy implements Built<Anatomy, AnatomyBuilder> {
   /// [anyWeaponAppendageAvailable] before accessing this getter.
   BodyPart? get weaponAppendage {
     if (!anyWeaponAppendageAvailable) {
-      throw StateError("Trying to access weaponAppendage "
-          "when the actor is crippled.");
+      throw StateError(
+        "Trying to access weaponAppendage "
+        "when the actor is crippled.",
+      );
     }
 
     if (primaryWeaponAppendageAvailable) {
@@ -215,25 +221,37 @@ abstract class Anatomy implements Built<Anatomy, AnatomyBuilder> {
   /// Returns a body part that is about to be hit by an attack from front.
   /// For example, a random thrust or a spear throw.
   BodyPart pickRandomBodyPartFromFront(
-      RandomIntGetter randomIntGetter, bool avoidVital) {
-    final parts =
-        _getPartsWithWeights((part) => part.thrustSurface, avoidVital);
+    RandomIntGetter randomIntGetter,
+    bool avoidVital,
+  ) {
+    final parts = _getPartsWithWeights(
+      (part) => part.thrustSurface,
+      avoidVital,
+    );
     return pickRandomBodyPart(parts, randomIntGetter);
   }
 
   /// Returns a body part that is about to be hit by an attack from the left.
   BodyPart pickRandomBodyPartFromLeft(
-      RandomIntGetter randomIntGetter, bool avoidVital) {
-    final parts =
-        _getPartsWithWeights((part) => part.swingSurfaceLeft, avoidVital);
+    RandomIntGetter randomIntGetter,
+    bool avoidVital,
+  ) {
+    final parts = _getPartsWithWeights(
+      (part) => part.swingSurfaceLeft,
+      avoidVital,
+    );
     return pickRandomBodyPart(parts, randomIntGetter);
   }
 
   /// Returns a body part that is about to be hit by an attack from the right.
   BodyPart pickRandomBodyPartFromRight(
-      RandomIntGetter randomIntGetter, bool avoidVital) {
-    final parts =
-        _getPartsWithWeights((part) => part.swingSurfaceRight, avoidVital);
+    RandomIntGetter randomIntGetter,
+    bool avoidVital,
+  ) {
+    final parts = _getPartsWithWeights(
+      (part) => part.swingSurfaceRight,
+      avoidVital,
+    );
     return pickRandomBodyPart(parts, randomIntGetter);
   }
 
@@ -248,7 +266,9 @@ abstract class Anatomy implements Built<Anatomy, AnatomyBuilder> {
   ///
   /// When [avoidVital] is `true`, no vital parts will be in the resulting map.
   Map<BodyPart, int> _getPartsWithWeights(
-      int Function(BodyPart) surfaceGetter, bool avoidVital) {
+    int Function(BodyPart) surfaceGetter,
+    bool avoidVital,
+  ) {
     final map = <BodyPart, int>{};
 
     for (final part in torso.getDescendantParts()) {
@@ -264,7 +284,9 @@ abstract class Anatomy implements Built<Anatomy, AnatomyBuilder> {
   /// the first [BodyPart] found with [designation].
   @visibleForTesting
   static BodyPart? findByDesignationFromPart(
-      BodyPartDesignation? designation, BodyPart startingPart) {
+    BodyPartDesignation? designation,
+    BodyPart startingPart,
+  ) {
     if (startingPart.designation == designation) return startingPart;
     for (final child in startingPart.children) {
       final result = findByDesignationFromPart(designation, child);
@@ -279,8 +301,10 @@ abstract class Anatomy implements Built<Anatomy, AnatomyBuilder> {
   /// This works as a wheel of fortune, with the weight being the proportional
   /// size of each body part's slice.
   @visibleForTesting
-  static BodyPart pickRandomBodyPart(Map<BodyPart, int> bodyPartsWithWeights,
-      RandomIntGetter randomIntGetter) {
+  static BodyPart pickRandomBodyPart(
+    Map<BodyPart, int> bodyPartsWithWeights,
+    RandomIntGetter randomIntGetter,
+  ) {
     if (bodyPartsWithWeights.isEmpty) {
       throw ArgumentError("bodyPartsWithWeights cannot be empty");
     }

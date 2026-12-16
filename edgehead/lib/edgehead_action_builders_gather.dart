@@ -1,6 +1,37 @@
-library edgehead.action_builders;
+library;
 
 import 'package:edgehead/fractal_stories/action.dart';
+import 'package:edgehead/src/fight/actions/assume_stance.dart';
+import 'package:edgehead/src/fight/actions/confuse.dart';
+import 'package:edgehead/src/fight/actions/cower.dart';
+import 'package:edgehead/src/fight/actions/debug_kill_enemies.dart';
+import 'package:edgehead/src/fight/actions/disarm_kick.dart';
+import 'package:edgehead/src/fight/actions/drop_current_weapon.dart';
+import 'package:edgehead/src/fight/actions/equip_weapon.dart';
+import 'package:edgehead/src/fight/actions/kick_item_out_of_reach.dart';
+import 'package:edgehead/src/fight/actions/pass.dart';
+import 'package:edgehead/src/fight/actions/pass_while_blind.dart';
+import 'package:edgehead/src/fight/actions/punch_on_ground.dart';
+import 'package:edgehead/src/fight/actions/raise_dead.dart';
+import 'package:edgehead/src/fight/actions/regain_balance.dart';
+import 'package:edgehead/src/fight/actions/scramble.dart';
+import 'package:edgehead/src/fight/actions/smack_with_harmless_item.dart';
+import 'package:edgehead/src/fight/actions/stand_up.dart';
+import 'package:edgehead/src/fight/actions/start_clash.dart';
+import 'package:edgehead/src/fight/actions/start_feint_jab.dart';
+import 'package:edgehead/src/fight/actions/start_feint_slash.dart';
+import 'package:edgehead/src/fight/actions/start_pull_down.dart';
+import 'package:edgehead/src/fight/actions/start_slash_at_arm.dart';
+import 'package:edgehead/src/fight/actions/start_slash_at_leg.dart';
+import 'package:edgehead/src/fight/actions/start_sweep_feet.dart';
+import 'package:edgehead/src/fight/actions/start_thrust_at_eye.dart';
+import 'package:edgehead/src/fight/actions/take_dropped_shield.dart';
+import 'package:edgehead/src/fight/actions/take_dropped_weapon.dart';
+import 'package:edgehead/src/fight/actions/thrash_around_blind.dart';
+import 'package:edgehead/src/fight/actions/throw_grenade.dart';
+import 'package:edgehead/src/fight/actions/unconfuse.dart';
+import 'package:edgehead/src/fight/actions/wait.dart';
+import 'package:edgehead/src/fight/actions/wrestle_weapon_on_ground.dart';
 import 'package:edgehead/src/fight/bite/actions/finish_bite.dart';
 import 'package:edgehead/src/fight/bite/bite_defense/actions/dodge_bite.dart';
 import 'package:edgehead/src/fight/bite/bite_defense/actions/impale_biter.dart';
@@ -81,6 +112,8 @@ part 'edgehead_action_builders_gather.gathered.dart';
 /// This means that we need to be able to serialize actions such as
 /// [FinishFeint] in order to serialize some [Situation]s. And we _do_ need
 /// to serialize situations.
-@GatherInstancesFrom(['lib/src/fight/**/actions/*.dart'],
-    additionalTypes: [OtherActorAction, EnemyTargetAction])
+@GatherInstancesFrom(
+  ['lib/src/fight/**/actions/*.dart'],
+  additionalTypes: [OtherActorAction, EnemyTargetAction],
+)
 final InstanceSerializer<Action> actionSerializer = _$actionSerializer;

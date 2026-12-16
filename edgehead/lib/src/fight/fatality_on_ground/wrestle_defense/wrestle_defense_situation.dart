@@ -10,19 +10,17 @@ const String onGroundWrestleDefenseSituationName =
     "OnGroundWrestleDefenseSituation";
 
 DefenseSituation createOnGroundWrestleDefenseSituation(
-        Actor actor,
-        Simulation sim,
-        WorldStateBuilder world,
-        Actor enemy,
-        Predetermination predetermination) =>
-    DefenseSituation.initialized(
-        world.randomInt(),
-        onGroundWrestleDefenseSituationName,
-        [
-          EvadeOnGround.singleton,
-          OnGroundParryBlunt.singleton,
-        ],
-        [],
-        actor,
-        enemy,
-        predetermination);
+  Actor actor,
+  Simulation sim,
+  WorldStateBuilder world,
+  Actor enemy,
+  Predetermination predetermination,
+) => DefenseSituation.initialized(
+  world.randomInt(),
+  onGroundWrestleDefenseSituationName,
+  [EvadeOnGround.singleton, OnGroundParryBlunt.singleton],
+  [],
+  actor,
+  enemy,
+  predetermination,
+);

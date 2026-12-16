@@ -30,13 +30,15 @@ class ComplementType {
   /// Basically, this is all the `"<subject's>"` and `"<objectPronoun's>"` and
   /// others.
   static final List<String> allPossessives = all
-      .expand<String>((complement) => [
-            complement.genericPossessive,
-            complement.nounPossessive,
-            complement.pronounPossessive,
-            complement.adjectiveOnePossessive,
-            complement.nounWithAdjectivePossessive,
-          ])
+      .expand<String>(
+        (complement) => [
+          complement.genericPossessive,
+          complement.nounPossessive,
+          complement.pronounPossessive,
+          complement.adjectiveOnePossessive,
+          complement.nounWithAdjectivePossessive,
+        ],
+      )
       .toList(growable: false);
 
   static const ComplementType OBJECT = ComplementType._(
@@ -53,8 +55,6 @@ class ComplementType {
     pronounNominative: '<objectPronounNominative>',
     pronounPossessive: "<objectPronoun's>",
     pronounSelf: '<objectPronounSelf>',
-    theOtherNoun: '<objectTheOtherNoun>',
-    theOtherNounPossessive: "<objectTheOtherNoun's>",
   );
 
   static const ComplementType OBJECT2 = ComplementType._(
@@ -71,8 +71,6 @@ class ComplementType {
     pronounNominative: '<object2PronounNominative>',
     pronounPossessive: "<object2Pronoun's>",
     pronounSelf: '<object2PronounSelf>',
-    theOtherNoun: '<object2TheOtherNoun>',
-    theOtherNounPossessive: "<object2TheOtherNoun's>",
   );
 
   static const ComplementType OBJECT_OWNER = ComplementType._(
@@ -89,8 +87,6 @@ class ComplementType {
     pronounNominative: '<objectOwnerPronounNominative>',
     pronounPossessive: "<objectOwnerPronoun's>",
     pronounSelf: '<objectOwnerPronounSelf>',
-    theOtherNoun: '<objectOwnerTheOtherNoun>',
-    theOtherNounPossessive: "<objectOwnerTheOtherNoun's>",
   );
 
   static const ComplementType OBJECT2_OWNER = ComplementType._(
@@ -107,8 +103,6 @@ class ComplementType {
     pronounNominative: '<object2OwnerPronounNominative>',
     pronounPossessive: "<object2OwnerPronoun's>",
     pronounSelf: '<object2OwnerPronounSelf>',
-    theOtherNoun: '<object2OwnerTheOtherNoun>',
-    theOtherNounPossessive: "<object2OwnerTheOtherNoun's>",
   );
 
   static const ComplementType OWNER = ComplementType._(
@@ -125,8 +119,6 @@ class ComplementType {
     pronounNominative: '<ownerPronounNominative>',
     pronounPossessive: "<ownerPronoun's>",
     pronounSelf: '<ownerPronounSelf>',
-    theOtherNoun: '<ownerTheOtherNoun>',
-    theOtherNounPossessive: "<ownerTheOtherNoun's>",
   );
 
   static const ComplementType SUBJECT = ComplementType._(
@@ -144,8 +136,6 @@ class ComplementType {
     pronounNominative: '<subjectPronounNominative>',
     pronounPossessive: "<subjectPronoun's>",
     pronounSelf: '<subjectPronounSelf>',
-    theOtherNoun: '<subjectTheOtherNoun>',
-    theOtherNounPossessive: "<subjectTheOtherNoun's>",
   );
 
   /// When `true`, this [ComplementType] is the subject.
@@ -175,15 +165,6 @@ class ComplementType {
   final String pronounPossessive;
   final String pronounSelf;
 
-  /// "The other noun" is currently unused.
-  @Deprecated('Do not use, or make sure we actually solve for this.')
-  final String theOtherNoun;
-
-  /// "The other noun's" is currently unused.
-  @Deprecated('Do not use, or make sure we actually solve for this. '
-      "If you start using it, don't forget to add it to allPossessives.")
-  final String theOtherNounPossessive;
-
   const ComplementType._({
     required this.adjectiveOne,
     required this.adjectiveOnePossessive,
@@ -198,22 +179,18 @@ class ComplementType {
     required this.pronounNominative,
     required this.pronounPossessive,
     required this.pronounSelf,
-    // ignore: deprecated_consistency
-    required this.theOtherNoun,
-    // ignore: deprecated_consistency
-    required this.theOtherNounPossessive,
     this.isSubject = false,
   });
 
   /// Returns all stopwords that are pronouns (such as `"<subjectPronoun>"`
   /// or `"<subjectPronoun's>"` for [SUBJECT]).
   List<String> get allPronouns => [
-        pronoun,
-        pronounAccusative,
-        pronounNominative,
-        pronounPossessive,
-        pronounSelf,
-      ];
+    pronoun,
+    pronounAccusative,
+    pronounNominative,
+    pronounPossessive,
+    pronounSelf,
+  ];
 
   @override
   String toString() => 'ComplementType<$generic>';

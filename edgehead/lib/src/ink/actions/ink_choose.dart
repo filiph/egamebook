@@ -72,8 +72,9 @@ class InkChoose extends Action<InkChoicePointer> {
 
   @override
   String applySuccess(ActionContext context, InkChoicePointer pointer) {
-    final inkSituation =
-        context.world.getSituationByName<InkSituation>(InkSituation.className);
+    final inkSituation = context.world.getSituationByName<InkSituation>(
+      InkSituation.className,
+    );
     final InkAst ast = context.simulation.getInkByName(inkSituation.inkAstName);
 
     var path = pointer.pathToFork.followedBy([pointer.indexOfChoice]).toList();
@@ -99,17 +100,21 @@ class InkChoose extends Action<InkChoicePointer> {
     } else {
       // The INK continues. Rebuild this situation with the new
       // [InkSituation.currentPath].
-      context.outputWorld.replaceSituationById<InkSituation>(inkSituation.id,
-          inkSituation.rebuild((b) => b.currentPath.replace(end)));
+      context.outputWorld.replaceSituationById<InkSituation>(
+        inkSituation.id,
+        inkSituation.rebuild((b) => b.currentPath.replace(end)),
+      );
     }
     return "player chose '${pointer.choice.command}' in InkSituation";
   }
 
   @override
   Iterable<InkChoicePointer> generateObjects(
-      ApplicabilityContext context) sync* {
-    final inkSituation =
-        context.world.getSituationByName<InkSituation>(InkSituation.className);
+    ApplicabilityContext context,
+  ) sync* {
+    final inkSituation = context.world.getSituationByName<InkSituation>(
+      InkSituation.className,
+    );
     final InkAst ast = context.simulation.getInkByName(inkSituation.inkAstName);
 
     final currentNode = ast.getNodeAt(inkSituation.currentPath);
@@ -122,49 +127,71 @@ class InkChoose extends Action<InkChoicePointer> {
     final choices = currentNode.inkChoices;
     for (int i = 0; i < choices.length; i++) {
       yield InkChoicePointer(
-          choice: choices[i],
-          pathToFork: inkSituation.currentPath.toList(growable: false),
-          indexOfChoice: i);
+        choice: choices[i],
+        pathToFork: inkSituation.currentPath.toList(growable: false),
+        indexOfChoice: i,
+      );
     }
   }
 
   @override
   List<String> getCommandPath(
-      ApplicabilityContext context, InkChoicePointer pointer) {
+    ApplicabilityContext context,
+    InkChoicePointer pointer,
+  ) {
     return pointer.choice.commandPath;
   }
 
   @override
   String getCommandSentence(
-      ApplicabilityContext context, InkChoicePointer pointer) {
+    ApplicabilityContext context,
+    InkChoicePointer pointer,
+  ) {
     // Ink choices are generally constructed in a way that the whole
     // [commandPath] joins into an English sentence.
-    final sentence =
-        getCommandPath(context, pointer).join(' ').replaceAll(_whitespace, ' ');
+    final sentence = getCommandPath(
+      context,
+      pointer,
+    ).join(' ').replaceAll(_whitespace, ' ');
     return sentence;
   }
 
   @override
   String? getHelpMessage(
-      ApplicabilityContext context, InkChoicePointer pointer) {
+    ApplicabilityContext context,
+    InkChoicePointer pointer,
+  ) {
     return pointer.choice.helpMessage;
   }
 
   @override
   String? getRollReason(
-      Actor a, Simulation sim, WorldState w, InkChoicePointer pointer) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    InkChoicePointer pointer,
+  ) {
     return null;
   }
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, InkChoicePointer pointer) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    InkChoicePointer pointer,
+  ) {
     return ReasonedSuccessChance.sureSuccess;
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, InkChoicePointer pointer) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    InkChoicePointer pointer,
+  ) {
     if (pointer.choice.isApplicable == null) return true;
     return pointer.choice.isApplicable!(c);
   }
@@ -178,7 +205,10 @@ class InkChoose extends Action<InkChoicePointer> {
   /// Otherwise, returns the pointer to the fork at which the situation
   /// stopped for now, waiting for user input.
   static List<int>? _walkUntilFork(
-      InkAst ast, List<int> startingPath, ActionContext context) {
+    InkAst ast,
+    List<int> startingPath,
+    ActionContext context,
+  ) {
     List<int>? path = List<int>.from(startingPath);
 
     // ignore: literal_only_boolean_expressions
@@ -243,8 +273,9 @@ class InkImplicitWalk extends Action<Nothing?> {
 
   @override
   String applySuccess(ActionContext context, Nothing? _) {
-    final inkSituation =
-        context.world.getSituationByName<InkSituation>(InkSituation.className);
+    final inkSituation = context.world.getSituationByName<InkSituation>(
+      InkSituation.className,
+    );
     final InkAst ast = context.simulation.getInkByName(inkSituation.inkAstName);
 
     final currentPath = List<int>.from(inkSituation.currentPath);
@@ -258,8 +289,10 @@ class InkImplicitWalk extends Action<Nothing?> {
       // We have finished. Pop the [InkSituation].
       context.outputWorld.popSituation(context);
     } else {
-      context.outputWorld.replaceSituationById<InkSituation>(inkSituation.id,
-          inkSituation.rebuild((b) => b.currentPath.replace(end)));
+      context.outputWorld.replaceSituationById<InkSituation>(
+        inkSituation.id,
+        inkSituation.rebuild((b) => b.currentPath.replace(end)),
+      );
     }
     return "InkSituation implicitly went ahead";
   }
@@ -271,15 +304,25 @@ class InkImplicitWalk extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Nothing? _) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Nothing? _,
+  ) {
     return ReasonedSuccessChance.sureSuccess;
   }
 
   @override
-  bool isApplicable(ApplicabilityContext context, Actor a, Simulation sim,
-      WorldState w, Nothing? _) {
-    final inkSituation =
-        context.world.getSituationByName<InkSituation>(InkSituation.className);
+  bool isApplicable(
+    ApplicabilityContext context,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Nothing? _,
+  ) {
+    final inkSituation = context.world.getSituationByName<InkSituation>(
+      InkSituation.className,
+    );
     final InkAst ast = context.simulation.getInkByName(inkSituation.inkAstName);
 
     final currentNode = ast.getNodeAt(inkSituation.currentPath);

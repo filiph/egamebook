@@ -17,23 +17,31 @@ class InstanceSerializerGenerator extends Generator {
 
   @override
   Future<String?> generate(
-      LibraryReader gatherLibrary, BuildStep buildStep) async {
+    LibraryReader gatherLibrary,
+    BuildStep buildStep,
+  ) async {
     final result = StringBuffer();
     final typeSystem = gatherLibrary.element.typeSystem;
 
     log.fine("InstanceSerializer for: $gatherLibrary");
 
     // Assert part import.
-    final fileName =
-        gatherLibrary.element.source.shortName.replaceAll('.dart', '');
+    final fileName = gatherLibrary.element.firstFragment.source.shortName
+        .replaceAll('.dart', '');
     ensurePartImport(gatherLibrary, fileName, extension: '.gathered.dart');
 
+    const annotationChecker = TypeChecker.typeNamed(
+      GatherInstancesFrom,
+      inPackage: 'egamebook_builder',
+    );
     final annotated = gatherLibrary
-        .annotatedWith(TypeChecker.fromRuntime(GatherInstancesFrom))
+        .annotatedWith(annotationChecker)
         .toList(growable: false);
     if (annotated.isEmpty) {
-      log.warning("File $fileName has no InstanceSerializer declarations that "
-          "are annotated with @GatherInstancesFrom.");
+      log.warning(
+        "File $fileName has no InstanceSerializer declarations that "
+        "are annotated with @GatherInstancesFrom.",
+      );
       return null;
     }
 
@@ -41,50 +49,50 @@ class InstanceSerializerGenerator extends Generator {
       final element = declaration.element;
       if (element is! TopLevelVariableElement) {
         throw InvalidGenerationSourceError(
-            "Elements annotated with @GatherInstancesFrom "
-            "must be top level variable declarations.");
+          "Elements annotated with @GatherInstancesFrom "
+          "must be top level variable declarations.",
+        );
       }
       final variable = element;
       if (variable.type is! InterfaceType) {
         throw InvalidGenerationSourceError(
-            "Type of variable must be InstanceSerializer<T>");
+          "Type of variable must be InstanceSerializer<T>",
+        );
       }
       final interfaceType = variable.type as InterfaceType;
-      if (interfaceType
-              .getDisplayString(withNullability: false)
-              .split('<')
-              .first !=
-          'InstanceSerializer') {
+      if (interfaceType.element.name != 'InstanceSerializer') {
         // TODO: find out how to create a DartType() and use it to check
         //       via interfaceType.isAssignableTo(functionSerializerType)
         throw InvalidGenerationSourceError(
-            "Top level declarations with the @GatherInstancesFrom "
-            "annotation need to be of type InstanceSerializer, but we found "
-            "one with type "
-            "${interfaceType.getDisplayString(withNullability: false)}");
+          "Top level declarations with the @GatherInstancesFrom "
+          "annotation need to be of type InstanceSerializer, but we found "
+          "one with type "
+          "${interfaceType.getDisplayString()}",
+        );
       }
 
       final typeArguments = interfaceType.typeArguments;
       if (typeArguments.length != 1) {
         throw InvalidGenerationSourceError(
-            "Variable annotated with @GatherInstancesFrom "
-            "must have exactly 1 type argument. So the type annotation should "
-            "read something like InstanceSerializer<Action> or "
-            "InstanceSerializer<SomeOtherType>.");
+          "Variable annotated with @GatherInstancesFrom "
+          "must have exactly 1 type argument. So the type annotation should "
+          "read something like InstanceSerializer<Action> or "
+          "InstanceSerializer<SomeOtherType>.",
+        );
       }
 
       final instanceType = typeArguments.single;
       // TODO: get the name from instanceType more elegantly
-      final instanceTypeName = instanceType
-          .getDisplayString(withNullability: false)
-          .split('<')
-          .first;
+      final instanceTypeName = instanceType.getDisplayString().split('<').first;
       final variableName =
-          "_\$" "${ReCase(instanceTypeName).camelCase}" "Serializer";
+          "_\$"
+          "${ReCase(instanceTypeName).camelCase}"
+          "Serializer";
 
       // final _$someCallbackSerializer = new FunctionSerializer<SomeCallback>({
       result.writeln(
-          "final $variableName = InstanceSerializer<$instanceTypeName>({");
+        "final $variableName = InstanceSerializer<$instanceTypeName>({",
+      );
 
       final globs = declaration.annotation
           .read("globs")
@@ -101,25 +109,37 @@ class InstanceSerializerGenerator extends Generator {
           final globbedLibrary = LibraryReader(globbedLibraryElement);
 
           for (final topLevelElement in globbedLibrary.allElements) {
-            log.finest('- looking at top level element '
-                '${topLevelElement.name} in $id');
+            log.finest(
+              '- looking at top level element '
+              '${topLevelElement.name} in $id',
+            );
             if (topLevelElement is TopLevelVariableElement) {
               if (!typeSystem.isAssignableTo(
-                  instanceType, topLevelElement.type)) {
+                instanceType,
+                topLevelElement.type,
+              )) {
                 log.fine(
-                    '$topLevelElement not assignable to $instanceTypeName');
+                  '$topLevelElement not assignable to $instanceTypeName',
+                );
                 continue;
               }
 
-              _writeElement(id, result, topLevelElement, gatherLibrary,
-                  '${topLevelElement.name}');
+              _writeElement(
+                id,
+                result,
+                topLevelElement,
+                gatherLibrary,
+                '${topLevelElement.name}',
+              );
               count++;
               continue;
             }
 
             if (topLevelElement is! ClassElement) {
-              log.finest('Skipping ${topLevelElement.name} '
-                  'because it is not a class');
+              log.finest(
+                'Skipping ${topLevelElement.name} '
+                'because it is not a class',
+              );
               continue;
             }
 
@@ -128,12 +148,19 @@ class InstanceSerializerGenerator extends Generator {
             for (final element in staticElements) {
               log.finest('Found static element: ${element.name}');
               if (!typeSystem.isAssignableTo(element.type, instanceType)) {
-                log.finest('Skipping element ${element.name} because its type '
-                    '${element.type} is not assignable to ${instanceType}');
+                log.finest(
+                  'Skipping element ${element.name} because its type '
+                  '${element.type} is not assignable to ${instanceType}',
+                );
                 continue;
               }
-              _writeElement(id, result, element, gatherLibrary,
-                  '${classEl.name}.${element.name}');
+              _writeElement(
+                id,
+                result,
+                element,
+                gatherLibrary,
+                '${classEl.name}.${element.name}',
+              );
               count++;
             }
           }
@@ -144,8 +171,10 @@ class InstanceSerializerGenerator extends Generator {
       result.write("}");
 
       if (count == 0) {
-        log.severe("Search for instances of $instanceTypeName in $globs "
-            "returned no results!");
+        log.severe(
+          "Search for instances of $instanceTypeName in $globs "
+          "returned no results!",
+        );
       }
 
       final additionalTypes = declaration.annotation
@@ -160,7 +189,7 @@ class InstanceSerializerGenerator extends Generator {
         // ]
         result.writeln(", additionalTypes: [");
         for (final type in additionalTypes) {
-          result.write(type!.getDisplayString(withNullability: false));
+          result.write(type!.getDisplayString());
           result.writeln(",");
         }
         result.write("]");
@@ -176,15 +205,22 @@ class InstanceSerializerGenerator extends Generator {
     }
   }
 
-  void _writeElement(AssetId id, StringBuffer result, VariableElement element,
-      LibraryReader gatherLibrary, String name) {
+  void _writeElement(
+    AssetId id,
+    StringBuffer result,
+    VariableElement element,
+    LibraryReader gatherLibrary,
+    String name,
+  ) {
     result.writeln("  // From ${id.path}:");
     result.writeln("'$name': $name,");
 
     if (!element.isAccessibleIn(gatherLibrary.element)) {
-      log.warning("${element.name} isn't accessible "
-          "in ${gatherLibrary.element.displayName}. Consider adding import "
-          "of ${element.library?.source.uri}");
+      log.warning(
+        "${element.name} isn't accessible "
+        "in ${gatherLibrary.element.displayName}. Consider adding import "
+        "of ${element.library?.uri}",
+      );
     }
   }
 }

@@ -27,14 +27,23 @@ To play the IFCOMP 2017 entry called _Insignificant Little Vermin_,
 
 ## Development
 
-Most development happens inside the subfolders of this monorepo. 
-But for CI, you'll need to use the Dart `mono_repo` package:
+This repository is a Dart [pub workspace][workspace] containing the `edgehead`
+game and the `egamebook_builder` source-generation package.
 
-    dart pub global activate mono_repo
+The toolchain is configured through [FVM][fvm] at the repository root and uses
+the current Dart `stable` channel. Run Dart commands through `fvm`:
 
-This installs the `mono_repo` command line tool.
+    fvm dart pub get
 
-To run all tests in the whole mono_repo (the tests that will be run
-by Github Actions), use this command:
+For example, to analyze or test a package:
 
-    mono_repo presubmit
+    cd edgehead
+    fvm dart analyze --fatal-infos --fatal-warnings .
+    fvm dart test
+
+CI is defined in [.github/workflows/dart.yml][ci] and runs formatting, strict
+analysis, source-generation drift checks, and tests for both packages.
+
+[workspace]: https://dart.dev/tools/pub/workspaces
+[fvm]: https://fvm.app/
+[ci]: https://github.com/filiph/egamebook/blob/master/.github/workflows/dart.yml

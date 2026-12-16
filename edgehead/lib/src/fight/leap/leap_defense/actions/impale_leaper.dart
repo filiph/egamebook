@@ -19,7 +19,8 @@ class ImpaleLeaper extends EnemyTargetAction {
   static const String className = "ImpaleLeaper";
 
   @override
-  final String helpMessage = "I can move my weapon to point at "
+  final String helpMessage =
+      "I can move my weapon to point at "
       "the attacker. If successful, the weapon will pierce the attacker "
       "with the force of his own leap.";
 
@@ -52,24 +53,38 @@ class ImpaleLeaper extends EnemyTargetAction {
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, leapSituationName);
     a.report(
-        s,
-        "<subject> tr<ies> to {move|swing|shift} "
-        "<object2> between <subjectPronounSelf> "
-        "and <object>",
-        object: enemy,
-        object2: a.currentWeaponOrBodyPart,
-        actionThread: thread);
+      s,
+      "<subject> tr<ies> to {move|swing|shift} "
+      "<object2> between <subjectPronounSelf> "
+      "and <object>",
+      object: enemy,
+      object2: a.currentWeaponOrBodyPart,
+      actionThread: thread,
+    );
     if (a.pose == Pose.offBalance) {
-      a.report(s, "<subject> <is> out of balance",
-          but: true, actionThread: thread);
+      a.report(
+        s,
+        "<subject> <is> out of balance",
+        but: true,
+        actionThread: thread,
+      );
     } else if (a.pose == Pose.extended) {
       a.report(s, "<subject> <is> extended", but: true, actionThread: thread);
     } else {
       Randomly.run(
-          () => a.report(s, "<subject> {can't|fail<s>|<does>n't succeed}",
-              but: true, actionThread: thread),
-          () => a.report(s, "<subject> {<is> too slow|<isn't> fast enough}",
-              but: true, actionThread: thread));
+        () => a.report(
+          s,
+          "<subject> {can't|fail<s>|<does>n't succeed}",
+          but: true,
+          actionThread: thread,
+        ),
+        () => a.report(
+          s,
+          "<subject> {<is> too slow|<isn't> fast enough}",
+          but: true,
+          actionThread: thread,
+        ),
+      );
     }
     w.popSituation(context);
     return "${a.name} fails to impale ${enemy.name}";
@@ -83,36 +98,46 @@ class ImpaleLeaper extends EnemyTargetAction {
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, leapSituationName);
     a.report(
-        s,
-        "<subject> {move<s>|swing<s>|shift<s>} "
-        "<object2> between <subjectPronounSelf> "
-        "and <object>",
-        object: enemy,
-        object2: a.currentWeaponOrBodyPart,
-        positive: true,
-        actionThread: thread);
-    enemy.report(s, "<subject> {leap<s>|run<s>|lunge<s>} right into it",
-        negative: true);
+      s,
+      "<subject> {move<s>|swing<s>|shift<s>} "
+      "<object2> between <subjectPronounSelf> "
+      "and <object>",
+      object: enemy,
+      object2: a.currentWeaponOrBodyPart,
+      positive: true,
+      actionThread: thread,
+    );
+    enemy.report(
+      s,
+      "<subject> {leap<s>|run<s>|lunge<s>} right into it",
+      negative: true,
+    );
     final damage = enemy.isInvincible ? 0 : 1;
     w.updateActorById(enemy.id, (b) => b..hitpoints = b.hitpoints! - damage);
     final updatedEnemy = w.getActorById(enemy.id);
     bool killed = !updatedEnemy.isAnimated && !enemy.isInvincible;
     if (!killed) {
       a.currentWeaponOrBodyPart!.report(
-          s,
-          "<subject> {cut<s> into|pierce<s>|go<es> into} "
-          "<object's> flesh",
-          object: updatedEnemy);
-      inflictPain(context, enemy.id, damage,
-          enemy.anatomy.findByDesignation(BodyPartDesignation.torso)!);
+        s,
+        "<subject> {cut<s> into|pierce<s>|go<es> into} "
+        "<object's> flesh",
+        object: updatedEnemy,
+      );
+      inflictPain(
+        context,
+        enemy.id,
+        damage,
+        enemy.anatomy.findByDesignation(BodyPartDesignation.torso)!,
+      );
       updatedEnemy.report(s, "<subject> fall<s> to the ground");
       makeActorFall(context.world, w, s, updatedEnemy);
     } else {
       a.currentWeaponOrBodyPart!.report(
-          s,
-          "<subject> {go<es> right through|completely impale<s>|"
-          "bore<s> through} <object's> {body|chest|stomach|neck}",
-          object: updatedEnemy);
+        s,
+        "<subject> {go<es> right through|completely impale<s>|"
+        "bore<s> through} <object's> {body|chest|stomach|neck}",
+        object: updatedEnemy,
+      );
       updatedEnemy.report(s, "<subject> go<es> down", negative: true);
       makeActorFall(context.world, w, s, updatedEnemy);
       killHumanoid(context, enemy.id);
@@ -124,7 +149,11 @@ class ImpaleLeaper extends EnemyTargetAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final chance = getCombatMoveChance(a, enemy, 0.4, w.statefulRandomState, [
       const Modifier(50, CombatReason.dexterity),
       const Modifier(30, CombatReason.height),
@@ -134,11 +163,15 @@ class ImpaleLeaper extends EnemyTargetAction {
       const Bonus(50, CombatReason.targetHasAllEyesDisabled),
     ]);
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance.or(chance);
+    return situation.predeterminedChance ?? chance;
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind && a.currentDamageCapability.isThrusting;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind && a.currentDamageCapability.isThrusting;
 }

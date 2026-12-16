@@ -20,7 +20,11 @@ typedef ApplyFunction<T> = String Function(ActionContext context, T object);
 ///
 /// This is useful for [OtherActorAction].
 typedef OtherActorApplicabilityFunction = bool Function(
-    Actor a, Simulation sim, WorldState w, Actor target);
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor target,
+);
 
 /// An action. Will be performed by an [Actor] and will change [WorldState]
 /// using [applyFailure] or [applySuccess].
@@ -33,8 +37,9 @@ typedef OtherActorApplicabilityFunction = bool Function(
 abstract class Action<T> {
   static const Duration defaultRecoveryDuration = Duration(seconds: 1);
 
-  static const Duration defaultPlayerRecoveryDuration =
-      Duration(milliseconds: 750);
+  static const Duration defaultPlayerRecoveryDuration = Duration(
+    milliseconds: 750,
+  );
 
   /// Allow [Action] subclasses to have `const` constructors.
   const Action();
@@ -126,9 +131,11 @@ abstract class Action<T> {
   /// method will never be run. Such an action needs to be defined
   /// as `Action<Nothing?>`.
   Iterable<T> generateObjects(ApplicabilityContext context) {
-    throw UnimplementedError('generateObjects not implemented for $this. '
-        'If this is an Action<Nothing?>, then this method shouldn\'t have been '
-        'called in the first place.');
+    throw UnimplementedError(
+      'generateObjects not implemented for $this. '
+      'If this is an Action<Nothing?>, then this method shouldn\'t have been '
+      'called in the first place.',
+    );
   }
 
   /// Some actions can provide additional data for a given [context] and
@@ -148,14 +155,16 @@ abstract class Action<T> {
   /// For example, a travel action can provide a context-sensitive hint
   /// (a description of the destination room).
   Map<String, String> getAdditionalStrings(
-      ApplicabilityContext context, T object) {
+    ApplicabilityContext context,
+    T object,
+  ) {
     // By default, there are no additional strings.
     return const {};
   }
 
   /// The path of sub-commands to be used for the action menu.
   ///
-  /// For example, an actions such as "kick <subject> to ground" could have
+  /// For example, an actions such as `"kick <subject> to ground"` could have
   /// a [getCommandPath] of `[attack <subject>, stance, kick in chest]`. The
   /// [getCommandPath] is what the player chooses, the [getCommand()] is
   /// what is shown afterwards.
@@ -165,27 +174,34 @@ abstract class Action<T> {
     }
 
     assert(
-        commandPathTemplate.isNotEmpty,
-        "Actions with empty commandPathTemplate must override getCommandPath "
-        "or must be isImplicit. Culprit: $this.");
+      commandPathTemplate.isNotEmpty,
+      "Actions with empty commandPathTemplate must override getCommandPath "
+      "or must be isImplicit. Culprit: $this.",
+    );
 
     if (object is Entity) {
-      final templateContainsObject = commandPathTemplate
-          .any((part) => part.contains(Storyline.OBJECT_NOT_OBJECT2_REGEXP));
+      final templateContainsObject = commandPathTemplate.any(
+        (part) => part.contains(Storyline.OBJECT_NOT_OBJECT2_REGEXP),
+      );
       // Realize the template, optionally with "<object>".
       return (Storyline(
-              referredEntities:
-                  context.world.actors.where((actor) => !actor.isDirector))
-            ..add(commandPathTemplate.join(' >> '),
-                object: templateContainsObject ? object : null))
+            referredEntities: context.world.actors.where(
+              (actor) => !actor.isDirector,
+            ),
+          )..add(
+            commandPathTemplate.join(' >> '),
+            object: templateContainsObject ? object : null,
+          ))
           .realizeAsString()
           // Then split again into a list.
           .split(' >> ');
     } else {
       assert(
-          !commandPathTemplate
-              .any((string) => string.contains(RegExp(r'<[\w]+>'))),
-          "Action is of type Action<$T> yet it expects Storyline to work.");
+        !commandPathTemplate.any(
+          (string) => string.contains(RegExp(r'<[\w]+>')),
+        ),
+        "Action is of type Action<$T> yet it expects Storyline to work.",
+      );
       return commandPathTemplate;
     }
   }
@@ -252,7 +268,11 @@ abstract class Action<T> {
 
   /// Success chance of the action given the actor and the state of the world.
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, T object);
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    T object,
+  );
 
   /// Returns whether or not the action is applicable given the current
   /// state of the world.
@@ -261,7 +281,12 @@ abstract class Action<T> {
   /// included in [c]. But they allow for a much easier access when writing
   /// the actual actions (instead of `c.actor` we can just write `a`).
   bool isApplicable(
-      ApplicabilityContext c, Actor a, Simulation sim, WorldState w, T object);
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    T object,
+  );
 }
 
 /// This [Action] requires an [enemy].
@@ -272,8 +297,10 @@ abstract class Action<T> {
 abstract class EnemyTargetAction extends OtherActorActionBase {
   @override
   Iterable<Actor> generateObjects(ApplicabilityContext context) {
-    var actors = context.world.currentSituation!
-        .getActors(context.simulation, context.world);
+    var actors = context.world.currentSituation!.getActors(
+      context.simulation,
+      context.world,
+    );
     return actors.where((other) {
       if (other == context.actor || !other.isAnimatedAndActive) return false;
       // Currently, we are only generating enemy-target actions for actors
@@ -335,11 +362,14 @@ abstract class OnGroundItemAction extends Action<Item> {
 
     // Realize the template, optionally with "<object>".
     return (Storyline(
-            referredEntities:
-                context.world.actors.where((actor) => !actor.isDirector))
-          ..add(commandPathTemplate.join(' >> '),
-              // ignore: dead_code
-              object: templateContainsObject ? object : null))
+          referredEntities: context.world.actors.where(
+            (actor) => !actor.isDirector,
+          ),
+        )..add(
+          commandPathTemplate.join(' >> '),
+          // ignore: dead_code
+          object: templateContainsObject ? object : null,
+        ))
         .realizeAsString()
         // Then split again into a list.
         .split(' >> ');
@@ -362,8 +392,10 @@ abstract class OnGroundItemAction extends Action<Item> {
 abstract class OtherActorAction extends OtherActorActionBase {
   @override
   Iterable<Actor> generateObjects(ApplicabilityContext context) {
-    var actors = context.world.currentSituation!
-        .getActors(context.simulation, context.world);
+    var actors = context.world.currentSituation!.getActors(
+      context.simulation,
+      context.world,
+    );
     return actors.where((other) {
       return other != context.actor && other.isAnimatedAndActive;
     });
@@ -387,24 +419,28 @@ abstract class OtherActorActionBase extends Action<Actor> {
   /// of [getRollReason]. To make this easier to implement, this class will
   /// automatically construct the roll reason given a [Storyline] template.
   ///
-  /// For example "will <subject> hit <objectPronoun>?" is a valid roll reason
+  /// For example `"will <subject> hit <objectPronoun>?"` is a valid roll reason
   /// template that might realize into something like "Will you hit him?"
   String? get rollReasonTemplate;
 
   @override
   String getRollReason(Actor a, Simulation sim, WorldState w, Actor target) {
     if (rollReasonTemplate == null) {
-      throw UnimplementedError("Action<$name> has null roll reason "
-          "template. Either fill it with a String, or override"
-          "getRollReason here. $this");
+      throw UnimplementedError(
+        "Action<$name> has null roll reason "
+        "template. Either fill it with a String, or override"
+        "getRollReason here. $this",
+      );
     }
-    final hasObject =
-        rollReasonTemplate!.contains(Storyline.OBJECT_NOT_OBJECT2_REGEXP);
-    return (Storyline()
-          ..add(rollReasonTemplate!,
-              subject: a,
-              object: hasObject ? target : null,
-              wholeSentence: true))
+    final hasObject = rollReasonTemplate!.contains(
+      Storyline.OBJECT_NOT_OBJECT2_REGEXP,
+    );
+    return (Storyline()..add(
+          rollReasonTemplate!,
+          subject: a,
+          object: hasObject ? target : null,
+          wholeSentence: true,
+        ))
         .realizeAsString();
   }
 
@@ -416,8 +452,10 @@ abstract class OtherActorActionBase extends Action<Actor> {
   /// can discard the supportive actions when they are to be reported next
   /// to each other. The thread id is taken from the [Situation.id].
   int getThreadId(
-          Simulation sim, WorldStateBuilder w, String mainSituationName) =>
-      w.getSituationByName<Situation>(mainSituationName).id;
+    Simulation sim,
+    WorldStateBuilder w,
+    String mainSituationName,
+  ) => w.getSituationByName<Situation>(mainSituationName).id;
 
   @override
   String toString() => "OtherActorActionBase<$commandPathTemplate>";
@@ -461,8 +499,14 @@ class Performance<T> {
   final Map<String, String> additionalStrings;
 
   /// Creates a performance object.
-  const Performance(this.action, this.context, this.object, this.successChance,
-      this.additionalData, this.additionalStrings);
+  const Performance(
+    this.action,
+    this.context,
+    this.object,
+    this.successChance,
+    this.additionalData,
+    this.additionalStrings,
+  );
 
   /// The performer of the action.
   Actor get actor => context.actor;
@@ -477,66 +521,111 @@ class Performance<T> {
   /// The [choiceCount] is the number of choices from which this action
   /// was selected.
   Iterable<PlanConsequence> apply(
-      ActorTurn turn,
-      int choiceCount,
-      PlanConsequence current,
-      Simulation sim,
-      WorldState world,
-      T object) sync* {
+    ActorTurn turn,
+    int choiceCount,
+    PlanConsequence current,
+    Simulation sim,
+    WorldState world,
+    T object,
+  ) sync* {
     if (successChance.value > 0) {
       final worldOutput = world.toBuilder();
       Storyline storyline = _applyToWorldCopy(
-          turn, sim, worldOutput, action.applySuccess, object, successChance,
-          isSuccess: true);
+        turn,
+        sim,
+        worldOutput,
+        action.applySuccess,
+        object,
+        successChance,
+        isSuccess: true,
+      );
 
-      yield PlanConsequence(worldOutput.build(), current, this, storyline,
-          successChance.value, choiceCount,
-          isSuccess: true);
+      yield PlanConsequence(
+        worldOutput.build(),
+        current,
+        this,
+        storyline,
+        successChance.value,
+        choiceCount,
+        isSuccess: true,
+      );
     }
     if (successChance.value < 1) {
       final worldOutput = world.toBuilder();
       Storyline storyline = _applyToWorldCopy(
-          turn, sim, worldOutput, action.applyFailure, object, successChance,
-          isFailure: true);
+        turn,
+        sim,
+        worldOutput,
+        action.applyFailure,
+        object,
+        successChance,
+        isFailure: true,
+      );
 
-      yield PlanConsequence(worldOutput.build(), current, this, storyline,
-          1 - successChance.value, choiceCount,
-          isFailure: true);
+      yield PlanConsequence(
+        worldOutput.build(),
+        current,
+        this,
+        storyline,
+        1 - successChance.value,
+        choiceCount,
+        isFailure: true,
+      );
     }
   }
 
   @override
   String toString() => 'Performance<${action.name}, $commandSentence>';
 
-  void _addWorldRecord(ActionRecordBuilder builder, WorldStateBuilder world,
-      String description) {
+  void _addWorldRecord(
+    ActionRecordBuilder builder,
+    WorldStateBuilder world,
+    String description,
+  ) {
     builder.description = description;
     builder.time = world.time;
     world.recordAction(builder.build());
   }
 
   Storyline _applyToWorldCopy(
-      ActorTurn turn,
-      Simulation sim,
-      WorldStateBuilder output,
-      ApplyFunction<T> applyFunction,
-      T object,
-      ReasonedSuccessChance successChance,
-      {bool isSuccess = false,
-      bool isFailure = false}) {
+    ActorTurn turn,
+    Simulation sim,
+    WorldStateBuilder output,
+    ApplyFunction<T> applyFunction,
+    T object,
+    ReasonedSuccessChance successChance, {
+    bool isSuccess = false,
+    bool isFailure = false,
+  }) {
     final initialWorld = output.build();
     final builder = _prepareWorldRecord(
-        turn.actor!, sim, initialWorld, object, isSuccess, isFailure);
+      turn.actor!,
+      sim,
+      initialWorld,
+      object,
+      isSuccess,
+      isFailure,
+    );
     final situationActors = initialWorld.currentSituation!
         .getActors(sim, initialWorld)
         .where((actor) => !actor.isDirector);
     final outputStoryline = Storyline(referredEntities: situationActors);
     // Remember situation as it can be changed during applySuccess.
     final situationId = initialWorld.currentSituation!.id;
-    initialWorld.currentSituation!
-        .onBeforeAction(sim, initialWorld, outputStoryline);
-    final context = ActionContext(action, turn.actor!, sim, initialWorld,
-        output, outputStoryline, successChance);
+    initialWorld.currentSituation!.onBeforeAction(
+      sim,
+      initialWorld,
+      outputStoryline,
+    );
+    final context = ActionContext(
+      action,
+      turn.actor!,
+      sim,
+      initialWorld,
+      output,
+      outputStoryline,
+      successChance,
+    );
     final description = applyFunction(context, object);
 
     // The current situation could have been removed by [applyFunction].
@@ -559,7 +648,9 @@ class Performance<T> {
         // [Actor.recoveringUntil].
         final recoveringUntil = turn.time!.add(recovery);
         output.updateActorById(
-            turn.actor!.id, (b) => b.recoveringUntil = recoveringUntil);
+          turn.actor!.id,
+          (b) => b.recoveringUntil = recoveringUntil,
+        );
       }
     }
 
@@ -586,8 +677,14 @@ class Performance<T> {
     return outputStoryline;
   }
 
-  ActionRecordBuilder _prepareWorldRecord(Actor actor, Simulation sim,
-      WorldState world, T object, bool isSuccess, bool isFailure) {
+  ActionRecordBuilder _prepareWorldRecord(
+    Actor actor,
+    Simulation sim,
+    WorldState world,
+    T object,
+    bool isSuccess,
+    bool isFailure,
+  ) {
     var builder = ActionRecordBuilder()
       ..actionName = action.name
       ..protagonist = actor.id
@@ -613,7 +710,7 @@ class Performance<T> {
 /// * the target was paralyzed and couldn't move
 /// * the target was out of balance
 @immutable
-class Reason<T /*?*/ > {
+class Reason<T /*?*/> {
   /// The data for the reason. It can be merely a number, or an [enum] instance,
   /// or it can be a full-blown object.
   final T payload;
@@ -649,14 +746,17 @@ class ReasonedSuccessChance<R> {
   /// List of possible reasons for failure.
   final List<Reason<R>> failureReasons;
 
-  const ReasonedSuccessChance(this.value,
-      {List<Reason<R>>? successReasons, List<Reason<R>>? failureReasons})
-      // ignore: prefer_void_to_null
-      : successReasons =
-            (successReasons ?? const <Reason<Object>>[]) as List<Reason<R>>,
-        // ignore: prefer_void_to_null
-        failureReasons =
-            (failureReasons ?? const <Reason<Object>>[]) as List<Reason<R>>;
+  const ReasonedSuccessChance(
+    this.value, {
+    List<Reason<R>>? successReasons,
+    List<Reason<R>>? failureReasons,
+  })
+    // ignore: prefer_void_to_null
+    : successReasons =
+           (successReasons ?? const <Reason<Object>>[]) as List<Reason<R>>,
+       // ignore: prefer_void_to_null
+       failureReasons =
+           (failureReasons ?? const <Reason<Object>>[]) as List<Reason<R>>;
 
   /// Creates an inversion of this [ReasonedSuccessChance].
   ///
@@ -666,8 +766,11 @@ class ReasonedSuccessChance<R> {
   ///
   /// This not only inverts [value], but also switches [successReasons]
   /// with [failureReasons].
-  ReasonedSuccessChance<R> inverted() => ReasonedSuccessChance(1 - value,
-      successReasons: failureReasons, failureReasons: successReasons);
+  ReasonedSuccessChance<R> inverted() => ReasonedSuccessChance(
+    1 - value,
+    successReasons: failureReasons,
+    failureReasons: successReasons,
+  );
 
   @override
   String toString() => "ReasonedSuccessChance(${(value * 100).round()}%)";

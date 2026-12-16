@@ -28,8 +28,8 @@ class PlannerRecommendation {
   final StatefulRandom _reusableRandom = StatefulRandom(42);
 
   PlannerRecommendation(Map<Performance, ActorScoreChange> scores)
-      : _scores = UnmodifiableMapView(scores),
-        _performances = scores.keys.toList(growable: false) {
+    : _scores = UnmodifiableMapView(scores),
+      _performances = scores.keys.toList(growable: false) {
     if (scores.isEmpty) {
       log.warning("Created with no recommendations.");
     }
@@ -56,10 +56,14 @@ class PlannerRecommendation {
     }
 
     var bestSelfPreserving = _findBest((score) => score.selfPreservation);
-    var bestEnemyDamaging = _findBest((score) => -score.enemy,
-        skip: [bestSelfPreserving].nonNulls.toList());
-    var bestTeamPreserving = _findBest((score) => score.teamPreservation,
-        skip: [bestSelfPreserving, bestEnemyDamaging].nonNulls.toList());
+    var bestEnemyDamaging = _findBest(
+      (score) => -score.enemy,
+      skip: [bestSelfPreserving].nonNulls.toList(),
+    );
+    var bestTeamPreserving = _findBest(
+      (score) => score.teamPreservation,
+      skip: [bestSelfPreserving, bestEnemyDamaging].nonNulls.toList(),
+    );
 
     int count = 0;
 
@@ -80,8 +84,9 @@ class PlannerRecommendation {
     }
     if (count == maximum) return;
 
-    _performances.sort((a, b) =>
-        -foldFunction(_scores[a]!).compareTo(foldFunction(_scores[b]!)));
+    _performances.sort(
+      (a, b) => -foldFunction(_scores[a]!).compareTo(foldFunction(_scores[b]!)),
+    );
 
     for (final performance in _performances) {
       if (performance == bestSelfPreserving) continue;
@@ -118,8 +123,9 @@ class PlannerRecommendation {
     }
 
     // Fold the score and put each performance with its score in an iterable.
-    var folded = _performances
-        .map((p) => _FoldedPerformance(p, foldFunction(_scores[p]!)));
+    var folded = _performances.map(
+      (p) => _FoldedPerformance(p, foldFunction(_scores[p]!)),
+    );
 
     // Sort from best to worst.
     var sorted = folded.toList(growable: false)
@@ -153,18 +159,14 @@ class PlannerRecommendation {
     // Compute fractional weights.
     var span = maximum - lowerBound;
     assert(span.isFinite);
-    var fractionWeights = List<num>.generate(
-      sorted.length,
-      (int i) {
-        if (span == 0) {
-          // All performances have the exact same score.
-          return 1;
-        }
-        var distance = sorted[i].score - lowerBound;
-        return distance / span;
-      },
-      growable: false,
-    );
+    var fractionWeights = List<num>.generate(sorted.length, (int i) {
+      if (span == 0) {
+        // All performances have the exact same score.
+        return 1;
+      }
+      var distance = sorted[i].score - lowerBound;
+      return distance / span;
+    }, growable: false);
 
     // Compute the weights as integers, to provide to chooseWeightedPrecise.
     num fractionTotal = fractionWeights.fold<num>(0, _sum);
@@ -182,14 +184,19 @@ class PlannerRecommendation {
     // [WorldState.statefulRandomState]. We don't save the state after use
     // because that would be changing state outside an action.
     _reusableRandom.loadState(statefulRandomState ~/ 2 + 1);
-    int index = Randomly.chooseWeightedPrecise(weights,
-        max: weightsResolution, random: _reusableRandom);
+    int index = Randomly.chooseWeightedPrecise(
+      weights,
+      max: weightsResolution,
+      random: _reusableRandom,
+    );
 
     return sorted[index].performance;
   }
 
-  Performance? _findBest(FoldFunction foldFunction,
-      {List<Performance> skip = const []}) {
+  Performance? _findBest(
+    FoldFunction foldFunction, {
+    List<Performance> skip = const [],
+  }) {
     Performance? best;
     late num bestScore;
     for (final performance in _performances) {

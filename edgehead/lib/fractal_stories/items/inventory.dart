@@ -109,9 +109,10 @@ abstract class InventoryBuilder
   /// Add an item to inventory. Does not equip the item.
   void add(Item item) {
     assert(
-        items.build().where((e) => e.id == item.id).isEmpty,
-        'Adding item that is already in the inventory: $item, '
-        'items: ${items.build().map((i) => i.toString()).join(', ')}');
+      items.build().where((e) => e.id == item.id).isEmpty,
+      'Adding item that is already in the inventory: $item, '
+      'items: ${items.build().map((i) => i.toString()).join(', ')}',
+    );
     items.add(item);
   }
 
@@ -120,8 +121,10 @@ abstract class InventoryBuilder
   /// This can fail, for example when the [anatomy] doesn't have any viable
   /// appendages.
   WeaponEquipResult equip(Item weapon, Anatomy anatomy) {
-    assert(!WeaponType.bodyPartWeapons.contains(weapon.damageCapability.type),
-        "Tried to equip a body part. Use goBarehanded instead.");
+    assert(
+      !WeaponType.bodyPartWeapons.contains(weapon.damageCapability.type),
+      "Tried to equip a body part. Use goBarehanded instead.",
+    );
     if (!anatomy.anyWeaponAppendageAvailable) {
       // Crippled actor can't equip.
       currentWeapon = null;
@@ -137,9 +140,10 @@ abstract class InventoryBuilder
     var currentInventory = build();
 
     assert(
-        currentWeapon == null || currentInventory.items.contains(currentWeapon),
-        "Before equiping $weapon, actor was wielding a weapon ($currentWeapon) "
-        "that wasn't in their inventory");
+      currentWeapon == null || currentInventory.items.contains(currentWeapon),
+      "Before equiping $weapon, actor was wielding a weapon ($currentWeapon) "
+      "that wasn't in their inventory",
+    );
 
     if (!currentInventory.items.any((item) => item.id == weapon.id)) {
       // Weapon not in inventory.
@@ -182,9 +186,10 @@ abstract class InventoryBuilder
   /// and doesn't have time to [equipBestAvailable].
   WeaponEquipResult goBarehanded(Anatomy anatomy) {
     assert(
-        currentWeapon == null || build().items.contains(currentWeapon),
-        "Before going barehanded, actor was wielding a weapon ($currentWeapon) "
-        "that wasn't in their inventory");
+      currentWeapon == null || build().items.contains(currentWeapon),
+      "Before going barehanded, actor was wielding a weapon ($currentWeapon) "
+      "that wasn't in their inventory",
+    );
 
     currentWeapon = null;
 

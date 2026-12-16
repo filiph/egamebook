@@ -131,8 +131,13 @@ final Actor edgeheadKat = Actor.initialized(
   adjective: "tall",
   pronoun: Pronoun.SHE,
   currentRoomName: 'pyramid_entrance',
-  currentWeapon: Item.weapon(234313, WeaponType.sword,
-      adjective: "bastard", name: "sword", firstOwnerId: katId),
+  currentWeapon: Item.weapon(
+    234313,
+    WeaponType.sword,
+    adjective: "bastard",
+    name: "sword",
+    firstOwnerId: katId,
+  ),
   poseMax: Pose.combat,
 );
 
@@ -161,10 +166,19 @@ final Actor edgeheadLeroy = Actor.initialized(
   nameIsProperNoun: true,
   pronoun: Pronoun.HE,
   currentRoomName: 'bleeds_trader_hut',
-  currentWeapon: Item.weapon(234234, WeaponType.dagger,
-      adjective: "long", name: "dagger", firstOwnerId: leroyId),
-  currentShield: Item.weapon(1188984, WeaponType.shield,
-      adjective: "peasant", firstOwnerId: leroyId),
+  currentWeapon: Item.weapon(
+    234234,
+    WeaponType.dagger,
+    adjective: "long",
+    name: "dagger",
+    firstOwnerId: leroyId,
+  ),
+  currentShield: Item.weapon(
+    1188984,
+    WeaponType.shield,
+    adjective: "peasant",
+    firstOwnerId: leroyId,
+  ),
 );
 
 /// Miguel, the antsy knight at the entrance.
@@ -176,8 +190,13 @@ final Actor edgeheadMiguel = Actor.initialized(
   adjective: "bleary-eyed",
   pronoun: Pronoun.HE,
   currentRoomName: 'pyramid_entrance',
-  currentWeapon: Item.weapon(234312, WeaponType.axe,
-      adjective: "long", name: "halberd", firstOwnerId: miguelId),
+  currentWeapon: Item.weapon(
+    234312,
+    WeaponType.axe,
+    adjective: "long",
+    name: "halberd",
+    firstOwnerId: miguelId,
+  ),
   poseMax: Pose.combat,
 );
 
@@ -210,17 +229,28 @@ final Actor edgeheadTamara = Actor.initialized(
   initiative: 1500,
   currentRoomName: Simulation.preStartBookName,
   followingActorId: playerId,
-  currentWeapon: Item.weapon(tamaraSwordId, WeaponType.sword,
-      adjective: "battered", firstOwnerId: tamaraId),
+  currentWeapon: Item.weapon(
+    tamaraSwordId,
+    WeaponType.sword,
+    adjective: "battered",
+    firstOwnerId: tamaraId,
+  ),
 );
 
 final Actor firstGoblin = Actor.initialized(
-  firstGoblinId, StatefulRandom(~firstGoblinId).next, "goblin",
+  firstGoblinId,
+  StatefulRandom(~firstGoblinId).next,
+  "goblin",
   adjective: "feral",
   pronoun: Pronoun.HE,
   currentRoomName: 'meadow_fight',
-  currentWeapon: Item.weapon(rustySwordId, WeaponType.sword,
-      name: "sword", adjective: "rusty", firstOwnerId: firstGoblinId),
+  currentWeapon: Item.weapon(
+    rustySwordId,
+    WeaponType.sword,
+    name: "sword",
+    adjective: "rusty",
+    firstOwnerId: firstGoblinId,
+  ),
   // The goblin starts the fight.
   initiative: 2000,
   // For the first 2 rounds, the goblin is invincible. We don't want

@@ -19,7 +19,11 @@ const String startBluntSwingAtHeadHelpMessage =
     "it might end the fight quickly.";
 
 ReasonedSuccessChance computeBluntSwingAtHeadPlayer(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.2, w.statefulRandomState, [
     const Modifier(30, CombatReason.dexterity),
     const Penalty(30, CombatReason.targetHasShield),
@@ -29,38 +33,50 @@ ReasonedSuccessChance computeBluntSwingAtHeadPlayer(
 }
 
 EnemyTargetAction startBluntSwingAtHead() => StartDefensibleAction(
-      name: "StartBluntSwingAtHead",
-      combatCommandType: CombatCommandType.body,
-      commandPathTailGenerator: (w, a, target) =>
-          "swing ${weaponAsObject2InCommandPath(a)} at <objectPronoun's> head",
-      helpMessage: startBluntSwingAtHeadHelpMessage,
-      applyStart: _startBluntSwingAtHeadReportStart,
-      isApplicable: (a, sim, w, enemy) =>
-          a.isPlayer &&
-          a.currentDamageCapability.isBlunt &&
-          a.currentDamageCapability.length > 0 &&
-          !a.anatomy.isBlind &&
-          !recentlyForcedToGround(a, w) &&
-          enemy.pose > Pose.onGround,
-      mainSituationBuilder: (a, sim, w, enemy) => createBluntSwingSituation(
-          w.randomInt(), a, enemy,
-          designation: BodyPartDesignation.head),
-      defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
-          createBluntSwingDefenseSituation(
-              w.randomInt(), a, enemy, predetermination),
-      successChanceGetter: computeBluntSwingAtHeadPlayer,
-      rerollable: true,
-      rerollResource: Resource.stamina,
-      rollReasonTemplate: "will <subject> hit <object>?",
-    );
+  name: "StartBluntSwingAtHead",
+  combatCommandType: CombatCommandType.body,
+  commandPathTailGenerator: (w, a, target) =>
+      "swing ${weaponAsObject2InCommandPath(a)} at <objectPronoun's> head",
+  helpMessage: startBluntSwingAtHeadHelpMessage,
+  applyStart: _startBluntSwingAtHeadReportStart,
+  isApplicable: (a, sim, w, enemy) =>
+      a.isPlayer &&
+      a.currentDamageCapability.isBlunt &&
+      a.currentDamageCapability.length > 0 &&
+      !a.anatomy.isBlind &&
+      !recentlyForcedToGround(a, w) &&
+      enemy.pose > Pose.onGround,
+  mainSituationBuilder: (a, sim, w, enemy) => createBluntSwingSituation(
+    w.randomInt(),
+    a,
+    enemy,
+    designation: BodyPartDesignation.head,
+  ),
+  defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
+      createBluntSwingDefenseSituation(
+        w.randomInt(),
+        a,
+        enemy,
+        predetermination,
+      ),
+  successChanceGetter: computeBluntSwingAtHeadPlayer,
+  rerollable: true,
+  rerollResource: Resource.stamina,
+  rollReasonTemplate: "will <subject> hit <object>?",
+);
 
-void _startBluntSwingAtHeadReportStart(Actor a, Simulation sim,
-        WorldStateBuilder w, Storyline s, Actor enemy, Situation situation) =>
-    a.report(
-      s,
-      "<subject> swing<s> "
-      "<object2> at <objectOwner's> <object>",
-      objectOwner: enemy,
-      object: enemy.anatomy.findByDesignation(BodyPartDesignation.head),
-      object2: a.currentWeapon,
-    );
+void _startBluntSwingAtHeadReportStart(
+  Actor a,
+  Simulation sim,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor enemy,
+  Situation situation,
+) => a.report(
+  s,
+  "<subject> swing<s> "
+  "<object2> at <objectOwner's> <object>",
+  objectOwner: enemy,
+  object: enemy.anatomy.findByDesignation(BodyPartDesignation.head),
+  object2: a.currentWeapon,
+);

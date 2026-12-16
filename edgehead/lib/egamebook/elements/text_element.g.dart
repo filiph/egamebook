@@ -6,7 +6,7 @@ part of 'text_element.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<TextOutput> _$textOutputSerializer = new _$TextOutputSerializer();
+Serializer<TextOutput> _$textOutputSerializer = _$TextOutputSerializer();
 
 class _$TextOutputSerializer implements StructuredSerializer<TextOutput> {
   @override
@@ -15,21 +15,29 @@ class _$TextOutputSerializer implements StructuredSerializer<TextOutput> {
   final String wireName = 'TextOutput';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, TextOutput object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    TextOutput object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'markdownText',
-      serializers.serialize(object.markdownText,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.markdownText,
+        specifiedType: const FullType(String),
+      ),
     ];
 
     return result;
   }
 
   @override
-  TextOutput deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new TextOutputBuilder();
+  TextOutput deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = TextOutputBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -38,8 +46,12 @@ class _$TextOutputSerializer implements StructuredSerializer<TextOutput> {
       final Object? value = iterator.current;
       switch (key) {
         case 'markdownText':
-          result.markdownText = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.markdownText =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
       }
     }
@@ -53,19 +65,15 @@ class _$TextOutput extends TextOutput {
   final String markdownText;
 
   factory _$TextOutput([void Function(TextOutputBuilder)? updates]) =>
-      (new TextOutputBuilder()..update(updates))._build();
+      (TextOutputBuilder()..update(updates))._build();
 
-  _$TextOutput._({required this.markdownText}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        markdownText, r'TextOutput', 'markdownText');
-  }
-
+  _$TextOutput._({required this.markdownText}) : super._();
   @override
   TextOutput rebuild(void Function(TextOutputBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  TextOutputBuilder toBuilder() => new TextOutputBuilder()..replace(this);
+  TextOutputBuilder toBuilder() => TextOutputBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -83,9 +91,9 @@ class _$TextOutput extends TextOutput {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'TextOutput')
-          ..add('markdownText', markdownText))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'TextOutput',
+    )..add('markdownText', markdownText)).toString();
   }
 }
 
@@ -109,7 +117,6 @@ class TextOutputBuilder implements Builder<TextOutput, TextOutputBuilder> {
 
   @override
   void replace(TextOutput other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$TextOutput;
   }
 
@@ -122,10 +129,15 @@ class TextOutputBuilder implements Builder<TextOutput, TextOutputBuilder> {
   TextOutput build() => _build();
 
   _$TextOutput _build() {
-    final _$result = _$v ??
-        new _$TextOutput._(
-            markdownText: BuiltValueNullFieldError.checkNotNull(
-                markdownText, r'TextOutput', 'markdownText'));
+    final _$result =
+        _$v ??
+        _$TextOutput._(
+          markdownText: BuiltValueNullFieldError.checkNotNull(
+            markdownText,
+            r'TextOutput',
+            'markdownText',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

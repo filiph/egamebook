@@ -26,20 +26,26 @@ class WritersInputGenerator extends Generator {
   Future<String?> generate(LibraryReader library, BuildStep buildStep) async {
     final result = StringBuffer();
 
-    final fileName = library.element.source.shortName.replaceAll('.dart', '');
+    final fileName = library.element.firstFragment.source.shortName.replaceAll(
+      '.dart',
+      '',
+    );
 
     AnnotatedElement? annotation = _getGatherAnnotation(library);
     if (annotation == null) {
-      throw InvalidGenerationSourceError("File is specified as writer's input "
-          "but no @GatherWriterInputFrom(['path/...']) annotation "
-          "specified.");
+      throw InvalidGenerationSourceError(
+        "File is specified as writer's input "
+        "but no @GatherWriterInputFrom(['path/...']) annotation "
+        "specified.",
+      );
     }
 
     final element = annotation.element;
     if (element is! LibraryElement) {
       throw InvalidGenerationSourceError(
-          "Elements annotated with @GatherFunctionsFrom "
-          "must be libraries.");
+        "Elements annotated with @GatherWriterInputFrom "
+        "must be libraries.",
+      );
     }
 
     final globs = annotation.annotation
@@ -57,8 +63,8 @@ class WritersInputGenerator extends Generator {
         log.finer('Compiling $id');
         if (!validExtensions.any((ext) => id.path.endsWith(ext))) continue;
         final path = id.uri.toString();
-        final List<String> lines =
-            (await buildStep.readAsString(id)).split("\n");
+        final List<String> lines = (await buildStep.readAsString(id))
+            .split("\n");
         final rawMaps = parseWritersOutput(lines, id);
         for (var rawMap in rawMaps) {
           if (rawMap.keys.contains("ROOM")) {
@@ -78,19 +84,28 @@ class WritersInputGenerator extends Generator {
       }
     }
 
-    lib.directives.addAll((allNeededTypes
-        .map((type) => cb.Directive.import(type.url!, show: [type.symbol]))));
+    lib.directives.addAll(
+      (allNeededTypes.map(
+        (type) => cb.Directive.import(type.url!, show: [type.symbol]),
+      )),
+    );
 
-    lib.directives
-        .add(cb.Directive.import('package:built_value/built_value.dart'));
-    lib.directives
-        .add(cb.Directive.import('package:built_value/serializer.dart'));
+    lib.directives.add(
+      cb.Directive.import('package:built_value/built_value.dart'),
+    );
+    lib.directives.add(
+      cb.Directive.import('package:built_value/serializer.dart'),
+    );
 
-    lib.directives.add(cb.Directive.import(
+    lib.directives.add(
+      cb.Directive.import(
         'package:edgehead/fractal_stories/world_state.dart',
-        show: ['WorldStateBuilderHelpers']));
-    lib.directives
-        .add(cb.Directive.import('package:edgehead/writers_helpers.dart'));
+        show: ['WorldStateBuilderHelpers'],
+      ),
+    );
+    lib.directives.add(
+      cb.Directive.import('package:edgehead/writers_helpers.dart'),
+    );
 
     lib.body.add(cb.Code("part '$fileName.compiled.g.dart';"));
 
@@ -99,14 +114,19 @@ class WritersInputGenerator extends Generator {
     if (devMode) {
       log.warning("Building in dev mode (less runtime asserts).");
     }
-    lib.body.add(cb.Field((b) => b
-      ..name = 'DEV_MODE'
-      ..type = boolType
-      ..modifier = cb.FieldModifier.constant
-      ..assignment = cb.literal(devMode).code));
+    lib.body.add(
+      cb.Field(
+        (b) => b
+          ..name = 'DEV_MODE'
+          ..type = boolType
+          ..modifier = cb.FieldModifier.constant
+          ..assignment = cb.literal(devMode).code,
+      ),
+    );
 
-    final List<GeneratedRoom> rooms =
-        objects.whereType<GeneratedRoom>().toList(growable: false);
+    final List<GeneratedRoom> rooms = objects.whereType<GeneratedRoom>().toList(
+      growable: false,
+    );
     for (final room in rooms) {
       room.maybeInheritFromParent(rooms);
       room.registerReachableRooms(rooms.map((r) => r.writersName));
@@ -128,7 +148,9 @@ class WritersInputGenerator extends Generator {
     lib.body.add(generateAllInksMap(objects));
 
     final emitter = cb.DartEmitter();
-    final source = DartFormatter().format('${lib.build().accept(emitter)}');
+    final source = DartFormatter(
+      languageVersion: DartFormatter.latestLanguageVersion,
+    ).format('${lib.build().accept(emitter)}');
 
     // TODO: add at the top as static code
     final sourceWithAdditionalHeader =
@@ -155,17 +177,12 @@ class WritersInputGenerator extends Generator {
   }
 
   AnnotatedElement? _getGatherAnnotation(LibraryReader library) {
-    final annotationChecker = TypeChecker.fromRuntime(GatherWriterInputFrom);
-    for (final metadata in library.element.metadata) {
-      // We must call this to force computation of the constant value.
-      // Otherwise, metadata.constantValue might be `null`.
-      metadata.computeConstantValue();
-      final value = metadata.computeConstantValue()!;
-      final constant = ConstantReader(value);
-      if (annotationChecker.isExactlyType(value.type!)) {
-        return AnnotatedElement(constant, library.element);
-      }
-    }
-    return null;
+    const annotationChecker = TypeChecker.typeNamed(
+      GatherWriterInputFrom,
+      inPackage: 'egamebook_builder',
+    );
+    final value = annotationChecker.firstAnnotationOf(library.element);
+    if (value == null) return null;
+    return AnnotatedElement(ConstantReader(value), library.element);
   }
 }

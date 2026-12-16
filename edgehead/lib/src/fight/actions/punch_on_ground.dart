@@ -18,7 +18,8 @@ class PunchOnGround extends EnemyTargetAction with CombatCommandPath {
   static const String className = "PunchOnGround";
 
   @override
-  final String helpMessage = "I can't stand and can't do much of anything,"
+  final String helpMessage =
+      "I can't stand and can't do much of anything,"
       "but at the very least I can try to punch them.";
 
   @override
@@ -58,7 +59,8 @@ class PunchOnGround extends EnemyTargetAction with CombatCommandPath {
     a.report(s, '<subject> miss<es>', but: true, negative: true);
 
     w.pushSituation(
-        CounterAttackSituation.initialized(w.randomInt(), enemy, a));
+      CounterAttackSituation.initialized(w.randomInt(), enemy, a),
+    );
 
     return "${a.name} fails to punch ${enemy.name} on gronud";
   }
@@ -79,17 +81,26 @@ class PunchOnGround extends EnemyTargetAction with CombatCommandPath {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, _) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    _,
+  ) {
     if (w.currentSituation is! DefenseSituation) {
       return ReasonedSuccessChance.sureFailure;
     }
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance.or(ReasonedSuccessChance.sureFailure);
+    return situation.predeterminedChance ?? ReasonedSuccessChance.sureFailure;
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) =>
       a.isOnGround &&
       a.holdsNoWeapon &&
       enemy.isOnGround &&

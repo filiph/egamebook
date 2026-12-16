@@ -45,20 +45,26 @@ Iterable<Code> createDescriptionStatements(String text) sync* {
 
   // Define we substitutions if needed.
   if (text.contains(weSubstitution)) {
-    yield Code(r"final weSubstitution = "
-        r"getWeOrI(a, sim, originalWorld, capitalized: false);");
+    yield Code(
+      r"final weSubstitution = "
+      r"getWeOrI(a, sim, originalWorld, capitalized: false);",
+    );
   }
   if (text.contains(weSubstitutionCapitalized)) {
-    yield Code(r"final weSubstitutionCapitalized = "
-        r"getWeOrI(a, sim, originalWorld, capitalized: true);");
+    yield Code(
+      r"final weSubstitutionCapitalized = "
+      r"getWeOrI(a, sim, originalWorld, capitalized: true);",
+    );
   }
 
   if (text.contains(youngSirSubstitution)) {
     yield Code(r"final youngSirSubstitution = c.playerSalutation;");
   }
   if (text.contains(youngSirSubstitutionCapitalized)) {
-    yield Code(r"final youngSirSubstitutionCapitalized = "
-        r"Storyline.capitalize(c.playerSalutation);");
+    yield Code(
+      r"final youngSirSubstitutionCapitalized = "
+      r"Storyline.capitalize(c.playerSalutation);",
+    );
   }
 
   // Define if-block substitutions if needed.
@@ -66,8 +72,10 @@ Iterable<Code> createDescriptionStatements(String text) sync* {
   for (final block in ifBlocks) {
     final body = escapeWritersText(block.body);
     final elseBody = escapeWritersText(block.elseBody);
-    yield Code("final ${block.identifier} = "
-        "${block.condition} ? \'\'\'$body\'\'\' : \'\'\'$elseBody\'\'\';");
+    yield Code(
+      "final ${block.identifier} = "
+      "${block.condition} ? \'\'\'$body\'\'\' : \'\'\'$elseBody\'\'\';",
+    );
   }
 
   final root = parseBlocks(text);
@@ -90,8 +98,11 @@ Block parseBlocks(String text) {
 /// Takes a list of lines and returns the top-most blocks with given
 /// [openTag] and [closeTag]. The tags are included by default.
 Iterable<List<String>> _getBlockContents(
-    List<String> lines, RegExp openTag, RegExp closeTag,
-    {bool includeTags = true}) sync* {
+  List<String> lines,
+  RegExp openTag,
+  RegExp closeTag, {
+  bool includeTags = true,
+}) sync* {
   int depth = 0;
   late int start;
   int end;
@@ -131,12 +142,17 @@ bool _isNotEmpty(String string) => !_whiteSpaceOnly.hasMatch(string);
 Block _parseRule(String text) {
   final lines = text.split('\n');
 
-  final conditionText =
-      lines.skip(1).takeWhile((line) => !ruleThenTag.hasMatch(line)).join("\n");
+  final conditionText = lines
+      .skip(1)
+      .takeWhile((line) => !ruleThenTag.hasMatch(line))
+      .join("\n");
   final Block condition = Block(BlockType.ruleCondition, conditionText);
-  final consequenceBlocks =
-      _getBlockContents(lines, ruleThenTag, ruleCloseTag, includeTags: false)
-          .toList();
+  final consequenceBlocks = _getBlockContents(
+    lines,
+    ruleThenTag,
+    ruleCloseTag,
+    includeTags: false,
+  ).toList();
   assert(consequenceBlocks.length == 1);
   final consequenceText = consequenceBlocks.single.join("\n");
 
@@ -166,10 +182,12 @@ Block _parseSequence(String text) {
     lineNumber += 1;
     if (codeOpenTag.hasMatch(line)) {
       if (typeStack.last == BlockType.code) {
-        throw FormatException("A [[CODE]] open tag found in a code block. "
-            "Cannot make a code block inside a code block.\n"
-            "lineNumber: $lineNumber\n"
-            "$text");
+        throw FormatException(
+          "A [[CODE]] open tag found in a code block. "
+          "Cannot make a code block inside a code block.\n"
+          "lineNumber: $lineNumber\n"
+          "$text",
+        );
       }
       if (typeStack.last == BlockType.ruleset) {
         // Ignore code blocks inside rulesets, they will be parsed
@@ -186,10 +204,12 @@ Block _parseSequence(String text) {
       continue;
     } else if (codeCloseTag.hasMatch(line)) {
       if (typeStack.last == BlockType.text) {
-        throw FormatException("An [[ENDCODE]] close tag found in a text "
-            "block. Cannot exit a code block when there is none.\n"
-            "lineNumber: $lineNumber\n"
-            "$text");
+        throw FormatException(
+          "An [[ENDCODE]] close tag found in a text "
+          "block. Cannot exit a code block when there is none.\n"
+          "lineNumber: $lineNumber\n"
+          "$text",
+        );
       }
       if (typeStack.last == BlockType.ruleset) {
         // Ignore code blocks inside rulesets, they will be parsed
@@ -210,10 +230,12 @@ Block _parseSequence(String text) {
       }
 
       if (typeStack.last != BlockType.text) {
-        throw FormatException("A RULESET was found in a code block. "
-            "Rulesets must be always in a text block.\n"
-            "lineNumber: $lineNumber\n"
-            "$text");
+        throw FormatException(
+          "A RULESET was found in a code block. "
+          "Rulesets must be always in a text block.\n"
+          "lineNumber: $lineNumber\n"
+          "$text",
+        );
       }
 
       final currentText = currentContent.toString();
@@ -226,11 +248,13 @@ Block _parseSequence(String text) {
       continue;
     } else if (rulesetCloseTag.hasMatch(line)) {
       if (typeStack.last != BlockType.ruleset) {
-        throw FormatException("An ENDRULESET tag was found in a block "
-            "that isn't a ruleset.\n"
-            "lineNumber: $lineNumber\n"
-            "typeStack: $typeStack\n"
-            "$text");
+        throw FormatException(
+          "An ENDRULESET tag was found in a block "
+          "that isn't a ruleset.\n"
+          "lineNumber: $lineNumber\n"
+          "typeStack: $typeStack\n"
+          "$text",
+        );
       }
 
       currentContent.writeln(line);
@@ -250,8 +274,10 @@ Block _parseSequence(String text) {
     currentContent.writeln(line);
   }
   if (typeStack.last == BlockType.code) {
-    throw FormatException("Unclosed [[CODE]] tag.\n"
-        "$text");
+    throw FormatException(
+      "Unclosed [[CODE]] tag.\n"
+      "$text",
+    );
   }
   final currentText = currentContent.toString();
   if (_isNotEmpty(currentText)) {
@@ -330,10 +356,14 @@ class SequenceBlockVisitor {
         }
         break;
       case BlockType.text:
-        _builder.addExpression(refer(storylineParameter.name)
-            .property("add")
-            .call([literal(escapeWritersText(block.content, _ifBlocks))],
-                {"isRaw": literalTrue}));
+        _builder.addExpression(
+          refer(storylineParameter.name)
+              .property("add")
+              .call(
+                [literal(escapeWritersText(block.content, _ifBlocks))],
+                {"isRaw": literalTrue},
+              ),
+        );
         break;
       case BlockType.code:
         _builder.statements.add(Code(block.content));
@@ -342,7 +372,8 @@ class SequenceBlockVisitor {
         _builder.addExpression(_visitRuleset(block));
         // Add newlines after each ruleset.
         _builder.addExpression(
-            refer(storylineParameter.name).property("addParagraph").call([]));
+          refer(storylineParameter.name).property("addParagraph").call([]),
+        );
         break;
       case BlockType.rule:
       case BlockType.ruleCondition:
@@ -353,9 +384,10 @@ class SequenceBlockVisitor {
   _ParsedRule _visitRule(Block rule) {
     assert(rule.type == BlockType.rule);
     assert(
-        rule.children.length == 2,
-        "Every rule must have a condition (prerequisite) "
-        "and a consequence.");
+      rule.children.length == 2,
+      "Every rule must have a condition (prerequisite) "
+      "and a consequence.",
+    );
     final int hashCode = rule.content.hashCode;
     String conditionCode = rule.children.first.content.trim();
     bool onlyOnce = false;
@@ -399,14 +431,17 @@ class SequenceBlockVisitor {
     //           (c) => outcome = 44),
     //     ).apply(ActionContext.updatedFrom(c));
     assert(ruleset.type == BlockType.ruleset);
-    final parsedRules =
-        ruleset.children.map<_ParsedRule>(_visitRule).toList(growable: false);
+    final parsedRules = ruleset.children
+        .map<_ParsedRule>(_visitRule)
+        .toList(growable: false);
     parsedRules.sort();
-    final Expression rulesetConstructor = rulesetType
-        .newInstance(parsedRules.map((rule) => rule.instanceBuilder));
+    final Expression rulesetConstructor = rulesetType.newInstance(
+      parsedRules.map((rule) => rule.instanceBuilder),
+    );
 
-    final updatedContext =
-        actionContextType.newInstanceNamed('updatedFrom', [refer('c')]);
+    final updatedContext = actionContextType.newInstanceNamed('updatedFrom', [
+      refer('c'),
+    ]);
 
     return rulesetConstructor.property('apply').call([updatedContext]);
   }

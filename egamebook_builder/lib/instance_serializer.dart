@@ -19,7 +19,8 @@ class GatherInstancesFrom {
   const GatherInstancesFrom(this.globs, {this.additionalTypes = const []});
 
   @override
-  String toString() => "Instances for this InstanceSerializer will be gathered "
+  String toString() =>
+      "Instances for this InstanceSerializer will be gathered "
       "from given globs.";
 }
 
@@ -55,17 +56,19 @@ class InstanceSerializer<T> extends PrimitiveSerializer<T> {
       assert(!_inverseMap.containsKey(value), "Duplicate values in $_map");
       _inverseMap[value] = key;
     }
-    assert(() {
-      // Make sure the functions have sane equality.
-      for (final key in _map.keys) {
-        final value = _map[key];
-        if (!_inverseMap.containsKey(value)) return false;
-      }
-      return true;
-    }(),
-        "Some instances used in map aren't static or top-level instances. "
-        "For example, they are created anew each time they're accessed, "
-        "or they are members of other instances.");
+    assert(
+      () {
+        // Make sure the functions have sane equality.
+        for (final key in _map.keys) {
+          final value = _map[key];
+          if (!_inverseMap.containsKey(value)) return false;
+        }
+        return true;
+      }(),
+      "Some instances used in map aren't static or top-level instances. "
+      "For example, they are created anew each time they're accessed, "
+      "or they are members of other instances.",
+    );
   }
 
   @override
@@ -75,20 +78,27 @@ class InstanceSerializer<T> extends PrimitiveSerializer<T> {
   String get wireName => "Instance[$_wireName]";
 
   @override
-  T deserialize(Serializers serializers, Object serialized,
-      {FullType specifiedType = FullType.unspecified}) {
+  T deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     return _map[serialized as String]!;
   }
 
   @override
-  Object serialize(Serializers serializers, T object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Object serialize(
+    Serializers serializers,
+    T object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     assert(
-        _inverseMap.containsKey(object),
-        "Incomplete map in $this. "
-        "Make sure you're gathering all the instances that you need. "
-        "Function without a string representation: $object. "
-        "Map: $_map");
+      _inverseMap.containsKey(object),
+      "Incomplete map in $this. "
+      "Make sure you're gathering all the instances that you need. "
+      "Function without a string representation: $object. "
+      "Map: $_map",
+    );
     return _inverseMap[object]!;
   }
 }

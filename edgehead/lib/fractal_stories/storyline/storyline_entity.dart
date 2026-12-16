@@ -82,7 +82,7 @@ abstract class Entity {
   ///
   /// If [nameIsProperNoun] is [:true:], then [name] is treated as a proper
   /// noun. No article ("the"/"a") is prepended before proper nouns, and they rarely
-  /// should need <owner's>. ("Your The Bodega" doesn't feel right.)
+  /// should need `<owner's>`. ("Your The Bodega" doesn't feel right.)
   ///
   /// This is [:false:] by default.
   bool get nameIsProperNoun;
@@ -93,20 +93,23 @@ abstract class Entity {
 
   /// Convenience method that will use [storyline] to create a report
   /// about [this].
-  void report(Storyline storyline, String text,
-      {Entity? owner,
-      Entity? object,
-      Entity? object2,
-      Entity? objectOwner,
-      bool positive = false,
-      bool negative = false,
-      bool but = false,
-      bool endSentence = false,
-      bool wholeSentence = false,
-      bool subjectAndObjectAreEnemies = false,
-      int? actionThread,
-      bool startsThread = false,
-      bool replacesThread = false});
+  void report(
+    Storyline storyline,
+    String text, {
+    Entity? owner,
+    Entity? object,
+    Entity? object2,
+    Entity? objectOwner,
+    bool positive = false,
+    bool negative = false,
+    bool but = false,
+    bool endSentence = false,
+    bool wholeSentence = false,
+    bool subjectAndObjectAreEnemies = false,
+    int? actionThread,
+    bool startsThread = false,
+    bool replacesThread = false,
+  });
 }
 
 /// Mixin that adds important methods and getters to Entity-like classes.
@@ -119,35 +122,40 @@ mixin EntityBehavior {
 
   Team get team;
 
-  void report(Storyline storyline, String text,
-      {Entity? owner,
-      Entity? object,
-      Entity? object2,
-      Entity? objectOwner,
-      bool positive = false,
-      bool negative = false,
-      bool but = false,
-      bool endSentence = false,
-      bool wholeSentence = false,
-      bool subjectAndObjectAreEnemies = false,
-      int? actionThread,
-      bool startsThread = false,
-      bool replacesThread = false}) {
-    storyline.add(text,
-        subject: this as Entity,
-        object: object,
-        object2: object2,
-        owner: owner,
-        objectOwner: objectOwner,
-        positive: positive,
-        negative: negative,
-        subjectAndObjectAreEnemies: subjectAndObjectAreEnemies,
-        but: but,
-        endSentence: endSentence,
-        wholeSentence: wholeSentence,
-        actionThread: actionThread,
-        startsThread: startsThread,
-        replacesThread: replacesThread);
+  void report(
+    Storyline storyline,
+    String text, {
+    Entity? owner,
+    Entity? object,
+    Entity? object2,
+    Entity? objectOwner,
+    bool positive = false,
+    bool negative = false,
+    bool but = false,
+    bool endSentence = false,
+    bool wholeSentence = false,
+    bool subjectAndObjectAreEnemies = false,
+    int? actionThread,
+    bool startsThread = false,
+    bool replacesThread = false,
+  }) {
+    storyline.add(
+      text,
+      subject: this as Entity,
+      object: object,
+      object2: object2,
+      owner: owner,
+      objectOwner: objectOwner,
+      positive: positive,
+      negative: negative,
+      subjectAndObjectAreEnemies: subjectAndObjectAreEnemies,
+      but: but,
+      endSentence: endSentence,
+      wholeSentence: wholeSentence,
+      actionThread: actionThread,
+      startsThread: startsThread,
+      replacesThread: replacesThread,
+    );
   }
 }
 
@@ -191,10 +199,9 @@ class _NonserializableEntity extends Object
     this.isPlayer = false,
     this.isCommon = false,
     this.firstOwnerId,
-    int? id,
-  })  : _id = id,
-        team = team ?? neutralTeam,
-        pronoun = pronoun ?? Pronoun.IT;
+    this._id,
+  }) : team = team ?? neutralTeam,
+       pronoun = pronoun ?? Pronoun.IT;
 
   @override
   int get id => _id ?? hashCode;

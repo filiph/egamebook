@@ -12,16 +12,20 @@ const String carelessMonsterFoldFunctionHandle = "carelessMonster";
 
 const String normalFoldFunctionHandle = "normal";
 
-final Situation edgeheadInitialSituation =
-    RoomRoamingSituation.initialized(100, _preStartBook, false);
+final Situation edgeheadInitialSituation = RoomRoamingSituation.initialized(
+  100,
+  _preStartBook,
+  false,
+);
 
 final Simulation edgeheadSimulation = Simulation(
-    _rooms,
-    allApproaches,
-    _foldFunctions,
-    edgeheadDirectorRuleset,
-    allInks,
-    edgeheadActorDescribeOverrides);
+  _rooms,
+  allApproaches,
+  _foldFunctions,
+  edgeheadDirectorRuleset,
+  allInks,
+  edgeheadActorDescribeOverrides,
+);
 
 final Map<String, FoldFunction> _foldFunctions = {
   normalFoldFunctionHandle: normalFoldFunction,
@@ -41,8 +45,10 @@ final Map<String, FoldFunction> _foldFunctions = {
 /// to change things (like, the position).
 final _preStartBook = Room(
   Simulation.preStartBookName,
-  (c) => throw StateError("pre_start_book is never visited, only used for "
-      "approaching other rooms"),
+  (c) => throw StateError(
+    "pre_start_book is never visited, only used for "
+    "approaching other rooms",
+  ),
   (c) => throw StateError("pre_start_book isn't to be revisited"),
   null,
   null,

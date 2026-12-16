@@ -18,8 +18,11 @@ class Randomly {
   /// For example, when [weights] is `[0.5, 0.5]`, this function will return
   /// `0` or `1` without bias. If the input is `[0.1, 0.1, 0.8]`, the output
   /// will be `2` (index of the last weight) 80% of the time.
-  static int chooseWeighted(Iterable<num> weights,
-      {num total = 1, Random? random}) {
+  static int chooseWeighted(
+    Iterable<num> weights, {
+    num total = 1,
+    Random? random,
+  }) {
     num pick = (random ?? _random).nextDouble() * total;
     num sum = 0;
     int index = 0;
@@ -35,8 +38,11 @@ class Randomly {
   ///
   /// Same as [Randomly.chooseWeighted], but weights and total are [int] so that
   /// we avoid rounding errors.
-  static int chooseWeightedPrecise(Iterable<int> weights,
-      {int max = 1000, Random? random}) {
+  static int chooseWeightedPrecise(
+    Iterable<int> weights, {
+    int max = 1000,
+    Random? random,
+  }) {
     int pick = (random ?? _random).nextInt(max);
     int sum = 0;
     int index = 0;
@@ -86,8 +92,12 @@ class Randomly {
   /// [precisionSteps] is [:10:], a [humanProbability] of [:0.46:]
   /// becomes "50%".
   /// When [precisionSteps] is [:5:], then it becomes "45%".
-  static String humanStringifyProbability(num probability,
-      {int precisionSteps = 10, String prefix = "", String postfix = "%"}) {
+  static String humanStringifyProbability(
+    num probability, {
+    int precisionSteps = 10,
+    String prefix = "",
+    String postfix = "%",
+  }) {
     num humanProbability = probability * 100 / precisionSteps; // ex. 6.4
     humanProbability = humanProbability.round(); // ex. 6.0
     humanProbability *= precisionSteps; // ex. 60
@@ -168,13 +178,17 @@ class Randomly {
   }
 
   /// Randomly runs one of the provided functions.
-  static void run(void script1(), void script2(),
-      [void script3()?, void script4()?]) {
+  static void run(
+    void script1(),
+    void script2(), [
+    void script3()?,
+    void script4()?,
+  ]) {
     int count = script4 != null
         ? 4
         : script3 != null
-            ? 3
-            : 2;
+        ? 3
+        : 2;
     int index = _random.nextInt(count);
     switch (index) {
       case 0:
@@ -192,7 +206,11 @@ class Randomly {
   static bool saveAgainst(num probability, {Random? random}) {
     if (probability < 0 || probability > 1.0) {
       throw RangeError.range(
-          probability, 0, 1, "Probability needs to be within <0,1>.");
+        probability,
+        0,
+        1,
+        "Probability needs to be within <0,1>.",
+      );
     }
     if (probability == 0) return false;
     if (probability == 1.0) return true;

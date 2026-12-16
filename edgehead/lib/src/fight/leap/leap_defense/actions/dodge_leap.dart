@@ -17,7 +17,8 @@ class DodgeLeap extends OtherActorAction {
   static final DodgeLeap singleton = DodgeLeap();
 
   @override
-  final String helpMessage = "Dodging means moving my body out of harm's "
+  final String helpMessage =
+      "Dodging means moving my body out of harm's "
       "way. When successful, my opponent will miss and will hit "
       "the ground beside me.";
 
@@ -51,16 +52,29 @@ class DodgeLeap extends OtherActorAction {
     final thread = getThreadId(sim, w, "LeapSituation");
     a.report(s, "<subject> tr<ies> to dodge", actionThread: thread);
     if (a.pose == Pose.offBalance) {
-      a.report(s, "<subject> <is> out of balance",
-          but: true, actionThread: thread);
+      a.report(
+        s,
+        "<subject> <is> out of balance",
+        but: true,
+        actionThread: thread,
+      );
     } else if (a.pose == Pose.extended) {
       a.report(s, "<subject> <is> extended", but: true, actionThread: thread);
     } else {
       Randomly.run(
-          () => a.report(s, "<subject> {can't|fail<s>|<does>n't succeed}",
-              but: true, actionThread: thread),
-          () => a.report(s, "<subject> {<is> too slow|<isn't> fast enough}",
-              but: true, actionThread: thread));
+        () => a.report(
+          s,
+          "<subject> {can't|fail<s>|<does>n't succeed}",
+          but: true,
+          actionThread: thread,
+        ),
+        () => a.report(
+          s,
+          "<subject> {<is> too slow|<isn't> fast enough}",
+          but: true,
+          actionThread: thread,
+        ),
+      );
     }
     w.popSituation(context);
     return "${a.name} fails to dodge ${enemy.name}";
@@ -74,10 +88,18 @@ class DodgeLeap extends OtherActorAction {
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, "LeapSituation");
     final ground = getGroundMaterial(w);
-    a.report(s, "<subject> dodge<s> <object>",
-        object: enemy, positive: true, actionThread: thread);
-    enemy.report(s, "<subject> {crash<es> to|fall<s> to|hit<s>} the $ground",
-        negative: true);
+    a.report(
+      s,
+      "<subject> dodge<s> <object>",
+      object: enemy,
+      positive: true,
+      actionThread: thread,
+    );
+    enemy.report(
+      s,
+      "<subject> {crash<es> to|fall<s> to|hit<s>} the $ground",
+      negative: true,
+    );
     makeActorFall(context.world, w, s, enemy);
     w.popSituationsUntil("FightSituation", context);
     return "${a.name} dodges ${enemy.name}";
@@ -85,14 +107,22 @@ class DodgeLeap extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeStartLeap(enemy, sim, w, a).inverted());
+    return situation.predeterminedChance ??
+        computeStartLeap(enemy, sim, w, a).inverted();
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind;
 }

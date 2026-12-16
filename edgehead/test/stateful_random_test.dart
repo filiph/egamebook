@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import 'package:edgehead/stateful_random/stateful_random.dart';
 import 'package:test/test.dart';
 
@@ -22,12 +23,17 @@ void main() {
 
   test("Elements sufficiently random", () {
     final random = StatefulRandom(42);
-    final numbers =
-        Iterable<int>.generate(10000, (_) => random.nextInt(100000000));
+    final numbers = Iterable<int>.generate(
+      10000,
+      (_) => random.nextInt(100000000),
+    );
     final set = <int>{};
     for (final n in numbers) {
-      expect(set.contains(n), isFalse,
-          reason: "$n is already in set (after ${set.length} numbers)");
+      expect(
+        set.contains(n),
+        isFalse,
+        reason: "$n is already in set (after ${set.length} numbers)",
+      );
       set.add(n);
     }
   });

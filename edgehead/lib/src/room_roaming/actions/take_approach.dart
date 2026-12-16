@@ -55,7 +55,8 @@ class TakeApproachAction extends Action<RoomPath> {
     // `path.approach.description` might have added another situation on top
     // of the stack.
     final roomRoamingSituation = w.getSituationByName<RoomRoamingSituation>(
-        RoomRoamingSituation.className);
+      RoomRoamingSituation.className,
+    );
     roomRoamingSituation.moveActor(a, context, path.approach!.to);
 
     return "${a.name} went through approach to ${path.approach!.to}";
@@ -84,7 +85,9 @@ class TakeApproachAction extends Action<RoomPath> {
   /// This is the "description" of the destination.
   @override
   Map<String, String> getAdditionalStrings(
-      ApplicabilityContext context, RoomPath path) {
+    ApplicabilityContext context,
+    RoomPath path,
+  ) {
     if (!path.destination.isOnMap) {
       // Bail out early.
       return const {};
@@ -92,14 +95,19 @@ class TakeApproachAction extends Action<RoomPath> {
 
     // Paths lead to parents only. Find out if we're _actually_ going
     // to a variant of the room.
-    final destinationVariant =
-        context.simulation.getVariantIfApplicable(path.destination, context);
+    final destinationVariant = context.simulation.getVariantIfApplicable(
+      path.destination,
+      context,
+    );
 
     // Has the player visited this room at all?
     final hasVisited = _alreadyVisited(context, destinationVariant);
     // Has the player visited this particular variant of the room?
-    final hasVisitedVariant =
-        _alreadyVisited(context, destinationVariant, includeVariants: false);
+    final hasVisitedVariant = _alreadyVisited(
+      context,
+      destinationVariant,
+      includeVariants: false,
+    );
 
     // Either provide the first or the following hint, or an empty string
     // if both are missing.
@@ -129,9 +137,10 @@ class TakeApproachAction extends Action<RoomPath> {
     }
 
     assert(
-        path.destination.mapName != null,
-        "When command isn't provided, "
-        "then the destination room _must_ have a mapName.");
+      path.destination.mapName != null,
+      "When command isn't provided, "
+      "then the destination room _must_ have a mapName.",
+    );
 
     final wasVisited = _alreadyVisited(context, path.destination);
     final name = wasVisited
@@ -153,12 +162,20 @@ class TakeApproachAction extends Action<RoomPath> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, RoomPath path) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    RoomPath path,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, RoomPath path) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    RoomPath path,
+  ) {
     if (path.approach!.isImplicit) {
       // Implicit approaches are covered by TakeImplicitApproachAction.
       return false;
@@ -178,8 +195,11 @@ class TakeApproachAction extends Action<RoomPath> {
     return true;
   }
 
-  bool _alreadyVisited(ApplicabilityContext context, Room destination,
-      {bool includeVariants = true}) {
+  bool _alreadyVisited(
+    ApplicabilityContext context,
+    Room destination, {
+    bool includeVariants = true,
+  }) {
     return context.world.visitHistory
         .query(context.actor, destination, includeVariants: includeVariants)
         .hasHappened;
@@ -195,7 +215,9 @@ class TakeApproachAction extends Action<RoomPath> {
   /// if the walk finds an approach that is currently inapplicable
   /// (i.e. a blocked corridor), it will not continue that way.
   static Iterable<RoomPath> _walkApproaches(
-      ApplicabilityContext context, Room startingRoom) sync* {
+    ApplicabilityContext context,
+    Room startingRoom,
+  ) sync* {
     // The unclosed paths that we yet have to explore.
     final open = <RoomPath>{};
 
@@ -218,15 +240,20 @@ class TakeApproachAction extends Action<RoomPath> {
     while (open.isNotEmpty) {
       final current = open.first;
       open.remove(current);
-      _log.finest(() => 'Going from sourceRoom=${current.from} '
-          '(open.length=${open.length})');
+      _log.finest(
+        () =>
+            'Going from sourceRoom=${current.from} '
+            '(open.length=${open.length})',
+      );
 
       final approaches = context.simulation
           .getAvailableApproaches(current.destination, context)
           .toList(growable: false);
 
-      assert(approaches.every((a) => !a.isImplicit) || approaches.length == 1,
-          "You can have only one implicit approach: $approaches");
+      assert(
+        approaches.every((a) => !a.isImplicit) || approaches.length == 1,
+        "You can have only one implicit approach: $approaches",
+      );
 
       for (final approach in approaches) {
         if (approach.isApplicable != null && !approach.isApplicable!(context)) {
@@ -296,24 +323,30 @@ class RoomPath {
 
   final List<Room> intermediateRooms;
 
-  const RoomPath(Room this.origin, Room this.from, this.destination,
-      Approach this.approach, this.intermediateRooms);
+  const RoomPath(
+    Room this.origin,
+    Room this.from,
+    this.destination,
+    Approach this.approach,
+    this.intermediateRooms,
+  );
 
   const RoomPath.start(this.destination)
-      : origin = null,
-        from = null,
-        intermediateRooms = const [],
-        approach = null;
+    : origin = null,
+      from = null,
+      intermediateRooms = const [],
+      approach = null;
 
   bool get isStart => origin == null;
 
   /// Constructs the list of coordinates that we can send to the UI as a path.
   Iterable<int> getPathCoordinates() sync* {
     assert(
-        !isStart,
-        'Trying to construct path for RoomPath.start(). '
-        'This should not happen: the starting path is empty, and only used '
-        'for the tree search.');
+      !isStart,
+      'Trying to construct path for RoomPath.start(). '
+      'This should not happen: the starting path is empty, and only used '
+      'for the tree search.',
+    );
 
     if (!origin!.isOnMap) {
       _log.info('$origin in $this has no position. Returning empty path.');
@@ -321,8 +354,10 @@ class RoomPath {
     }
 
     if (!destination.isOnMap) {
-      _log.info('$destination in $this has no position. '
-          'Returning empty path.');
+      _log.info(
+        '$destination in $this has no position. '
+        'Returning empty path.',
+      );
       return;
     }
 

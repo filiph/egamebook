@@ -6,15 +6,15 @@ import 'package:edgehead/src/fight/strike_from_ground/actions/finish_pull_down.d
 const String strikeFromGroundSituationName = "StrikeFromGroundSituation";
 
 Situation createStrikeFromGroundSituation(
-        int id, Actor attacker, Actor target) =>
-    AttackerSituation.initialized(
-      id,
-      strikeFromGroundSituationName,
-      [
-        FinishPullDown.singleton,
-      ],
-      [],
-      attacker,
-      target,
-      "pull",
-    );
+  int id,
+  Actor attacker,
+  Actor target,
+) => AttackerSituation.initialized(
+  id,
+  strikeFromGroundSituationName,
+  [FinishPullDown.singleton],
+  [],
+  attacker,
+  target,
+  "pull",
+);

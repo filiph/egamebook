@@ -6,7 +6,7 @@ part of 'storyline_pronoun.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<Pronoun> _$pronounSerializer = new _$PronounSerializer();
+Serializer<Pronoun> _$pronounSerializer = _$PronounSerializer();
 
 class _$PronounSerializer implements StructuredSerializer<Pronoun> {
   @override
@@ -15,18 +15,27 @@ class _$PronounSerializer implements StructuredSerializer<Pronoun> {
   final String wireName = 'Pronoun';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, Pronoun object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    Pronoun object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'accusative',
-      serializers.serialize(object.accusative,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.accusative,
+        specifiedType: const FullType(String),
+      ),
       'genitive',
-      serializers.serialize(object.genitive,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.genitive,
+        specifiedType: const FullType(String),
+      ),
       'nominative',
-      serializers.serialize(object.nominative,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.nominative,
+        specifiedType: const FullType(String),
+      ),
       'self',
       serializers.serialize(object.self, specifiedType: const FullType(String)),
     ];
@@ -35,9 +44,12 @@ class _$PronounSerializer implements StructuredSerializer<Pronoun> {
   }
 
   @override
-  Pronoun deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new PronounBuilder();
+  Pronoun deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = PronounBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -46,20 +58,36 @@ class _$PronounSerializer implements StructuredSerializer<Pronoun> {
       final Object? value = iterator.current;
       switch (key) {
         case 'accusative':
-          result.accusative = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.accusative =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'genitive':
-          result.genitive = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.genitive =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'nominative':
-          result.nominative = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.nominative =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'self':
-          result.self = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.self =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
       }
     }
@@ -79,26 +107,20 @@ class _$Pronoun extends Pronoun {
   final String self;
 
   factory _$Pronoun([void Function(PronounBuilder)? updates]) =>
-      (new PronounBuilder()..update(updates))._build();
+      (PronounBuilder()..update(updates))._build();
 
-  _$Pronoun._(
-      {required this.accusative,
-      required this.genitive,
-      required this.nominative,
-      required this.self})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(accusative, r'Pronoun', 'accusative');
-    BuiltValueNullFieldError.checkNotNull(genitive, r'Pronoun', 'genitive');
-    BuiltValueNullFieldError.checkNotNull(nominative, r'Pronoun', 'nominative');
-    BuiltValueNullFieldError.checkNotNull(self, r'Pronoun', 'self');
-  }
-
+  _$Pronoun._({
+    required this.accusative,
+    required this.genitive,
+    required this.nominative,
+    required this.self,
+  }) : super._();
   @override
   Pronoun rebuild(void Function(PronounBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  PronounBuilder toBuilder() => new PronounBuilder()..replace(this);
+  PronounBuilder toBuilder() => PronounBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -157,7 +179,6 @@ class PronounBuilder implements Builder<Pronoun, PronounBuilder> {
 
   @override
   void replace(Pronoun other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$Pronoun;
   }
 
@@ -170,16 +191,26 @@ class PronounBuilder implements Builder<Pronoun, PronounBuilder> {
   Pronoun build() => _build();
 
   _$Pronoun _build() {
-    final _$result = _$v ??
-        new _$Pronoun._(
-            accusative: BuiltValueNullFieldError.checkNotNull(
-                accusative, r'Pronoun', 'accusative'),
-            genitive: BuiltValueNullFieldError.checkNotNull(
-                genitive, r'Pronoun', 'genitive'),
-            nominative: BuiltValueNullFieldError.checkNotNull(
-                nominative, r'Pronoun', 'nominative'),
-            self: BuiltValueNullFieldError.checkNotNull(
-                self, r'Pronoun', 'self'));
+    final _$result =
+        _$v ??
+        _$Pronoun._(
+          accusative: BuiltValueNullFieldError.checkNotNull(
+            accusative,
+            r'Pronoun',
+            'accusative',
+          ),
+          genitive: BuiltValueNullFieldError.checkNotNull(
+            genitive,
+            r'Pronoun',
+            'genitive',
+          ),
+          nominative: BuiltValueNullFieldError.checkNotNull(
+            nominative,
+            r'Pronoun',
+            'nominative',
+          ),
+          self: BuiltValueNullFieldError.checkNotNull(self, r'Pronoun', 'self'),
+        );
     replace(_$result);
     return _$result;
   }

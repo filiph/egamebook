@@ -15,10 +15,19 @@ const String startSlashOnGroundHelpMessage =
     "The basic move with an edgy weapon.";
 
 ReasonedSuccessChance computeStartSlashOnGroundPlayer(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   assert(a.isPlayer);
   final standingChance = computeStartSlashAtBodyPartGenerator(
-      enemy.anatomy.torso, a, sim, w, enemy);
+    enemy.anatomy.torso,
+    a,
+    sim,
+    w,
+    enemy,
+  );
 
   return ReasonedSuccessChance<void>(
     // A bit harder to pull of on the ground.
@@ -29,36 +38,54 @@ ReasonedSuccessChance computeStartSlashOnGroundPlayer(
 }
 
 EnemyTargetAction startSlashOnGroundBuilder() => StartDefensibleAction(
-      name: "StartSlashOnGround",
-      combatCommandType: CombatCommandType.body,
-      commandPathTail: "slash at <object>",
-      helpMessage: startSlashOnGroundHelpMessage,
-      applyStart: startSlashOnGroundReportStart,
-      isApplicable: (a, sim, w, enemy) =>
-          a.isOnGround &&
-          enemy.isOnGround &&
-          !a.anatomy.isBlind &&
-          a.currentDamageCapability.isSlashing,
-      mainSituationBuilder: (a, sim, w, enemy) =>
-          createSlashOnGroundSituation(w.randomInt(), a, enemy),
-      defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
-          createSlashOnGroundDefenseSituation(
-              w.randomInt(), a, enemy, predetermination),
-      successChanceGetter: computeStartSlashOnGroundPlayer,
-      rerollable: true,
-      rerollResource: Resource.stamina,
-      rollReasonTemplate: "will <subject> hit <objectPronoun>?",
-    );
+  name: "StartSlashOnGround",
+  combatCommandType: CombatCommandType.body,
+  commandPathTail: "slash at <object>",
+  helpMessage: startSlashOnGroundHelpMessage,
+  applyStart: startSlashOnGroundReportStart,
+  isApplicable: (a, sim, w, enemy) =>
+      a.isOnGround &&
+      enemy.isOnGround &&
+      !a.anatomy.isBlind &&
+      a.currentDamageCapability.isSlashing,
+  mainSituationBuilder: (a, sim, w, enemy) =>
+      createSlashOnGroundSituation(w.randomInt(), a, enemy),
+  defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
+      createSlashOnGroundDefenseSituation(
+        w.randomInt(),
+        a,
+        enemy,
+        predetermination,
+      ),
+  successChanceGetter: computeStartSlashOnGroundPlayer,
+  rerollable: true,
+  rerollResource: Resource.stamina,
+  rollReasonTemplate: "will <subject> hit <objectPronoun>?",
+);
 
-void startSlashOnGroundReportStart(Actor a, Simulation sim, WorldStateBuilder w,
-    Storyline s, Actor enemy, Situation mainSituation) {
+void startSlashOnGroundReportStart(
+  Actor a,
+  Simulation sim,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor enemy,
+  Situation mainSituation,
+) {
   Randomly.run(
-    () => a.report(s, "<subject> slash<es> at <object>",
-        object: enemy, actionThread: mainSituation.id, startsThread: true),
-    () => a.report(s, "<subject> slash<es> <object2> at <object>",
-        object: enemy,
-        object2: a.currentWeaponOrBodyPart,
-        actionThread: mainSituation.id,
-        startsThread: true),
+    () => a.report(
+      s,
+      "<subject> slash<es> at <object>",
+      object: enemy,
+      actionThread: mainSituation.id,
+      startsThread: true,
+    ),
+    () => a.report(
+      s,
+      "<subject> slash<es> <object2> at <object>",
+      object: enemy,
+      object2: a.currentWeaponOrBodyPart,
+      actionThread: mainSituation.id,
+      startsThread: true,
+    ),
   );
 }

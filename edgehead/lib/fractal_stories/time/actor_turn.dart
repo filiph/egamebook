@@ -37,9 +37,7 @@ class ActorTurn {
 
   const ActorTurn._(Actor this.actor, DateTime this.time);
 
-  const ActorTurn._never()
-      : actor = null,
-        time = null;
+  const ActorTurn._never() : actor = null, time = null;
 
   /// When `true`, this turn will never happen.
   ///

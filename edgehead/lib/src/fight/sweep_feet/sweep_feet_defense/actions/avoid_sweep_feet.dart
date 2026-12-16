@@ -9,7 +9,11 @@ import 'package:edgehead/src/fight/common/defense_situation.dart';
 import 'package:edgehead/src/fight/sweep_feet/sweep_feet_situation.dart';
 
 ReasonedSuccessChance computeAvoidSweep(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.7, w.statefulRandomState, const [
     Modifier(30, CombatReason.dexterity),
     Modifier(20, CombatReason.balance),
@@ -64,22 +68,33 @@ class AvoidSweepFeet extends OtherActorAction {
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, sweepFeetSituationName);
     a.report(s, "<subject> avoid<s> the foot sweep", actionThread: thread);
-    a.report(s, "<subject> {keep<s> standing|stay<s> upright}",
-        positive: true, actionThread: thread);
+    a.report(
+      s,
+      "<subject> {keep<s> standing|stay<s> upright}",
+      positive: true,
+      actionThread: thread,
+    );
     w.popSituationsUntil("FightSituation", context);
     return "${a.name} avoid a sweep from ${enemy.name}";
   }
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeAvoidSweep(a, sim, w, enemy));
+    return situation.predeterminedChance ?? computeAvoidSweep(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind;
 }

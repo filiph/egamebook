@@ -1,4 +1,4 @@
-library stranded.history.custom_event;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -85,8 +85,11 @@ abstract class CustomEventHistory
   ///
   /// If you provide [actorId], only events with a corresponding
   /// [CustomEvent.actorId] will be returned.
-  SerialQueryResult<CustomEvent> query(
-      {required String name, int? actorId, Object? data}) {
+  SerialQueryResult<CustomEvent> query({
+    required String name,
+    int? actorId,
+    Object? data,
+  }) {
     final key = getKey(name);
     if (!records.containsKey(key)) return SerialQueryResult(const []);
     var results = records[key].reversed;

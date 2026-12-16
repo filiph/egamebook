@@ -6,7 +6,7 @@ part of 'log_element.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<LogElement> _$logElementSerializer = new _$LogElementSerializer();
+Serializer<LogElement> _$logElementSerializer = _$LogElementSerializer();
 
 class _$LogElementSerializer implements StructuredSerializer<LogElement> {
   @override
@@ -15,24 +15,34 @@ class _$LogElementSerializer implements StructuredSerializer<LogElement> {
   final String wireName = 'LogElement';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, LogElement object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    LogElement object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'level',
-      serializers.serialize(object.level,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.level,
+        specifiedType: const FullType(String),
+      ),
       'message',
-      serializers.serialize(object.message,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.message,
+        specifiedType: const FullType(String),
+      ),
     ];
 
     return result;
   }
 
   @override
-  LogElement deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new LogElementBuilder();
+  LogElement deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = LogElementBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -41,12 +51,20 @@ class _$LogElementSerializer implements StructuredSerializer<LogElement> {
       final Object? value = iterator.current;
       switch (key) {
         case 'level':
-          result.level = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.level =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'message':
-          result.message = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.message =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
       }
     }
@@ -62,19 +80,15 @@ class _$LogElement extends LogElement {
   final String message;
 
   factory _$LogElement([void Function(LogElementBuilder)? updates]) =>
-      (new LogElementBuilder()..update(updates))._build();
+      (LogElementBuilder()..update(updates))._build();
 
-  _$LogElement._({required this.level, required this.message}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(level, r'LogElement', 'level');
-    BuiltValueNullFieldError.checkNotNull(message, r'LogElement', 'message');
-  }
-
+  _$LogElement._({required this.level, required this.message}) : super._();
   @override
   LogElement rebuild(void Function(LogElementBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  LogElementBuilder toBuilder() => new LogElementBuilder()..replace(this);
+  LogElementBuilder toBuilder() => LogElementBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -127,7 +141,6 @@ class LogElementBuilder implements Builder<LogElement, LogElementBuilder> {
 
   @override
   void replace(LogElement other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$LogElement;
   }
 
@@ -140,12 +153,20 @@ class LogElementBuilder implements Builder<LogElement, LogElementBuilder> {
   LogElement build() => _build();
 
   _$LogElement _build() {
-    final _$result = _$v ??
-        new _$LogElement._(
-            level: BuiltValueNullFieldError.checkNotNull(
-                level, r'LogElement', 'level'),
-            message: BuiltValueNullFieldError.checkNotNull(
-                message, r'LogElement', 'message'));
+    final _$result =
+        _$v ??
+        _$LogElement._(
+          level: BuiltValueNullFieldError.checkNotNull(
+            level,
+            r'LogElement',
+            'level',
+          ),
+          message: BuiltValueNullFieldError.checkNotNull(
+            message,
+            r'LogElement',
+            'message',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

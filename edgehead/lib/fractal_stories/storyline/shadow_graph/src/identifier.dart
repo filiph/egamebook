@@ -26,42 +26,42 @@ class Identifier {
   final Pronoun? pronoun;
 
   const Identifier.adjectiveNoun(this.string)
-      : level = IdentifierLevel.adjectiveNoun,
-        pronoun = null;
+    : level = IdentifierLevel.adjectiveNoun,
+      pronoun = null;
 
   const Identifier.adjectiveOne(this.string)
-      : level = IdentifierLevel.adjectiveOne,
-        pronoun = null;
+    : level = IdentifierLevel.adjectiveOne,
+      pronoun = null;
 
   const Identifier.commonNoun(String string, int id)
-      : string = "$string ($id)",
-        level = IdentifierLevel.noun,
-        pronoun = null;
+    : string = "$string ($id)",
+      level = IdentifierLevel.noun,
+      pronoun = null;
 
   const Identifier.noun(this.string)
-      : level = IdentifierLevel.noun,
-        pronoun = null;
+    : level = IdentifierLevel.noun,
+      pronoun = null;
 
   const Identifier.omitted()
-      : level = IdentifierLevel.omitted,
-        pronoun = null,
-        string = null;
+    : level = IdentifierLevel.omitted,
+      pronoun = null,
+      string = null;
 
   const Identifier.ownerAdjectiveNoun(this.string)
-      : level = IdentifierLevel.ownerAdjectiveNoun,
-        pronoun = null;
+    : level = IdentifierLevel.ownerAdjectiveNoun,
+      pronoun = null;
 
   const Identifier.ownerNoun(this.string)
-      : level = IdentifierLevel.ownerNoun,
-        pronoun = null;
+    : level = IdentifierLevel.ownerNoun,
+      pronoun = null;
 
   const Identifier.pronoun(this.pronoun)
-      : level = IdentifierLevel.pronoun,
-        string = null;
+    : level = IdentifierLevel.pronoun,
+      string = null;
 
   const Identifier.properNoun(this.string)
-      : level = IdentifierLevel.properNoun,
-        pronoun = null;
+    : level = IdentifierLevel.properNoun,
+      pronoun = null;
 
   @override
   int get hashCode =>
@@ -160,8 +160,10 @@ class ReportIdentifiers {
   /// The callback has two parameters: the [Entity], and its current
   /// set of possible [IdentifierLevel]s. It is possible (and expected)
   /// to modify the set.
-  void forEachEntityIn(Report report,
-      void Function(ComplementType, Entity, Set<IdentifierLevel>) callback) {
+  void forEachEntityIn(
+    Report report,
+    void Function(ComplementType, Entity, Set<IdentifierLevel>) callback,
+  ) {
     if (report.subject != null) {
       callback(ComplementType.SUBJECT, report.subject!, _subjectRange);
     }
@@ -175,23 +177,38 @@ class ReportIdentifiers {
     if (report.owner != null) {
       callback(ComplementType.OWNER, report.owner!, _ownerRange);
     } else if (_ownerIsForcedByRange(report.subject, _subjectRange)) {
-      callback(ComplementType.OWNER,
-          getEntityById(report.subject!.firstOwnerId!), _ownerRange);
+      callback(
+        ComplementType.OWNER,
+        getEntityById(report.subject!.firstOwnerId!),
+        _ownerRange,
+      );
     }
     if (report.objectOwner != null) {
       callback(
-          ComplementType.OBJECT_OWNER, report.objectOwner!, _objectOwnerRange);
+        ComplementType.OBJECT_OWNER,
+        report.objectOwner!,
+        _objectOwnerRange,
+      );
     } else if (_ownerIsForcedByRange(report.object, _objectRange)) {
-      callback(ComplementType.OBJECT_OWNER,
-          getEntityById(report.object!.firstOwnerId!), _objectOwnerRange);
+      callback(
+        ComplementType.OBJECT_OWNER,
+        getEntityById(report.object!.firstOwnerId!),
+        _objectOwnerRange,
+      );
     }
     if (report.object2Owner != null) {
-      callback(ComplementType.OBJECT2_OWNER, report.object2Owner!,
-          _object2OwnerRange);
+      callback(
+        ComplementType.OBJECT2_OWNER,
+        report.object2Owner!,
+        _object2OwnerRange,
+      );
     } else if (_ownerIsForcedByRange(report.object2, _object2Range)) {
       // Object2 owner is forced via _object2Range.
-      callback(ComplementType.OBJECT2_OWNER,
-          getEntityById(report.object2!.firstOwnerId!), _object2OwnerRange);
+      callback(
+        ComplementType.OBJECT2_OWNER,
+        getEntityById(report.object2!.firstOwnerId!),
+        _object2OwnerRange,
+      );
     }
   }
 
@@ -267,7 +284,8 @@ class ReportIdentifiers {
   }
 
   @override
-  String toString() => "ReportIdentifiers<subject=$_subjectRange, "
+  String toString() =>
+      "ReportIdentifiers<subject=$_subjectRange, "
       "object=$_objectRange, object2=$_object2Range>";
 
   IdentifierLevel _ensureSingle(Set<IdentifierLevel> set, String debugLabel) {
@@ -277,8 +295,10 @@ class ReportIdentifiers {
       return set.single;
     }
 
-    _log.severe('_ensureSingle failed. "$debugLabel" had this set of '
-        'IdentifierLevels: $set for $this');
+    _log.severe(
+      '_ensureSingle failed. "$debugLabel" had this set of '
+      'IdentifierLevels: $set for $this',
+    );
 
     // The following two things shouldn't ever happen (in debug, we throw above,
     // because by the time this method is called, NLG should have picked
@@ -308,8 +328,10 @@ class ReportIdentifiers {
     if (entity == null) return false;
     if (entity.firstOwnerId == null) return false;
     // If only [IdentifierLevel.ownerNoun] is available, then owner is forced.
-    return range.every((level) =>
-        level == IdentifierLevel.ownerNoun ||
-        level == IdentifierLevel.ownerAdjectiveNoun);
+    return range.every(
+      (level) =>
+          level == IdentifierLevel.ownerNoun ||
+          level == IdentifierLevel.ownerAdjectiveNoun,
+    );
   }
 }

@@ -8,19 +8,23 @@ import 'package:edgehead/src/predetermined_result.dart';
 
 const String thrustDefenseSituationName = "ThrustDefenseSituation";
 
-DefenseSituation createThrustDefenseSituation(int id, Actor attacker,
-        Actor target, Predetermination predetermination) =>
-    DefenseSituation.initialized(
-        id,
-        thrustDefenseSituationName,
-        [
-          DodgeThrust.singleton,
-          ShieldBlockThrust.singleton,
-          JumpBackFromThrust.singleton,
-          // From thrust_on_ground, for when the dodging actor is on ground.
-          DodgeThrustOnGround.singleton,
-        ],
-        [],
-        attacker,
-        target,
-        predetermination);
+DefenseSituation createThrustDefenseSituation(
+  int id,
+  Actor attacker,
+  Actor target,
+  Predetermination predetermination,
+) => DefenseSituation.initialized(
+  id,
+  thrustDefenseSituationName,
+  [
+    DodgeThrust.singleton,
+    ShieldBlockThrust.singleton,
+    JumpBackFromThrust.singleton,
+    // From thrust_on_ground, for when the dodging actor is on ground.
+    DodgeThrustOnGround.singleton,
+  ],
+  [],
+  attacker,
+  target,
+  predetermination,
+);

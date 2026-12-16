@@ -9,29 +9,29 @@ const String strikeDownSituationName = "StrikeDownSituation";
 const String thrustDownSituationName = "ThrustDownSituation";
 
 Situation createStrikeSlashDownSituation(
-        int id, Actor attacker, Actor target) =>
-    AttackerSituation.initialized(
-      id,
-      strikeDownSituationName,
-      [
-        FinishSlashGroundedEnemy.singleton,
-      ],
-      [],
-      attacker,
-      target,
-      "swing",
-    );
+  int id,
+  Actor attacker,
+  Actor target,
+) => AttackerSituation.initialized(
+  id,
+  strikeDownSituationName,
+  [FinishSlashGroundedEnemy.singleton],
+  [],
+  attacker,
+  target,
+  "swing",
+);
 
 Situation createStrikeThrustDownSituation(
-        int id, Actor attacker, Actor target) =>
-    AttackerSituation.initialized(
-      id,
-      thrustDownSituationName,
-      [
-        FinishThrustAtGroundedEnemy.singleton,
-      ],
-      [],
-      attacker,
-      target,
-      "thrust",
-    );
+  int id,
+  Actor attacker,
+  Actor target,
+) => AttackerSituation.initialized(
+  id,
+  thrustDownSituationName,
+  [FinishThrustAtGroundedEnemy.singleton],
+  [],
+  attacker,
+  target,
+  "thrust",
+);

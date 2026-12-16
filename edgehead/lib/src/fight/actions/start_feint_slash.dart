@@ -16,7 +16,11 @@ import 'package:edgehead/src/predetermined_result.dart';
 import 'package:meta/meta.dart';
 
 ReasonedSuccessChance computeStartFeint(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.8, w.statefulRandomState, const [
     Modifier(95, CombatReason.dexterity),
     Modifier(50, CombatReason.balance),
@@ -42,7 +46,8 @@ class FeintSlash extends StartDefensibleActionBase {
   final bool isProactive = true;
 
   @override
-  final String helpMessage = "Feinting an attack helps luring my opponent from "
+  final String helpMessage =
+      "Feinting an attack helps luring my opponent from "
       "a defensive position. If successful, the enemy will be extended, "
       "and therefore vulnerable to follow up attack.";
 
@@ -59,35 +64,58 @@ class FeintSlash extends StartDefensibleActionBase {
   String get name => className;
 
   @override
-  String get rollReasonTemplate => "will <subject> spoil "
+  String get rollReasonTemplate =>
+      "will <subject> spoil "
       "<object's> stance?";
 
   @override
   bool get shouldShortCircuitWhenFailed => false;
 
   @override
-  void applyShortCircuit(Actor actor, Simulation sim, WorldStateBuilder world,
-      Storyline storyline, Actor enemy, Situation mainSituation) {
+  void applyShortCircuit(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
     throw StateError("This action doesn't short-circuit on failure.");
   }
 
   @override
-  void applyStart(Actor actor, Simulation sim, WorldStateBuilder world,
-      Storyline storyline, Actor enemy, Situation mainSituation) {
+  void applyStart(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
     actor.report(
-        storyline,
-        "<subject> tr<ies> to ruin <object's> stance "
-        "with a feinted $attackVerb",
-        object: enemy,
-        startsThread: true,
-        actionThread: mainSituation.id);
+      storyline,
+      "<subject> tr<ies> to ruin <object's> stance "
+      "with a feinted $attackVerb",
+      object: enemy,
+      startsThread: true,
+      actionThread: mainSituation.id,
+    );
   }
 
   @override
-  DefenseSituation defenseSituationBuilder(Actor actor, Simulation sim,
-      WorldStateBuilder world, Actor enemy, Predetermination predetermination) {
+  DefenseSituation defenseSituationBuilder(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Actor enemy,
+    Predetermination predetermination,
+  ) {
     return createFeintDefenseSituation(
-        world.randomInt(), actor, enemy, predetermination);
+      world.randomInt(),
+      actor,
+      enemy,
+      predetermination,
+    );
   }
 
   @override
@@ -95,8 +123,13 @@ class FeintSlash extends StartDefensibleActionBase {
       'feint';
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    Actor enemy,
+  ) =>
       !a.isOnGround &&
       !a.anatomy.isBlind &&
       !enemy.anatomy.isBlind &&
@@ -108,13 +141,21 @@ class FeintSlash extends StartDefensibleActionBase {
 
   @override
   Situation mainSituationBuilder(
-      Actor actor, Simulation sim, WorldStateBuilder world, Actor enemy) {
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Actor enemy,
+  ) {
     return createFeintSituation(world.randomInt(), actor, enemy, feintType);
   }
 
   @override
   ReasonedSuccessChance successChanceGetter(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     return computeStartFeint(a, sim, w, enemy);
   }
 }

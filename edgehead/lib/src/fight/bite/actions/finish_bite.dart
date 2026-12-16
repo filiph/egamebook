@@ -63,50 +63,73 @@ class FinishBite extends OtherActorAction {
 
     final designation = situation.attackDirection.toBodyPartDesignation();
     assert(a.currentWeaponOrBodyPart != null);
-    final result =
-        executeTearingHit(enemy, a.currentWeaponOrBodyPart!, designation);
+    final result = executeTearingHit(
+      enemy,
+      a.currentWeaponOrBodyPart!,
+      designation,
+    );
 
     w.updateActorById(enemy.id, (b) => b.replace(result.victim));
     final thread = getThreadId(sim, w, biteSituationName);
     bool killed = !result.victim.isAnimated && !result.victim.isInvincible;
     if (!killed) {
       a.report(
-          s,
-          "<subject> {sink<s> <subject's> teeth|bite<s>} into "
-          "<objectOwner's> <object>",
-          objectOwner: result.victim,
-          object: result.touchedPart,
-          positive: true,
-          actionThread: thread);
+        s,
+        "<subject> {sink<s> <subject's> teeth|bite<s>} into "
+        "<objectOwner's> <object>",
+        objectOwner: result.victim,
+        object: result.touchedPart,
+        positive: true,
+        actionThread: thread,
+      );
 
       // Summarize.
-      a.report(s, "<subject> {lunge<s>|launch<es> <subjectPronounSelf>}",
-          positive: true, actionThread: thread, replacesThread: true);
       a.report(
-          s,
-          "<subject> {sink<s> <subject's> teeth|bite<s>} into "
-          "<objectOwner's> <object>",
-          objectOwner: result.victim,
-          object: result.touchedPart,
-          positive: true,
-          actionThread: thread,
-          replacesThread: true);
+        s,
+        "<subject> {lunge<s>|launch<es> <subjectPronounSelf>}",
+        positive: true,
+        actionThread: thread,
+        replacesThread: true,
+      );
+      a.report(
+        s,
+        "<subject> {sink<s> <subject's> teeth|bite<s>} into "
+        "<objectOwner's> <object>",
+        objectOwner: result.victim,
+        object: result.touchedPart,
+        positive: true,
+        actionThread: thread,
+        replacesThread: true,
+      );
 
       if (result.disabled &&
           (result.touchedPart.function == BodyPartFunction.damageDealing ||
               result.touchedPart.function == BodyPartFunction.mobile ||
               result.touchedPart.function == BodyPartFunction.wielding)) {
-        result.touchedPart.report(s, "<subject> go<es> limp",
-            negative: true, actionThread: thread);
+        result.touchedPart.report(
+          s,
+          "<subject> go<es> limp",
+          negative: true,
+          actionThread: thread,
+        );
       }
       if (result.willDropCurrentWeapon) {
         final weapon = dropCurrentWeapon(w, result.victim.id, forced: true);
-        result.victim.report(s, "<subject> drop<s> <object>",
-            object: weapon, negative: true, actionThread: thread);
+        result.victim.report(
+          s,
+          "<subject> drop<s> <object>",
+          object: weapon,
+          negative: true,
+          actionThread: thread,
+        );
       }
       if (result.willFall) {
-        result.victim.report(s, "<subject> fall<s> {|down|to the ground}",
-            negative: true, actionThread: thread);
+        result.victim.report(
+          s,
+          "<subject> fall<s> {|down|to the ground}",
+          negative: true,
+          actionThread: thread,
+        );
         makeActorFall(context.world, w, s, result.victim);
       }
       inflictPain(context, result.victim.id, damage, result.touchedPart);
@@ -115,26 +138,33 @@ class FinishBite extends OtherActorAction {
       }
     } else {
       a.report(
-          s,
-          "<subject's> teeth {rip|tear|bite} into "
-          "<objectOwner's> <object>",
-          objectOwner: result.victim,
-          object: result.touchedPart,
-          positive: true,
-          actionThread: thread);
+        s,
+        "<subject's> teeth {rip|tear|bite} into "
+        "<objectOwner's> <object>",
+        objectOwner: result.victim,
+        object: result.touchedPart,
+        positive: true,
+        actionThread: thread,
+      );
 
       // Summarize.
-      a.report(s, "<subject> {lunge<s>|launch<es> <subjectPronounSelf>}",
-          positive: true, actionThread: thread, replacesThread: true);
       a.report(
-          s,
-          "<subject's> teeth {rip|tear|bite} into "
-          "<objectOwner's> <object>",
-          objectOwner: result.victim,
-          object: result.touchedPart,
-          positive: true,
-          actionThread: thread,
-          replacesThread: true);
+        s,
+        "<subject> {lunge<s>|launch<es> <subjectPronounSelf>}",
+        positive: true,
+        actionThread: thread,
+        replacesThread: true,
+      );
+      a.report(
+        s,
+        "<subject's> teeth {rip|tear|bite} into "
+        "<objectOwner's> <object>",
+        objectOwner: result.victim,
+        object: result.touchedPart,
+        positive: true,
+        actionThread: thread,
+        replacesThread: true,
+      );
 
       killHumanoid(context, result.victim.id);
     }
@@ -144,11 +174,18 @@ class FinishBite extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      a.currentDamageCapability.isTearing;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => a.currentDamageCapability.isTearing;
 }

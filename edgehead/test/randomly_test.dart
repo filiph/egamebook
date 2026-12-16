@@ -51,38 +51,45 @@ void main() {
   group("Randomly.parse", () {
     test("parses simple stuff", () {
       expect(
-          Randomly.parse("you {hit|punch} him in the face"),
-          unorderedEquals(<String>[
-            "you hit him in the face",
-            "you punch him in the face"
-          ]));
+        Randomly.parse("you {hit|punch} him in the face"),
+        unorderedEquals(<String>[
+          "you hit him in the face",
+          "you punch him in the face",
+        ]),
+      );
       expect(
-          Randomly.parse("{you|thy} have my word, {Sir|Sire}"),
-          unorderedEquals(<String>[
-            "you have my word, Sir",
-            "thy have my word, Sir",
-            "you have my word, Sire",
-            "thy have my word, Sire"
-          ]));
+        Randomly.parse("{you|thy} have my word, {Sir|Sire}"),
+        unorderedEquals(<String>[
+          "you have my word, Sir",
+          "thy have my word, Sir",
+          "you have my word, Sire",
+          "thy have my word, Sire",
+        ]),
+      );
     });
     test("blank options", () {
-      expect(Randomly.parse("{||blank }options"),
-          unorderedEquals(<String>["options", "options", "blank options"]));
+      expect(
+        Randomly.parse("{||blank }options"),
+        unorderedEquals(<String>["options", "options", "blank options"]),
+      );
     });
     test("three options", () {
-      expect(Randomly.parse("{1|two|3} options"),
-          unorderedEquals(<String>["1 options", "two options", "3 options"]));
+      expect(
+        Randomly.parse("{1|two|3} options"),
+        unorderedEquals(<String>["1 options", "two options", "3 options"]),
+      );
     });
     test("recursion", () {
       var s = "{I am deeply {honoured|humbled}|You {honour|humble} me, Sire}.";
       expect(
-          Randomly.parse(s),
-          unorderedEquals(<String>[
-            "I am deeply honoured.",
-            "I am deeply humbled.",
-            "You honour me, Sire.",
-            "You humble me, Sire."
-          ]));
+        Randomly.parse(s),
+        unorderedEquals(<String>[
+          "I am deeply honoured.",
+          "I am deeply humbled.",
+          "You honour me, Sire.",
+          "You humble me, Sire.",
+        ]),
+      );
     });
     test("no tags", () {
       var s = "no tags";

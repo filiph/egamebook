@@ -7,26 +7,30 @@ part of 'counter_attack_situation.dart';
 // **************************************************************************
 
 Serializer<CounterAttackSituation> _$counterAttackSituationSerializer =
-    new _$CounterAttackSituationSerializer();
+    _$CounterAttackSituationSerializer();
 
 class _$CounterAttackSituationSerializer
     implements StructuredSerializer<CounterAttackSituation> {
   @override
   final Iterable<Type> types = const [
     CounterAttackSituation,
-    _$CounterAttackSituation
+    _$CounterAttackSituation,
   ];
   @override
   final String wireName = 'CounterAttackSituation';
 
   @override
   Iterable<Object?> serialize(
-      Serializers serializers, CounterAttackSituation object,
-      {FullType specifiedType = FullType.unspecified}) {
+    Serializers serializers,
+    CounterAttackSituation object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'counterAttacker',
-      serializers.serialize(object.counterAttacker,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.counterAttacker,
+        specifiedType: const FullType(int),
+      ),
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
       'target',
@@ -40,9 +44,11 @@ class _$CounterAttackSituationSerializer
 
   @override
   CounterAttackSituation deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new CounterAttackSituationBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = CounterAttackSituationBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -51,20 +57,36 @@ class _$CounterAttackSituationSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'counterAttacker':
-          result.counterAttacker = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.counterAttacker =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'target':
-          result.target = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.target =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'turn':
-          result.turn = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.turn =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -83,33 +105,24 @@ class _$CounterAttackSituation extends CounterAttackSituation {
   @override
   final int turn;
 
-  factory _$CounterAttackSituation(
-          [void Function(CounterAttackSituationBuilder)? updates]) =>
-      (new CounterAttackSituationBuilder()..update(updates))._build();
+  factory _$CounterAttackSituation([
+    void Function(CounterAttackSituationBuilder)? updates,
+  ]) => (CounterAttackSituationBuilder()..update(updates))._build();
 
-  _$CounterAttackSituation._(
-      {required this.counterAttacker,
-      required this.id,
-      required this.target,
-      required this.turn})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        counterAttacker, r'CounterAttackSituation', 'counterAttacker');
-    BuiltValueNullFieldError.checkNotNull(id, r'CounterAttackSituation', 'id');
-    BuiltValueNullFieldError.checkNotNull(
-        target, r'CounterAttackSituation', 'target');
-    BuiltValueNullFieldError.checkNotNull(
-        turn, r'CounterAttackSituation', 'turn');
-  }
-
+  _$CounterAttackSituation._({
+    required this.counterAttacker,
+    required this.id,
+    required this.target,
+    required this.turn,
+  }) : super._();
   @override
   CounterAttackSituation rebuild(
-          void Function(CounterAttackSituationBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(CounterAttackSituationBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   CounterAttackSituationBuilder toBuilder() =>
-      new CounterAttackSituationBuilder()..replace(this);
+      CounterAttackSituationBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -180,7 +193,6 @@ class CounterAttackSituationBuilder
 
   @override
   void replace(CounterAttackSituation other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$CounterAttackSituation;
   }
 
@@ -193,16 +205,30 @@ class CounterAttackSituationBuilder
   CounterAttackSituation build() => _build();
 
   _$CounterAttackSituation _build() {
-    final _$result = _$v ??
-        new _$CounterAttackSituation._(
-            counterAttacker: BuiltValueNullFieldError.checkNotNull(
-                counterAttacker, r'CounterAttackSituation', 'counterAttacker'),
-            id: BuiltValueNullFieldError.checkNotNull(
-                id, r'CounterAttackSituation', 'id'),
-            target: BuiltValueNullFieldError.checkNotNull(
-                target, r'CounterAttackSituation', 'target'),
-            turn: BuiltValueNullFieldError.checkNotNull(
-                turn, r'CounterAttackSituation', 'turn'));
+    final _$result =
+        _$v ??
+        _$CounterAttackSituation._(
+          counterAttacker: BuiltValueNullFieldError.checkNotNull(
+            counterAttacker,
+            r'CounterAttackSituation',
+            'counterAttacker',
+          ),
+          id: BuiltValueNullFieldError.checkNotNull(
+            id,
+            r'CounterAttackSituation',
+            'id',
+          ),
+          target: BuiltValueNullFieldError.checkNotNull(
+            target,
+            r'CounterAttackSituation',
+            'target',
+          ),
+          turn: BuiltValueNullFieldError.checkNotNull(
+            turn,
+            r'CounterAttackSituation',
+            'turn',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

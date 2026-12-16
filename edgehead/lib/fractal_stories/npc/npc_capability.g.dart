@@ -7,7 +7,7 @@ part of 'npc_capability.dart';
 // **************************************************************************
 
 Serializer<NpcCapability> _$npcCapabilitySerializer =
-    new _$NpcCapabilitySerializer();
+    _$NpcCapabilitySerializer();
 
 class _$NpcCapabilitySerializer implements StructuredSerializer<NpcCapability> {
   @override
@@ -16,12 +16,17 @@ class _$NpcCapabilitySerializer implements StructuredSerializer<NpcCapability> {
   final String wireName = 'NpcCapability';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, NpcCapability object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    NpcCapability object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'isHireable',
-      serializers.serialize(object.isHireable,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isHireable,
+        specifiedType: const FullType(bool),
+      ),
     ];
     Object? value;
     value = object.followingActorId;
@@ -35,9 +40,11 @@ class _$NpcCapabilitySerializer implements StructuredSerializer<NpcCapability> {
 
   @override
   NpcCapability deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new NpcCapabilityBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = NpcCapabilityBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -46,12 +53,18 @@ class _$NpcCapabilitySerializer implements StructuredSerializer<NpcCapability> {
       final Object? value = iterator.current;
       switch (key) {
         case 'followingActorId':
-          result.followingActorId = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int?;
+          result.followingActorId = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int?;
           break;
         case 'isHireable':
-          result.isHireable = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isHireable =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
       }
     }
@@ -67,20 +80,16 @@ class _$NpcCapability extends NpcCapability {
   final bool isHireable;
 
   factory _$NpcCapability([void Function(NpcCapabilityBuilder)? updates]) =>
-      (new NpcCapabilityBuilder()..update(updates))._build();
+      (NpcCapabilityBuilder()..update(updates))._build();
 
   _$NpcCapability._({this.followingActorId, required this.isHireable})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        isHireable, r'NpcCapability', 'isHireable');
-  }
-
+    : super._();
   @override
   NpcCapability rebuild(void Function(NpcCapabilityBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  NpcCapabilityBuilder toBuilder() => new NpcCapabilityBuilder()..replace(this);
+  NpcCapabilityBuilder toBuilder() => NpcCapabilityBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -135,7 +144,6 @@ class NpcCapabilityBuilder
 
   @override
   void replace(NpcCapability other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$NpcCapability;
   }
 
@@ -148,11 +156,16 @@ class NpcCapabilityBuilder
   NpcCapability build() => _build();
 
   _$NpcCapability _build() {
-    final _$result = _$v ??
-        new _$NpcCapability._(
-            followingActorId: followingActorId,
-            isHireable: BuiltValueNullFieldError.checkNotNull(
-                isHireable, r'NpcCapability', 'isHireable'));
+    final _$result =
+        _$v ??
+        _$NpcCapability._(
+          followingActorId: followingActorId,
+          isHireable: BuiltValueNullFieldError.checkNotNull(
+            isHireable,
+            r'NpcCapability',
+            'isHireable',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

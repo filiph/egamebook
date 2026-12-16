@@ -6,8 +6,8 @@ part of 'rule_history.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<RuleHistory> _$ruleHistorySerializer = new _$RuleHistorySerializer();
-Serializer<RuleRecord> _$ruleRecordSerializer = new _$RuleRecordSerializer();
+Serializer<RuleHistory> _$ruleHistorySerializer = _$RuleHistorySerializer();
+Serializer<RuleRecord> _$ruleRecordSerializer = _$RuleRecordSerializer();
 
 class _$RuleHistorySerializer implements StructuredSerializer<RuleHistory> {
   @override
@@ -16,29 +16,43 @@ class _$RuleHistorySerializer implements StructuredSerializer<RuleHistory> {
   final String wireName = 'RuleHistory';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, RuleHistory object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    RuleHistory object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'records',
-      serializers.serialize(object.records,
-          specifiedType: const FullType(BuiltMap,
-              const [const FullType(int), const FullType(RuleRecord)])),
+      serializers.serialize(
+        object.records,
+        specifiedType: const FullType(BuiltMap, const [
+          const FullType(int),
+          const FullType(RuleRecord),
+        ]),
+      ),
     ];
     Object? value;
     value = object.latestRule;
     if (value != null) {
       result
         ..add('latestRule')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(RuleRecord)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(RuleRecord),
+          ),
+        );
     }
     return result;
   }
 
   @override
-  RuleHistory deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new RuleHistoryBuilder();
+  RuleHistory deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = RuleHistoryBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -47,13 +61,24 @@ class _$RuleHistorySerializer implements StructuredSerializer<RuleHistory> {
       final Object? value = iterator.current;
       switch (key) {
         case 'latestRule':
-          result.latestRule.replace(serializers.deserialize(value,
-              specifiedType: const FullType(RuleRecord))! as RuleRecord);
+          result.latestRule.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(RuleRecord),
+                )!
+                as RuleRecord,
+          );
           break;
         case 'records':
-          result.records.replace(serializers.deserialize(value,
-              specifiedType: const FullType(BuiltMap,
-                  const [const FullType(int), const FullType(RuleRecord)]))!);
+          result.records.replace(
+            serializers.deserialize(
+              value,
+              specifiedType: const FullType(BuiltMap, const [
+                const FullType(int),
+                const FullType(RuleRecord),
+              ]),
+            )!,
+          );
           break;
       }
     }
@@ -69,23 +94,31 @@ class _$RuleRecordSerializer implements StructuredSerializer<RuleRecord> {
   final String wireName = 'RuleRecord';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, RuleRecord object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    RuleRecord object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'ruleId',
       serializers.serialize(object.ruleId, specifiedType: const FullType(int)),
       'time',
-      serializers.serialize(object.time,
-          specifiedType: const FullType(DateTime)),
+      serializers.serialize(
+        object.time,
+        specifiedType: const FullType(DateTime),
+      ),
     ];
 
     return result;
   }
 
   @override
-  RuleRecord deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new RuleRecordBuilder();
+  RuleRecord deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = RuleRecordBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -94,12 +127,20 @@ class _$RuleRecordSerializer implements StructuredSerializer<RuleRecord> {
       final Object? value = iterator.current;
       switch (key) {
         case 'ruleId':
-          result.ruleId = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.ruleId =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'time':
-          result.time = serializers.deserialize(value,
-              specifiedType: const FullType(DateTime))! as DateTime;
+          result.time =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(DateTime),
+                  )!
+                  as DateTime;
           break;
       }
     }
@@ -115,18 +156,15 @@ class _$RuleHistory extends RuleHistory {
   final BuiltMap<int, RuleRecord> records;
 
   factory _$RuleHistory([void Function(RuleHistoryBuilder)? updates]) =>
-      (new RuleHistoryBuilder()..update(updates))._build();
+      (RuleHistoryBuilder()..update(updates))._build();
 
-  _$RuleHistory._({this.latestRule, required this.records}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(records, r'RuleHistory', 'records');
-  }
-
+  _$RuleHistory._({this.latestRule, required this.records}) : super._();
   @override
   RuleHistory rebuild(void Function(RuleHistoryBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  RuleHistoryBuilder toBuilder() => new RuleHistoryBuilder()..replace(this);
+  RuleHistoryBuilder toBuilder() => RuleHistoryBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -159,13 +197,13 @@ class RuleHistoryBuilder implements Builder<RuleHistory, RuleHistoryBuilder> {
 
   RuleRecordBuilder? _latestRule;
   RuleRecordBuilder get latestRule =>
-      _$this._latestRule ??= new RuleRecordBuilder();
+      _$this._latestRule ??= RuleRecordBuilder();
   set latestRule(RuleRecordBuilder? latestRule) =>
       _$this._latestRule = latestRule;
 
   MapBuilder<int, RuleRecord>? _records;
   MapBuilder<int, RuleRecord> get records =>
-      _$this._records ??= new MapBuilder<int, RuleRecord>();
+      _$this._records ??= MapBuilder<int, RuleRecord>();
   set records(MapBuilder<int, RuleRecord>? records) =>
       _$this._records = records;
 
@@ -183,7 +221,6 @@ class RuleHistoryBuilder implements Builder<RuleHistory, RuleHistoryBuilder> {
 
   @override
   void replace(RuleHistory other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$RuleHistory;
   }
 
@@ -198,9 +235,12 @@ class RuleHistoryBuilder implements Builder<RuleHistory, RuleHistoryBuilder> {
   _$RuleHistory _build() {
     _$RuleHistory _$result;
     try {
-      _$result = _$v ??
-          new _$RuleHistory._(
-              latestRule: _latestRule?.build(), records: records.build());
+      _$result =
+          _$v ??
+          _$RuleHistory._(
+            latestRule: _latestRule?.build(),
+            records: records.build(),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -209,8 +249,11 @@ class RuleHistoryBuilder implements Builder<RuleHistory, RuleHistoryBuilder> {
         _$failedField = 'records';
         records.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'RuleHistory', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'RuleHistory',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }
@@ -226,19 +269,15 @@ class _$RuleRecord extends RuleRecord {
   final DateTime time;
 
   factory _$RuleRecord([void Function(RuleRecordBuilder)? updates]) =>
-      (new RuleRecordBuilder()..update(updates))._build();
+      (RuleRecordBuilder()..update(updates))._build();
 
-  _$RuleRecord._({required this.ruleId, required this.time}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(ruleId, r'RuleRecord', 'ruleId');
-    BuiltValueNullFieldError.checkNotNull(time, r'RuleRecord', 'time');
-  }
-
+  _$RuleRecord._({required this.ruleId, required this.time}) : super._();
   @override
   RuleRecord rebuild(void Function(RuleRecordBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  RuleRecordBuilder toBuilder() => new RuleRecordBuilder()..replace(this);
+  RuleRecordBuilder toBuilder() => RuleRecordBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -289,7 +328,6 @@ class RuleRecordBuilder implements Builder<RuleRecord, RuleRecordBuilder> {
 
   @override
   void replace(RuleRecord other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$RuleRecord;
   }
 
@@ -302,12 +340,20 @@ class RuleRecordBuilder implements Builder<RuleRecord, RuleRecordBuilder> {
   RuleRecord build() => _build();
 
   _$RuleRecord _build() {
-    final _$result = _$v ??
-        new _$RuleRecord._(
-            ruleId: BuiltValueNullFieldError.checkNotNull(
-                ruleId, r'RuleRecord', 'ruleId'),
-            time: BuiltValueNullFieldError.checkNotNull(
-                time, r'RuleRecord', 'time'));
+    final _$result =
+        _$v ??
+        _$RuleRecord._(
+          ruleId: BuiltValueNullFieldError.checkNotNull(
+            ruleId,
+            r'RuleRecord',
+            'ruleId',
+          ),
+          time: BuiltValueNullFieldError.checkNotNull(
+            time,
+            r'RuleRecord',
+            'time',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

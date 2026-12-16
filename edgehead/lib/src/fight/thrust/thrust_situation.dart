@@ -6,8 +6,12 @@ import 'package:edgehead/src/fight/thrust/actions/finish_thrust.dart';
 
 const String thrustSituationName = "ThrustSituation";
 
-Situation createThrustSituation(int id, Actor attacker, Actor target,
-    {required BodyPartDesignation designation}) {
+Situation createThrustSituation(
+  int id,
+  Actor attacker,
+  Actor target, {
+  required BodyPartDesignation designation,
+}) {
   return AttackerSituation.initialized(
     id,
     thrustSituationName,

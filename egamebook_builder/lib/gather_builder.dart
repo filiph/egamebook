@@ -4,6 +4,5 @@ import 'package:source_gen/source_gen.dart';
 
 /// Builder that wraps generators which take multiple files and
 /// summarize their contents into a single one.
-Builder gatherBuilder(BuilderOptions options) => PartBuilder([
-      const InstanceSerializerGenerator(),
-    ], '.gathered.dart');
+Builder gatherBuilder(BuilderOptions options) =>
+    PartBuilder([const InstanceSerializerGenerator()], '.gathered.dart');

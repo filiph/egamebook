@@ -1,4 +1,4 @@
-library stranded.fight.counter_attack_situation;
+library;
 
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -23,30 +23,34 @@ abstract class CounterAttackSituation extends Object
     implements Built<CounterAttackSituation, CounterAttackSituationBuilder> {
   static Serializer<CounterAttackSituation> get serializer =>
       _$counterAttackSituationSerializer;
-  factory CounterAttackSituation(
-          [void updates(CounterAttackSituationBuilder b)]) =
-      _$CounterAttackSituation;
+  factory CounterAttackSituation([
+    void updates(CounterAttackSituationBuilder b),
+  ]) = _$CounterAttackSituation;
 
   factory CounterAttackSituation.initialized(
-          int id, Actor counterAttacker, Actor target) =>
-      CounterAttackSituation((b) => b
-        ..id = id
-        ..turn = 0
-        ..counterAttacker = counterAttacker.id
-        ..target = target.id);
+    int id,
+    Actor counterAttacker,
+    Actor target,
+  ) => CounterAttackSituation(
+    (b) => b
+      ..id = id
+      ..turn = 0
+      ..counterAttacker = counterAttacker.id
+      ..target = target.id,
+  );
 
   CounterAttackSituation._();
 
   @override
   List<Action<dynamic>> get actions => [
-        Pass.singleton,
-        PassWhileBlind.singleton,
-        counterBluntSwingBuilder(),
-        counterSlashBuilder(),
-        counterThrustBuilder(),
-        CounterTackle.singleton,
-        counterThrustOnGroundBuilder(),
-      ];
+    Pass.singleton,
+    PassWhileBlind.singleton,
+    counterBluntSwingBuilder(),
+    counterSlashBuilder(),
+    counterThrustBuilder(),
+    CounterTackle.singleton,
+    counterThrustOnGroundBuilder(),
+  ];
 
   int get counterAttacker;
 
@@ -71,6 +75,7 @@ abstract class CounterAttackSituation extends Object
   }
 
   @override
-  Iterable<Actor> getActors(_, WorldState w) => w.actors
-      .where((actor) => actor.id == counterAttacker || actor.id == target);
+  Iterable<Actor> getActors(_, WorldState w) => w.actors.where(
+    (actor) => actor.id == counterAttacker || actor.id == target,
+  );
 }

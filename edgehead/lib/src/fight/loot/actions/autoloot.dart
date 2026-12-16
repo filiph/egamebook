@@ -38,7 +38,7 @@ class AutoLoot extends Action<Nothing?> {
   String get name => className;
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -52,16 +52,18 @@ class AutoLoot extends Action<Nothing?> {
     assert(_noDuplicateItems(world));
     assert(_noCurrentWeaponsMissingFromInventory(world));
 
-    var situation =
-        world.getSituationByName<LootSituation>(LootSituation.className);
+    var situation = world.getSituationByName<LootSituation>(
+      LootSituation.className,
+    );
 
     for (final actor in initialWorld.actors) {
       if (actor.isInvincible && actor.isActive) {
         assert(
-            actor.isAnimated,
-            "Actor ${actor.name} should be alive "
-            "since they are invincible. "
-            "What happened: ${context.world.actionHistory.describe()}");
+          actor.isAnimated,
+          "Actor ${actor.name} should be alive "
+          "since they are invincible. "
+          "What happened: ${context.world.actionHistory.describe()}",
+        );
       }
     }
 
@@ -74,8 +76,8 @@ class AutoLoot extends Action<Nothing?> {
       // a sword instead (because it adds slashing capability).
       final addsSlashingCapability =
           currentActor.currentWeapon?.damageCapability.isSlashing != true &&
-              item.damageCapability.isProperWeapon &&
-              item.damageCapability.isSlashing;
+          item.damageCapability.isProperWeapon &&
+          item.damageCapability.isSlashing;
       if (currentActor.anatomy.anyWeaponAppendageAvailable &&
           item.damageCapability.isProperWeapon &&
           (item.value > (currentActor.currentWeapon?.value ?? 0) ||
@@ -91,7 +93,9 @@ class AutoLoot extends Action<Nothing?> {
           item.isShield &&
           currentActor.currentShield == null) {
         world.updateActorById(
-            a.id, (b) => b.inventory.equipShield(item, a.anatomy));
+          a.id,
+          (b) => b.inventory.equipShield(item, a.anatomy),
+        );
         takenShield = item;
       } else {
         // Put the rest to inventory.
@@ -114,8 +118,12 @@ class AutoLoot extends Action<Nothing?> {
     _distributeShields(takenItems, a, situation, sim, world, s);
 
     if (takenItems.isNotEmpty) {
-      s.addEnumeration("<subject> <also> take<s>", takenItems, null,
-          subject: a);
+      s.addEnumeration(
+        "<subject> <also> take<s>",
+        takenItems,
+        null,
+        subject: a,
+      );
     }
 
     assert(_noDuplicateItems(world));
@@ -131,22 +139,30 @@ class AutoLoot extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, void _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, void _) =>
-      a.isPlayer;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    void _,
+  ) => a.isPlayer;
 
   /// Give shields to unshielded teammates.
   void _distributeShields(
-      List<Item> takenItems,
-      Actor player,
-      LootSituation situation,
-      Simulation sim,
-      WorldStateBuilder world,
-      Storyline s) {
+    List<Item> takenItems,
+    Actor player,
+    LootSituation situation,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline s,
+  ) {
     var shields = List<Item>.from(takenItems.where((item) => item.isShield));
     for (final shield in player.inventory.shields) {
       if (player.currentShield == shield) {
@@ -160,10 +176,12 @@ class AutoLoot extends Action<Nothing?> {
     assert(player.isPlayer, "Following line assumes only player does this.");
     var unshielded = situation.playerTeamIds
         .map((id) => world.getActorById(id))
-        .where((a) =>
-            a.isAnimatedAndActive &&
-            a.currentShield == null &&
-            a.id != player.id);
+        .where(
+          (a) =>
+              a.isAnimatedAndActive &&
+              a.currentShield == null &&
+              a.id != player.id,
+        );
     for (final friend in unshielded) {
       if (shields.isEmpty) break;
       if (!friend.anatomy.secondaryWeaponAppendageAvailable) {
@@ -171,22 +189,28 @@ class AutoLoot extends Action<Nothing?> {
       }
       var shield = shields.removeLast();
       world.updateActorById(
-          friend.id, (b) => b.inventory.equipShield(shield, friend.anatomy));
+        friend.id,
+        (b) => b.inventory.equipShield(shield, friend.anatomy),
+      );
       takenItems.remove(shield);
       world.updateActorById(player.id, (b) => b.inventory.remove(shield));
-      player.report(s, "<subject> give<s> the ${shield.name} to <object>",
-          object: friend);
+      player.report(
+        s,
+        "<subject> give<s> the ${shield.name} to <object>",
+        object: friend,
+      );
     }
   }
 
   /// Give weapons to unarmed teammates of player.
   void _distributeWeapons(
-      List<Item> takenItems,
-      Actor player,
-      LootSituation situation,
-      Simulation sim,
-      WorldStateBuilder world,
-      Storyline s) {
+    List<Item> takenItems,
+    Actor player,
+    LootSituation situation,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline s,
+  ) {
     var weapons = List<Item>.from(takenItems.where((item) => item.isWeapon));
     for (final weapon in player.inventory.weapons) {
       if (player.currentWeapon == weapon) {
@@ -200,20 +224,27 @@ class AutoLoot extends Action<Nothing?> {
     assert(player.isPlayer, "Following line assumes only player does this.");
     var couldUseWeapon = situation.playerTeamIds
         .map((id) => world.getActorById(id))
-        .where((a) =>
-            a.isAnimatedAndActive &&
-            a.holdsNoWeapon &&
-            a.anatomy.anyWeaponAppendageAvailable &&
-            a.id != player.id);
+        .where(
+          (a) =>
+              a.isAnimatedAndActive &&
+              a.holdsNoWeapon &&
+              a.anatomy.anyWeaponAppendageAvailable &&
+              a.id != player.id,
+        );
     for (final friend in couldUseWeapon) {
       if (weapons.isEmpty) break;
       var weapon = weapons.removeLast();
       world.updateActorById(
-          friend.id, (b) => b.inventory.equip(weapon, friend.anatomy));
+        friend.id,
+        (b) => b.inventory.equip(weapon, friend.anatomy),
+      );
       takenItems.remove(weapon);
       world.updateActorById(player.id, (b) => b.inventory.remove(weapon));
-      player.report(s, "<subject> give<s> the ${weapon.name} to <object>",
-          object: friend);
+      player.report(
+        s,
+        "<subject> give<s> the ${weapon.name} to <object>",
+        object: friend,
+      );
     }
   }
 
@@ -227,9 +258,10 @@ class AutoLoot extends Action<Nothing?> {
         if (ids.contains(item.id)) {
           log.severe("Duplicate item: $item was previously seen");
           assert(
-              false,
-              "Item $item held by ${actor.name} was seen before "
-              "in ${world.build()}");
+            false,
+            "Item $item held by ${actor.name} was seen before "
+            "in ${world.build()}",
+          );
           return false;
         }
         ids.add(item.id);
@@ -243,17 +275,19 @@ class AutoLoot extends Action<Nothing?> {
       if (actor.holdsSomeWeapon &&
           !actor.inventory.items.contains(actor.currentWeapon)) {
         assert(
-            false,
-            "Weapon ${actor.currentWeapon!.name} held by ${actor.name} "
-            "isn't in their inventory.");
+          false,
+          "Weapon ${actor.currentWeapon!.name} held by ${actor.name} "
+          "isn't in their inventory.",
+        );
         return false;
       }
       if (actor.currentShield != null &&
           !actor.inventory.items.contains(actor.currentShield)) {
         assert(
-            false,
-            "Shield ${actor.currentShield!.name} held by ${actor.name} "
-            "isn't in their inventory.");
+          false,
+          "Shield ${actor.currentShield!.name} held by ${actor.name} "
+          "isn't in their inventory.",
+        );
         return false;
       }
     }

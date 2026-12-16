@@ -54,8 +54,9 @@ class FinishPunch extends OtherActorAction {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     assert(!enemy.isOnGround, "Can't punch people on the ground.");
-    final updatedPose =
-        enemy.pose >= Pose.standing ? Pose.offBalance : Pose.onGround;
+    final updatedPose = enemy.pose >= Pose.standing
+        ? Pose.offBalance
+        : Pose.onGround;
     final thread = getThreadId(sim, w, punchSituationName);
     final groundMaterial = getGroundMaterial(w);
     w.updateActorById(enemy.id, (b) => b..pose = updatedPose);
@@ -64,33 +65,52 @@ class FinishPunch extends OtherActorAction {
       case Pose.extended:
       case Pose.standing:
       case Pose.combat:
-        throw StateError("Enemy's pose should never be $updatedPose after "
-            "a successful punch");
+        throw StateError(
+          "Enemy's pose should never be $updatedPose after "
+          "a successful punch",
+        );
       case Pose.offBalance:
         const string =
             "<subject> {punch<es> <object> in the {face|nose|eye|jaw}|"
             "punch<es> <object's> {face|nose|eye|jaw}}";
-        s.add(string,
-            subject: a, object: enemy, actionThread: thread, positive: true);
-        enemy.report(s, "<subject> {stagger<s>|stumble<s>} off balance",
-            actionThread: thread, negative: true);
+        s.add(
+          string,
+          subject: a,
+          object: enemy,
+          actionThread: thread,
+          positive: true,
+        );
+        enemy.report(
+          s,
+          "<subject> {stagger<s>|stumble<s>} off balance",
+          actionThread: thread,
+          negative: true,
+        );
         // Summary
-        s.add(string,
-            subject: a,
-            object: enemy,
-            actionThread: thread,
-            replacesThread: true,
-            positive: true);
-        enemy.report(s, "<subject> {stagger<s>|stumble<s>} off balance",
-            actionThread: thread, replacesThread: true, negative: true);
+        s.add(
+          string,
+          subject: a,
+          object: enemy,
+          actionThread: thread,
+          replacesThread: true,
+          positive: true,
+        );
+        enemy.report(
+          s,
+          "<subject> {stagger<s>|stumble<s>} off balance",
+          actionThread: thread,
+          replacesThread: true,
+          negative: true,
+        );
       case Pose.onGround:
         s.add(
-            "<subject> send<s> <object> to the $groundMaterial with "
-            "a {massive punch|well-placed fist} to the {face|nose|eye|jaw}",
-            subject: a,
-            object: enemy,
-            actionThread: thread,
-            positive: true);
+          "<subject> send<s> <object> to the $groundMaterial with "
+          "a {massive punch|well-placed fist} to the {face|nose|eye|jaw}",
+          subject: a,
+          object: enemy,
+          actionThread: thread,
+          positive: true,
+        );
         // This repeats the b.pose = Pose.onGround line, but also
         // adds standard falling functionality, like reminding player
         // about lying down being bad.
@@ -101,11 +121,18 @@ class FinishPunch extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      true;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => true;
 }

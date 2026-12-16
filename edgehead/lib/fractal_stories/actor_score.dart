@@ -31,17 +31,23 @@ class ActorScore {
   /// which ineffectively delay an unavoidable consequence".
   final num varietyOfAction;
 
-  const ActorScore(this.selfPreservation, this.teamPreservation, this.enemy,
-      this.varietyOfAction);
+  const ActorScore(
+    this.selfPreservation,
+    this.teamPreservation,
+    this.enemy,
+    this.varietyOfAction,
+  );
 
   ActorScoreChange operator -(ActorScore other) => ActorScoreChange(
-      selfPreservation - other.selfPreservation,
-      teamPreservation - other.teamPreservation,
-      enemy - other.enemy,
-      varietyOfAction - other.varietyOfAction);
+    selfPreservation - other.selfPreservation,
+    teamPreservation - other.teamPreservation,
+    enemy - other.enemy,
+    varietyOfAction - other.varietyOfAction,
+  );
 
   @override
-  String toString() => "ActorScore<"
+  String toString() =>
+      "ActorScore<"
       "self=${selfPreservation.toStringAsFixed(2)},"
       "team=${teamPreservation.toStringAsFixed(2)},"
       "enemy=${enemy.toStringAsFixed(2)},"
@@ -65,8 +71,12 @@ class ActorScoreChange {
   /// computed.
   final num varietyOfAction;
 
-  const ActorScoreChange(this.selfPreservation, this.teamPreservation,
-      this.enemy, this.varietyOfAction);
+  const ActorScoreChange(
+    this.selfPreservation,
+    this.teamPreservation,
+    this.enemy,
+    this.varietyOfAction,
+  );
 
   factory ActorScoreChange.average(Iterable<ActorScoreChange> changes) {
     int count = 0;
@@ -85,13 +95,21 @@ class ActorScoreChange {
       throw ArgumentError("Cannot average empty iterable");
     }
     return ActorScoreChange(
-        self / count, team / count, enemy / count, varietyOfAction / count);
+      self / count,
+      team / count,
+      enemy / count,
+      varietyOfAction / count,
+    );
   }
 
   /// Action outcome cannot be computed at all.
   const ActorScoreChange.undefined()
-      : this(double.negativeInfinity, double.negativeInfinity,
-            double.negativeInfinity, double.negativeInfinity);
+    : this(
+        double.negativeInfinity,
+        double.negativeInfinity,
+        double.negativeInfinity,
+        double.negativeInfinity,
+      );
 
   /// Outcome has zero effect on the world from the scoring actor's perspective.
   const ActorScoreChange.zero() : this(0, 0, 0, 0);
@@ -105,27 +123,31 @@ class ActorScoreChange {
 
   /// Returns a score change multiplied by a scalar value.
   ActorScoreChange operator *(num value) => ActorScoreChange(
-      selfPreservation * value,
-      teamPreservation * value,
-      enemy * value,
-      varietyOfAction * value);
+    selfPreservation * value,
+    teamPreservation * value,
+    enemy * value,
+    varietyOfAction * value,
+  );
 
   /// Returns the addition of two actor score changes.
   ActorScoreChange operator +(ActorScoreChange other) => ActorScoreChange(
-      selfPreservation + other.selfPreservation,
-      teamPreservation + other.teamPreservation,
-      enemy + other.enemy,
-      varietyOfAction + other.varietyOfAction);
+    selfPreservation + other.selfPreservation,
+    teamPreservation + other.teamPreservation,
+    enemy + other.enemy,
+    varietyOfAction + other.varietyOfAction,
+  );
 
   /// Returns a score change divided by a scalar value.
   ActorScoreChange operator /(num value) => ActorScoreChange(
-      selfPreservation / value,
-      teamPreservation / value,
-      enemy / value,
-      varietyOfAction / value);
+    selfPreservation / value,
+    teamPreservation / value,
+    enemy / value,
+    varietyOfAction / value,
+  );
 
   @override
-  String toString() => "ActorScoreChange<"
+  String toString() =>
+      "ActorScoreChange<"
       "self=${selfPreservation.toStringAsFixed(2)},"
       "team=${teamPreservation.toStringAsFixed(2)},"
       "enemy=${enemy.toStringAsFixed(2)},"

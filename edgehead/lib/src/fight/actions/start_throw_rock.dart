@@ -19,7 +19,11 @@ const String startThrowRockHelpMessage =
     "some damage in the process.";
 
 ReasonedSuccessChance computeThrowRockPlayer(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.3, w.statefulRandomState, [
     const Modifier(50, CombatReason.dexterity),
     const Penalty(30, CombatReason.targetHasShield),
@@ -29,35 +33,39 @@ ReasonedSuccessChance computeThrowRockPlayer(
 }
 
 EnemyTargetAction startThrowRock() => StartDefensibleAction(
-      name: "StartThrowRock",
-      combatCommandType: CombatCommandType.stance,
-      commandPathTailGenerator: (w, a, target) =>
-          "throw ${weaponAsObject2InCommandPath(a)} at <objectPronoun>",
-      helpMessage: startThrowRockHelpMessage,
-      applyStart: _startThrowRockReportStart,
-      isApplicable: (a, sim, w, enemy) =>
-          a.isPlayer &&
-          a.currentWeapon?.damageCapability.type == WeaponType.rock &&
-          !a.anatomy.isBlind &&
-          !recentlyForcedToGround(a, w) &&
-          enemy.pose > Pose.onGround,
-      mainSituationBuilder: (a, sim, w, enemy) =>
-          createThrowSituation(w.randomInt(), a, enemy),
-      defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
-          createThrowDefenseSituation(
-              w.randomInt(), a, enemy, predetermination),
-      successChanceGetter: computeThrowRockPlayer,
-      rerollable: true,
-      rerollResource: Resource.stamina,
-      rollReasonTemplate: "will <subject> hit <object>?",
-    );
+  name: "StartThrowRock",
+  combatCommandType: CombatCommandType.stance,
+  commandPathTailGenerator: (w, a, target) =>
+      "throw ${weaponAsObject2InCommandPath(a)} at <objectPronoun>",
+  helpMessage: startThrowRockHelpMessage,
+  applyStart: _startThrowRockReportStart,
+  isApplicable: (a, sim, w, enemy) =>
+      a.isPlayer &&
+      a.currentWeapon?.damageCapability.type == WeaponType.rock &&
+      !a.anatomy.isBlind &&
+      !recentlyForcedToGround(a, w) &&
+      enemy.pose > Pose.onGround,
+  mainSituationBuilder: (a, sim, w, enemy) =>
+      createThrowSituation(w.randomInt(), a, enemy),
+  defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
+      createThrowDefenseSituation(w.randomInt(), a, enemy, predetermination),
+  successChanceGetter: computeThrowRockPlayer,
+  rerollable: true,
+  rerollResource: Resource.stamina,
+  rollReasonTemplate: "will <subject> hit <object>?",
+);
 
-void _startThrowRockReportStart(Actor a, Simulation sim, WorldStateBuilder w,
-        Storyline s, Actor enemy, Situation situation) =>
-    a.report(
-      s,
-      "<subject> {throw<s>|hurl<s>|cast<s>} "
-      "<object2> at <object>",
-      object: enemy,
-      object2: a.currentWeapon,
-    );
+void _startThrowRockReportStart(
+  Actor a,
+  Simulation sim,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor enemy,
+  Situation situation,
+) => a.report(
+  s,
+  "<subject> {throw<s>|hurl<s>|cast<s>} "
+  "<object2> at <object>",
+  object: enemy,
+  object2: a.currentWeapon,
+);

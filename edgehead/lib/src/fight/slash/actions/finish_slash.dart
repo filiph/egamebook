@@ -63,11 +63,21 @@ class FinishSlash extends OtherActorAction {
         situation.attackDirection == AttackDirection.fromRight) {
       // Just the general direction was given.
       result = _executeFromDirection(
-          situation, situation.attackDirection, a, enemy, w.randomInt);
+        situation,
+        situation.attackDirection,
+        a,
+        enemy,
+        w.randomInt,
+      );
     } else {
       // This attack targets a specific body part.
       result = _executeAtDesignation(
-          situation, situation.attackDirection, a, enemy, w.randomInt);
+        situation,
+        situation.attackDirection,
+        a,
+        enemy,
+        w.randomInt,
+      );
     }
 
     final threadId = getThreadId(sim, w, slashSituationName);
@@ -78,38 +88,54 @@ class FinishSlash extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      a.currentDamageCapability.isSlashing;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => a.currentDamageCapability.isSlashing;
 
   WeaponAssaultResult _executeAtDesignation(
-      AttackerSituation situation,
-      AttackDirection direction,
-      Actor attacker,
-      Actor enemy,
-      RandomIntGetter randomGetter) {
+    AttackerSituation situation,
+    AttackDirection direction,
+    Actor attacker,
+    Actor enemy,
+    RandomIntGetter randomGetter,
+  ) {
     final designation = direction.toBodyPartDesignation();
     assert(attacker.currentWeaponOrBodyPart != null);
     return decideSlashingHit(
-        enemy, attacker.currentWeaponOrBodyPart!, randomGetter,
-        designation: designation);
+      enemy,
+      attacker.currentWeaponOrBodyPart!,
+      randomGetter,
+      designation: designation,
+    );
   }
 
   WeaponAssaultResult _executeFromDirection(
-      AttackerSituation situation,
-      AttackDirection direction,
-      Actor attacker,
-      Actor enemy,
-      RandomIntGetter randomGetter) {
+    AttackerSituation situation,
+    AttackDirection direction,
+    Actor attacker,
+    Actor enemy,
+    RandomIntGetter randomGetter,
+  ) {
     final slashDirection = situation.attackDirection == AttackDirection.fromLeft
         ? SlashDirection.left
         : SlashDirection.right;
     assert(attacker.currentWeaponOrBodyPart != null);
     return decideSlashingHitFromDirection(
-        enemy, slashDirection, attacker.currentWeaponOrBodyPart!, randomGetter);
+      enemy,
+      slashDirection,
+      attacker.currentWeaponOrBodyPart!,
+      randomGetter,
+    );
   }
 }

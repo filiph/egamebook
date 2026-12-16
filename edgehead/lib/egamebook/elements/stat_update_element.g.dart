@@ -6,7 +6,7 @@ part of 'stat_update_element.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<StatUpdate> _$statUpdateSerializer = new _$StatUpdateSerializer();
+Serializer<StatUpdate> _$statUpdateSerializer = _$StatUpdateSerializer();
 
 class _$StatUpdateSerializer implements StructuredSerializer<StatUpdate> {
   @override
@@ -15,25 +15,33 @@ class _$StatUpdateSerializer implements StructuredSerializer<StatUpdate> {
   final String wireName = 'StatUpdate';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, StatUpdate object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    StatUpdate object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'change',
       serializers.serialize(object.change, specifiedType: const FullType(int)),
       'name',
       serializers.serialize(object.name, specifiedType: const FullType(String)),
       'newValue',
-      serializers.serialize(object.newValue,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.newValue,
+        specifiedType: const FullType(int),
+      ),
     ];
 
     return result;
   }
 
   @override
-  StatUpdate deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new StatUpdateBuilder();
+  StatUpdate deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = StatUpdateBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -42,16 +50,28 @@ class _$StatUpdateSerializer implements StructuredSerializer<StatUpdate> {
       final Object? value = iterator.current;
       switch (key) {
         case 'change':
-          result.change = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.change =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'name':
-          result.name = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.name =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'newValue':
-          result.newValue = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.newValue =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -69,22 +89,19 @@ class _$StatUpdate extends StatUpdate {
   final int newValue;
 
   factory _$StatUpdate([void Function(StatUpdateBuilder)? updates]) =>
-      (new StatUpdateBuilder()..update(updates))._build();
+      (StatUpdateBuilder()..update(updates))._build();
 
-  _$StatUpdate._(
-      {required this.change, required this.name, required this.newValue})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(change, r'StatUpdate', 'change');
-    BuiltValueNullFieldError.checkNotNull(name, r'StatUpdate', 'name');
-    BuiltValueNullFieldError.checkNotNull(newValue, r'StatUpdate', 'newValue');
-  }
-
+  _$StatUpdate._({
+    required this.change,
+    required this.name,
+    required this.newValue,
+  }) : super._();
   @override
   StatUpdate rebuild(void Function(StatUpdateBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  StatUpdateBuilder toBuilder() => new StatUpdateBuilder()..replace(this);
+  StatUpdateBuilder toBuilder() => StatUpdateBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -145,7 +162,6 @@ class StatUpdateBuilder implements Builder<StatUpdate, StatUpdateBuilder> {
 
   @override
   void replace(StatUpdate other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$StatUpdate;
   }
 
@@ -158,14 +174,25 @@ class StatUpdateBuilder implements Builder<StatUpdate, StatUpdateBuilder> {
   StatUpdate build() => _build();
 
   _$StatUpdate _build() {
-    final _$result = _$v ??
-        new _$StatUpdate._(
-            change: BuiltValueNullFieldError.checkNotNull(
-                change, r'StatUpdate', 'change'),
-            name: BuiltValueNullFieldError.checkNotNull(
-                name, r'StatUpdate', 'name'),
-            newValue: BuiltValueNullFieldError.checkNotNull(
-                newValue, r'StatUpdate', 'newValue'));
+    final _$result =
+        _$v ??
+        _$StatUpdate._(
+          change: BuiltValueNullFieldError.checkNotNull(
+            change,
+            r'StatUpdate',
+            'change',
+          ),
+          name: BuiltValueNullFieldError.checkNotNull(
+            name,
+            r'StatUpdate',
+            'name',
+          ),
+          newValue: BuiltValueNullFieldError.checkNotNull(
+            newValue,
+            r'StatUpdate',
+            'newValue',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

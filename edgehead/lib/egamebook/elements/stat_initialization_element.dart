@@ -1,4 +1,4 @@
-library egamebook.element.stat_initialization;
+library;
 
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -44,21 +44,22 @@ abstract class StatInitialization extends ElementBase
   /// Creates a sanity initialization.
   /// ignore: prefer_constructors_over_static_methods
   static StatInitialization sanity(int initial) {
-    return StatInitialization((b) => b
-      ..name = "sanity"
-      ..initialValue = initial);
+    return StatInitialization(
+      (b) => b
+        ..name = "sanity"
+        ..initialValue = initial,
+    );
   }
 
   /// Creates a stamina initialization.
   /// ignore: prefer_constructors_over_static_methods
   static StatInitialization stamina(int initial) {
-    return StatInitialization((b) => b
-      ..name = "stamina"
-      ..initialValue = initial);
+    return StatInitialization(
+      (b) => b
+        ..name = "stamina"
+        ..initialValue = initial,
+    );
   }
 }
 
-enum StatInitializationType {
-  sanity,
-  stamina,
-}
+enum StatInitializationType { sanity, stamina }

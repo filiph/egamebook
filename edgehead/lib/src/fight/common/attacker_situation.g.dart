@@ -46,31 +46,31 @@ AttackDirection _$valueOfAttackDirection(String name) {
     case 'unspecified':
       return _$unspecified;
     default:
-      throw new ArgumentError(name);
+      throw ArgumentError(name);
   }
 }
 
 final BuiltSet<AttackDirection> _$attackDirectionValues =
-    new BuiltSet<AttackDirection>(const <AttackDirection>[
-  _$fromLeft,
-  _$fromRight,
-  _$primaryArm,
-  _$secondaryArm,
-  _$neck,
-  _$leftLeg,
-  _$rightLeg,
-  _$leftEye,
-  _$rightEye,
-  _$torso,
-  _$head,
-  _$unspecified,
-]);
+    BuiltSet<AttackDirection>(const <AttackDirection>[
+      _$fromLeft,
+      _$fromRight,
+      _$primaryArm,
+      _$secondaryArm,
+      _$neck,
+      _$leftLeg,
+      _$rightLeg,
+      _$leftEye,
+      _$rightEye,
+      _$torso,
+      _$head,
+      _$unspecified,
+    ]);
 
 Serializer<AttackDirection> _$attackDirectionSerializer =
-    new _$AttackDirectionSerializer();
+    _$AttackDirectionSerializer();
 Serializer<AttackerSituation> _$attackerSituationSerializer =
-    new _$AttackerSituationSerializer();
-Serializer<MoveEntity> _$moveEntitySerializer = new _$MoveEntitySerializer();
+    _$AttackerSituationSerializer();
+Serializer<MoveEntity> _$moveEntitySerializer = _$MoveEntitySerializer();
 
 class _$AttackDirectionSerializer
     implements PrimitiveSerializer<AttackDirection> {
@@ -80,14 +80,18 @@ class _$AttackDirectionSerializer
   final String wireName = 'AttackDirection';
 
   @override
-  Object serialize(Serializers serializers, AttackDirection object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      object.name;
+  Object serialize(
+    Serializers serializers,
+    AttackDirection object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => object.name;
 
   @override
-  AttackDirection deserialize(Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      AttackDirection.valueOf(serialized as String);
+  AttackDirection deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => AttackDirection.valueOf(serialized as String);
 }
 
 class _$AttackerSituationSerializer
@@ -98,28 +102,43 @@ class _$AttackerSituationSerializer
   final String wireName = 'AttackerSituation';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, AttackerSituation object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    AttackerSituation object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'attackDirection',
-      serializers.serialize(object.attackDirection,
-          specifiedType: const FullType(AttackDirection)),
+      serializers.serialize(
+        object.attackDirection,
+        specifiedType: const FullType(AttackDirection),
+      ),
       'attacker',
-      serializers.serialize(object.attacker,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.attacker,
+        specifiedType: const FullType(int),
+      ),
       'builtEnemyTargetActionGenerators',
-      serializers.serialize(object.builtEnemyTargetActionGenerators,
-          specifiedType: const FullType(
-              BuiltList, const [const FullType(EnemyTargetAction)])),
+      serializers.serialize(
+        object.builtEnemyTargetActionGenerators,
+        specifiedType: const FullType(BuiltList, const [
+          const FullType(EnemyTargetAction),
+        ]),
+      ),
       'builtOtherActorActionGenerators',
-      serializers.serialize(object.builtOtherActorActionGenerators,
-          specifiedType: const FullType(
-              BuiltList, const [const FullType(OtherActorAction)])),
+      serializers.serialize(
+        object.builtOtherActorActionGenerators,
+        specifiedType: const FullType(BuiltList, const [
+          const FullType(OtherActorAction),
+        ]),
+      ),
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
       'move',
-      serializers.serialize(object.move,
-          specifiedType: const FullType(MoveEntity)),
+      serializers.serialize(
+        object.move,
+        specifiedType: const FullType(MoveEntity),
+      ),
       'name',
       serializers.serialize(object.name, specifiedType: const FullType(String)),
       'target',
@@ -132,17 +151,20 @@ class _$AttackerSituationSerializer
     if (value != null) {
       result
         ..add('additionalData')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     return result;
   }
 
   @override
   AttackerSituation deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new AttackerSituationBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = AttackerSituationBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -151,51 +173,89 @@ class _$AttackerSituationSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'additionalData':
-          result.additionalData = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
+          result.additionalData = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'attackDirection':
-          result.attackDirection = serializers.deserialize(value,
-                  specifiedType: const FullType(AttackDirection))!
-              as AttackDirection;
+          result.attackDirection =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(AttackDirection),
+                  )!
+                  as AttackDirection;
           break;
         case 'attacker':
-          result.attacker = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.attacker =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'builtEnemyTargetActionGenerators':
           result.builtEnemyTargetActionGenerators.replace(
-              serializers.deserialize(value,
+            serializers.deserialize(
+                  value,
                   specifiedType: const FullType(BuiltList, const [
-                    const FullType(EnemyTargetAction)
-                  ]))! as BuiltList<Object?>);
+                    const FullType(EnemyTargetAction),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'builtOtherActorActionGenerators':
           result.builtOtherActorActionGenerators.replace(
-              serializers.deserialize(value,
-                      specifiedType: const FullType(
-                          BuiltList, const [const FullType(OtherActorAction)]))!
-                  as BuiltList<Object?>);
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(OtherActorAction),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'move':
-          result.move.replace(serializers.deserialize(value,
-              specifiedType: const FullType(MoveEntity))! as MoveEntity);
+          result.move.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(MoveEntity),
+                )!
+                as MoveEntity,
+          );
           break;
         case 'name':
-          result.name = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.name =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'target':
-          result.target = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.target =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'turn':
-          result.turn = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.turn =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -211,8 +271,11 @@ class _$MoveEntitySerializer implements StructuredSerializer<MoveEntity> {
   final String wireName = 'MoveEntity';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, MoveEntity object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    MoveEntity object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
@@ -230,9 +293,12 @@ class _$MoveEntitySerializer implements StructuredSerializer<MoveEntity> {
   }
 
   @override
-  MoveEntity deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new MoveEntityBuilder();
+  MoveEntity deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = MoveEntityBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -241,16 +307,26 @@ class _$MoveEntitySerializer implements StructuredSerializer<MoveEntity> {
       final Object? value = iterator.current;
       switch (key) {
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'name':
-          result.name = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.name =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'firstOwnerId':
-          result.firstOwnerId = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int?;
+          result.firstOwnerId = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int?;
           break;
       }
     }
@@ -281,45 +357,29 @@ class _$AttackerSituation extends AttackerSituation {
   @override
   final int turn;
 
-  factory _$AttackerSituation(
-          [void Function(AttackerSituationBuilder)? updates]) =>
-      (new AttackerSituationBuilder()..update(updates))._build();
+  factory _$AttackerSituation([
+    void Function(AttackerSituationBuilder)? updates,
+  ]) => (AttackerSituationBuilder()..update(updates))._build();
 
-  _$AttackerSituation._(
-      {this.additionalData,
-      required this.attackDirection,
-      required this.attacker,
-      required this.builtEnemyTargetActionGenerators,
-      required this.builtOtherActorActionGenerators,
-      required this.id,
-      required this.move,
-      required this.name,
-      required this.target,
-      required this.turn})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        attackDirection, r'AttackerSituation', 'attackDirection');
-    BuiltValueNullFieldError.checkNotNull(
-        attacker, r'AttackerSituation', 'attacker');
-    BuiltValueNullFieldError.checkNotNull(builtEnemyTargetActionGenerators,
-        r'AttackerSituation', 'builtEnemyTargetActionGenerators');
-    BuiltValueNullFieldError.checkNotNull(builtOtherActorActionGenerators,
-        r'AttackerSituation', 'builtOtherActorActionGenerators');
-    BuiltValueNullFieldError.checkNotNull(id, r'AttackerSituation', 'id');
-    BuiltValueNullFieldError.checkNotNull(move, r'AttackerSituation', 'move');
-    BuiltValueNullFieldError.checkNotNull(name, r'AttackerSituation', 'name');
-    BuiltValueNullFieldError.checkNotNull(
-        target, r'AttackerSituation', 'target');
-    BuiltValueNullFieldError.checkNotNull(turn, r'AttackerSituation', 'turn');
-  }
-
+  _$AttackerSituation._({
+    this.additionalData,
+    required this.attackDirection,
+    required this.attacker,
+    required this.builtEnemyTargetActionGenerators,
+    required this.builtOtherActorActionGenerators,
+    required this.id,
+    required this.move,
+    required this.name,
+    required this.target,
+    required this.turn,
+  }) : super._();
   @override
   AttackerSituation rebuild(void Function(AttackerSituationBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
   AttackerSituationBuilder toBuilder() =>
-      new AttackerSituationBuilder()..replace(this);
+      AttackerSituationBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -362,10 +422,14 @@ class _$AttackerSituation extends AttackerSituation {
           ..add('additionalData', additionalData)
           ..add('attackDirection', attackDirection)
           ..add('attacker', attacker)
-          ..add('builtEnemyTargetActionGenerators',
-              builtEnemyTargetActionGenerators)
-          ..add('builtOtherActorActionGenerators',
-              builtOtherActorActionGenerators)
+          ..add(
+            'builtEnemyTargetActionGenerators',
+            builtEnemyTargetActionGenerators,
+          )
+          ..add(
+            'builtOtherActorActionGenerators',
+            builtOtherActorActionGenerators,
+          )
           ..add('id', id)
           ..add('move', move)
           ..add('name', name)
@@ -396,18 +460,19 @@ class AttackerSituationBuilder
   ListBuilder<EnemyTargetAction>? _builtEnemyTargetActionGenerators;
   ListBuilder<EnemyTargetAction> get builtEnemyTargetActionGenerators =>
       _$this._builtEnemyTargetActionGenerators ??=
-          new ListBuilder<EnemyTargetAction>();
+          ListBuilder<EnemyTargetAction>();
   set builtEnemyTargetActionGenerators(
-          ListBuilder<EnemyTargetAction>? builtEnemyTargetActionGenerators) =>
-      _$this._builtEnemyTargetActionGenerators =
-          builtEnemyTargetActionGenerators;
+    ListBuilder<EnemyTargetAction>? builtEnemyTargetActionGenerators,
+  ) => _$this._builtEnemyTargetActionGenerators =
+      builtEnemyTargetActionGenerators;
 
   ListBuilder<OtherActorAction>? _builtOtherActorActionGenerators;
   ListBuilder<OtherActorAction> get builtOtherActorActionGenerators =>
       _$this._builtOtherActorActionGenerators ??=
-          new ListBuilder<OtherActorAction>();
+          ListBuilder<OtherActorAction>();
   set builtOtherActorActionGenerators(
-          ListBuilder<OtherActorAction>? builtOtherActorActionGenerators) =>
+    ListBuilder<OtherActorAction>? builtOtherActorActionGenerators,
+  ) =>
       _$this._builtOtherActorActionGenerators = builtOtherActorActionGenerators;
 
   int? _id;
@@ -415,7 +480,7 @@ class AttackerSituationBuilder
   set id(int? id) => _$this._id = id;
 
   MoveEntityBuilder? _move;
-  MoveEntityBuilder get move => _$this._move ??= new MoveEntityBuilder();
+  MoveEntityBuilder get move => _$this._move ??= MoveEntityBuilder();
   set move(MoveEntityBuilder? move) => _$this._move = move;
 
   String? _name;
@@ -438,10 +503,10 @@ class AttackerSituationBuilder
       _additionalData = $v.additionalData;
       _attackDirection = $v.attackDirection;
       _attacker = $v.attacker;
-      _builtEnemyTargetActionGenerators =
-          $v.builtEnemyTargetActionGenerators.toBuilder();
-      _builtOtherActorActionGenerators =
-          $v.builtOtherActorActionGenerators.toBuilder();
+      _builtEnemyTargetActionGenerators = $v.builtEnemyTargetActionGenerators
+          .toBuilder();
+      _builtOtherActorActionGenerators = $v.builtOtherActorActionGenerators
+          .toBuilder();
       _id = $v.id;
       _move = $v.move.toBuilder();
       _name = $v.name;
@@ -454,7 +519,6 @@ class AttackerSituationBuilder
 
   @override
   void replace(AttackerSituation other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$AttackerSituation;
   }
 
@@ -469,26 +533,46 @@ class AttackerSituationBuilder
   _$AttackerSituation _build() {
     _$AttackerSituation _$result;
     try {
-      _$result = _$v ??
-          new _$AttackerSituation._(
-              additionalData: additionalData,
-              attackDirection: BuiltValueNullFieldError.checkNotNull(
-                  attackDirection, r'AttackerSituation', 'attackDirection'),
-              attacker: BuiltValueNullFieldError.checkNotNull(
-                  attacker, r'AttackerSituation', 'attacker'),
-              builtEnemyTargetActionGenerators:
-                  builtEnemyTargetActionGenerators.build(),
-              builtOtherActorActionGenerators:
-                  builtOtherActorActionGenerators.build(),
-              id: BuiltValueNullFieldError.checkNotNull(
-                  id, r'AttackerSituation', 'id'),
-              move: move.build(),
-              name: BuiltValueNullFieldError.checkNotNull(
-                  name, r'AttackerSituation', 'name'),
-              target: BuiltValueNullFieldError.checkNotNull(
-                  target, r'AttackerSituation', 'target'),
-              turn: BuiltValueNullFieldError.checkNotNull(
-                  turn, r'AttackerSituation', 'turn'));
+      _$result =
+          _$v ??
+          _$AttackerSituation._(
+            additionalData: additionalData,
+            attackDirection: BuiltValueNullFieldError.checkNotNull(
+              attackDirection,
+              r'AttackerSituation',
+              'attackDirection',
+            ),
+            attacker: BuiltValueNullFieldError.checkNotNull(
+              attacker,
+              r'AttackerSituation',
+              'attacker',
+            ),
+            builtEnemyTargetActionGenerators: builtEnemyTargetActionGenerators
+                .build(),
+            builtOtherActorActionGenerators: builtOtherActorActionGenerators
+                .build(),
+            id: BuiltValueNullFieldError.checkNotNull(
+              id,
+              r'AttackerSituation',
+              'id',
+            ),
+            move: move.build(),
+            name: BuiltValueNullFieldError.checkNotNull(
+              name,
+              r'AttackerSituation',
+              'name',
+            ),
+            target: BuiltValueNullFieldError.checkNotNull(
+              target,
+              r'AttackerSituation',
+              'target',
+            ),
+            turn: BuiltValueNullFieldError.checkNotNull(
+              turn,
+              r'AttackerSituation',
+              'turn',
+            ),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -500,8 +584,11 @@ class AttackerSituationBuilder
         _$failedField = 'move';
         move.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'AttackerSituation', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'AttackerSituation',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }
@@ -519,20 +606,16 @@ class _$MoveEntity extends MoveEntity {
   final int? firstOwnerId;
 
   factory _$MoveEntity([void Function(MoveEntityBuilder)? updates]) =>
-      (new MoveEntityBuilder()..update(updates))._build();
+      (MoveEntityBuilder()..update(updates))._build();
 
   _$MoveEntity._({required this.id, required this.name, this.firstOwnerId})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(id, r'MoveEntity', 'id');
-    BuiltValueNullFieldError.checkNotNull(name, r'MoveEntity', 'name');
-  }
-
+    : super._();
   @override
   MoveEntity rebuild(void Function(MoveEntityBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  MoveEntityBuilder toBuilder() => new MoveEntityBuilder()..replace(this);
+  MoveEntityBuilder toBuilder() => MoveEntityBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -593,7 +676,6 @@ class MoveEntityBuilder implements Builder<MoveEntity, MoveEntityBuilder> {
 
   @override
   void replace(MoveEntity other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$MoveEntity;
   }
 
@@ -606,12 +688,17 @@ class MoveEntityBuilder implements Builder<MoveEntity, MoveEntityBuilder> {
   MoveEntity build() => _build();
 
   _$MoveEntity _build() {
-    final _$result = _$v ??
-        new _$MoveEntity._(
-            id: BuiltValueNullFieldError.checkNotNull(id, r'MoveEntity', 'id'),
-            name: BuiltValueNullFieldError.checkNotNull(
-                name, r'MoveEntity', 'name'),
-            firstOwnerId: firstOwnerId);
+    final _$result =
+        _$v ??
+        _$MoveEntity._(
+          id: BuiltValueNullFieldError.checkNotNull(id, r'MoveEntity', 'id'),
+          name: BuiltValueNullFieldError.checkNotNull(
+            name,
+            r'MoveEntity',
+            'name',
+          ),
+          firstOwnerId: firstOwnerId,
+        );
     replace(_$result);
     return _$result;
   }

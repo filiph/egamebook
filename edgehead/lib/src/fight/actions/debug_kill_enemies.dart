@@ -35,7 +35,7 @@ class DebugKillEnemies extends Action<Nothing?> {
   String get name => className;
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -45,28 +45,33 @@ class DebugKillEnemies extends Action<Nothing?> {
     Storyline s = context.outputStoryline;
 
     s.add(
-        '(A demon called Debug appears '
-        'and brings instant death to any of my enemies in this place.)',
-        isRaw: true);
+      '(A demon called Debug appears '
+      'and brings instant death to any of my enemies in this place.)',
+      isRaw: true,
+    );
 
     final situation = context.world.currentSituation! as FightSituation;
-    final animatedEnemies = context.world.actors.where((e) =>
-        e.isAnimatedAndActive &&
-        !e.isInvincible &&
-        (situation.enemyTeamIds.contains(e.id)));
+    final animatedEnemies = context.world.actors.where(
+      (e) =>
+          e.isAnimatedAndActive &&
+          !e.isInvincible &&
+          (situation.enemyTeamIds.contains(e.id)),
+    );
 
     for (final enemy in animatedEnemies) {
       context.outputWorld.updateActorById(enemy.id, (b) => b.hitpoints = 0);
       killHumanoid(context, enemy.id);
     }
 
-    final survivingEnemies = context.outputWorld.build().actors.where((e) =>
-        e.isAnimatedAndActive && (situation.enemyTeamIds.contains(e.id)));
+    final survivingEnemies = context.outputWorld.build().actors.where(
+      (e) => e.isAnimatedAndActive && (situation.enemyTeamIds.contains(e.id)),
+    );
     if (survivingEnemies.isNotEmpty) {
       s.add(
-          '(Actually, one or more enemies survived because of their '
-          'temporary plot armor. Try again later.)',
-          isRaw: true);
+        '(Actually, one or more enemies survived because of their '
+        'temporary plot armor. Try again later.)',
+        isRaw: true,
+      );
     }
 
     return "${a.name} debug-kill all enemies";
@@ -82,11 +87,18 @@ class DebugKillEnemies extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, void _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, void _) =>
-      a.isPlayer && (world.global! as EdgeheadGlobalState).isInTesterMode;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    void _,
+  ) => a.isPlayer && (world.global! as EdgeheadGlobalState).isInTesterMode;
 }

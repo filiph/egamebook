@@ -38,13 +38,17 @@ class Prerequisite implements Comparable<Prerequisite> {
   final RuleIsApplicableCallback _isApplicableCallback;
 
   const Prerequisite(
-      this.hash, this.priority, this.onlyOnce, this._isApplicableCallback);
+    this.hash,
+    this.priority,
+    this.onlyOnce,
+    this._isApplicableCallback,
+  );
 
   const Prerequisite.alwaysTrue()
-      : hash = -1,
-        priority = 0,
-        onlyOnce = false,
-        _isApplicableCallback = _alwaysApplicableCallback;
+    : hash = -1,
+      priority = 0,
+      onlyOnce = false,
+      _isApplicableCallback = _alwaysApplicableCallback;
 
   @override
   int compareTo(Prerequisite other) => -priority.compareTo(other.priority);
@@ -73,8 +77,12 @@ class Rule {
     bool onlyOnce,
     RuleIsApplicableCallback isApplicableCallback,
     this.applyCallback,
-  ) : prerequisite =
-            Prerequisite(hash, priority, onlyOnce, isApplicableCallback);
+  ) : prerequisite = Prerequisite(
+        hash,
+        priority,
+        onlyOnce,
+        isApplicableCallback,
+      );
 
   @override
   String toString() => "Rule<hash=$hash>";
@@ -95,44 +103,46 @@ class Ruleset {
 
   /// When using this constructor, you **MUST** provide the rules in order
   /// from highest [Prerequisite.priority] to lowest.
-  const Ruleset(this.rule1,
-      [this.rule2,
-      this.rule3,
-      this.rule4,
-      this.rule5,
-      this.rule6,
-      this.rule7,
-      this.rule8,
-      this.rule9,
-      this.rule10]);
+  const Ruleset(
+    this.rule1, [
+    this.rule2,
+    this.rule3,
+    this.rule4,
+    this.rule5,
+    this.rule6,
+    this.rule7,
+    this.rule8,
+    this.rule9,
+    this.rule10,
+  ]);
 
   /// Creates an empty ruleset. Will throw when you try to [Ruleset.apply].
   const Ruleset.empty()
-      : rule1 = null,
-        rule2 = null,
-        rule3 = null,
-        rule4 = null,
-        rule5 = null,
-        rule6 = null,
-        rule7 = null,
-        rule8 = null,
-        rule9 = null,
-        rule10 = null;
+    : rule1 = null,
+      rule2 = null,
+      rule3 = null,
+      rule4 = null,
+      rule5 = null,
+      rule6 = null,
+      rule7 = null,
+      rule8 = null,
+      rule9 = null,
+      rule10 = null;
 
   /// Prefer using the [Ruleset] constructor, which is much faster, but which
   /// requires the rules to be provided in order from highest priority to
   /// lowest.
   factory Ruleset.unordered(Iterable<Rule> rules) {
     final iter = rules.iterator;
-    final ordered = List.generate(10, (_) {
-      if (!iter.moveNext()) return null;
-      return iter.current;
-    }, growable: false)
-      ..sort((a, b) {
-        if (a == null) return 1;
-        if (b == null) return -1;
-        return a.prerequisite.compareTo(b.prerequisite);
-      });
+    final ordered =
+        List.generate(10, (_) {
+          if (!iter.moveNext()) return null;
+          return iter.current;
+        }, growable: false)..sort((a, b) {
+          if (a == null) return 1;
+          if (b == null) return -1;
+          return a.prerequisite.compareTo(b.prerequisite);
+        });
     assert(ordered.length == 10);
     return Ruleset(
       ordered[0],
@@ -149,18 +159,20 @@ class Ruleset {
   }
 
   /// An inefficient way of getting all rules as a list.
-  List<Rule> get _all => List<Rule>.unmodifiable(<Rule?>[
-        rule1,
-        rule2,
-        rule3,
-        rule4,
-        rule5,
-        rule6,
-        rule7,
-        rule8,
-        rule9,
-        rule10
-      ].whereType<Rule>());
+  List<Rule> get _all => List<Rule>.unmodifiable(
+    <Rule?>[
+      rule1,
+      rule2,
+      rule3,
+      rule4,
+      rule5,
+      rule6,
+      rule7,
+      rule8,
+      rule9,
+      rule10,
+    ].whereType<Rule>(),
+  );
 
   /// Runs the ruleset, choosing the most specific rule and running its
   /// [Rule.applyCallback].
@@ -182,9 +194,11 @@ class Ruleset {
       }
     }
 
-    throw NoRuleApplicableException("No rule was applicable. "
-        "Action history: ${context.world.actionHistory.describe()}, "
-        "Rules: $_all");
+    throw NoRuleApplicableException(
+      "No rule was applicable. "
+      "Action history: ${context.world.actionHistory.describe()}, "
+      "Rules: $_all",
+    );
   }
 
   /// The rules are baked into the class as separate fields

@@ -7,7 +7,7 @@ part of 'defense_situation.dart';
 // **************************************************************************
 
 Serializer<DefenseSituation> _$defenseSituationSerializer =
-    new _$DefenseSituationSerializer();
+    _$DefenseSituationSerializer();
 
 class _$DefenseSituationSerializer
     implements StructuredSerializer<DefenseSituation> {
@@ -17,27 +17,40 @@ class _$DefenseSituationSerializer
   final String wireName = 'DefenseSituation';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, DefenseSituation object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    DefenseSituation object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'attacker',
-      serializers.serialize(object.attacker,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.attacker,
+        specifiedType: const FullType(int),
+      ),
       'builtEnemyTargetActionGenerators',
-      serializers.serialize(object.builtEnemyTargetActionGenerators,
-          specifiedType: const FullType(
-              BuiltList, const [const FullType(EnemyTargetAction)])),
+      serializers.serialize(
+        object.builtEnemyTargetActionGenerators,
+        specifiedType: const FullType(BuiltList, const [
+          const FullType(EnemyTargetAction),
+        ]),
+      ),
       'builtOtherActorActionGenerators',
-      serializers.serialize(object.builtOtherActorActionGenerators,
-          specifiedType: const FullType(
-              BuiltList, const [const FullType(OtherActorAction)])),
+      serializers.serialize(
+        object.builtOtherActorActionGenerators,
+        specifiedType: const FullType(BuiltList, const [
+          const FullType(OtherActorAction),
+        ]),
+      ),
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
       'name',
       serializers.serialize(object.name, specifiedType: const FullType(String)),
       'predeterminedResult',
-      serializers.serialize(object.predeterminedResult,
-          specifiedType: const FullType(Predetermination)),
+      serializers.serialize(
+        object.predeterminedResult,
+        specifiedType: const FullType(Predetermination),
+      ),
       'target',
       serializers.serialize(object.target, specifiedType: const FullType(int)),
       'turn',
@@ -49,9 +62,11 @@ class _$DefenseSituationSerializer
 
   @override
   DefenseSituation deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new DefenseSituationBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = DefenseSituationBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -60,43 +75,74 @@ class _$DefenseSituationSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'attacker':
-          result.attacker = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.attacker =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'builtEnemyTargetActionGenerators':
           result.builtEnemyTargetActionGenerators.replace(
-              serializers.deserialize(value,
+            serializers.deserialize(
+                  value,
                   specifiedType: const FullType(BuiltList, const [
-                    const FullType(EnemyTargetAction)
-                  ]))! as BuiltList<Object?>);
+                    const FullType(EnemyTargetAction),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'builtOtherActorActionGenerators':
           result.builtOtherActorActionGenerators.replace(
-              serializers.deserialize(value,
-                      specifiedType: const FullType(
-                          BuiltList, const [const FullType(OtherActorAction)]))!
-                  as BuiltList<Object?>);
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(OtherActorAction),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'name':
-          result.name = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.name =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'predeterminedResult':
-          result.predeterminedResult = serializers.deserialize(value,
-                  specifiedType: const FullType(Predetermination))!
-              as Predetermination;
+          result.predeterminedResult =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(Predetermination),
+                  )!
+                  as Predetermination;
           break;
         case 'target':
-          result.target = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.target =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'turn':
-          result.turn = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.turn =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
       }
     }
@@ -123,42 +169,27 @@ class _$DefenseSituation extends DefenseSituation {
   @override
   final int turn;
 
-  factory _$DefenseSituation(
-          [void Function(DefenseSituationBuilder)? updates]) =>
-      (new DefenseSituationBuilder()..update(updates))._build();
+  factory _$DefenseSituation([
+    void Function(DefenseSituationBuilder)? updates,
+  ]) => (DefenseSituationBuilder()..update(updates))._build();
 
-  _$DefenseSituation._(
-      {required this.attacker,
-      required this.builtEnemyTargetActionGenerators,
-      required this.builtOtherActorActionGenerators,
-      required this.id,
-      required this.name,
-      required this.predeterminedResult,
-      required this.target,
-      required this.turn})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        attacker, r'DefenseSituation', 'attacker');
-    BuiltValueNullFieldError.checkNotNull(builtEnemyTargetActionGenerators,
-        r'DefenseSituation', 'builtEnemyTargetActionGenerators');
-    BuiltValueNullFieldError.checkNotNull(builtOtherActorActionGenerators,
-        r'DefenseSituation', 'builtOtherActorActionGenerators');
-    BuiltValueNullFieldError.checkNotNull(id, r'DefenseSituation', 'id');
-    BuiltValueNullFieldError.checkNotNull(name, r'DefenseSituation', 'name');
-    BuiltValueNullFieldError.checkNotNull(
-        predeterminedResult, r'DefenseSituation', 'predeterminedResult');
-    BuiltValueNullFieldError.checkNotNull(
-        target, r'DefenseSituation', 'target');
-    BuiltValueNullFieldError.checkNotNull(turn, r'DefenseSituation', 'turn');
-  }
-
+  _$DefenseSituation._({
+    required this.attacker,
+    required this.builtEnemyTargetActionGenerators,
+    required this.builtOtherActorActionGenerators,
+    required this.id,
+    required this.name,
+    required this.predeterminedResult,
+    required this.target,
+    required this.turn,
+  }) : super._();
   @override
   DefenseSituation rebuild(void Function(DefenseSituationBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
   DefenseSituationBuilder toBuilder() =>
-      new DefenseSituationBuilder()..replace(this);
+      DefenseSituationBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -195,10 +226,14 @@ class _$DefenseSituation extends DefenseSituation {
   String toString() {
     return (newBuiltValueToStringHelper(r'DefenseSituation')
           ..add('attacker', attacker)
-          ..add('builtEnemyTargetActionGenerators',
-              builtEnemyTargetActionGenerators)
-          ..add('builtOtherActorActionGenerators',
-              builtOtherActorActionGenerators)
+          ..add(
+            'builtEnemyTargetActionGenerators',
+            builtEnemyTargetActionGenerators,
+          )
+          ..add(
+            'builtOtherActorActionGenerators',
+            builtOtherActorActionGenerators,
+          )
           ..add('id', id)
           ..add('name', name)
           ..add('predeterminedResult', predeterminedResult)
@@ -219,18 +254,19 @@ class DefenseSituationBuilder
   ListBuilder<EnemyTargetAction>? _builtEnemyTargetActionGenerators;
   ListBuilder<EnemyTargetAction> get builtEnemyTargetActionGenerators =>
       _$this._builtEnemyTargetActionGenerators ??=
-          new ListBuilder<EnemyTargetAction>();
+          ListBuilder<EnemyTargetAction>();
   set builtEnemyTargetActionGenerators(
-          ListBuilder<EnemyTargetAction>? builtEnemyTargetActionGenerators) =>
-      _$this._builtEnemyTargetActionGenerators =
-          builtEnemyTargetActionGenerators;
+    ListBuilder<EnemyTargetAction>? builtEnemyTargetActionGenerators,
+  ) => _$this._builtEnemyTargetActionGenerators =
+      builtEnemyTargetActionGenerators;
 
   ListBuilder<OtherActorAction>? _builtOtherActorActionGenerators;
   ListBuilder<OtherActorAction> get builtOtherActorActionGenerators =>
       _$this._builtOtherActorActionGenerators ??=
-          new ListBuilder<OtherActorAction>();
+          ListBuilder<OtherActorAction>();
   set builtOtherActorActionGenerators(
-          ListBuilder<OtherActorAction>? builtOtherActorActionGenerators) =>
+    ListBuilder<OtherActorAction>? builtOtherActorActionGenerators,
+  ) =>
       _$this._builtOtherActorActionGenerators = builtOtherActorActionGenerators;
 
   int? _id;
@@ -260,10 +296,10 @@ class DefenseSituationBuilder
     final $v = _$v;
     if ($v != null) {
       _attacker = $v.attacker;
-      _builtEnemyTargetActionGenerators =
-          $v.builtEnemyTargetActionGenerators.toBuilder();
-      _builtOtherActorActionGenerators =
-          $v.builtOtherActorActionGenerators.toBuilder();
+      _builtEnemyTargetActionGenerators = $v.builtEnemyTargetActionGenerators
+          .toBuilder();
+      _builtOtherActorActionGenerators = $v.builtOtherActorActionGenerators
+          .toBuilder();
       _id = $v.id;
       _name = $v.name;
       _predeterminedResult = $v.predeterminedResult;
@@ -276,7 +312,6 @@ class DefenseSituationBuilder
 
   @override
   void replace(DefenseSituation other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$DefenseSituation;
   }
 
@@ -291,26 +326,44 @@ class DefenseSituationBuilder
   _$DefenseSituation _build() {
     _$DefenseSituation _$result;
     try {
-      _$result = _$v ??
-          new _$DefenseSituation._(
-              attacker: BuiltValueNullFieldError.checkNotNull(
-                  attacker, r'DefenseSituation', 'attacker'),
-              builtEnemyTargetActionGenerators:
-                  builtEnemyTargetActionGenerators.build(),
-              builtOtherActorActionGenerators:
-                  builtOtherActorActionGenerators.build(),
-              id: BuiltValueNullFieldError.checkNotNull(
-                  id, r'DefenseSituation', 'id'),
-              name: BuiltValueNullFieldError.checkNotNull(
-                  name, r'DefenseSituation', 'name'),
-              predeterminedResult: BuiltValueNullFieldError.checkNotNull(
-                  predeterminedResult,
-                  r'DefenseSituation',
-                  'predeterminedResult'),
-              target: BuiltValueNullFieldError.checkNotNull(
-                  target, r'DefenseSituation', 'target'),
-              turn: BuiltValueNullFieldError.checkNotNull(
-                  turn, r'DefenseSituation', 'turn'));
+      _$result =
+          _$v ??
+          _$DefenseSituation._(
+            attacker: BuiltValueNullFieldError.checkNotNull(
+              attacker,
+              r'DefenseSituation',
+              'attacker',
+            ),
+            builtEnemyTargetActionGenerators: builtEnemyTargetActionGenerators
+                .build(),
+            builtOtherActorActionGenerators: builtOtherActorActionGenerators
+                .build(),
+            id: BuiltValueNullFieldError.checkNotNull(
+              id,
+              r'DefenseSituation',
+              'id',
+            ),
+            name: BuiltValueNullFieldError.checkNotNull(
+              name,
+              r'DefenseSituation',
+              'name',
+            ),
+            predeterminedResult: BuiltValueNullFieldError.checkNotNull(
+              predeterminedResult,
+              r'DefenseSituation',
+              'predeterminedResult',
+            ),
+            target: BuiltValueNullFieldError.checkNotNull(
+              target,
+              r'DefenseSituation',
+              'target',
+            ),
+            turn: BuiltValueNullFieldError.checkNotNull(
+              turn,
+              r'DefenseSituation',
+              'turn',
+            ),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -319,8 +372,11 @@ class DefenseSituationBuilder
         _$failedField = 'builtOtherActorActionGenerators';
         builtOtherActorActionGenerators.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'DefenseSituation', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'DefenseSituation',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

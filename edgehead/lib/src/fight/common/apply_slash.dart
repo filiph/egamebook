@@ -14,8 +14,12 @@ import 'package:edgehead/src/fight/fight_situation.dart';
 ///
 /// This actually changes the world state (through [context]) and reports
 /// what happened (through [ActionContext.outputStoryline]).
-void applySlash(WeaponAssaultResult result, ActionContext context, Actor enemy,
-    int? thread) {
+void applySlash(
+  WeaponAssaultResult result,
+  ActionContext context,
+  Actor enemy,
+  int? thread,
+) {
   Actor a = context.actor;
   WorldStateBuilder w = context.outputWorld;
   Storyline s = context.outputStoryline;
@@ -29,24 +33,35 @@ void applySlash(WeaponAssaultResult result, ActionContext context, Actor enemy,
   bool killed = !result.victim.isAnimated && !result.victim.isInvincible;
   if (!killed) {
     if (result.didSeverBodyPart) {
-      a.report(s, "<subject> {cleave<s>|slash<es>} through",
-          positive: true, actionThread: thread);
+      a.report(
+        s,
+        "<subject> {cleave<s>|slash<es>} through",
+        positive: true,
+        actionThread: thread,
+      );
       if (!enemy.isOnGround) {
-        result.severedPart!
-            .report(s, '<subject> fall<s> to the ground', actionThread: thread);
+        result.severedPart!.report(
+          s,
+          '<subject> fall<s> to the ground',
+          actionThread: thread,
+        );
       } else {
-        result.severedPart!.report(s, '<subject> roll<s> a short distance away',
-            actionThread: thread);
+        result.severedPart!.report(
+          s,
+          '<subject> roll<s> a short distance away',
+          actionThread: thread,
+        );
       }
       _placeBodyPartOnGround(w, result.severedPart!);
     } else {
       a.report(
-          s,
-          "<subject> {slash<es>|cut<s>} <object's> "
-          "${result.touchedPart.randomDesignation}",
-          object: result.victim,
-          positive: true,
-          actionThread: thread);
+        s,
+        "<subject> {slash<es>|cut<s>} <object's> "
+        "${result.touchedPart.randomDesignation}",
+        object: result.victim,
+        positive: true,
+        actionThread: thread,
+      );
     }
 
     if (result.disabled &&
@@ -54,21 +69,34 @@ void applySlash(WeaponAssaultResult result, ActionContext context, Actor enemy,
             result.touchedPart.function == BodyPartFunction.mobile ||
             result.touchedPart.function == BodyPartFunction.wielding)) {
       assert(result.touchedPart.designation != BodyPartDesignation.teeth);
-      result.touchedPart.report(s, "<subject> go<es> limp",
-          negative: true, actionThread: thread);
+      result.touchedPart.report(
+        s,
+        "<subject> go<es> limp",
+        negative: true,
+        actionThread: thread,
+      );
     }
     if (result.willDropCurrentWeapon) {
       final weapon = dropCurrentWeapon(w, result.victim.id, forced: true);
       if (result.didSeverBodyPart) {
         weapon.report(s, '<subject> land<s> on the $groundMaterial');
       } else {
-        result.victim.report(s, "<subject> drop<s> <object>",
-            object: weapon, negative: true, actionThread: thread);
+        result.victim.report(
+          s,
+          "<subject> drop<s> <object>",
+          object: weapon,
+          negative: true,
+          actionThread: thread,
+        );
       }
     }
     if (result.willFall) {
-      result.victim.report(s, "<subject> collapse<s>",
-          negative: true, actionThread: thread);
+      result.victim.report(
+        s,
+        "<subject> collapse<s>",
+        negative: true,
+        actionThread: thread,
+      );
       makeActorFall(context.world, w, s, result.victim);
     }
 
@@ -79,20 +107,24 @@ void applySlash(WeaponAssaultResult result, ActionContext context, Actor enemy,
     }
   } else {
     a.report(
-        s,
-        "<subject> {slash<es>|cut<s>} "
-        "{across|through} <object's> "
-        "${result.touchedPart.randomDesignation}",
-        object: result.victim,
-        positive: true,
-        actionThread: thread);
+      s,
+      "<subject> {slash<es>|cut<s>} "
+      "{across|through} <object's> "
+      "${result.touchedPart.randomDesignation}",
+      object: result.victim,
+      positive: true,
+      actionThread: thread,
+    );
     killHumanoid(context, result.victim.id);
   }
 }
 
 void _placeBodyPartOnGround(WorldStateBuilder w, Item bodyPart) {
-  final fightSituation =
-      w.getSituationByName<FightSituation>(FightSituation.className);
-  w.replaceSituationById<FightSituation>(fightSituation.id,
-      fightSituation.rebuild((b) => b..droppedItems.add(bodyPart)));
+  final fightSituation = w.getSituationByName<FightSituation>(
+    FightSituation.className,
+  );
+  w.replaceSituationById<FightSituation>(
+    fightSituation.id,
+    fightSituation.rebuild((b) => b..droppedItems.add(bodyPart)),
+  );
 }

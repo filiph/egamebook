@@ -9,7 +9,11 @@ import 'package:edgehead/src/fight/common/conflict_chance.dart';
 import 'package:edgehead/src/fight/common/defense_situation.dart';
 
 ReasonedSuccessChance computeCatchProjectile(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.05, w.statefulRandomState, [
     const Modifier(30, CombatReason.dexterity),
     const Penalty(30, CombatReason.performerHasLimitedVision),
@@ -22,7 +26,8 @@ class CatchProjectile extends OtherActorAction {
   static const String className = "CatchProjectile";
 
   @override
-  final String helpMessage = "Catching a missile as it flies at me is not only "
+  final String helpMessage =
+      "Catching a missile as it flies at me is not only "
       "a neat trick. It also lets me immediately use it.";
 
   @override
@@ -53,12 +58,13 @@ class CatchProjectile extends OtherActorAction {
     Storyline s = context.outputStoryline;
     Item? projectile = enemy.currentWeapon;
     a.report(
-        s,
-        "<subject> {tr<ies>|attempt<s>} to catch <object> "
-        "{in the air|as <object> flies towards <subjectPronounAccusative>} "
-        "but <subject> <is> {not fast enough|too slow}.",
-        object: projectile,
-        wholeSentence: true);
+      s,
+      "<subject> {tr<ies>|attempt<s>} to catch <object> "
+      "{in the air|as <object> flies towards <subjectPronounAccusative>} "
+      "but <subject> <is> {not fast enough|too slow}.",
+      object: projectile,
+      wholeSentence: true,
+    );
     w.popSituation(context);
     return "${a.name} fails to catch projectile from ${enemy.name}";
   }
@@ -70,18 +76,20 @@ class CatchProjectile extends OtherActorAction {
     Storyline s = context.outputStoryline;
     Item? projectile = enemy.currentWeapon;
     a.report(
-        s,
-        "<subject> catch<es> <object> "
-        "{in the air|as <object> flies towards <subjectPronounAccusative>}",
-        object: projectile,
-        positive: true);
+      s,
+      "<subject> catch<es> <object> "
+      "{in the air|as <object> flies towards <subjectPronounAccusative>}",
+      object: projectile,
+      positive: true,
+    );
 
     assert(projectile == enemy.currentWeapon);
     w.updateActorById(
-        enemy.id,
-        (b) => b
-          ..inventory.remove(projectile!)
-          ..inventory.goBarehanded(enemy.anatomy));
+      enemy.id,
+      (b) => b
+        ..inventory.remove(projectile!)
+        ..inventory.goBarehanded(enemy.anatomy),
+    );
     w.updateActorById(a.id, (b) => b..inventory.equip(projectile!, a.anatomy));
 
     w.popSituationsUntil("FightSituation", context);
@@ -90,15 +98,24 @@ class CatchProjectile extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeCatchProjectile(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeCatchProjectile(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) =>
       !a.anatomy.isBlind &&
       a.anatomy.anyWeaponAppendageAvailable &&
       // Only dexterous people can do this.

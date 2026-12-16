@@ -7,7 +7,10 @@ import 'package:edgehead/fractal_stories/item.dart';
 import 'package:edgehead/fractal_stories/pose.dart';
 
 WeaponAssaultResult executeTearingHit(
-    Actor target, Item weapon, BodyPartDesignation designation) {
+  Actor target,
+  Item weapon,
+  BodyPartDesignation designation,
+) {
   assert(target.hitpoints > 0);
   assert(weapon.damageCapability.isTearing);
 
@@ -23,7 +26,10 @@ WeaponAssaultResult executeTearingHit(
 }
 
 WeaponAssaultResult _addMajorTearingWound(
-    Actor target, BodyPart designated, Item weapon) {
+  Actor target,
+  BodyPart designated,
+  Item weapon,
+) {
   assert(designated.hitpoints >= 0);
 
   if (designated.hitpoints == 1 && !target.isInvincible) {
@@ -38,16 +44,12 @@ WeaponAssaultResult _addMajorTearingWound(
   }
 
   // Add a major cut to the body part that was hit.
-  deepReplaceBodyPart(
-    victim,
-    (part) => part.id == designated.id,
-    (b) {
-      b.majorCutsCount = b.majorCutsCount! + 1;
-      if (b.hitpoints! > 0 && !target.isInvincible) {
-        b.hitpoints = b.hitpoints! - 1;
-      }
-    },
-  );
+  deepReplaceBodyPart(victim, (part) => part.id == designated.id, (b) {
+    b.majorCutsCount = b.majorCutsCount! + 1;
+    if (b.hitpoints! > 0 && !target.isInvincible) {
+      b.hitpoints = b.hitpoints! - 1;
+    }
+  });
 
   return WeaponAssaultResult(
     victim.build(),
@@ -64,7 +66,10 @@ WeaponAssaultResult _addMajorTearingWound(
 
 /// A copy of `_disableBySlash`.
 WeaponAssaultResult _disableByTear(
-    Actor target, BodyPart bodyPart, Item weapon) {
+  Actor target,
+  BodyPart bodyPart,
+  Item weapon,
+) {
   final ActorBuilder victim = target.toBuilder();
   if (bodyPart.isVital || bodyPart.hasVitalDescendants) {
     victim.hitpoints = 0;
@@ -72,14 +77,10 @@ WeaponAssaultResult _disableByTear(
 
   bool startedBlind = target.anatomy.isBlind;
 
-  deepReplaceBodyPart(
-    victim,
-    (part) => part.id == bodyPart.id,
-    (b) {
-      b.majorCutsCount = b.majorCutsCount! + 1;
-      b.hitpoints = 0;
-    },
-  );
+  deepReplaceBodyPart(victim, (part) => part.id == bodyPart.id, (b) {
+    b.majorCutsCount = b.majorCutsCount! + 1;
+    b.hitpoints = 0;
+  });
 
   bool victimWillFall = false;
   if (target.pose != Pose.onGround &&
@@ -89,9 +90,9 @@ WeaponAssaultResult _disableByTear(
       // The only realistic exception would be the torso (to which _everything_
       // is recursively attached). But that doesn't matter because if we
       // disable the torso, the target dies and falls anyway.
-      bodyPart
-          .getDescendantParts()
-          .any((part) => part.function == BodyPartFunction.mobile)) {
+      bodyPart.getDescendantParts().any(
+        (part) => part.function == BodyPartFunction.mobile,
+      )) {
     victimWillFall = true;
   }
 
@@ -102,11 +103,15 @@ WeaponAssaultResult _disableByTear(
     bodyPart,
     willFall: victimWillFall,
     disabled: true,
-    willDropCurrentWeapon:
-        isWeaponHeld(target.currentWeapon, bodyPart, target.inventory),
+    willDropCurrentWeapon: isWeaponHeld(
+      target.currentWeapon,
+      bodyPart,
+      target.inventory,
+    ),
     severedPart: null,
     slashSuccessLevel: null,
-    wasBlinding: builtVictim.isAnimatedAndActive &&
+    wasBlinding:
+        builtVictim.isAnimatedAndActive &&
         !startedBlind &&
         builtVictim.anatomy.isBlind,
   );

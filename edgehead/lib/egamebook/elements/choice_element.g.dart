@@ -6,7 +6,7 @@ part of 'choice_element.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<Choice> _$choiceSerializer = new _$ChoiceSerializer();
+Serializer<Choice> _$choiceSerializer = _$ChoiceSerializer();
 
 class _$ChoiceSerializer implements StructuredSerializer<Choice> {
   @override
@@ -15,49 +15,72 @@ class _$ChoiceSerializer implements StructuredSerializer<Choice> {
   final String wireName = 'Choice';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, Choice object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    Choice object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'actionName',
-      serializers.serialize(object.actionName,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.actionName,
+        specifiedType: const FullType(String),
+      ),
       'additionalData',
-      serializers.serialize(object.additionalData,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(int)])),
+      serializers.serialize(
+        object.additionalData,
+        specifiedType: const FullType(BuiltList, const [const FullType(int)]),
+      ),
       'additionalStrings',
-      serializers.serialize(object.additionalStrings,
-          specifiedType: const FullType(BuiltMap,
-              const [const FullType(String), const FullType(String)])),
+      serializers.serialize(
+        object.additionalStrings,
+        specifiedType: const FullType(BuiltMap, const [
+          const FullType(String),
+          const FullType(String),
+        ]),
+      ),
       'commandPath',
-      serializers.serialize(object.commandPath,
-          specifiedType:
-              const FullType(BuiltList, const [const FullType(String)])),
+      serializers.serialize(
+        object.commandPath,
+        specifiedType: const FullType(BuiltList, const [
+          const FullType(String),
+        ]),
+      ),
       'commandSentence',
-      serializers.serialize(object.commandSentence,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.commandSentence,
+        specifiedType: const FullType(String),
+      ),
       'isImplicit',
-      serializers.serialize(object.isImplicit,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.isImplicit,
+        specifiedType: const FullType(bool),
+      ),
       'successChance',
-      serializers.serialize(object.successChance,
-          specifiedType: const FullType(double)),
+      serializers.serialize(
+        object.successChance,
+        specifiedType: const FullType(double),
+      ),
     ];
     Object? value;
     value = object.helpMessage;
     if (value != null) {
       result
         ..add('helpMessage')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     return result;
   }
 
   @override
-  Choice deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new ChoiceBuilder();
+  Choice deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = ChoiceBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -66,41 +89,75 @@ class _$ChoiceSerializer implements StructuredSerializer<Choice> {
       final Object? value = iterator.current;
       switch (key) {
         case 'actionName':
-          result.actionName = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.actionName =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'additionalData':
-          result.additionalData.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltList, const [const FullType(int)]))!
-              as BuiltList<Object?>);
+          result.additionalData.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(int),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'additionalStrings':
-          result.additionalStrings.replace(serializers.deserialize(value,
-              specifiedType: const FullType(BuiltMap,
-                  const [const FullType(String), const FullType(String)]))!);
+          result.additionalStrings.replace(
+            serializers.deserialize(
+              value,
+              specifiedType: const FullType(BuiltMap, const [
+                const FullType(String),
+                const FullType(String),
+              ]),
+            )!,
+          );
           break;
         case 'commandPath':
-          result.commandPath.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(
-                      BuiltList, const [const FullType(String)]))!
-              as BuiltList<Object?>);
+          result.commandPath.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(String),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'commandSentence':
-          result.commandSentence = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.commandSentence =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'helpMessage':
-          result.helpMessage = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
+          result.helpMessage = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'isImplicit':
-          result.isImplicit = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.isImplicit =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'successChance':
-          result.successChance = serializers.deserialize(value,
-              specifiedType: const FullType(double))! as double;
+          result.successChance =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(double),
+                  )!
+                  as double;
           break;
       }
     }
@@ -128,38 +185,24 @@ class _$Choice extends Choice {
   final double successChance;
 
   factory _$Choice([void Function(ChoiceBuilder)? updates]) =>
-      (new ChoiceBuilder()..update(updates))._build();
+      (ChoiceBuilder()..update(updates))._build();
 
-  _$Choice._(
-      {required this.actionName,
-      required this.additionalData,
-      required this.additionalStrings,
-      required this.commandPath,
-      required this.commandSentence,
-      this.helpMessage,
-      required this.isImplicit,
-      required this.successChance})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(actionName, r'Choice', 'actionName');
-    BuiltValueNullFieldError.checkNotNull(
-        additionalData, r'Choice', 'additionalData');
-    BuiltValueNullFieldError.checkNotNull(
-        additionalStrings, r'Choice', 'additionalStrings');
-    BuiltValueNullFieldError.checkNotNull(
-        commandPath, r'Choice', 'commandPath');
-    BuiltValueNullFieldError.checkNotNull(
-        commandSentence, r'Choice', 'commandSentence');
-    BuiltValueNullFieldError.checkNotNull(isImplicit, r'Choice', 'isImplicit');
-    BuiltValueNullFieldError.checkNotNull(
-        successChance, r'Choice', 'successChance');
-  }
-
+  _$Choice._({
+    required this.actionName,
+    required this.additionalData,
+    required this.additionalStrings,
+    required this.commandPath,
+    required this.commandSentence,
+    this.helpMessage,
+    required this.isImplicit,
+    required this.successChance,
+  }) : super._();
   @override
   Choice rebuild(void Function(ChoiceBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  ChoiceBuilder toBuilder() => new ChoiceBuilder()..replace(this);
+  ChoiceBuilder toBuilder() => ChoiceBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -214,19 +257,19 @@ class ChoiceBuilder implements Builder<Choice, ChoiceBuilder> {
 
   ListBuilder<int>? _additionalData;
   ListBuilder<int> get additionalData =>
-      _$this._additionalData ??= new ListBuilder<int>();
+      _$this._additionalData ??= ListBuilder<int>();
   set additionalData(ListBuilder<int>? additionalData) =>
       _$this._additionalData = additionalData;
 
   MapBuilder<String, String>? _additionalStrings;
   MapBuilder<String, String> get additionalStrings =>
-      _$this._additionalStrings ??= new MapBuilder<String, String>();
+      _$this._additionalStrings ??= MapBuilder<String, String>();
   set additionalStrings(MapBuilder<String, String>? additionalStrings) =>
       _$this._additionalStrings = additionalStrings;
 
   ListBuilder<String>? _commandPath;
   ListBuilder<String> get commandPath =>
-      _$this._commandPath ??= new ListBuilder<String>();
+      _$this._commandPath ??= ListBuilder<String>();
   set commandPath(ListBuilder<String>? commandPath) =>
       _$this._commandPath = commandPath;
 
@@ -268,7 +311,6 @@ class ChoiceBuilder implements Builder<Choice, ChoiceBuilder> {
 
   @override
   void replace(Choice other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$Choice;
   }
 
@@ -283,20 +325,34 @@ class ChoiceBuilder implements Builder<Choice, ChoiceBuilder> {
   _$Choice _build() {
     _$Choice _$result;
     try {
-      _$result = _$v ??
-          new _$Choice._(
-              actionName: BuiltValueNullFieldError.checkNotNull(
-                  actionName, r'Choice', 'actionName'),
-              additionalData: additionalData.build(),
-              additionalStrings: additionalStrings.build(),
-              commandPath: commandPath.build(),
-              commandSentence: BuiltValueNullFieldError.checkNotNull(
-                  commandSentence, r'Choice', 'commandSentence'),
-              helpMessage: helpMessage,
-              isImplicit: BuiltValueNullFieldError.checkNotNull(
-                  isImplicit, r'Choice', 'isImplicit'),
-              successChance: BuiltValueNullFieldError.checkNotNull(
-                  successChance, r'Choice', 'successChance'));
+      _$result =
+          _$v ??
+          _$Choice._(
+            actionName: BuiltValueNullFieldError.checkNotNull(
+              actionName,
+              r'Choice',
+              'actionName',
+            ),
+            additionalData: additionalData.build(),
+            additionalStrings: additionalStrings.build(),
+            commandPath: commandPath.build(),
+            commandSentence: BuiltValueNullFieldError.checkNotNull(
+              commandSentence,
+              r'Choice',
+              'commandSentence',
+            ),
+            helpMessage: helpMessage,
+            isImplicit: BuiltValueNullFieldError.checkNotNull(
+              isImplicit,
+              r'Choice',
+              'isImplicit',
+            ),
+            successChance: BuiltValueNullFieldError.checkNotNull(
+              successChance,
+              r'Choice',
+              'successChance',
+            ),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -307,8 +363,11 @@ class ChoiceBuilder implements Builder<Choice, ChoiceBuilder> {
         _$failedField = 'commandPath';
         commandPath.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'Choice', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'Choice',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

@@ -16,7 +16,11 @@ const String startPunchHelpMessage =
     "And it hurts.";
 
 ReasonedSuccessChance computeStartPunch(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.7, w.statefulRandomState, [
     const Modifier(75, CombatReason.dexterity),
     const Modifier(30, CombatReason.balance),
@@ -25,36 +29,42 @@ ReasonedSuccessChance computeStartPunch(
 }
 
 EnemyTargetAction startPunchBuilder() => StartDefensibleAction(
-      name: "StartPunch",
-      combatCommandType: CombatCommandType.stance,
-      commandPathTail: "punch",
-      helpMessage: startPunchHelpMessage,
-      applyStart: startPunchReportStart,
-      isApplicable: (a, sim, w, enemy) =>
-          !a.anatomy.isBlind &&
-          !a.isUndead &&
-          (a.pose >= Pose.offBalance) &&
-          !enemy.isOnGround &&
-          a.isBarehanded,
-      mainSituationBuilder: (a, sim, w, enemy) =>
-          createPunchSituation(w.randomInt(), a, enemy),
-      defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
-          createPunchDefenseSituation(
-              w.randomInt(), a, enemy, predetermination),
-      successChanceGetter: computeStartPunch,
-      rerollable: true,
-      rerollResource: Resource.stamina,
-      rollReasonTemplate: "will <subject> hit <objectPronoun>?",
-    );
+  name: "StartPunch",
+  combatCommandType: CombatCommandType.stance,
+  commandPathTail: "punch",
+  helpMessage: startPunchHelpMessage,
+  applyStart: startPunchReportStart,
+  isApplicable: (a, sim, w, enemy) =>
+      !a.anatomy.isBlind &&
+      !a.isUndead &&
+      (a.pose >= Pose.offBalance) &&
+      !enemy.isOnGround &&
+      a.isBarehanded,
+  mainSituationBuilder: (a, sim, w, enemy) =>
+      createPunchSituation(w.randomInt(), a, enemy),
+  defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
+      createPunchDefenseSituation(w.randomInt(), a, enemy, predetermination),
+  successChanceGetter: computeStartPunch,
+  rerollable: true,
+  rerollResource: Resource.stamina,
+  rollReasonTemplate: "will <subject> hit <objectPronoun>?",
+);
 
-void startPunchReportStart(Actor a, Simulation sim, WorldStateBuilder w,
-    Storyline s, Actor enemy, Situation mainSituation) {
+void startPunchReportStart(
+  Actor a,
+  Simulation sim,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor enemy,
+  Situation mainSituation,
+) {
   var offHand = a.anatomy.primaryWeaponAppendageAvailable ? "" : "off hand ";
   s.add(
-      "<subject> {thrust<s>|swing<s>} "
-      "<subject's> ${offHand}fist at <object>",
-      subject: a,
-      object: enemy,
-      actionThread: mainSituation.id,
-      startsThread: true);
+    "<subject> {thrust<s>|swing<s>} "
+    "<subject's> ${offHand}fist at <object>",
+    subject: a,
+    object: enemy,
+    actionThread: mainSituation.id,
+    startsThread: true,
+  );
 }

@@ -1,4 +1,4 @@
-library stranded.actor;
+library;
 
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -25,10 +25,15 @@ part 'actor.g.dart';
 
 /// Returns [actor] and the actors who are following [actor] (and are animated).
 Iterable<Actor> getPartyOf(
-    Actor actor, Simulation sim, WorldState world) sync* {
+  Actor actor,
+  Simulation sim,
+  WorldState world,
+) sync* {
   yield actor;
-  yield* world.actors.where((other) =>
-      other.npc.followingActorId == actor.id && other.isAnimatedAndActive);
+  yield* world.actors.where(
+    (other) =>
+        other.npc.followingActorId == actor.id && other.isAnimatedAndActive,
+  );
 }
 
 @immutable
@@ -82,51 +87,57 @@ abstract class Actor extends Object
     assert(currentWeapon == null || currentWeapon.firstOwnerId == id);
     assert(currentShield == null || currentShield.firstOwnerId == id);
 
-    Anatomy currentAnatomy = anatomy ??
-        buildHumanoid(id, randomIdGetter,
-            constitution: constitution, isUndead: isUndead, isBlind: isBlind);
+    Anatomy currentAnatomy =
+        anatomy ??
+        buildHumanoid(
+          id,
+          randomIdGetter,
+          constitution: constitution,
+          isUndead: isUndead,
+          isBlind: isBlind,
+        );
     assert(currentAnatomy.allParts.every((part) => part.firstOwnerId == id));
 
-    return _$Actor((b) => b
-      ..id = id
-      ..name = name
-      ..isPlayer = isPlayer
-      ..isInvincible = isInvincible
-      ..isSurvivor = isSurvivor
-      ..nameIsProperNoun = nameIsProperNoun
-      ..pronoun = (pronoun ?? Pronoun.IT).toBuilder()
-      ..adjective = adjective
-      ..inventory = (InventoryBuilder()
-        ..currentWeapon = currentWeapon
-        ..currentShield = currentShield
-        ..items.addAll([
-          if (currentWeapon != null) currentWeapon,
-          if (currentShield != null) currentShield,
-        ])
-        ..weaponInPrimaryAppendage = true)
-      ..hitpoints = hitpoints ?? maxHitpoints ?? constitution
-      ..maxHitpoints = maxHitpoints ?? constitution
-      ..constitution = constitution
-      ..dexterity = dexterity
-      ..stamina = stamina
-      ..sanity = sanity
-      ..initiative = initiative
-      ..anatomy = currentAnatomy.toBuilder()
-      ..gold = gold
-      ..currentRoomName = currentRoomName
-      ..npc = NpcCapability(
-        isHireable: isHireable,
-        followingActorId: followingActorId,
-      ).toBuilder()
-      ..isConfused = isConfused
-      ..foldFunctionHandle = foldFunctionHandle
-      ..team = team != null ? team.toBuilder() : playerTeam.toBuilder()
-      ..pose = poseMax
-      ..poseMax = poseMax
-      ..isActive = true
-      ..recoveringUntil = DateTime.utc(-9999)
-      ..director =
-          isDirector ? (DirectorCapabilityBuilder()..isActive = true) : null);
+    return _$Actor(
+      (b) => b
+        ..id = id
+        ..name = name
+        ..isPlayer = isPlayer
+        ..isInvincible = isInvincible
+        ..isSurvivor = isSurvivor
+        ..nameIsProperNoun = nameIsProperNoun
+        ..pronoun = (pronoun ?? Pronoun.IT).toBuilder()
+        ..adjective = adjective
+        ..inventory = (InventoryBuilder()
+          ..currentWeapon = currentWeapon
+          ..currentShield = currentShield
+          ..items.addAll([?currentWeapon, ?currentShield])
+          ..weaponInPrimaryAppendage = true)
+        ..hitpoints = hitpoints ?? maxHitpoints ?? constitution
+        ..maxHitpoints = maxHitpoints ?? constitution
+        ..constitution = constitution
+        ..dexterity = dexterity
+        ..stamina = stamina
+        ..sanity = sanity
+        ..initiative = initiative
+        ..anatomy = currentAnatomy.toBuilder()
+        ..gold = gold
+        ..currentRoomName = currentRoomName
+        ..npc = NpcCapability(
+          isHireable: isHireable,
+          followingActorId: followingActorId,
+        ).toBuilder()
+        ..isConfused = isConfused
+        ..foldFunctionHandle = foldFunctionHandle
+        ..team = team != null ? team.toBuilder() : playerTeam.toBuilder()
+        ..pose = poseMax
+        ..poseMax = poseMax
+        ..isActive = true
+        ..recoveringUntil = DateTime.utc(-9999)
+        ..director = isDirector
+            ? (DirectorCapabilityBuilder()..isActive = true)
+            : null,
+    );
   }
 
   Actor._();
@@ -254,8 +265,10 @@ abstract class Actor extends Object
   /// Throws for creatures without fists.
   bool get isBarehanded {
     if (!anatomy.isHumanoid) {
-      throw StateError("Calling isBarehanded for a non-humanoid creature "
-          "doesn't make sense.");
+      throw StateError(
+        "Calling isBarehanded for a non-humanoid creature "
+        "doesn't make sense.",
+      );
     }
     return currentWeapon == null &&
         anatomy.bodyPartWeapon?.damageCapability.type == WeaponType.fist;
@@ -400,8 +413,12 @@ abstract class Actor extends Object
         // By default, the actor does not attack the enemy team while
         // confused. But first, we need to check he has enough friends
         // and neutrals to attack.
-        final friends = w.currentSituation?.getActors(sim, w).where(
-                (actor) => actor.id != id && !team.isEnemyWith(actor.team)) ??
+        final friends =
+            w.currentSituation
+                ?.getActors(sim, w)
+                .where(
+                  (actor) => actor.id != id && !team.isEnemyWith(actor.team),
+                ) ??
             const [];
         if (friends.isNotEmpty) {
           // We still have some friends to attack. Ignore enemies.
@@ -494,7 +511,11 @@ abstract class Actor extends Object
     }
 
     return ActorScore(
-        selfPreservation, teamPreservation, enemy, varietyOfAction);
+      selfPreservation,
+      teamPreservation,
+      enemy,
+      varietyOfAction,
+    );
   }
 
   @override
@@ -546,12 +567,16 @@ abstract class Actor extends Object
   /// Returns true if this actor was attacked by [actor] in the past
   /// [maxTime] seconds.
   bool _hasBeenAttackedBy(Actor other, WorldState w, int maxTime) {
-    int? recency =
-        w.timeSinceLastAggressiveAction(protagonist: other, sufferer: this);
+    int? recency = w.timeSinceLastAggressiveAction(
+      protagonist: other,
+      sufferer: this,
+    );
     if (recency == null) return false;
 
-    int? deathRecency =
-        w.timeSinceLastCustomRecord(name: CustomEvent.actorDeath, actorId: id);
+    int? deathRecency = w.timeSinceLastCustomRecord(
+      name: CustomEvent.actorDeath,
+      actorId: id,
+    );
     if (deathRecency != null && deathRecency <= recency) {
       // Actor died between the last attack by [other] and now. (Then they
       // were presumably turned undead.) They don't remember.
@@ -559,7 +584,9 @@ abstract class Actor extends Object
     }
 
     int? turnUndeadRecency = w.timeSinceLastCustomRecord(
-        name: CustomEvent.actorRaisingUndead, actorId: other.id);
+      name: CustomEvent.actorRaisingUndead,
+      actorId: other.id,
+    );
 
     if (turnUndeadRecency != null && turnUndeadRecency <= recency) {
       // The other actor turned undead since the last time they hurt

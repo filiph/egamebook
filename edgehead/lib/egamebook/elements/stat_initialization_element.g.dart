@@ -7,7 +7,7 @@ part of 'stat_initialization_element.dart';
 // **************************************************************************
 
 Serializer<StatInitialization> _$statInitializationSerializer =
-    new _$StatInitializationSerializer();
+    _$StatInitializationSerializer();
 
 class _$StatInitializationSerializer
     implements StructuredSerializer<StatInitialization> {
@@ -18,12 +18,16 @@ class _$StatInitializationSerializer
 
   @override
   Iterable<Object?> serialize(
-      Serializers serializers, StatInitialization object,
-      {FullType specifiedType = FullType.unspecified}) {
+    Serializers serializers,
+    StatInitialization object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'initialValue',
-      serializers.serialize(object.initialValue,
-          specifiedType: const FullType(int)),
+      serializers.serialize(
+        object.initialValue,
+        specifiedType: const FullType(int),
+      ),
       'name',
       serializers.serialize(object.name, specifiedType: const FullType(String)),
     ];
@@ -33,9 +37,11 @@ class _$StatInitializationSerializer
 
   @override
   StatInitialization deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new StatInitializationBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = StatInitializationBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -44,12 +50,20 @@ class _$StatInitializationSerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'initialValue':
-          result.initialValue = serializers.deserialize(value,
-              specifiedType: const FullType(int))! as int;
+          result.initialValue =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'name':
-          result.name = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.name =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
       }
     }
@@ -64,25 +78,20 @@ class _$StatInitialization extends StatInitialization {
   @override
   final String name;
 
-  factory _$StatInitialization(
-          [void Function(StatInitializationBuilder)? updates]) =>
-      (new StatInitializationBuilder()..update(updates))._build();
+  factory _$StatInitialization([
+    void Function(StatInitializationBuilder)? updates,
+  ]) => (StatInitializationBuilder()..update(updates))._build();
 
   _$StatInitialization._({required this.initialValue, required this.name})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        initialValue, r'StatInitialization', 'initialValue');
-    BuiltValueNullFieldError.checkNotNull(name, r'StatInitialization', 'name');
-  }
-
+    : super._();
   @override
   StatInitialization rebuild(
-          void Function(StatInitializationBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(StatInitializationBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   StatInitializationBuilder toBuilder() =>
-      new StatInitializationBuilder()..replace(this);
+      StatInitializationBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -136,7 +145,6 @@ class StatInitializationBuilder
 
   @override
   void replace(StatInitialization other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$StatInitialization;
   }
 
@@ -149,12 +157,20 @@ class StatInitializationBuilder
   StatInitialization build() => _build();
 
   _$StatInitialization _build() {
-    final _$result = _$v ??
-        new _$StatInitialization._(
-            initialValue: BuiltValueNullFieldError.checkNotNull(
-                initialValue, r'StatInitialization', 'initialValue'),
-            name: BuiltValueNullFieldError.checkNotNull(
-                name, r'StatInitialization', 'name'));
+    final _$result =
+        _$v ??
+        _$StatInitialization._(
+          initialValue: BuiltValueNullFieldError.checkNotNull(
+            initialValue,
+            r'StatInitialization',
+            'initialValue',
+          ),
+          name: BuiltValueNullFieldError.checkNotNull(
+            name,
+            r'StatInitialization',
+            'name',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

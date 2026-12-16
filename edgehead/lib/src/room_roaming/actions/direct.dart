@@ -55,13 +55,22 @@ class DirectAction extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, void _) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) {
     return ReasonedSuccessChance.sureSuccess;
   }
 
   @override
   bool isApplicable(
-      ApplicabilityContext c, Actor a, Simulation sim, WorldState w, void _) {
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) {
     return true;
   }
 }

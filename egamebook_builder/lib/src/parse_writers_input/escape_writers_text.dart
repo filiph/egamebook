@@ -34,11 +34,15 @@ String escapeWritersText(String s, [List<IfBlock> ifBlocks = const []]) {
 
   result = result.replaceAll(weSubstitution, r'${weSubstitution}');
   result = result.replaceAll(
-      weSubstitutionCapitalized, r'${weSubstitutionCapitalized}');
+    weSubstitutionCapitalized,
+    r'${weSubstitutionCapitalized}',
+  );
 
   result = result.replaceAll(youngSirSubstitution, r'${youngSirSubstitution}');
   result = result.replaceAll(
-      youngSirSubstitutionCapitalized, r'${youngSirSubstitutionCapitalized}');
+    youngSirSubstitutionCapitalized,
+    r'${youngSirSubstitutionCapitalized}',
+  );
 
   return result
       .replaceAll('\n', r'\n')

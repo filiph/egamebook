@@ -19,43 +19,57 @@ const String startThrowThrustingWeaponHelpMessage =
     "at a distance.";
 
 ReasonedSuccessChance computeThrowThrustingWeaponPlayer(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   final hasSpear = a.currentWeapon?.damageCapability.type == WeaponType.spear;
   final hasDagger = a.currentWeapon?.damageCapability.type == WeaponType.dagger;
   final hasThrowingWeapon = hasSpear || hasDagger;
   return getCombatMoveChance(
-      a, enemy, hasThrowingWeapon ? 0.3 : 0.01, w.statefulRandomState, [
-    Modifier(hasThrowingWeapon ? 20 : 10, CombatReason.dexterity),
-    const Penalty(20, CombatReason.targetHasShield),
-    Modifier(hasThrowingWeapon ? 20 : 10, CombatReason.balance),
-    ...disabledModifiers,
-  ]);
+    a,
+    enemy,
+    hasThrowingWeapon ? 0.3 : 0.01,
+    w.statefulRandomState,
+    [
+      Modifier(hasThrowingWeapon ? 20 : 10, CombatReason.dexterity),
+      const Penalty(20, CombatReason.targetHasShield),
+      Modifier(hasThrowingWeapon ? 20 : 10, CombatReason.balance),
+      ...disabledModifiers,
+    ],
+  );
 }
 
 EnemyTargetAction startThrowThrustingWeapon() => StartDefensibleAction(
-      name: "StartThrowThrustingWeapon",
-      combatCommandType: CombatCommandType.body,
-      commandPathTailGenerator: (w, a, target) =>
-          "throw ${weaponAsObject2InCommandPath(a)} at <objectPronoun>",
-      helpMessage: startThrowThrustingWeaponHelpMessage,
-      applyStart: _startThrowThrustingWeaponReportStart,
-      isApplicable: (a, sim, w, enemy) =>
-          (a.currentWeapon?.damageCapability.isThrusting ?? false) &&
-          !a.anatomy.isBlind &&
-          !recentlyForcedToGround(a, w),
-      mainSituationBuilder: (a, sim, w, enemy) =>
-          createThrowSituation(w.randomInt(), a, enemy),
-      defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
-          createThrowDefenseSituation(
-              w.randomInt(), a, enemy, predetermination),
-      successChanceGetter: computeThrowThrustingWeaponPlayer,
-      rerollable: true,
-      rerollResource: Resource.stamina,
-      rollReasonTemplate: "will <subject> hit <object>?",
-    );
+  name: "StartThrowThrustingWeapon",
+  combatCommandType: CombatCommandType.body,
+  commandPathTailGenerator: (w, a, target) =>
+      "throw ${weaponAsObject2InCommandPath(a)} at <objectPronoun>",
+  helpMessage: startThrowThrustingWeaponHelpMessage,
+  applyStart: _startThrowThrustingWeaponReportStart,
+  isApplicable: (a, sim, w, enemy) =>
+      (a.currentWeapon?.damageCapability.isThrusting ?? false) &&
+      !a.anatomy.isBlind &&
+      !recentlyForcedToGround(a, w),
+  mainSituationBuilder: (a, sim, w, enemy) =>
+      createThrowSituation(w.randomInt(), a, enemy),
+  defenseSituationBuilder: (a, sim, w, enemy, predetermination) =>
+      createThrowDefenseSituation(w.randomInt(), a, enemy, predetermination),
+  successChanceGetter: computeThrowThrustingWeaponPlayer,
+  rerollable: true,
+  rerollResource: Resource.stamina,
+  rollReasonTemplate: "will <subject> hit <object>?",
+);
 
-void _startThrowThrustingWeaponReportStart(Actor a, Simulation sim,
-    WorldStateBuilder w, Storyline s, Actor enemy, Situation situation) {
+void _startThrowThrustingWeaponReportStart(
+  Actor a,
+  Simulation sim,
+  WorldStateBuilder w,
+  Storyline s,
+  Actor enemy,
+  Situation situation,
+) {
   a.report(
     s,
     "<subject> {throw<s>|hurl<s>|cast<s>} "

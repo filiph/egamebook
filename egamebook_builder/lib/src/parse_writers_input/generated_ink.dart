@@ -8,7 +8,7 @@ class GeneratedInk extends GeneratedGameObject {
   final String source;
 
   GeneratedInk(String writersName, String name, String path, this.source)
-      : super(writersName, name, inkAstType, path);
+    : super(writersName, name, inkAstType, path);
 
   @override
   Iterable<Spec> finalizeAst() {

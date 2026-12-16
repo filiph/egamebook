@@ -30,10 +30,18 @@ import 'package:logging/logging.dart';
 
 class EdgeheadGame extends Book {
   static final StatSetting<int> sanitySetting = StatSetting<int>(
-      "sanity", "The mental state of the player's mind.", (v) => "$v Sa", 3);
+    "sanity",
+    "The mental state of the player's mind.",
+    (v) => "$v Sa",
+    3,
+  );
 
-  static final StatSetting<int> staminaSetting = StatSetting<int>("stamina",
-      "The physical energy that the player can use.", (v) => "$v St", 5);
+  static final StatSetting<int> staminaSetting = StatSetting<int>(
+    "stamina",
+    "The physical energy that the player can use.",
+    (v) => "$v St",
+    5,
+  );
 
   /// This is the random generator used to scramble randomness just after
   /// the player has selected an option (assuming [randomizeAfterPlayerChoice]
@@ -122,7 +130,8 @@ class EdgeheadGame extends Book {
   }) {
     if (randomSeed != null && saveGameSerialized != null) {
       throw ArgumentError(
-          "Either provide randomSeed or saveGameSerialized, never both.");
+        "Either provide randomSeed or saveGameSerialized, never both.",
+      );
     }
     _setup(saveGameSerialized, randomSeed);
   }
@@ -136,17 +145,25 @@ class EdgeheadGame extends Book {
 
     try {
       world = edgehead_serializer.serializers.deserializeWith(
-          WorldState.serializer, json.decode(saveGameSerialized))!;
+        WorldState.serializer,
+        json.decode(saveGameSerialized),
+      )!;
       // ignore: avoid_catching_errors
     } on ArgumentError catch (e, s) {
       log.severe(parseErrorMessage);
       throw EdgeheadSaveGameParseException(
-          'Couldn\'t parse savegame', e, s.toString());
+        'Couldn\'t parse savegame',
+        e,
+        s.toString(),
+      );
       // ignore: avoid_catching_errors
     } on DeserializationError catch (e, s) {
       log.severe(parseErrorMessage);
       throw EdgeheadSaveGameParseException(
-          'Couldn\'t parse savegame', e, s.toString());
+        'Couldn\'t parse savegame',
+        e,
+        s.toString(),
+      );
     }
     _updateStatsFromWorld();
     _sendInitialStats();
@@ -162,16 +179,24 @@ class EdgeheadGame extends Book {
   Future<void> update() async {
     return runZonedGuarded(_update, (Object e, StackTrace s) {
       // Catch errors and send to presenter.
-      elementsSink.add(ErrorElement((b) => b
-        ..message = e.toString()
-        ..stackTrace = s.toString()));
+      elementsSink.add(
+        ErrorElement(
+          (b) => b
+            ..message = e.toString()
+            ..stackTrace = s.toString(),
+        ),
+      );
       // ignore: only_throw_errors
       throw e;
     });
   }
 
-  Future _applyPlayerAction(Performance<dynamic> performance, Actor actor,
-      List<PlanConsequence> consequences, Storyline storyline) async {
+  Future _applyPlayerAction(
+    Performance<dynamic> performance,
+    Actor actor,
+    List<PlanConsequence> consequences,
+    Storyline storyline,
+  ) async {
     num chance = performance.action
         .getSuccessChance(actor, simulation, world, performance.object)
         .value;
@@ -180,43 +205,59 @@ class EdgeheadGame extends Book {
     } else if (chance == 0.0) {
       consequence = consequences.single;
     } else {
-      var resourceName =
-          performance.action.rerollResource.toString().split('.').last;
+      var resourceName = performance.action.rerollResource
+          .toString()
+          .split('.')
+          .last;
 
       slot.SessionResult result;
       result = await showSlotMachine(
-          chance.toDouble(),
-          performance.action
-              .getRollReason(actor, simulation, world, performance.object)!,
-          rerollable: performance.action.rerollable &&
-              actor.hasResource(performance.action.rerollResource!),
-          rerollEffectDescription: "drain $resourceName");
+        chance.toDouble(),
+        performance.action.getRollReason(
+          actor,
+          simulation,
+          world,
+          performance.object,
+        )!,
+        rerollable:
+            performance.action.rerollable &&
+            actor.hasResource(performance.action.rerollResource!),
+        rerollEffectDescription: "drain $resourceName",
+      );
 
-      consequence =
-          consequences.where((c) => c.isSuccess == result.isSuccess).single;
+      consequence = consequences
+          .where((c) => c.isSuccess == result.isSuccess)
+          .single;
 
       if (result.wasRerolled) {
         // Deduct player's stats (stamina, etc.) according to wasRerolled.
         assert(
-            performance.action.rerollResource != null,
-            "Action.rerollable is true but "
-            "no Action.rerollResource is specified.");
+          performance.action.rerollResource != null,
+          "Action.rerollable is true but "
+          "no Action.rerollResource is specified.",
+        );
 
         // It would be better to do without modifying world outside planner,
         // but I can't think of any other way.
         final builder = consequence.world.toBuilder();
         switch (performance.action.rerollResource!) {
           case Resource.sanity:
-            assert(consequence.world.getActorById(actor.id).sanity > 0,
-                "Tried using sanity when ${actor.name} had none left.");
+            assert(
+              consequence.world.getActorById(actor.id).sanity > 0,
+              "Tried using sanity when ${actor.name} had none left.",
+            );
             storyline.addCustomElement(StatUpdate.sanity(actor.sanity, -1));
             builder.updateActorById(actor.id, (b) => b.sanity = b.sanity! - 1);
           case Resource.stamina:
-            assert(consequence.world.getActorById(actor.id).stamina > 0,
-                "Tried using stamina when ${actor.name} had none left.");
+            assert(
+              consequence.world.getActorById(actor.id).stamina > 0,
+              "Tried using stamina when ${actor.name} had none left.",
+            );
             storyline.addCustomElement(StatUpdate.stamina(actor.stamina, -1));
             builder.updateActorById(
-                actor.id, (b) => b..stamina = b.stamina! - 1);
+              actor.id,
+              (b) => b..stamina = b.stamina! - 1,
+            );
         }
         world = builder.build();
         consequence = PlanConsequence.withUpdatedWorld(consequence, world);
@@ -224,24 +265,39 @@ class EdgeheadGame extends Book {
     }
   }
 
-  Future<void> _applySelected(Performance performance, ActorTurn turn,
-      int choiceCount, Storyline storyline) async {
+  Future<void> _applySelected(
+    Performance performance,
+    ActorTurn turn,
+    int choiceCount,
+    Storyline storyline,
+  ) async {
     var consequences = performance
-        .apply(turn, choiceCount, consequence, simulation, world,
-            performance.object)
+        .apply(
+          turn,
+          choiceCount,
+          consequence,
+          simulation,
+          world,
+          performance.object,
+        )
         .toList();
 
     if (turn.actor!.isPlayer) {
       await _applyPlayerAction(
-          performance, turn.actor!, consequences, storyline);
+        performance,
+        turn.actor!,
+        consequences,
+        storyline,
+      );
     } else {
       // This initializes the random state based on current
       // [WorldState.statefulRandomState]. We don't save the state after use
       // because that would be changing state outside an action.
       _reusableRandom.loadState(world.statefulRandomState ~/ 3 * 2 + 1);
       int index = Randomly.chooseWeighted(
-          consequences.map((c) => c.probability),
-          random: _reusableRandom);
+        consequences.map((c) => c.probability),
+        random: _reusableRandom,
+      );
       consequence = consequences[index];
     }
 
@@ -250,8 +306,11 @@ class EdgeheadGame extends Book {
 
     var actor = world.getActorById(turn.actor!.id);
     log.fine(() => "${actor.name} selected ${performance.action.name}");
-    log.fine(() => "- ${actor.name} is recovering "
-        "until ${actor.recoveringUntil}");
+    log.fine(
+      () =>
+          "- ${actor.name} is recovering "
+          "until ${actor.recoveringUntil}",
+    );
     log.finest(() {
       String path = world.actionHistory.describe();
       return "- how ${actor.name} got here: $path";
@@ -271,41 +330,46 @@ class EdgeheadGame extends Book {
       load(saveGameSerialized);
     } else {
       // Creating a new game from start.
-      world = WorldState((b) => b
-        ..actors = ListBuilder<Actor>(<Actor>[
-          edgeheadPlayer,
-          edgeheadTamara,
-          edgeheadLeroy,
-          edgeheadKat,
-          edgeheadMiguel,
-          edgeheadLadyHope,
-          edgeheadDarg,
-          jailer,
-          shaman,
-          sixtyFiverOrc,
-          sixtyFiverGoblin,
-          firstGoblin,
-          albinoGoblin,
-          campLeaderGoblin,
-          campNakedGoblin,
-          lizardman,
-          conetKobold,
-          orcCaptain,
-          orcBerserker,
-          hawkman,
-          bigO,
-        ])
-        ..director = edgeheadDirector.toBuilder()
-        ..situations =
-            ListBuilder<Situation>(<Situation>[edgeheadInitialSituation])
-        ..global = EdgeheadGlobalState(
-            (b) => b.isInTesterMode = startNewGamesInTesterMode)
-        ..statefulRandomState = randomSeed ?? Random().nextInt(0xffffffff)
-        ..time = edgeheadStartingTime);
+      world = WorldState(
+        (b) => b
+          ..actors = ListBuilder<Actor>(<Actor>[
+            edgeheadPlayer,
+            edgeheadTamara,
+            edgeheadLeroy,
+            edgeheadKat,
+            edgeheadMiguel,
+            edgeheadLadyHope,
+            edgeheadDarg,
+            jailer,
+            shaman,
+            sixtyFiverOrc,
+            sixtyFiverGoblin,
+            firstGoblin,
+            albinoGoblin,
+            campLeaderGoblin,
+            campNakedGoblin,
+            lizardman,
+            conetKobold,
+            orcCaptain,
+            orcBerserker,
+            hawkman,
+            bigO,
+          ])
+          ..director = edgeheadDirector.toBuilder()
+          ..situations = ListBuilder<Situation>(<Situation>[
+            edgeheadInitialSituation,
+          ])
+          ..global = EdgeheadGlobalState(
+            (b) => b.isInTesterMode = startNewGamesInTesterMode,
+          )
+          ..statefulRandomState = randomSeed ?? Random().nextInt(0xffffffff)
+          ..time = edgeheadStartingTime,
+      );
     }
 
     storyline = Storyline(
-        referredEntities: world.actors.where((actor) => !actor.isDirector));
+      referredEntities: world.actors.where((actor) => !actor.isDirector),
+    );
 
     playerCharacter = world.getActorById(playerId);
 
@@ -317,8 +381,9 @@ class EdgeheadGame extends Book {
   }
 
   Future<void> _update() async {
-    final intermediateOutput =
-        storyline.generateFinishedOutput().toList(growable: false);
+    final intermediateOutput = storyline.generateFinishedOutput().toList(
+      growable: false,
+    );
     if (intermediateOutput.isNotEmpty) {
       /// Forward the output to [elementSink].
       intermediateOutput.forEach(elementsSink.add);
@@ -348,15 +413,16 @@ class EdgeheadGame extends Book {
     var actorTurn = situation.getNextTurn(simulation, world);
 
     assert(
-        !actorTurn.isNever,
-        "situation.getCurrentActor(world) returned null. "
-        "Some action that you added should make sure it removes the "
-        "Situation (maybe '${world.actionHistory.getLatest().description}'?) "
-        "or that the actor has at least one way to resolve the situation. "
-        "World: $world. "
-        "Situation: ${world.currentSituation}. "
-        "Action Records: "
-        "${world.actionHistory.describe()}");
+      !actorTurn.isNever,
+      "situation.getCurrentActor(world) returned null. "
+      "Some action that you added should make sure it removes the "
+      "Situation (maybe '${world.actionHistory.getLatest().description}'?) "
+      "or that the actor has at least one way to resolve the situation. "
+      "World: $world. "
+      "Situation: ${world.currentSituation}. "
+      "Action Records: "
+      "${world.actionHistory.describe()}",
+    );
     if (actorTurn.isNever) {
       // In prod, silently remove the Situation and continue.
       final builder = world.toBuilder();
@@ -367,15 +433,17 @@ class EdgeheadGame extends Book {
     }
 
     if (actorTurn.actor == null) {
-      throw ArgumentError("actorTurn.actor is null. "
-          "That may mean that a Situation returns getCurrentActor as null. "
-          "Some action that you added should make sure it removes the "
-          "Situation "
-          "(maybe ${world.actionHistory.getLatest().description}?). "
-          "World: $world. "
-          "Situation: ${world.currentSituation}. "
-          "Action Records: "
-          "${world.actionHistory.describe()}");
+      throw ArgumentError(
+        "actorTurn.actor is null. "
+        "That may mean that a Situation returns getCurrentActor as null. "
+        "Some action that you added should make sure it removes the "
+        "Situation "
+        "(maybe ${world.actionHistory.getLatest().description}?). "
+        "World: $world. "
+        "Situation: ${world.currentSituation}. "
+        "Action Records: "
+        "${world.actionHistory.describe()}",
+      );
     }
     var actor = actorTurn.actor!;
 
@@ -391,10 +459,11 @@ class EdgeheadGame extends Book {
     if (recs.isEmpty) {
       // Fail fast for no recommendations in debug mode.
       assert(
-          false,
-          "No recommendations for ${actor.name} in $situation.\n"
-          "How we got here: ${world.actionHistory.describe()}\n"
-          "Savegame: ${serializeWorldState(world)}");
+        false,
+        "No recommendations for ${actor.name} in $situation.\n"
+        "How we got here: ${world.actionHistory.describe()}\n"
+        "Savegame: ${serializeWorldState(world)}",
+      );
 
       // Try to recover when in production. Hacky. Not sure this will work
       // and could lead into an infinite loop.
@@ -426,14 +495,17 @@ class EdgeheadGame extends Book {
         logAndPrint("===== ACTIONPATTERN WAS HIT =====");
         logAndPrint("Found action that matches '$actionPattern': $performance");
         for (final consequence in performance.apply(
-            actorTurn,
-            recs.performances.length,
-            consequence,
-            simulation,
-            world,
-            performance.object)) {
-          logAndPrint("- consequence with probability "
-              "${consequence.probability}");
+          actorTurn,
+          recs.performances.length,
+          consequence,
+          simulation,
+          world,
+          performance.object,
+        )) {
+          logAndPrint(
+            "- consequence with probability "
+            "${consequence.probability}",
+          );
           logAndPrint("    ${consequence.successOrFailure.toUpperCase()}");
           logAndPrint("    ${consequence.storyline.realizeAsString()}");
         }
@@ -452,12 +524,13 @@ class EdgeheadGame extends Book {
         // auto-selected).
         for (final performance in recs.performances) {
           assert(
-              performance.commandPath.isNotEmpty,
-              "Action can have an empty ([]) commandPath "
-              "only if it is the only action presented. But now we have "
-              "these commands: ${recs.performances.map((p) => p.commandPath)}. "
-              "One of these actions should probably have a stricter "
-              "PREREQUISITE (isApplicable).");
+            performance.commandPath.isNotEmpty,
+            "Action can have an empty ([]) commandPath "
+            "only if it is the only action presented. But now we have "
+            "these commands: ${recs.performances.map((p) => p.commandPath)}. "
+            "One of these actions should probably have a stricter "
+            "PREREQUISITE (isApplicable).",
+          );
         }
       }
 
@@ -486,46 +559,61 @@ class EdgeheadGame extends Book {
       performances.sort((a, b) => sortingName(a).compareTo(sortingName(b)));
 
       assert(
-          performances.length == 1 ||
-              !performances.any((a) => a.action.isImplicit),
-          "Cannot have an implicit action when there are more "
-          "than one presented.");
+        performances.length == 1 ||
+            !performances.any((a) => a.action.isImplicit),
+        "Cannot have an implicit action when there are more "
+        "than one presented.",
+      );
 
       final choices = ListBuilder<Choice>();
       final callbacks = <Choice, Future<void> Function()>{};
       for (final performance in performances) {
         assert(
-            performance.action.isImplicit ||
-                performance.commandPath.first != 'Go' ||
-                performance.additionalData.isNotEmpty,
-            'Go actions should have path data: $performance.');
+          performance.action.isImplicit ||
+              performance.commandPath.first != 'Go' ||
+              performance.additionalData.isNotEmpty,
+          'Go actions should have path data: $performance.',
+        );
 
-        final smartifiedCommandPath =
-            performance.commandPath.map(Storyline.smartifyQuotes);
-        final smartifiedCommandSentence =
-            Storyline.smartifyQuotes(performance.commandSentence);
+        final smartifiedCommandPath = performance.commandPath.map(
+          Storyline.smartifyQuotes,
+        );
+        final smartifiedCommandSentence = Storyline.smartifyQuotes(
+          performance.commandSentence,
+        );
 
-        final choice = Choice((b) => b
-          ..commandPath = ListBuilder<String>(smartifiedCommandPath)
-          ..commandSentence = smartifiedCommandSentence
-          ..helpMessage = performance.action
-              .getHelpMessage(performance.context, performance.object)
-          ..successChance = performance.successChance.value
-          ..actionName = performance.action.name
-          ..additionalData = ListBuilder<int>(performance.additionalData)
-          ..additionalStrings =
-              MapBuilder<String, String>(performance.additionalStrings)
-          ..isImplicit = performance.action.isImplicit);
+        final choice = Choice(
+          (b) => b
+            ..commandPath = ListBuilder<String>(smartifiedCommandPath)
+            ..commandSentence = smartifiedCommandSentence
+            ..helpMessage = performance.action.getHelpMessage(
+              performance.context,
+              performance.object,
+            )
+            ..successChance = performance.successChance.value
+            ..actionName = performance.action.name
+            ..additionalData = ListBuilder<int>(performance.additionalData)
+            ..additionalStrings = MapBuilder<String, String>(
+              performance.additionalStrings,
+            )
+            ..isImplicit = performance.action.isImplicit,
+        );
         callbacks[choice] = () async {
           selected = performance;
           await _applySelected(
-              performance, actorTurn, performances.length, storyline);
+            performance,
+            actorTurn,
+            performances.length,
+            storyline,
+          );
 
           // New seed for WorldState's stateful random state, so that players
           // can reload and see different results.
           if (randomizeAfterPlayerChoice) {
-            world = world.rebuild((b) => b.statefulRandomState =
-                _randomizeAfterPlayerChoiceRandom.nextInt(0xFFFFFF));
+            world = world.rebuild(
+              (b) => b.statefulRandomState = _randomizeAfterPlayerChoiceRandom
+                  .nextInt(0xFFFFFF),
+            );
           }
         };
         choices.add(choice);
@@ -535,18 +623,22 @@ class EdgeheadGame extends Book {
       _latestSavegameDebug = serializedSavegame;
       final savegame = SaveGameBuilder()
         ..saveGameSerialized = serializedSavegame;
-      final choiceBlock = ChoiceBlock((b) => b
-        ..choices = choices
-        ..saveGame = savegame);
+      final choiceBlock = ChoiceBlock(
+        (b) => b
+          ..choices = choices
+          ..saveGame = savegame,
+      );
       try {
         final picked = await showChoices(choiceBlock);
 
         final callback = callbacks[picked];
         if (callback == null) {
-          log.warning("showChoices returned a choice that isn't part "
-              "of the choiceBlock\n"
-              "choice: $picked\n"
-              "choiceBlock: $choiceBlock");
+          log.warning(
+            "showChoices returned a choice that isn't part "
+            "of the choiceBlock\n"
+            "choice: $picked\n"
+            "choiceBlock: $choiceBlock",
+          );
           return;
         }
 
@@ -562,7 +654,11 @@ class EdgeheadGame extends Book {
       final foldFunction = simulation.foldFunctions[actor.foldFunctionHandle]!;
       selected = recs.pickRandomly(foldFunction, world.statefulRandomState);
       await _applySelected(
-          selected, actorTurn, recs.performances.length, storyline);
+        selected,
+        actorTurn,
+        recs.performances.length,
+        storyline,
+      );
     }
     log.info(() => '${actor.name} (id=${actor.id}) selected $selected');
 
@@ -590,7 +686,10 @@ class EdgeheadSaveGameParseException implements Exception {
   final String message;
 
   const EdgeheadSaveGameParseException(
-      this.message, this.underlyingError, this.stackTrace);
+    this.message,
+    this.underlyingError,
+    this.stackTrace,
+  );
 
   @override
   String toString() => '$message -- underlyingError: $underlyingError';

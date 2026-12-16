@@ -1,4 +1,4 @@
-library stranded.fight.attacker_situation;
+library;
 
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -63,10 +63,11 @@ class AttackDirection extends EnumClass {
 
   BodyPartDesignation toBodyPartDesignation() {
     assert(
-        this != AttackDirection.fromRight &&
-            this != AttackDirection.fromLeft &&
-            this != AttackDirection.unspecified,
-        "This method only supports specific body targets.");
+      this != AttackDirection.fromRight &&
+          this != AttackDirection.fromLeft &&
+          this != AttackDirection.unspecified,
+      "This method only supports specific body targets.",
+    );
 
     switch (this) {
       case AttackDirection.primaryArm:
@@ -92,19 +93,23 @@ class AttackDirection extends EnumClass {
         return BodyPartDesignation.head;
     }
 
-    throw ArgumentError("Cannot convert $this, it's missing in "
-        "the switch statement above");
+    throw ArgumentError(
+      "Cannot convert $this, it's missing in "
+      "the switch statement above",
+    );
   }
 
   static AttackDirection fromBodyPartDesignation(
-      BodyPartDesignation? designation) {
+    BodyPartDesignation? designation,
+  ) {
     assert(
-        designation != BodyPartDesignation.none &&
-            designation != BodyPartDesignation.tail &&
-            designation != BodyPartDesignation.teeth &&
-            designation != BodyPartDesignation.primaryHand &&
-            designation != BodyPartDesignation.secondaryHand,
-        "Designation $designation doesn't correspond to any attack direction");
+      designation != BodyPartDesignation.none &&
+          designation != BodyPartDesignation.tail &&
+          designation != BodyPartDesignation.teeth &&
+          designation != BodyPartDesignation.primaryHand &&
+          designation != BodyPartDesignation.secondaryHand,
+      "Designation $designation doesn't correspond to any attack direction",
+    );
 
     switch (designation) {
       case BodyPartDesignation.torso:
@@ -132,8 +137,10 @@ class AttackDirection extends EnumClass {
         return AttackDirection.rightEye;
     }
 
-    throw StateError("Designation $designation wasn't covered by "
-        "the switch statement above.");
+    throw StateError(
+      "Designation $designation wasn't covered by "
+      "the switch statement above.",
+    );
   }
 
   /// Converts a slash direction from the simple [SlashDirection] enum
@@ -180,23 +187,26 @@ abstract class AttackerSituation extends Object
     String moveName, {
     AttackDirection attackDirection = AttackDirection.unspecified,
     String? additionalData,
-  }) =>
-      AttackerSituation((b) => b
-        ..id = id
-        ..name = situationName
-        ..move = (MoveEntityBuilder()
-          ..id = id * 31
-          ..name = moveName
-          ..firstOwnerId = attacker.id)
-        ..builtOtherActorActionGenerators =
-            ListBuilder<OtherActorAction>(builtOtherActorActionGenerators)
-        ..builtEnemyTargetActionGenerators =
-            ListBuilder<EnemyTargetAction>(builtEnemyTargetActionGenerators)
-        ..turn = 0
-        ..attacker = attacker.id
-        ..target = target.id
-        ..attackDirection = attackDirection
-        ..additionalData = additionalData);
+  }) => AttackerSituation(
+    (b) => b
+      ..id = id
+      ..name = situationName
+      ..move = (MoveEntityBuilder()
+        ..id = id * 31
+        ..name = moveName
+        ..firstOwnerId = attacker.id)
+      ..builtOtherActorActionGenerators = ListBuilder<OtherActorAction>(
+        builtOtherActorActionGenerators,
+      )
+      ..builtEnemyTargetActionGenerators = ListBuilder<EnemyTargetAction>(
+        builtEnemyTargetActionGenerators,
+      )
+      ..turn = 0
+      ..attacker = attacker.id
+      ..target = target.id
+      ..attackDirection = attackDirection
+      ..additionalData = additionalData,
+  );
 
   AttackerSituation._();
 

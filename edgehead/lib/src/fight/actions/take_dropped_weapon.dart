@@ -22,7 +22,8 @@ class TakeDroppedWeapon extends OnGroundItemAction {
   final String verb = "pick up";
 
   @override
-  String get helpMessage => "A different weapon might change "
+  String get helpMessage =>
+      "A different weapon might change "
       "the tide of battle. If I pick it up, it also means "
       "the enemy won't be picking it up instead.";
 
@@ -52,9 +53,11 @@ class TakeDroppedWeapon extends OnGroundItemAction {
     final situation = w.currentSituation! as FightSituation;
     final previousWeapon = a.currentWeapon;
     w.replaceSituationById(
-        situation.id,
-        situation.rebuild(
-            (FightSituationBuilder b) => b..droppedItems.remove(item)));
+      situation.id,
+      situation.rebuild(
+        (FightSituationBuilder b) => b..droppedItems.remove(item),
+      ),
+    );
     w.updateActorById(a.id, (b) {
       var result = b.inventory.equip(item, a.anatomy);
       assert(result == WeaponEquipResult.equipped);
@@ -75,18 +78,23 @@ class TakeDroppedWeapon extends OnGroundItemAction {
       if (item.name == previousWeapon.name &&
           item.adjective == previousWeapon.adjective &&
           item.firstOwnerId == previousWeapon.firstOwnerId) {
-        log.severe("Entities ${item.id} and ${previousWeapon.id} aren't "
-            "differentiated enough: $item versus $previousWeapon");
-        throw StateError('$a tries to replace $previousWeapon with $item. '
-            'We got here by ${context.world.actionHistory.describe()}');
+        log.severe(
+          "Entities ${item.id} and ${previousWeapon.id} aren't "
+          "differentiated enough: $item versus $previousWeapon",
+        );
+        throw StateError(
+          '$a tries to replace $previousWeapon with $item. '
+          'We got here by ${context.world.actionHistory.describe()}',
+        );
       }
       a.report(
-          s,
-          "<subject> wield<s> <object>, "
-          "replacing <object2> to <subject's> belt",
-          endSentence: true,
-          object: item,
-          object2: previousWeapon);
+        s,
+        "<subject> wield<s> <object>, "
+        "replacing <object2> to <subject's> belt",
+        endSentence: true,
+        object: item,
+        object2: previousWeapon,
+      );
     }
     return "${a.name} picks up ${item.name}";
   }
@@ -97,12 +105,20 @@ class TakeDroppedWeapon extends OnGroundItemAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Item item) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Item item,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, Item item) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Item item,
+  ) {
     if (!item.isWeapon) return false;
     if (!a.anatomy.anyWeaponAppendageAvailable) return false;
     if (recentlyDisarmed(a, w)) return false;
@@ -113,7 +129,7 @@ class TakeDroppedWeapon extends OnGroundItemAction {
     // NPCs and monsters can't just pick up any weapon.
     final isSwordForSpear =
         a.currentWeapon?.damageCapability.type == WeaponType.spear &&
-            item.damageCapability.type == WeaponType.sword;
+        item.damageCapability.type == WeaponType.sword;
     return item.value > (a.currentWeapon?.value ?? 0) || isSwordForSpear;
   }
 }

@@ -6,7 +6,7 @@ part of 'slot_machine_element.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<SlotMachine> _$slotMachineSerializer = new _$SlotMachineSerializer();
+Serializer<SlotMachine> _$slotMachineSerializer = _$SlotMachineSerializer();
 
 class _$SlotMachineSerializer implements StructuredSerializer<SlotMachine> {
   @override
@@ -15,34 +15,47 @@ class _$SlotMachineSerializer implements StructuredSerializer<SlotMachine> {
   final String wireName = 'SlotMachine';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, SlotMachine object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    SlotMachine object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'probability',
-      serializers.serialize(object.probability,
-          specifiedType: const FullType(double)),
+      serializers.serialize(
+        object.probability,
+        specifiedType: const FullType(double),
+      ),
       'rerollable',
-      serializers.serialize(object.rerollable,
-          specifiedType: const FullType(bool)),
+      serializers.serialize(
+        object.rerollable,
+        specifiedType: const FullType(bool),
+      ),
       'rollReason',
-      serializers.serialize(object.rollReason,
-          specifiedType: const FullType(String)),
+      serializers.serialize(
+        object.rollReason,
+        specifiedType: const FullType(String),
+      ),
     ];
     Object? value;
     value = object.rerollEffectDescription;
     if (value != null) {
       result
         ..add('rerollEffectDescription')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     return result;
   }
 
   @override
-  SlotMachine deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new SlotMachineBuilder();
+  SlotMachine deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = SlotMachineBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -51,20 +64,34 @@ class _$SlotMachineSerializer implements StructuredSerializer<SlotMachine> {
       final Object? value = iterator.current;
       switch (key) {
         case 'probability':
-          result.probability = serializers.deserialize(value,
-              specifiedType: const FullType(double))! as double;
+          result.probability =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(double),
+                  )!
+                  as double;
           break;
         case 'rerollable':
-          result.rerollable = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
+          result.rerollable =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )!
+                  as bool;
           break;
         case 'rerollEffectDescription':
-          result.rerollEffectDescription = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
+          result.rerollEffectDescription = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
           break;
         case 'rollReason':
-          result.rollReason = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.rollReason =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
       }
     }
@@ -84,28 +111,20 @@ class _$SlotMachine extends SlotMachine {
   final String rollReason;
 
   factory _$SlotMachine([void Function(SlotMachineBuilder)? updates]) =>
-      (new SlotMachineBuilder()..update(updates))._build();
+      (SlotMachineBuilder()..update(updates))._build();
 
-  _$SlotMachine._(
-      {required this.probability,
-      required this.rerollable,
-      this.rerollEffectDescription,
-      required this.rollReason})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        probability, r'SlotMachine', 'probability');
-    BuiltValueNullFieldError.checkNotNull(
-        rerollable, r'SlotMachine', 'rerollable');
-    BuiltValueNullFieldError.checkNotNull(
-        rollReason, r'SlotMachine', 'rollReason');
-  }
-
+  _$SlotMachine._({
+    required this.probability,
+    required this.rerollable,
+    this.rerollEffectDescription,
+    required this.rollReason,
+  }) : super._();
   @override
   SlotMachine rebuild(void Function(SlotMachineBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  SlotMachineBuilder toBuilder() => new SlotMachineBuilder()..replace(this);
+  SlotMachineBuilder toBuilder() => SlotMachineBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -175,7 +194,6 @@ class SlotMachineBuilder implements Builder<SlotMachine, SlotMachineBuilder> {
 
   @override
   void replace(SlotMachine other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$SlotMachine;
   }
 
@@ -188,15 +206,26 @@ class SlotMachineBuilder implements Builder<SlotMachine, SlotMachineBuilder> {
   SlotMachine build() => _build();
 
   _$SlotMachine _build() {
-    final _$result = _$v ??
-        new _$SlotMachine._(
-            probability: BuiltValueNullFieldError.checkNotNull(
-                probability, r'SlotMachine', 'probability'),
-            rerollable: BuiltValueNullFieldError.checkNotNull(
-                rerollable, r'SlotMachine', 'rerollable'),
-            rerollEffectDescription: rerollEffectDescription,
-            rollReason: BuiltValueNullFieldError.checkNotNull(
-                rollReason, r'SlotMachine', 'rollReason'));
+    final _$result =
+        _$v ??
+        _$SlotMachine._(
+          probability: BuiltValueNullFieldError.checkNotNull(
+            probability,
+            r'SlotMachine',
+            'probability',
+          ),
+          rerollable: BuiltValueNullFieldError.checkNotNull(
+            rerollable,
+            r'SlotMachine',
+            'rerollable',
+          ),
+          rerollEffectDescription: rerollEffectDescription,
+          rollReason: BuiltValueNullFieldError.checkNotNull(
+            rollReason,
+            r'SlotMachine',
+            'rollReason',
+          ),
+        );
     replace(_$result);
     return _$result;
   }

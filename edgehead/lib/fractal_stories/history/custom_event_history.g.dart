@@ -6,9 +6,9 @@ part of 'custom_event_history.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<CustomEvent> _$customEventSerializer = new _$CustomEventSerializer();
+Serializer<CustomEvent> _$customEventSerializer = _$CustomEventSerializer();
 Serializer<CustomEventHistory> _$customEventHistorySerializer =
-    new _$CustomEventHistorySerializer();
+    _$CustomEventHistorySerializer();
 
 class _$CustomEventSerializer implements StructuredSerializer<CustomEvent> {
   @override
@@ -17,14 +17,19 @@ class _$CustomEventSerializer implements StructuredSerializer<CustomEvent> {
   final String wireName = 'CustomEvent';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, CustomEvent object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    CustomEvent object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'name',
       serializers.serialize(object.name, specifiedType: const FullType(String)),
       'time',
-      serializers.serialize(object.time,
-          specifiedType: const FullType(DateTime)),
+      serializers.serialize(
+        object.time,
+        specifiedType: const FullType(DateTime),
+      ),
     ];
     Object? value;
     value = object.actorId;
@@ -37,16 +42,20 @@ class _$CustomEventSerializer implements StructuredSerializer<CustomEvent> {
     if (value != null) {
       result
         ..add('data')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(Object)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(Object)),
+        );
     }
     return result;
   }
 
   @override
-  CustomEvent deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new CustomEventBuilder();
+  CustomEvent deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = CustomEventBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -55,20 +64,32 @@ class _$CustomEventSerializer implements StructuredSerializer<CustomEvent> {
       final Object? value = iterator.current;
       switch (key) {
         case 'actorId':
-          result.actorId = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int?;
+          result.actorId = serializers.deserialize(
+            value,
+            specifiedType: const FullType(int),
+          ) as int?;
           break;
         case 'data':
-          result.data = serializers.deserialize(value,
-              specifiedType: const FullType(Object));
+          result.data = serializers.deserialize(
+            value,
+            specifiedType: const FullType(Object),
+          );
           break;
         case 'name':
-          result.name = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+          result.name =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )!
+                  as String;
           break;
         case 'time':
-          result.time = serializers.deserialize(value,
-              specifiedType: const FullType(DateTime))! as DateTime;
+          result.time =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(DateTime),
+                  )!
+                  as DateTime;
           break;
       }
     }
@@ -86,13 +107,19 @@ class _$CustomEventHistorySerializer
 
   @override
   Iterable<Object?> serialize(
-      Serializers serializers, CustomEventHistory object,
-      {FullType specifiedType = FullType.unspecified}) {
+    Serializers serializers,
+    CustomEventHistory object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'records',
-      serializers.serialize(object.records,
-          specifiedType: const FullType(BuiltListMultimap,
-              const [const FullType(String), const FullType(CustomEvent)])),
+      serializers.serialize(
+        object.records,
+        specifiedType: const FullType(BuiltListMultimap, const [
+          const FullType(String),
+          const FullType(CustomEvent),
+        ]),
+      ),
     ];
 
     return result;
@@ -100,9 +127,11 @@ class _$CustomEventHistorySerializer
 
   @override
   CustomEventHistory deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new CustomEventHistoryBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = CustomEventHistoryBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -111,11 +140,15 @@ class _$CustomEventHistorySerializer
       final Object? value = iterator.current;
       switch (key) {
         case 'records':
-          result.records.replace(serializers.deserialize(value,
+          result.records.replace(
+            serializers.deserialize(
+              value,
               specifiedType: const FullType(BuiltListMultimap, const [
                 const FullType(String),
-                const FullType(CustomEvent)
-              ]))!);
+                const FullType(CustomEvent),
+              ]),
+            )!,
+          );
           break;
       }
     }
@@ -135,21 +168,20 @@ class _$CustomEvent extends CustomEvent {
   final DateTime time;
 
   factory _$CustomEvent([void Function(CustomEventBuilder)? updates]) =>
-      (new CustomEventBuilder()..update(updates))._build();
+      (CustomEventBuilder()..update(updates))._build();
 
-  _$CustomEvent._(
-      {this.actorId, this.data, required this.name, required this.time})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(name, r'CustomEvent', 'name');
-    BuiltValueNullFieldError.checkNotNull(time, r'CustomEvent', 'time');
-  }
-
+  _$CustomEvent._({
+    this.actorId,
+    this.data,
+    required this.name,
+    required this.time,
+  }) : super._();
   @override
   CustomEvent rebuild(void Function(CustomEventBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  CustomEventBuilder toBuilder() => new CustomEventBuilder()..replace(this);
+  CustomEventBuilder toBuilder() => CustomEventBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -218,7 +250,6 @@ class CustomEventBuilder implements Builder<CustomEvent, CustomEventBuilder> {
 
   @override
   void replace(CustomEvent other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$CustomEvent;
   }
 
@@ -231,14 +262,22 @@ class CustomEventBuilder implements Builder<CustomEvent, CustomEventBuilder> {
   CustomEvent build() => _build();
 
   _$CustomEvent _build() {
-    final _$result = _$v ??
-        new _$CustomEvent._(
-            actorId: actorId,
-            data: data,
-            name: BuiltValueNullFieldError.checkNotNull(
-                name, r'CustomEvent', 'name'),
-            time: BuiltValueNullFieldError.checkNotNull(
-                time, r'CustomEvent', 'time'));
+    final _$result =
+        _$v ??
+        _$CustomEvent._(
+          actorId: actorId,
+          data: data,
+          name: BuiltValueNullFieldError.checkNotNull(
+            name,
+            r'CustomEvent',
+            'name',
+          ),
+          time: BuiltValueNullFieldError.checkNotNull(
+            time,
+            r'CustomEvent',
+            'time',
+          ),
+        );
     replace(_$result);
     return _$result;
   }
@@ -248,23 +287,19 @@ class _$CustomEventHistory extends CustomEventHistory {
   @override
   final BuiltListMultimap<String, CustomEvent> records;
 
-  factory _$CustomEventHistory(
-          [void Function(CustomEventHistoryBuilder)? updates]) =>
-      (new CustomEventHistoryBuilder()..update(updates))._build();
+  factory _$CustomEventHistory([
+    void Function(CustomEventHistoryBuilder)? updates,
+  ]) => (CustomEventHistoryBuilder()..update(updates))._build();
 
-  _$CustomEventHistory._({required this.records}) : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        records, r'CustomEventHistory', 'records');
-  }
-
+  _$CustomEventHistory._({required this.records}) : super._();
   @override
   CustomEventHistory rebuild(
-          void Function(CustomEventHistoryBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(CustomEventHistoryBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   CustomEventHistoryBuilder toBuilder() =>
-      new CustomEventHistoryBuilder()..replace(this);
+      CustomEventHistoryBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -282,9 +317,9 @@ class _$CustomEventHistory extends CustomEventHistory {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'CustomEventHistory')
-          ..add('records', records))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'CustomEventHistory',
+    )..add('records', records)).toString();
   }
 }
 
@@ -294,7 +329,7 @@ class CustomEventHistoryBuilder
 
   ListMultimapBuilder<String, CustomEvent>? _records;
   ListMultimapBuilder<String, CustomEvent> get records =>
-      _$this._records ??= new ListMultimapBuilder<String, CustomEvent>();
+      _$this._records ??= ListMultimapBuilder<String, CustomEvent>();
   set records(ListMultimapBuilder<String, CustomEvent>? records) =>
       _$this._records = records;
 
@@ -311,7 +346,6 @@ class CustomEventHistoryBuilder
 
   @override
   void replace(CustomEventHistory other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$CustomEventHistory;
   }
 
@@ -326,15 +360,18 @@ class CustomEventHistoryBuilder
   _$CustomEventHistory _build() {
     _$CustomEventHistory _$result;
     try {
-      _$result = _$v ?? new _$CustomEventHistory._(records: records.build());
+      _$result = _$v ?? _$CustomEventHistory._(records: records.build());
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'records';
         records.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            r'CustomEventHistory', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'CustomEventHistory',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

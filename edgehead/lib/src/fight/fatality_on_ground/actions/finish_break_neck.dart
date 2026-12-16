@@ -56,18 +56,27 @@ class FinishBreakNeck extends OtherActorAction {
     final updatedEnemy = w.getActorById(enemy.id);
     if (updatedEnemy.isInvincible) {
       // Special case for actors who cannot die.
-      a.report(s, "<subject> smash<es> <object's> head to the ground",
-          object: updatedEnemy, positive: true);
-      inflictPain(context, enemy.id, damage,
-          enemy.anatomy.findByDesignation(BodyPartDesignation.head)!);
+      a.report(
+        s,
+        "<subject> smash<es> <object's> head to the ground",
+        object: updatedEnemy,
+        positive: true,
+      );
+      inflictPain(
+        context,
+        enemy.id,
+        damage,
+        enemy.anatomy.findByDesignation(BodyPartDesignation.head)!,
+      );
     } else {
       a.report(
-          s,
-          "<subject> break<s> "
-          "<object's> "
-          "neck" /* TODO: add variants */,
-          object: updatedEnemy,
-          positive: true);
+        s,
+        "<subject> break<s> "
+        "<object's> "
+        "neck" /* TODO: add variants */,
+        object: updatedEnemy,
+        positive: true,
+      );
       killHumanoid(context, enemy.id);
     }
     return "${a.name} breaks ${enemy.name}'s neck on ground";
@@ -75,11 +84,18 @@ class FinishBreakNeck extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      a.currentWeapon == null && a.anatomy.isHumanoid;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => a.currentWeapon == null && a.anatomy.isHumanoid;
 }

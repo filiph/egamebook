@@ -1,4 +1,4 @@
-library fractal_stories.items.weapon;
+library;
 
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -34,22 +34,27 @@ abstract class DamageCapability
     bool isCleaving = false,
   }) {
     assert(
-        type != WeaponType.invalid ||
-            (bluntDamage == null &&
-                slashingDamage == null &&
-                thrustingDamage == null &&
-                tearingDamage == null),
-        "Do not provide values to DamageCapability.isNone.");
-    assert(!isCleaving || (slashingDamage ?? type.defaultSlashingDamage) > 0,
-        'A weapon that is cleaving must also be slashing.');
-    return _$DamageCapability((b) => b
-      ..type = type
-      ..bluntDamage = bluntDamage ?? type.defaultBluntDamage
-      ..slashingDamage = slashingDamage ?? type.defaultSlashingDamage
-      ..thrustingDamage = thrustingDamage ?? type.defaultThrustingDamage
-      ..tearingDamage = tearingDamage ?? type.defaultTearingDamage
-      ..length = length ?? type.defaultLength
-      ..isCleaving = isCleaving);
+      type != WeaponType.invalid ||
+          (bluntDamage == null &&
+              slashingDamage == null &&
+              thrustingDamage == null &&
+              tearingDamage == null),
+      "Do not provide values to DamageCapability.isNone.",
+    );
+    assert(
+      !isCleaving || (slashingDamage ?? type.defaultSlashingDamage) > 0,
+      'A weapon that is cleaving must also be slashing.',
+    );
+    return _$DamageCapability(
+      (b) => b
+        ..type = type
+        ..bluntDamage = bluntDamage ?? type.defaultBluntDamage
+        ..slashingDamage = slashingDamage ?? type.defaultSlashingDamage
+        ..thrustingDamage = thrustingDamage ?? type.defaultThrustingDamage
+        ..tearingDamage = tearingDamage ?? type.defaultTearingDamage
+        ..length = length ?? type.defaultLength
+        ..isCleaving = isCleaving,
+    );
   }
 
   DamageCapability._();
@@ -96,7 +101,8 @@ abstract class DamageCapability
   WeaponType get type;
 
   @override
-  String toString() => 'DamageCapability<${type.name}, len=$length, '
+  String toString() =>
+      'DamageCapability<${type.name}, len=$length, '
       'blunt=$bluntDamage, slash=$slashingDamage, tear=$tearingDamage, '
       'thrust=$thrustingDamage>';
 }

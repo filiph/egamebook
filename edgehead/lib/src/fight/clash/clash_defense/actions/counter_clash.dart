@@ -10,7 +10,11 @@ import 'package:edgehead/src/fight/common/conflict_chance.dart';
 import 'package:edgehead/src/fight/counter_attack/counter_attack_situation.dart';
 
 ReasonedSuccessChance computeCounterClash(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.2, w.statefulRandomState, const [
     Modifier(20, CombatReason.dexterity),
     Modifier(20, CombatReason.balance),
@@ -24,7 +28,8 @@ class CounterAttackClash extends OtherActorAction {
   static const String className = "CounterAttackClash";
 
   @override
-  final String helpMessage = "By countering, I can try and steal "
+  final String helpMessage =
+      "By countering, I can try and steal "
       "the initiative.";
 
   @override
@@ -55,11 +60,14 @@ class CounterAttackClash extends OtherActorAction {
     WorldStateBuilder w = context.outputWorld;
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, clashSituationName);
-    a.report(s, "<subject's> attempt to counter <objectOwner's> <object> fails",
-        objectOwner: enemy,
-        object: MoveEntity.getFromAttackerSituation(context.world),
-        negative: true,
-        actionThread: thread);
+    a.report(
+      s,
+      "<subject's> attempt to counter <objectOwner's> <object> fails",
+      objectOwner: enemy,
+      object: MoveEntity.getFromAttackerSituation(context.world),
+      negative: true,
+      actionThread: thread,
+    );
     w.popSituation(context);
     return "${a.name} fails to counter a clash from ${enemy.name}";
   }
@@ -72,19 +80,23 @@ class CounterAttackClash extends OtherActorAction {
     Storyline s = context.outputStoryline;
     final thread = getThreadId(sim, w, clashSituationName);
     a.report(
-        s,
-        "<subject> {retain<s>|keep<s>} "
-        "<subject's> {stance|footing}",
-        positive: true,
-        actionThread: thread);
+      s,
+      "<subject> {retain<s>|keep<s>} "
+      "<subject's> {stance|footing}",
+      positive: true,
+      actionThread: thread,
+    );
     w.popSituationsUntil("FightSituation", context);
 
     if (a.isPlayer) {
       s.add("this opens an opportunity for a counter attack");
     }
 
-    var counterAttackSituation =
-        CounterAttackSituation.initialized(w.randomInt(), a, enemy);
+    var counterAttackSituation = CounterAttackSituation.initialized(
+      w.randomInt(),
+      a,
+      enemy,
+    );
     w.pushSituation(counterAttackSituation);
 
     return "${a.name} successfully counters a clash from ${enemy.name}";
@@ -92,12 +104,20 @@ class CounterAttackClash extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     return computeCounterClash(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind;
 }

@@ -12,7 +12,11 @@ import 'package:edgehead/src/fight/common/defense_situation.dart';
 import 'package:edgehead/src/fight/throw/move_projectile_to_ground.dart';
 
 ReasonedSuccessChance computeShieldBlockThrow(
-    Actor a, Simulation sim, WorldState w, Actor enemy) {
+  Actor a,
+  Simulation sim,
+  WorldState w,
+  Actor enemy,
+) {
   return getCombatMoveChance(a, enemy, 0.7, w.statefulRandomState, [
     const Modifier(50, CombatReason.dexterity),
     const Modifier(30, CombatReason.balance),
@@ -27,7 +31,8 @@ class ShieldBlockThrow extends OtherActorAction {
   static const String className = "ShieldBlockThrow";
 
   @override
-  final String helpMessage = "A shield blocks missiles with the least "
+  final String helpMessage =
+      "A shield blocks missiles with the least "
       "amount of energy and movement. It also keeps the projectile at hand: "
       "the projectile bounces off the shield and falls close by.";
 
@@ -59,23 +64,26 @@ class ShieldBlockThrow extends OtherActorAction {
     Storyline s = context.outputStoryline;
     Item? projectile = enemy.currentWeapon;
     a.report(
-        s,
-        "<subject> tr<ies> to {block|stop|deflect} the <object> "
-        "with <object2>",
-        object2: a.currentShield,
-        object: projectile);
+      s,
+      "<subject> tr<ies> to {block|stop|deflect} the <object> "
+      "with <object2>",
+      object2: a.currentShield,
+      object: projectile,
+    );
     if (a.pose == Pose.offBalance) {
       a.report(s, "<subject> <is> out of balance", but: true);
     } else {
       Randomly.run(
-          () => a.report(s, "<subject> {fail<s>|<does>n't succeed}", but: true),
-          () => a.report(s, "<subject> <is> too slow", but: true),
-          () => enemy.report(
-              s,
-              "<subject> {<is>|fl<ies>} too quick "
-              "for <object>",
-              object: projectile,
-              but: true));
+        () => a.report(s, "<subject> {fail<s>|<does>n't succeed}", but: true),
+        () => a.report(s, "<subject> <is> too slow", but: true),
+        () => enemy.report(
+          s,
+          "<subject> {<is>|fl<ies>} too quick "
+          "for <object>",
+          object: projectile,
+          but: true,
+        ),
+      );
     }
     w.popSituation(context);
     return "${a.name} fails to block ${enemy.name}'s throw with shield";
@@ -88,12 +96,13 @@ class ShieldBlockThrow extends OtherActorAction {
     Storyline s = context.outputStoryline;
     Item projectile = enemy.currentWeapon!;
     a.report(
-        s,
-        "<subject> {block<s>|stop<s>|deflect<s>} <object> "
-        "with <object2>",
-        object2: a.currentShield,
-        object: projectile,
-        positive: true);
+      s,
+      "<subject> {block<s>|stop<s>|deflect<s>} <object> "
+      "with <object2>",
+      object2: a.currentShield,
+      object: projectile,
+      positive: true,
+    );
     projectile.report(s, "<subject> bounce<s> off the shield");
     projectile.report(s, "<subject> fall<s> to ground");
     moveProjectileToGround(w, enemy, projectile, false);
@@ -103,14 +112,22 @@ class ShieldBlockThrow extends OtherActorAction {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final situation = w.currentSituation! as DefenseSituation;
-    return situation.predeterminedChance
-        .or(computeShieldBlockThrow(a, sim, w, enemy));
+    return situation.predeterminedChance ??
+        computeShieldBlockThrow(a, sim, w, enemy);
   }
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      !a.anatomy.isBlind && a.currentShield != null;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => !a.anatomy.isBlind && a.currentShield != null;
 }

@@ -25,7 +25,8 @@ class StartSlashAtLeg extends StartDefensibleActionBase {
   CombatCommandType get combatCommandType => CombatCommandType.limbs;
 
   @override
-  String get helpMessage => "Legs provide mobility. A downed opponent is much "
+  String get helpMessage =>
+      "Legs provide mobility. A downed opponent is much "
       "easier to deal with.";
 
   @override
@@ -44,39 +45,62 @@ class StartSlashAtLeg extends StartDefensibleActionBase {
   bool get shouldShortCircuitWhenFailed => false;
 
   @override
-  void applyShortCircuit(Actor actor, Simulation sim, WorldStateBuilder world,
-      Storyline storyline, Actor enemy, Situation mainSituation) {
+  void applyShortCircuit(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
     throw StateError("This action doesn't short-circuit on failure.");
   }
 
   @override
-  void applyStart(Actor a, Simulation sim, WorldStateBuilder world, Storyline s,
-      Actor enemy, Situation mainSituation) {
+  void applyStart(
+    Actor a,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline s,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
     final leg = _getTargetLeg(enemy, world.time!.millisecondsSinceEpoch);
     Randomly.run(
       () => a.report(
-          s,
-          "<subject> {swing<s>|slash<es>} at "
-          "<objectOwner's> <object>",
-          object: leg,
-          actionThread: mainSituation.id,
-          startsThread: true),
+        s,
+        "<subject> {swing<s>|slash<es>} at "
+        "<objectOwner's> <object>",
+        object: leg,
+        actionThread: mainSituation.id,
+        startsThread: true,
+      ),
       () => a.report(
-          s,
-          "<subject> swing<s> <object2> at "
-          "<objectOwner's> <object>",
-          object: leg,
-          object2: a.currentWeaponOrBodyPart,
-          actionThread: mainSituation.id,
-          startsThread: true),
+        s,
+        "<subject> swing<s> <object2> at "
+        "<objectOwner's> <object>",
+        object: leg,
+        object2: a.currentWeaponOrBodyPart,
+        actionThread: mainSituation.id,
+        startsThread: true,
+      ),
     );
   }
 
   @override
-  DefenseSituation defenseSituationBuilder(Actor a, Simulation sim,
-      WorldStateBuilder w, Actor enemy, Predetermination predetermination) {
+  DefenseSituation defenseSituationBuilder(
+    Actor a,
+    Simulation sim,
+    WorldStateBuilder w,
+    Actor enemy,
+    Predetermination predetermination,
+  ) {
     return createSlashDefenseSituation(
-        w.randomInt(), a, enemy, predetermination);
+      w.randomInt(),
+      a,
+      enemy,
+      predetermination,
+    );
   }
 
   @override
@@ -84,34 +108,53 @@ class StartSlashAtLeg extends StartDefensibleActionBase {
       "slash at <objectPronoun's> leg";
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      _isApplicableBase(a, sim, w, enemy) && _getAllLegs(enemy).length >= 2;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => _isApplicableBase(a, sim, w, enemy) && _getAllLegs(enemy).length >= 2;
 
   @override
   Situation mainSituationBuilder(
-      Actor a, Simulation sim, WorldStateBuilder w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldStateBuilder w,
+    Actor enemy,
+  ) {
     final leg = _getTargetLeg(enemy, w.time!.millisecondsSinceEpoch);
 
-    return createSlashSituation(w.randomInt(), a, enemy,
-        designation: leg.designation);
+    return createSlashSituation(
+      w.randomInt(),
+      a,
+      enemy,
+      designation: leg.designation,
+    );
   }
 
   @override
   ReasonedSuccessChance successChanceGetter(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final leg = _getTargetLeg(enemy, w.time.millisecondsSinceEpoch);
     return computeStartSlashAtBodyPartGenerator(leg, a, sim, w, enemy);
   }
 
   static Iterable<BodyPart> _getAllLegs(Actor target) {
     assert(
-        target.anatomy.isHumanoid,
-        "This function currently assumes that legs are the only "
-        "body parts providing mobility.");
+      target.anatomy.isHumanoid,
+      "This function currently assumes that legs are the only "
+      "body parts providing mobility.",
+    );
 
-    return target.anatomy.allParts.where((part) =>
-        part.function == BodyPartFunction.mobile && part.isAnimatedAndActive);
+    return target.anatomy.allParts.where(
+      (part) =>
+          part.function == BodyPartFunction.mobile && part.isAnimatedAndActive,
+    );
   }
 
   static BodyPart _getTargetLeg(Actor enemy, int time) {
@@ -123,7 +166,11 @@ class StartSlashAtLeg extends StartDefensibleActionBase {
   }
 
   static bool _isApplicableBase(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) =>
       !a.isOnGround &&
       // This is here because we currently don't have a way to dodge
       // a thrust while on ground. TODO: fix and remove
@@ -149,8 +196,13 @@ class StartSlashAtRemainingLeg extends StartSlashAtLeg {
       "slash at <objectPronoun's> remaining leg";
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) =>
       StartSlashAtLeg._isApplicableBase(a, sim, w, enemy) &&
       // This action assumes we're targeting just one of (several?) arms.
       StartSlashAtLeg._getAllLegs(enemy).length == 1;

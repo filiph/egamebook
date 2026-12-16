@@ -1,4 +1,4 @@
-library stranded.item;
+library;
 
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -39,19 +39,23 @@ abstract class Item extends Object
     int? firstOwnerId,
   }) {
     assert(
-        nameIsProperNoun || isCommon || adjective != null,
-        "Item must either be a proper noun, or common, if it doesn't provide "
-        "an adjective. This item ($name, $id) is neither.");
+      nameIsProperNoun || isCommon || adjective != null,
+      "Item must either be a proper noun, or common, if it doesn't provide "
+      "an adjective. This item ($name, $id) is neither.",
+    );
 
-    return _$Item((b) => b
-      ..id = id
-      ..damageCapability =
-          damageCapability ?? DamageCapability(WeaponType.harmless).toBuilder()
-      ..edibility = edibility ?? Edibility.inedible.toBuilder()
-      ..name = name
-      ..nameIsProperNoun = nameIsProperNoun
-      ..adjective = adjective
-      ..firstOwnerId = firstOwnerId);
+    return _$Item(
+      (b) => b
+        ..id = id
+        ..damageCapability =
+            damageCapability ??
+            DamageCapability(WeaponType.harmless).toBuilder()
+        ..edibility = edibility ?? Edibility.inedible.toBuilder()
+        ..name = name
+        ..nameIsProperNoun = nameIsProperNoun
+        ..adjective = adjective
+        ..firstOwnerId = firstOwnerId,
+    );
   }
 
   factory Item.bodyPart(int id, BodyPart part) {
@@ -70,45 +74,55 @@ abstract class Item extends Object
       name = part.name;
     }
 
-    return _$Item((b) => b
-      ..id = id
-      ..bodyPart = part.toBuilder()
-      ..damageCapability = DamageCapability(weaponType).toBuilder()
-      ..edibility = Edibility.disgusting.toBuilder()
-      ..name = 'severed $name'
-      ..nameIsProperNoun = false
-      ..firstOwnerId = part.firstOwnerId);
+    return _$Item(
+      (b) => b
+        ..id = id
+        ..bodyPart = part.toBuilder()
+        ..damageCapability = DamageCapability(weaponType).toBuilder()
+        ..edibility = Edibility.disgusting.toBuilder()
+        ..name = 'severed $name'
+        ..nameIsProperNoun = false
+        ..firstOwnerId = part.firstOwnerId,
+    );
   }
 
-  factory Item.weapon(int id, WeaponType type,
-      {String? name,
-      String? adjective,
-      bool nameIsProperNoun = false,
-      int? bluntDamage,
-      int? slashingDamage,
-      int? thrustingDamage,
-      int? tearingDamage,
-      int? length,
-      bool isCleaving = false,
-      int? firstOwnerId}) {
+  factory Item.weapon(
+    int id,
+    WeaponType type, {
+    String? name,
+    String? adjective,
+    bool nameIsProperNoun = false,
+    int? bluntDamage,
+    int? slashingDamage,
+    int? thrustingDamage,
+    int? tearingDamage,
+    int? length,
+    bool isCleaving = false,
+    int? firstOwnerId,
+  }) {
     assert(
-        nameIsProperNoun || adjective != null,
-        "All items that are not unique must have an adjective: "
-        "$name with id=$id doesn't");
-    final damageCapability = DamageCapability(type,
-        bluntDamage: bluntDamage,
-        slashingDamage: slashingDamage,
-        thrustingDamage: thrustingDamage,
-        tearingDamage: tearingDamage,
-        length: length,
-        isCleaving: isCleaving);
-    return Item(id,
-        name: name ?? type.name,
-        nameIsProperNoun: nameIsProperNoun,
-        adjective: adjective,
-        damageCapability: damageCapability.toBuilder(),
-        edibility: Edibility.inedible.toBuilder(),
-        firstOwnerId: firstOwnerId);
+      nameIsProperNoun || adjective != null,
+      "All items that are not unique must have an adjective: "
+      "$name with id=$id doesn't",
+    );
+    final damageCapability = DamageCapability(
+      type,
+      bluntDamage: bluntDamage,
+      slashingDamage: slashingDamage,
+      thrustingDamage: thrustingDamage,
+      tearingDamage: tearingDamage,
+      length: length,
+      isCleaving: isCleaving,
+    );
+    return Item(
+      id,
+      name: name ?? type.name,
+      nameIsProperNoun: nameIsProperNoun,
+      adjective: adjective,
+      damageCapability: damageCapability.toBuilder(),
+      edibility: Edibility.inedible.toBuilder(),
+      firstOwnerId: firstOwnerId,
+    );
   }
 
   Item._();
@@ -174,8 +188,10 @@ abstract class Item extends Object
     int score = 0;
     if (nameIsProperNoun) score += 1;
     if (isShield) score += 1;
-    assert(!WeaponType.bodyPartWeapons.contains(damageCapability.type),
-        "Getting value of a body part weapon: ${damageCapability.type}.");
+    assert(
+      !WeaponType.bodyPartWeapons.contains(damageCapability.type),
+      "Getting value of a body part weapon: ${damageCapability.type}.",
+    );
     score += 1;
     score += damageCapability.length;
     score += damageCapability.slashingDamage;

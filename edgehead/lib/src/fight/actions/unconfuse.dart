@@ -33,7 +33,7 @@ class Unconfuse extends Action<Nothing?> {
   String get name => className;
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -46,8 +46,12 @@ class Unconfuse extends Action<Nothing?> {
     if (a.isPlayer) {
       s.add("the {horrible|terrible} spell seems to recede");
     }
-    a.report(s, "<subject's> eyes regain focus and clarity",
-        positive: true, endSentence: true);
+    a.report(
+      s,
+      "<subject's> eyes regain focus and clarity",
+      positive: true,
+      endSentence: true,
+    );
     world.updateActorById(a.id, (b) => b..isConfused = false);
     return "${a.name} regains clarity";
   }
@@ -62,15 +66,26 @@ class Unconfuse extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, void _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState world, void _) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    void _,
+  ) {
     if (!a.isConfused) return false;
     final timeSince = world.timeSinceLastActionRecord(
-        actionName: Confuse.className, sufferer: a, wasSuccess: true)!;
+      actionName: Confuse.className,
+      sufferer: a,
+      wasSuccess: true,
+    )!;
     return timeSince > Confuse.minimalEffectLength;
   }
 }

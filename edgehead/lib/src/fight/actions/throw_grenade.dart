@@ -14,7 +14,8 @@ class ThrowGrenade extends Action<Nothing?> {
   static const String className = "ThrowGrenade";
 
   @override
-  final String helpMessage = "I can unleash this ancient weapon. "
+  final String helpMessage =
+      "I can unleash this ancient weapon. "
       "Only Goddess Iss knows what it will do.";
 
   @override
@@ -39,7 +40,7 @@ class ThrowGrenade extends Action<Nothing?> {
   String get name => className;
 
   @override
-  String applyFailure(_, __) {
+  String applyFailure(_, _) {
     throw UnimplementedError();
   }
 
@@ -48,8 +49,9 @@ class ThrowGrenade extends Action<Nothing?> {
     Actor a = context.actor;
     Storyline s = context.outputStoryline;
 
-    final grenade =
-        a.inventory.items.singleWhere((element) => element.id == dragonEggId);
+    final grenade = a.inventory.items.singleWhere(
+      (element) => element.id == dragonEggId,
+    );
 
     if (a.isPlayer) {
       a.report(s, "<subject> do<es> as <subject> was told");
@@ -59,8 +61,10 @@ class ThrowGrenade extends Action<Nothing?> {
 
     final enemies = context.world.currentSituation!
         .getActors(context.simulation, context.world)
-        .where((actor) =>
-            actor.team.isEnemyWith(a.team) && actor.isAnimatedAndActive)
+        .where(
+          (actor) =>
+              actor.team.isEnemyWith(a.team) && actor.isAnimatedAndActive,
+        )
         .toList(growable: false);
     assert(enemies.isNotEmpty);
     final multitude = enemies.length > 1;
@@ -72,26 +76,38 @@ class ThrowGrenade extends Action<Nothing?> {
         grenade.report(s, "<subject> land<s> {among|just behind} the enemies");
       } else {
         final enemy = enemies.single;
-        grenade.report(s, "<subject> land<s> {next to|just behind} <object>",
-            object: enemy);
+        grenade.report(
+          s,
+          "<subject> land<s> {next to|just behind} <object>",
+          object: enemy,
+        );
       }
     } else {
       if (multitude) {
-        grenade.report(s, "<subject> land<s> between <object> and the enemies",
-            object: a);
+        grenade.report(
+          s,
+          "<subject> land<s> between <object> and the enemies",
+          object: a,
+        );
         s.add("it's too late.", wholeSentence: true);
         s.add("the enemies are too close.", wholeSentence: true);
       } else {
         final enemy = enemies.single;
-        grenade.report(s, "<subject> land<s> between <object> and <object2>",
-            object: a, object2: enemy);
+        grenade.report(
+          s,
+          "<subject> land<s> between <object> and <object2>",
+          object: a,
+          object2: enemy,
+        );
         s.add("it's too late.", wholeSentence: true);
         enemy.report(s, "<subject> <is> too close");
       }
     }
 
-    context.outputWorld
-        .updateActorById(a.id, (b) => b..inventory.remove(grenade));
+    context.outputWorld.updateActorById(
+      a.id,
+      (b) => b..inventory.remove(grenade),
+    );
 
     // TODO: make this awesome writing: "there is a moment of silence",
     //       "powerful blow", etc.
@@ -100,31 +116,37 @@ class ThrowGrenade extends Action<Nothing?> {
     if (inTime) {
       if (multitude) {
         s.add(
-            "the blast throws "
-            "${enemies.length > 2 ? 'all' : 'both'} of them.",
-            wholeSentence: true);
+          "the blast throws "
+          "${enemies.length > 2 ? 'all' : 'both'} of them.",
+          wholeSentence: true,
+        );
       } else {
         final enemy = enemies.single;
-        enemy.report(s, "<subject> <is> thrown by the blast",
-            wholeSentence: true);
+        enemy.report(
+          s,
+          "<subject> <is> thrown by the blast",
+          wholeSentence: true,
+        );
       }
 
       for (final enemy in enemies) {
         context.outputWorld.updateActorById(
-            enemy.id,
-            (b) => b
-              ..hitpoints = 0
-              ..pose = Pose.onGround);
+          enemy.id,
+          (b) => b
+            ..hitpoints = 0
+            ..pose = Pose.onGround,
+        );
         killHumanoid(context, enemy.id);
       }
 
       // TODO: ringing in ears
     } else {
       grenade.report(
-          s,
-          "pieces of <subject> fly into "
-          "my face, neck, chest, limbs, everything.",
-          wholeSentence: true);
+        s,
+        "pieces of <subject> fly into "
+        "my face, neck, chest, limbs, everything.",
+        wholeSentence: true,
+      );
 
       context.outputWorld.updateActorById(a.id, (b) => b..hitpoints = 0);
       killHumanoid(context, a.id);
@@ -142,12 +164,20 @@ class ThrowGrenade extends Action<Nothing?> {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, void _) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    void _,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState world, void _) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState world,
+    void _,
+  ) =>
       a.isPlayer &&
       a.inventory.items.any((element) => element.id == dragonEggId);
 }

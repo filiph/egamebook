@@ -24,7 +24,8 @@ class StartSlashAtArm extends StartDefensibleActionBase {
   CombatCommandType get combatCommandType => CombatCommandType.limbs;
 
   @override
-  String get helpMessage => "Arms tend to be important in fight, and they "
+  String get helpMessage =>
+      "Arms tend to be important in fight, and they "
       "are often exposed. A disabled arm cannot hold a sword that would later "
       "slash my neck.";
 
@@ -44,29 +45,51 @@ class StartSlashAtArm extends StartDefensibleActionBase {
   bool get shouldShortCircuitWhenFailed => false;
 
   @override
-  void applyShortCircuit(Actor actor, Simulation sim, WorldStateBuilder world,
-      Storyline storyline, Actor enemy, Situation mainSituation) {
+  void applyShortCircuit(
+    Actor actor,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline storyline,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
     throw StateError("This action doesn't short-circuit on failure.");
   }
 
   @override
-  void applyStart(Actor a, Simulation sim, WorldStateBuilder world, Storyline s,
-      Actor enemy, Situation mainSituation) {
+  void applyStart(
+    Actor a,
+    Simulation sim,
+    WorldStateBuilder world,
+    Storyline s,
+    Actor enemy,
+    Situation mainSituation,
+  ) {
     a.report(
-        s,
-        "<subject> swing<s> <subject's> <object2> at "
-        "<objectOwner's> <object>",
-        object: _getTargetArm(enemy),
-        object2: a.currentWeaponOrBodyPart,
-        actionThread: mainSituation.id,
-        startsThread: true);
+      s,
+      "<subject> swing<s> <subject's> <object2> at "
+      "<objectOwner's> <object>",
+      object: _getTargetArm(enemy),
+      object2: a.currentWeaponOrBodyPart,
+      actionThread: mainSituation.id,
+      startsThread: true,
+    );
   }
 
   @override
-  DefenseSituation defenseSituationBuilder(Actor a, Simulation sim,
-      WorldStateBuilder w, Actor enemy, Predetermination predetermination) {
+  DefenseSituation defenseSituationBuilder(
+    Actor a,
+    Simulation sim,
+    WorldStateBuilder w,
+    Actor enemy,
+    Predetermination predetermination,
+  ) {
     return createSlashDefenseSituation(
-        w.randomInt(), a, enemy, predetermination);
+      w.randomInt(),
+      a,
+      enemy,
+      predetermination,
+    );
   }
 
   @override
@@ -74,12 +97,20 @@ class StartSlashAtArm extends StartDefensibleActionBase {
       "slash at <objectPronoun's> arm";
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
-      _isApplicableBase(a, sim, w, enemy) && _getAllHands(enemy).length >= 2;
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) => _isApplicableBase(a, sim, w, enemy) && _getAllHands(enemy).length >= 2;
 
   static bool _isApplicableBase(
-          Actor a, Simulation sim, WorldState w, Actor enemy) =>
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) =>
       !a.isOnGround &&
       // This is here because we currently don't have a way to dodge
       // a thrust while on ground. TODO: fix and remove
@@ -93,16 +124,28 @@ class StartSlashAtArm extends StartDefensibleActionBase {
 
   @override
   Situation mainSituationBuilder(
-      Actor a, Simulation sim, WorldStateBuilder w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldStateBuilder w,
+    Actor enemy,
+  ) {
     final arm = _getTargetArm(enemy)!;
 
-    return createSlashSituation(w.randomInt(), a, enemy,
-        designation: arm.designation);
+    return createSlashSituation(
+      w.randomInt(),
+      a,
+      enemy,
+      designation: arm.designation,
+    );
   }
 
   @override
   ReasonedSuccessChance successChanceGetter(
-      Actor a, Simulation sim, WorldState w, Actor enemy) {
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) {
     final leg = _getTargetArm(enemy)!;
     return computeStartSlashAtBodyPartGenerator(leg, a, sim, w, enemy);
   }
@@ -113,12 +156,16 @@ class StartSlashAtArm extends StartDefensibleActionBase {
   /// to the child. So a disabled arm means the hand is also disabled.
   static Iterable<BodyPart> _getAllHands(Actor target) {
     assert(
-        target.anatomy.isHumanoid,
-        "This function currently assumes that legs are the only "
-        "body parts providing mobility.");
+      target.anatomy.isHumanoid,
+      "This function currently assumes that legs are the only "
+      "body parts providing mobility.",
+    );
 
-    return target.anatomy.allParts.where((part) =>
-        part.function == BodyPartFunction.wielding && part.isAnimatedAndActive);
+    return target.anatomy.allParts.where(
+      (part) =>
+          part.function == BodyPartFunction.wielding &&
+          part.isAnimatedAndActive,
+    );
   }
 
   static BodyPart? _getTargetArm(Actor enemy) {
@@ -148,8 +195,13 @@ class StartSlashAtRemainingArm extends StartSlashAtArm {
       "slash at <objectPronoun's> remaining arm";
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-          WorldState w, Actor enemy) =>
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor enemy,
+  ) =>
       StartSlashAtArm._isApplicableBase(a, sim, w, enemy) &&
       // This action assumes we're targeting just one of (several?) arms.
       StartSlashAtArm._getAllHands(enemy).length == 1;

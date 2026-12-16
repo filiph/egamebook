@@ -17,7 +17,8 @@ class PutToRest extends OtherActorActionBase {
   List<String> get commandPathTemplate => ["<object>", "put to rest"];
 
   @override
-  String get helpMessage => "I can put the undead to rest, "
+  String get helpMessage =>
+      "I can put the undead to rest, "
       "undoing the unlife I created. "
       "I can only do this while in relative peace, not in combat.";
 
@@ -58,10 +59,11 @@ class PutToRest extends OtherActorActionBase {
 
     // TODO: move currentWeapon and currentShield to `a`
     w.updateActorById(
-        undead.id,
-        (b) => b
-          ..hitpoints = 0
-          ..npc.followingActorId = null);
+      undead.id,
+      (b) => b
+        ..hitpoints = 0
+        ..npc.followingActorId = null,
+    );
 
     return "${a.name} put ${undead.name} to rest";
   }
@@ -76,12 +78,20 @@ class PutToRest extends OtherActorActionBase {
 
   @override
   ReasonedSuccessChance getSuccessChance(
-          Actor a, Simulation sim, WorldState w, Actor object) =>
-      ReasonedSuccessChance.sureSuccess;
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor object,
+  ) => ReasonedSuccessChance.sureSuccess;
 
   @override
-  bool isApplicable(ApplicabilityContext c, Actor a, Simulation sim,
-      WorldState w, Actor object) {
+  bool isApplicable(
+    ApplicabilityContext c,
+    Actor a,
+    Simulation sim,
+    WorldState w,
+    Actor object,
+  ) {
     final situation = w.currentSituation! as RoomRoamingSituation;
     final room = sim.getRoomByName(situation.currentRoomName);
 
